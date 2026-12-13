@@ -1,0 +1,11 @@
+# 敏感与临时文件禁止入库（NFR-08 / AGENTS.md：不得保存真实密钥或未脱敏日志）
+.env
+.env.*
+*.key
+*.pem
+secrets/
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db

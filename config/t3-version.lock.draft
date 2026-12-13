@@ -1,0 +1,20 @@
+schema_version: asef.t3-lock/v1
+verified: false
+source: https://github.com/pingdotgg/t3code
+commit: bde3b7372e2f0a78a41bcf7041e8e4c277694d5b
+release_version: null
+artifact_sha256: null
+platform: null
+workflow_definition_sha256: null
+adapter_revision: null
+capability_matrix_ref: reports/M0/capabilities.md
+harnesses: []
+verified_at: null
+# 草稿说明（2026-12-13，M0-01 完成 / M0-02 独立部分；02 §2：无目标环境时保留草稿）
+# - commit 为 01 §15 引用的参考快照，仅资料核对：GitHub Commits API 确认存在、
+#   签名 verified=true、提交时间 2026-12-13T11:24:09Z（reports/M0/M0-01/commands-log.md NET-01a）
+# - docs/user/workflows.md 内容级核对：blob sha1 a9a7f3082e2d2feab56d533ce0c57c3d23e16250，
+#   6522 字节（NET-01d）。其余引用文档存在性见 NET-01c
+# - release_version / artifact_sha256 / platform 为 null：本机未安装 T3，未取得可安装发行物
+# - harnesses 为空：两种 Harness 均未安装。按 02 §2，禁止以本草稿生成 verified=true
+# - 升级为正式锁的条件：真实安装 + t3 CLI 探测 + 两种 Harness 各一次受限夹具实测
