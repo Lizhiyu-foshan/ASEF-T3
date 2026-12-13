@@ -29,7 +29,7 @@
 | 任务 | 工作 | 状态 | 执行者及 UTC 时间 | 证据或阻塞引用 |
 |---|---|---|---|---|
 | M0-01 | 盘点工作目录、现有修改、运行时与许可范围 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T14:08Z | reports/M0/inventory.md；M0-01/commands-log.md |
-| M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | BLOCKED | — | B-01 缺 T3；独立部分完成：config/t3-version.lock.draft、上游文档核对（inventory.md §2） |
+| M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | ACTIVE | OpenCode·GLM-5.3-Flash 2026-12-13T14:21Z | B-01 已获 DEV-001 批准；T3 v0.1.16 安装进行中；独立部分已交付（draft 锁 + 上游核对） |
 | M0-03 | 验证提问、回答、过期和撤回 | TODO | — | — |
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | TODO | — | — |
 | M0-05 | 在专用环境演练重入、暂停、取消与重启 | TODO | — | — |
@@ -72,6 +72,12 @@
 | 2026-12-13T14:08:51Z | M0-01 / DONE | 同上 → inventory.md + commands-log.md | git/node/npm/gh/python 版本查询、CLI 存在性、TCP 443 探测，全部只读 | P0-01（环境侧） | 完成；T3/Harness 相关子项 NOT_RUN | reports/M0/inventory.md；等待安装授权 |
 | 2026-12-13T14:08:51Z | M0-02 / 独立部分 | 01 §15 引用 → GitHub API 资料核对（只读） | api.github.com：commits / contents / blobs | 资料级，非接口实测 | commit bde3b737 存在且签名 verified；workflows.md 等 5 份引用文档确认存在并核对要点 | config/t3-version.lock.draft；真实探测待 T3 安装 |
 | 2026-12-13T14:1xZ | H2 / DEV-001～003 | M0-01 报告 → 用户三项批准 | question 工具（统筹对话） | — | 批准 npm 装 T3、批准本地 git init、Harness 现有 opencode+kimicode；原文引用见 §5 | git init 固基线 → 查 install.md → 安装并探测 T3 |
+| 2026-12-13T14:14:08Z | M0-01 后续 / DEV-002 执行 | 12 文件 → git 基线提交（仅本地无远端） | git init / add / commit（identity: ASEF Build Agent <asef-build@local.invalid>，仓库级配置） | — | commit c6256a4（main），工作树干净 | 安装 T3 v0.1.16 并探测 CLI |
+| 2026-12-13T14:21:07Z | M0-04 预研 | providers-opencode/acp 资料核对（只读 blob API） | api.github.com blobs ×2 | 资料级 | OpenCode 为 T3 原生 Provider（1.14.19+/2.0.18+，@opencode/cli）；ACP 可接任意本地 ACP 兼容命令（Kimi 候选路径）；Registry 安装带 SHA-256 校验 | 待 T3 装完实测；Kimi ACP 兼容性列入 M0-04 验证项 |
+| 2026-12-13T14:2xZ | M0-02 / 安装尝试 1 | install.ps1（SHA-256 D24DD035…记录）→ 下载失败 | powershell -ExecutionPolicy Bypass -File t3-install.ps1（锁版 0.1.16） | — | FAIL：Invoke-WebRequest 连接 EOF/0 字节（Release 归档通道被网络阻断）；退出码 1；证据见本轮报告 | 按重试规则原样重试一次，失败则回落 npm 官方包 t3@0.1.16（install.md 认可通道） |
+| 2026-12-13T15:2xZ | M0-02 / 安装尝试 2＋npm 回落 | 重试 install.ps1 → 仍 EOF；npm view/install t3@0.1.16 成功 | curl 前置诊断 + cmd /c npm install -g t3@0.1.16 | — | 重试 FAIL（与尝试 1 同因，该通道停用）；npm 成功（4s，npmmirror 源）；全局包确认 t3@0.1.16 | 探测 t3 CLI |
+| 2026-12-13T16:0xZ | M0-02 / 探测与诊断 | t3 --version → 长挂起后 "t3: fetch failed" exit=1；读 bin/t3.mjs 源码 | cmd /c t3 --version；本地读已装包源码 | P0-01 余项受阻 | 定性：npm 包为 bootstrap，首跑需下载 GitHub 归档（内建 SHA256SUMS 校验）；网络对该下载点不稳定；代理配置存在（127.0.0.1:10090）但不作用于控制台；curl 官方源实测可达（206） | 经官方 Release＋官方 SHA256SUMS 复刻 bootstrap 等价安装（DEV-001 范围内） |
+| 2026-12-13T16:22:55Z | M0-02 / 等价安装执行 | 官方 v0.1.16 归档 + SHA256SUMS 下载、校验、解压、验证、发布至 ~\.t3\runtime\versions\0.1.16 | curl.exe 官方 URL；Get-FileHash 比对；System32 tar 解压；t3.exe --version 验证 | P0-01（安装版本项） | 后台执行中，结果待回填 | 通过后执行 t3 探测组合（02 §2） |
 
 对话结束前追加一段交接记录，明确“上一执行者已停写的依据、原 Run 与子进程状态、未提交工作、未决效果 ID、恢复前检查、下一合法动作、禁止重复操作”。新会话核验后再接手。
 
@@ -79,7 +85,7 @@
 
 | 阻塞 ID / 任务 | 已知事实与未知项 | 冻结范围 / 逻辑键 | 最小缺口和责任人 | 读回证据 | 解除条件 / 时间 |
 |---|---|---|---|---|---|
-| B-01 / M0-02、M0-03、M0-05、M0-06 | 已知：T3 CLI 未安装（t3/t3code 均 NOT_FOUND），无试验 Server 与 Labs 证据；上游 pinned commit 资料已核对（inventory.md §2）。未知：可安装版本、发行物、Labs 实际形态 | M0-02 起依赖链不写入；无外部逻辑键（未发生任何外部动作） | 用户批准安装 T3 + 提供启用 Labs 的专用测试 Server/Environment | 无外部效果 | 安装完成、复测 P0-01 余项后解除 |
+| B-01 / M0-02、M0-03、M0-05、M0-06 | 已知：T3 CLI 未安装；上游 pinned commit 资料已核对。2026-12-13T14:1xZ 用户批准安装（DEV-001），锁定稳定版 v0.1.16（发布于 2026-12-12）执行安装，进行中 | M0-02 起依赖链可推进（本地动作）；仍无外部逻辑键 | 已获批准：npm/官方脚本安装 T3 | 安装完成后以 t3 --version 读回 | 安装完成并复测 P0-01 余项后关闭 |
 | B-02 / M0-04 | 已知：codex/claude/gemini/cursor-agent/aider CLI 均未安装；当前仅宿主 OpenCode 一种执行环境。未知：用户持有的 Harness 订阅与授权形态 | 不冻结其他工作；P0-04 及依赖 M0-04 的检查保持 NOT_RUN | 至少两种独立 Harness 的安装授权与凭据引用（不贴密钥） | 无外部效果 | 两种 Harness 各完成一次受限夹具实测后解除 |
 
 处于 UNKNOWN 时缺少记录不能解释为未执行。记录外部真实结果、补偿决定、恢复前后摘要和复验。确认无在途操作后才能解除冻结。

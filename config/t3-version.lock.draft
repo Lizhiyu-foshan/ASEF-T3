@@ -1,20 +1,41 @@
 schema_version: asef.t3-lock/v1
 verified: false
 source: https://github.com/pingdotgg/t3code
-commit: bde3b7372e2f0a78a41bcf7041e8e4c277694d5b
-release_version: null
+commit: null
+release_version: 0.1.16
 artifact_sha256: null
-platform: null
+platform: win32-x64
 workflow_definition_sha256: null
 adapter_revision: null
 capability_matrix_ref: reports/M0/capabilities.md
 harnesses: []
 verified_at: null
-# 草稿说明（2026-12-13，M0-01 完成 / M0-02 独立部分；02 §2：无目标环境时保留草稿）
-# - commit 为 01 §15 引用的参考快照，仅资料核对：GitHub Commits API 确认存在、
-#   签名 verified=true、提交时间 2026-12-13T11:24:09Z（reports/M0/M0-01/commands-log.md NET-01a）
-# - docs/user/workflows.md 内容级核对：blob sha1 a9a7f3082e2d2feab56d533ce0c57c3d23e16250，
-#   6522 字节（NET-01d）。其余引用文档存在性见 NET-01c
-# - release_version / artifact_sha256 / platform 为 null：本机未安装 T3，未取得可安装发行物
-# - harnesses 为空：两种 Harness 均未安装。按 02 §2，禁止以本草稿生成 verified=true
-# - 升级为正式锁的条件：真实安装 + t3 CLI 探测 + 两种 Harness 各一次受限夹具实测
+# ===== 安装与渠道记录（2026-12-13T16:22Z 更新，M0-02 执行中） =====
+#
+# 文档参考快照（资料级）：01 §15 引用的 bde3b7372e2f0a78a41bcf7041e8e4c277694d5b
+#   存在且签名 verified（NET-01a）。npm 包 package.json 无 gitHead，
+#   包版本 ↔ 仓库 commit 的映射未定，故 commit 字段保持 null。
+#
+# 安装机制（读源码 bin/t3.mjs 确认）：
+#   npm 包 t3@0.1.16 仅是 bootstrap 启动器；首次运行从
+#   https://github.com/pingdotgg/t3code/releases/download/v<ver>/ 下载运行时归档，
+#   与 SHA256SUMS 比对 SHA-256 后解压至 ~\.t3\runtime\versions\<ver>\，
+#   校验 t3.exe --version 后写入 .install-complete。
+#
+# 渠道历史（M0-02 实测）：
+#   1. install.ps1（SHA-256 D24DD0357BD107D3643AEEB1E80EAEBF2CB8D84928A5BBED3682A9A6B491F92C）
+#      两次下载归档均 EOF 失败——按重试规则停用该通道
+#   2. npm 官方包安装成功：t3@0.1.16 @ C:\Users\home\AppData\Roaming\npm（npmmirror 镜像源）
+#      dist.shasum(sha1)=32970c0dbc20188a92a953ccb5a730478e1c3572
+#      dist.integrity=sha512-OYz0RAdFQosoufYy9wHMN/d2rR3T9KXPDolC/UJd5RwRe5HXElBNgWwXE9B+KSP0keJ6q+eDFi1gDRDxxZ1gSw==
+#   3. bootstrap 首跑亦 fetch failed（同一归档下载点）；curl 实测官方源可直连（HTTP 206）
+#   4. 当前：curl 自官方 Release 下载归档+官方 SHA256SUMS，人工复刻 bootstrap
+#      等价流程（校验→解压→t3.exe --version→.install-complete），进行中
+#
+# 环境约束（影响后续里程碑，须在 capabilities.md 展开）：
+#   - 本机控制台默认不走用户代理（127.0.0.1:10090）；GitHub 归档/对象 CDN 不稳定
+#   - t3 运行时的任何"检查更新"类联网行为在此网络下可能长超时或失败
+#   - registry.npmmirror.com 可达且快——依赖安装应走 npm/镜像，GitHub 走 curl 重试
+#
+# verified=true 的条件（02 §2）：归档 SHA-256 实测回填 + t3 CLI 探测通过
+#   + Labs 工作流实测 + 两种 Harness 各一次受限夹具。禁止以本草稿生成 verified=true。
