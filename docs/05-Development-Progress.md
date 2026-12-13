@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | M0 进行中 / M0-03（验证提问、回答、过期和撤回） |
-| 已完成 | 2 / 33 项（M0-01、M0-02）。P0-01 环境侧＋安装版本实测、P0-02 PASS；P0-03～06 未测 |
+| 阶段 / 下一项 | M0 进行中 / M0-04（缺 Provider/Harness，BLOCKED 待用户；M0-05 可先行） |
+| 已完成 | 2 / 33 项 DONE ＋ M0-03 REVIEW（CLI 侧）。P0-02 PASS、P0-03 CLI 侧 PASS、P0-01 大部实测；P0-04～06 未测 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
 | 授权范围 / 到期 | 2026-12-13 用户批准：M0 本地与只读工作＋安装 T3（DEV-001）＋git init（DEV-002）；Harness＝opencode+kimicode（DEV-003）。外部写入、生产均未授权 |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 4876622＋本轮待提交 / 无未登记变更 |
-| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（本机专用）/ M0 试验 Run×2（988d9964、192d9af4，等待 probe_gate）/ 无正式所有者 |
-| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/M0-02/p0-02-execution.md + config/t3-version.lock.draft / 无在途外部动作 |
-| 当前阻塞 / 最小人工输入 | M0-04 缺已认证 Provider 与第二 Harness / Provider 登录须用户在界面完成（不经手密钥） |
-| 最近证据 / 当前待办 | reports/M0/M0-02/p0-02-execution.md / M0-03 CLI 侧可自主推进 |
-| 下一安全动作 | M0-03：signal 回答 / withdraw 撤回 / 过期与身份读回实测 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-13T18:14:01Z |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / b2c8218＋本轮待提交 / 无未登记变更 |
+| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（本机专用）/ 试验 Run×3：988d9964 completed、192d9af4 stopped、3d6a96a1 waiting / 无正式所有者 |
+| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/M0-02、M0-03 证据 / 无在途外部动作 |
+| 当前阻塞 / 最小人工输入 | M0-04 缺已认证 Provider 与第二 Harness / Provider 登录须用户在界面完成（不经手密钥）；P0-03 三子项待补（见 M0-03 证据 §5） |
+| 最近证据 / 当前待办 | reports/M0/M0-03/p0-03-execution.md / M0-05（取消与重启演练）可自主推进 |
+| 下一安全动作 | M0-05：cancel Run C、Server 重启恢复、快照与计数留证 |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-13T18:19Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -30,7 +30,7 @@
 |---|---|---|---|---|
 | M0-01 | 盘点工作目录、现有修改、运行时与许可范围 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T14:08Z | reports/M0/inventory.md；M0-01/commands-log.md |
 | M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T18:14Z | reports/M0/M0-02/p0-02-execution.md（P0-02 PASS）；config/t3-version.lock.draft；workflows/m0-counter.ts |
-| M0-03 | 验证提问、回答、过期和撤回 | TODO | — | — |
+| M0-03 | 验证提问、回答、过期和撤回 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-13T18:18Z | reports/M0/M0-03/p0-03-execution.md（CLI 侧全过）；待补：Needs-you 界面回答、多身份路径、ask 原生超时 |
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | TODO | — | — |
 | M0-05 | 在专用环境演练重入、暂停、取消与重启 | TODO | — | — |
 | M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | TODO | — | — |
@@ -82,6 +82,8 @@
 | 2026-12-13T17:47:49Z | M0-02 / 安装完成 | 归档续传至 197975387/197975387 字节；SHA-256＝官方摘要 44af39d6…（gate1/gate2 均过）；tar 解压 exit=0；t3.exe --version＝v0.1.16；发布至 ~\.t3\runtime\versions\0.1.16；npm launcher 端到端 exit=0 | curl -C - 循环；Get-FileHash；System32 tar；t3 --version ×2 | P0-01（安装版本项） | PASS：T3 v0.1.16 实测安装完成，t3 命令可用 | 执行 02 §2 探测组合 |
 | 2026-12-13T18:14:01Z | M0-02 / P0-02 实测 | 同键×2 → 同一 runId 988d9964…（bump_counter attempts=1）；新键 → 独立 runId 192d9af4…；定义摘要=SHA-256 29615f15…＋注册记录 m0_counter@1 | t3 workflow start/list/show/questions --json | **P0-02** | **PASS**（a/b/c 全过）；P0-03 前置观察：questions 与 runId 关联正常 | reports/M0/M0-02/p0-02-execution.md；进入 M0-03 |
 | 2026-12-13T18:14:01Z | M0-02 / 根因记录 | 定义加载三根因定位：①Schema/Effect/Option 为环境全局、不可从 T3 解构；②注册名=name@version 与文件名无关；③默认目录 ~/.t3/workflows、文件名正则受限 | server 日志 WARN（file/line/message）＋二进制字符串核查 | 适配层事实 | 已记入 §5 ADR-DEV-01 与证据文件 §5 | 约束 adapters/t3 编码 |
+| 2026-12-13T18:18:55Z | M0-03 / P0-03 实测 | Run A signal→completed（answeredBy=t3 workflow signal＋answeredAt）；Run B withdraw→stopped（by=t3 thread cli）；重复/撤回后/无效选项三场景均无副作用（缓冲或 Schema 拒绝） | t3 workflow signal / withdraw / show / questions | **P0-03**（CLI 侧） | **PASS（CLI 侧）**；界面回答、多身份、真超时三项待补 | reports/M0/M0-03/p0-03-execution.md §5；M0-04 需 Provider |
+| 2026-12-13T18:19Z | 适配层事实 / 工具链 | Windows cmd/.cmd 垫片传 JSON 丢内层引号（PS5.1＋CommandLineToArgvW）；node 直调 mjs＋--% 可靠 | 三通道对比实测 | 适配层事实 | 记入 p0-03-execution.md §6 | adapters/t3 绕开 shell 垫片 |
 | 2026-12-13T17:47:49Z | M0-02 / 安装完成 | 归档续传至 197975387/197975387 字节；SHA-256＝官方摘要 44af39d6…（gate1/gate2 均过）；tar 解压 exit=0；t3.exe --version＝v0.1.16；发布至 ~\.t3\runtime\versions\0.1.16；npm launcher 端到端 exit=0 | curl -C - 循环；Get-FileHash；System32 tar；t3 --version ×2 | P0-01（安装版本项） | PASS：T3 v0.1.16 实测安装完成，t3 命令可用 | 执行 02 §2 探测组合 |
 | 2026-12-13T17:48:06Z | M0-02 / CLI 探测 | t3 --help exit=0（完整子命令面）；workflow --help exit=0（start/list/show/resume/cancel/signal/withdraw/questions/hooks/store）；--key 必需且帮助原文＝同键同 Run 语义；CLI 经 MCP（mcp.tool.t3_workflow）与 Server 通信 | t3 --help / t3 workflow --help | P0-01（CLI 帮助项） | PASS（资料/接口级）；首次 list 触发 ~\.t3 数据库迁移 135 项 | 启动专用 Server 并实测工作流 |
 | 2026-12-13T17:49:12Z | M0-02 / 试验 Server | 创建 userdata/settings.json {workflowsEnabled:true}；分离进程启动 t3 serve --no-browser（PID 15640）；workflow list 由报错转 exit=0 | Start-Process t3.cmd serve --no-browser；t3 workflow list | P0-01（Workflow 开关项） | Server 运行、Labs 启用、list 连通（空） | 部署原型并执行 P0-02 |
