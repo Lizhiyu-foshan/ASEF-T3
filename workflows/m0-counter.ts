@@ -1,53 +1,45 @@
-// M0-02 最小工作流原型（DRAFT）——只写试验计数器，无业务副作用
+// M0-02 最小工作流原型 v3（P0-02 实测版）——只写试验计数器，无业务副作用
 //
-// 依据: docs/user/workflows.md @ bde3b7372e2f0a78a41bcf7041e8e4c277694d5b（blob a9a7f3082）
-// 目标: 支撑 P0-02（同键去重）、P0-03（问答身份）、P0-05 前置（结构化步骤与等待）
-// 对应 04 §1 要求的最小工作流: 一个结构化步骤 + 一个等待问题 + 一个受限 Agent 步骤 + 结果查询（t3 workflow show）
-// 状态: 按 workflows.md 文档编写，尚未对照已安装的 v0.1.16 实测。
-//       标注 TODO 处须以真实 CLI/全局对象校正后再运行；不得在未校正前用于签署任何 P0。
+// v2→v3 变更记录（依据 v0.1.16 server 实测日志，2026-12-13T18:11Z）：
+//   - 关键修正：Schema / Effect / Option 是环境全局变量，不在 T3 对象上。
+//     从 T3 解构 Schema 会得到 undefined（"Cannot read properties of undefined
+//     (reading 'Struct')"）。T3 对象只提供 workflow / step / ask / stop / title 等。
+//   - payload 用空 Struct：Schema.optional 的版本兼容性未验证，P0-02 不需要字段
+//   - 注册名 = workflow() 第一个参数（server 日志确认格式 name@version），
+//     与文件名无关；文件名只需匹配 ^[A-Za-z0-9_][\w.-]*\.(ts|mts|js|mjs)$
 //
-// 安置位置: T3CODE_WORKFLOWS 目录（~/.t3/workflows/ 或配置路径），server 热重载。
+// 支撑检查：P0-02（同键去重 / 异键对照）、P0-03 前置（等待问题）、P0-05 前置（结构化步骤）
+// agent 步骤仍留待 P0-04（需已认证 Provider）
+// 部署位置：~/.t3/workflows/m0-counter.ts（server 热重载，日志可见加载结果）
 
-const { workflow, step, ask, stop, title, agent, Schema, Effect, Option } = T3;
+const { workflow, step, ask, stop, title } = T3;
 
 export default workflow(
   "m0_counter",
   {
     version: 1,
-    payload: Schema.Struct({
-      run_label: Schema.optional(Schema.String),
-    }),
+    payload: Schema.Struct({}),
   },
   Effect.fn(function* (payload) {
-    yield* title(`M0 probe: ${payload.run_label ?? "default"}`);
+    yield* title(`M0 probe run`);
 
-    // 1) 结构化步骤: 试验计数器（本原型唯一写入，仅工作流内部状态）
-    // TODO: 跨 Run 持久计数是否走 store 全局（CLI 有 t3 workflow store）须实测；
-    //       此处先以 Run 内计数满足"结构化步骤 + 可核对计数"的最低要求。
+    // Structured step: the probe counter (the only state this workflow writes).
     const bumped = yield* step(
       "bump_counter",
       { returns: Schema.Number },
       Effect.succeed(1),
     );
 
-    // 2) 等待问题: P0-03 人工问答点。原生回答记录 answeredAt / answeredBy。
-    //    另以 t3 workflow withdraw 试验撤回路径（P0-03 撤回子场景）。
+    // Waiting question: P0-03 probe gate. Native answers record answeredAt / answeredBy;
+    // withdraw makes this ask resolve as None.
     const answer = yield* ask("probe_gate", {
-      title: `M0 探测（bump=${bumped}）。继续？`,
+      title: `M0 probe (bump=${bumped}). Continue?`,
       choices: ["Continue", "Hold"],
     });
     if (Option.isNone(answer) || answer.value.choice !== "Continue") {
       return yield* stop("held back by probe gate");
     }
 
-    // 3) 受限 Agent 步骤: 无业务副作用。只要求回显固定字符串，不读写文件、不联网。
-    // TODO: agent 全局的精确签名（prompt 传参、workspace/runtimeMode/returns）未在
-    //       workflows.md 摘要中给出，须按 v0.1.16 实测校正；权限模式须显式受限（permission-modes.md）。
-    const echo = yield* agent("echo_probe", {
-      title: "M0 restricted echo",
-      returns: Schema.Struct({ echoed: Schema.String }),
-    });
-
-    return { bumped, echoed: echo.echoed };
+    return { bumped };
   }),
 );

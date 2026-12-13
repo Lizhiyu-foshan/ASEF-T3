@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | M0 进行中 / M0-02（BLOCKED 待环境，见 §4 B-01） |
-| 已完成 | 1 / 33 项（M0-01）。P0-01 环境侧完成、完整签署待 T3 实测版本；其余 P0/AC NOT_RUN |
+| 阶段 / 下一项 | M0 进行中 / M0-03（验证提问、回答、过期和撤回） |
+| 已完成 | 2 / 33 项（M0-01、M0-02）。P0-01 环境侧＋安装版本实测、P0-02 PASS；P0-03～06 未测 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
-| 授权范围 / 到期 | 2026-12-13 用户批准：仅 M0 本地与只读工作。安装软件、git init、外部写入、生产均未授权；至 M0 范围用尽或撤销 |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / 非 git 仓库 / 无 / 无未提交代码（本轮新增 reports、config 及本表更新，见 §3） |
-| T3 环境 / 主 Run / epoch | 未安装 / 无 / 无。M0 试验 Run 另列，不能当作正式所有者 |
-| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/inventory.md + config/t3-version.lock.draft / 无在途外部动作（仅只读网络访问，已记录） |
-| 当前阻塞 / 最小人工输入 | 缺 T3 安装与两种 Harness（§4 B-01、B-02）/ 批准安装 T3、提供两种 Harness 及测试预算 |
-| 最近证据 / 当前待办 | reports/M0/inventory.md / 等待安装授权与 Harness 形态的人为决定 |
-| 下一安全动作 | 用户批准后安装 T3，复测 P0-01 余项（CLI 帮助、Labs 开关、实际版本），进入 M0-02 原型 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-13T14:08:51Z（M0-01 结束时刻） |
+| 授权范围 / 到期 | 2026-12-13 用户批准：M0 本地与只读工作＋安装 T3（DEV-001）＋git init（DEV-002）；Harness＝opencode+kimicode（DEV-003）。外部写入、生产均未授权 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 4876622＋本轮待提交 / 无未登记变更 |
+| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（本机专用）/ M0 试验 Run×2（988d9964、192d9af4，等待 probe_gate）/ 无正式所有者 |
+| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/M0-02/p0-02-execution.md + config/t3-version.lock.draft / 无在途外部动作 |
+| 当前阻塞 / 最小人工输入 | M0-04 缺已认证 Provider 与第二 Harness / Provider 登录须用户在界面完成（不经手密钥） |
+| 最近证据 / 当前待办 | reports/M0/M0-02/p0-02-execution.md / M0-03 CLI 侧可自主推进 |
+| 下一安全动作 | M0-03：signal 回答 / withdraw 撤回 / 过期与身份读回实测 |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-13T18:14:01Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -29,7 +29,7 @@
 | 任务 | 工作 | 状态 | 执行者及 UTC 时间 | 证据或阻塞引用 |
 |---|---|---|---|---|
 | M0-01 | 盘点工作目录、现有修改、运行时与许可范围 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T14:08Z | reports/M0/inventory.md；M0-01/commands-log.md |
-| M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | ACTIVE | OpenCode·GLM-5.3-Flash 2026-12-13T14:21Z | B-01 已获 DEV-001 批准；T3 v0.1.16 安装进行中；独立部分已交付（draft 锁 + 上游核对） |
+| M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T18:14Z | reports/M0/M0-02/p0-02-execution.md（P0-02 PASS）；config/t3-version.lock.draft；workflows/m0-counter.ts |
 | M0-03 | 验证提问、回答、过期和撤回 | TODO | — | — |
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | TODO | — | — |
 | M0-05 | 在专用环境演练重入、暂停、取消与重启 | TODO | — | — |
@@ -78,6 +78,14 @@
 | 2026-12-13T15:2xZ | M0-02 / 安装尝试 2＋npm 回落 | 重试 install.ps1 → 仍 EOF；npm view/install t3@0.1.16 成功 | curl 前置诊断 + cmd /c npm install -g t3@0.1.16 | — | 重试 FAIL（与尝试 1 同因，该通道停用）；npm 成功（4s，npmmirror 源）；全局包确认 t3@0.1.16 | 探测 t3 CLI |
 | 2026-12-13T16:0xZ | M0-02 / 探测与诊断 | t3 --version → 长挂起后 "t3: fetch failed" exit=1；读 bin/t3.mjs 源码 | cmd /c t3 --version；本地读已装包源码 | P0-01 余项受阻 | 定性：npm 包为 bootstrap，首跑需下载 GitHub 归档（内建 SHA256SUMS 校验）；网络对该下载点不稳定；代理配置存在（127.0.0.1:10090）但不作用于控制台；curl 官方源实测可达（206） | 经官方 Release＋官方 SHA256SUMS 复刻 bootstrap 等价安装（DEV-001 范围内） |
 | 2026-12-13T16:22:55Z | M0-02 / 等价安装执行 | 官方 v0.1.16 归档 + SHA256SUMS 下载、校验、解压、验证、发布至 ~\.t3\runtime\versions\0.1.16 | curl.exe 官方 URL；Get-FileHash 比对；System32 tar 解压；t3.exe --version 验证 | P0-01（安装版本项） | 后台执行中，结果待回填 | 通过后执行 t3 探测组合（02 §2） |
+| 2026-12-13T16:31:38Z | M0-02 / 下载策略修订 | 归档 188MB：直连 9 分钟仅得 17MB（约 32KB/s）超时；SHA 守卫正确拦截，无安装 | curl -r 测速（直连 6.5KB/s / 代理 24KB/s）；api.github.com releases/tags 比对 | 资料级 | 完整性双通道确认：本地 SHA256SUMS 与 API asset digest 吻合（5b59b479…），目标归档官方 sha256=44af39d6…；代理无速度优势，弃用 | 启动可断点续传后台循环（curl -C -，上限 40 窗口），完成自动校验并安装 |
+| 2026-12-13T17:47:49Z | M0-02 / 安装完成 | 归档续传至 197975387/197975387 字节；SHA-256＝官方摘要 44af39d6…（gate1/gate2 均过）；tar 解压 exit=0；t3.exe --version＝v0.1.16；发布至 ~\.t3\runtime\versions\0.1.16；npm launcher 端到端 exit=0 | curl -C - 循环；Get-FileHash；System32 tar；t3 --version ×2 | P0-01（安装版本项） | PASS：T3 v0.1.16 实测安装完成，t3 命令可用 | 执行 02 §2 探测组合 |
+| 2026-12-13T18:14:01Z | M0-02 / P0-02 实测 | 同键×2 → 同一 runId 988d9964…（bump_counter attempts=1）；新键 → 独立 runId 192d9af4…；定义摘要=SHA-256 29615f15…＋注册记录 m0_counter@1 | t3 workflow start/list/show/questions --json | **P0-02** | **PASS**（a/b/c 全过）；P0-03 前置观察：questions 与 runId 关联正常 | reports/M0/M0-02/p0-02-execution.md；进入 M0-03 |
+| 2026-12-13T18:14:01Z | M0-02 / 根因记录 | 定义加载三根因定位：①Schema/Effect/Option 为环境全局、不可从 T3 解构；②注册名=name@version 与文件名无关；③默认目录 ~/.t3/workflows、文件名正则受限 | server 日志 WARN（file/line/message）＋二进制字符串核查 | 适配层事实 | 已记入 §5 ADR-DEV-01 与证据文件 §5 | 约束 adapters/t3 编码 |
+| 2026-12-13T17:47:49Z | M0-02 / 安装完成 | 归档续传至 197975387/197975387 字节；SHA-256＝官方摘要 44af39d6…（gate1/gate2 均过）；tar 解压 exit=0；t3.exe --version＝v0.1.16；发布至 ~\.t3\runtime\versions\0.1.16；npm launcher 端到端 exit=0 | curl -C - 循环；Get-FileHash；System32 tar；t3 --version ×2 | P0-01（安装版本项） | PASS：T3 v0.1.16 实测安装完成，t3 命令可用 | 执行 02 §2 探测组合 |
+| 2026-12-13T17:48:06Z | M0-02 / CLI 探测 | t3 --help exit=0（完整子命令面）；workflow --help exit=0（start/list/show/resume/cancel/signal/withdraw/questions/hooks/store）；--key 必需且帮助原文＝同键同 Run 语义；CLI 经 MCP（mcp.tool.t3_workflow）与 Server 通信 | t3 --help / t3 workflow --help | P0-01（CLI 帮助项） | PASS（资料/接口级）；首次 list 触发 ~\.t3 数据库迁移 135 项 | 启动专用 Server 并实测工作流 |
+| 2026-12-13T17:49:12Z | M0-02 / 试验 Server | 创建 userdata/settings.json {workflowsEnabled:true}；分离进程启动 t3 serve --no-browser（PID 15640）；workflow list 由报错转 exit=0 | Start-Process t3.cmd serve --no-browser；t3 workflow list | P0-01（Workflow 开关项） | Server 运行、Labs 启用、list 连通（空） | 部署原型并执行 P0-02 |
+| 2026-12-13T17:5xZ | M0-02 / P0-02 首试受阻 | 部署 m0-counter.ts＋release.ts（文档原样）至 ~\.t3\workflows\；start 报 "No workflow named m0_counter is registered." | t3 workflow start（含 --key）；trace 查 WorkflowRuntime.reload | P0-02 | NOT_RUN：定义未注册。已排除：--key 缺失、引号转义、Server 未启动；已发现 release.ts 带 BOM（EF BB BF）；T3CODE_WORKFLOWS 显式路径无效；pinned 文档 commit（12-13）晚于 v0.1.16 发行（12-12），实际目录约定可能不同 | 二进制字符串扫描定位 v0.1.16 真实加载路径 |
 
 对话结束前追加一段交接记录，明确“上一执行者已停写的依据、原 Run 与子进程状态、未提交工作、未决效果 ID、恢复前检查、下一合法动作、禁止重复操作”。新会话核验后再接手。
 
@@ -85,7 +93,7 @@
 
 | 阻塞 ID / 任务 | 已知事实与未知项 | 冻结范围 / 逻辑键 | 最小缺口和责任人 | 读回证据 | 解除条件 / 时间 |
 |---|---|---|---|---|---|
-| B-01 / M0-02、M0-03、M0-05、M0-06 | 已知：T3 CLI 未安装；上游 pinned commit 资料已核对。2026-12-13T14:1xZ 用户批准安装（DEV-001），锁定稳定版 v0.1.16（发布于 2026-12-12）执行安装，进行中 | M0-02 起依赖链可推进（本地动作）；仍无外部逻辑键 | 已获批准：npm/官方脚本安装 T3 | 安装完成后以 t3 --version 读回 | 安装完成并复测 P0-01 余项后关闭 |
+| B-01 / M0-02、M0-03、M0-05、M0-06 | ~~缺 T3~~ **已解除（2026-12-13T17:47Z）**：T3 v0.1.16 安装并实测可用（SHA-256 44af39d6… 与官方摘要一致）；试验 Server 运行于 127.0.0.1:3773；定义热重载与同键去重已验证 | 无冻结 | — | reports/M0/M0-02/p0-02-execution.md | 已关闭 |
 | B-02 / M0-04 | 已知：codex/claude/gemini/cursor-agent/aider CLI 均未安装；当前仅宿主 OpenCode 一种执行环境。未知：用户持有的 Harness 订阅与授权形态 | 不冻结其他工作；P0-04 及依赖 M0-04 的检查保持 NOT_RUN | 至少两种独立 Harness 的安装授权与凭据引用（不贴密钥） | 无外部效果 | 两种 Harness 各完成一次受限夹具实测后解除 |
 
 处于 UNKNOWN 时缺少记录不能解释为未执行。记录外部真实结果、补偿决定、恢复前后摘要和复验。确认无在途操作后才能解除冻结。
@@ -94,6 +102,7 @@
 
 | ADR ID / 版本 | 假设、选项和理由 | 实测证据 | 结论 / 适用范围 | 取代哪版 / 回退 |
 |---|---|---|---|---|
+| ADR-DEV-01 / T3 v0.1.16 适配事实 | 假设：pinned 文档（bde3b737，晚于发行）描述与实际行为一致。实测发现差异，按实际行为约束编码：①T3 对象仅含 workflow/step/ask/stop/title（agent 待证），Schema/Effect/Option 为环境全局；②注册名＝workflow() 首参＋@version；③默认定义目录 ~/.t3/workflows，T3CODE_WORKFLOWS 可覆盖；④文件名正则 ^[A-Za-z0-9_][\w.-]*\.(ts\|mts\|js\|mjs)$；⑤--key 去重语义与 CLI 帮助一致；⑥CLI 经 MCP 调 Server（127.0.0.1:3773） | reports/M0/M0-02/p0-02-execution.md §5；server 日志 "Workflows registered" 与 WARN 记录；P0-02 PASS | 适用于 T3 v0.1.16（win32-x64）；升级时按 04 升级回归重验 | 无前版；回退＝回退 v0.1.16 运行时目录 |
 
 | 决策 ID / 门 / 用途 | 框架任务或业务 Run | 对象与版本摘要 | 问题、选项及默认动作 | 人与角色 / 原始引用 | 结果、范围、期限、撤销 |
 |---|---|---|---|---|---|
