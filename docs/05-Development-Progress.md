@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | M0 进行中 / M0-05（重入、暂停、取消与重启演练——取消已测，重启/重入待做） |
-| 已完成 | 3 / 33 项 DONE（M0-01、02、04）＋M0-03 REVIEW。P0-01/02/04 PASS，P0-03 CLI 侧 PASS；P0-05、06 未测 |
+| 阶段 / 下一项 | M0 进行中 / M0-05 剩余三项（代码步重入、agent 失败暂停、回执丢失模拟）→ M0-06 汇总 |
+| 已完成 | 3 / 33 项 DONE（M0-01、02、04）＋M0-03/M0-05 REVIEW。P0-01～04 PASS，P0-05 核心过半；P0-06 未测 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
 | 授权范围 / 到期 | 2026-12-13 用户批准：M0 本地与只读工作＋安装 T3（DEV-001）＋git init（DEV-002）；Harness＝opencode+kimicode（DEV-003）。外部写入、生产均未授权 |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 3f241bd＋本轮待提交 / 无未登记变更 |
-| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773 / 试验 Run：m0_counter×3（终态各异）＋m0_agent×2（957c2150 completed、2f479e43 cancelled）＋探针 thread×2 / 无正式所有者 |
-| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/{capabilities,M0-02,M0-03,M0-04} + config/t3-version.lock / 无在途外部动作 |
-| 当前阻塞 / 最小人工输入 | M0-05 可自主推进；P0-03 三子项与 Needs-you 界面验证需用户配合（非阻塞） |
-| 最近证据 / 当前待办 | reports/M0/capabilities.md、reports/M0/M0-04/p0-04-execution.md、config/t3-version.lock / M0-05 |
-| 下一安全动作 | M0-05：Server 重启恢复、代码步重入、暂停/恢复演练＋快照计数留证；随后 M0-06 汇总 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T02:29:51Z |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / a41a961＋本轮待提交 / 无未登记变更 |
+| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（PID 9252，2026-12-14T02:32Z 重启）/ 试验 Run×5 全部终态（3 completed、1 stopped、1 cancelled）/ 无正式所有者 |
+| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/M0-05/p0-05-execution.md / 无在途外部动作 |
+| 当前阻塞 / 最小人工输入 | 无阻塞；P0-03 界面子项与 Needs-you 验证需用户配合（非阻塞） |
+| 最近证据 / 当前待办 | reports/M0/M0-05/p0-05-execution.md / M0-05 剩余三项可自主推进 |
+| 下一安全动作 | 失败注入演练（缩短 retry schedule 的临时定义）→ M0-06 汇总报告＋干净副本复现＋GitHub 只读调查 |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T02:33:55Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -32,7 +32,7 @@
 | M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T18:14Z | reports/M0/M0-02/p0-02-execution.md（P0-02 PASS）；config/t3-version.lock.draft；workflows/m0-counter.ts |
 | M0-03 | 验证提问、回答、过期和撤回 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-13T18:18Z | reports/M0/M0-03/p0-03-execution.md（CLI 侧全过）；待补：Needs-you 界面回答、多身份路径、ask 原生超时 |
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T02:29Z | reports/M0/M0-04/p0-04-execution.md（P0-04 PASS）；reports/M0/capabilities.md；config/t3-version.lock（verified=true） |
-| M0-05 | 在专用环境演练重入、暂停、取消与重启 | TODO | — | — |
+| M0-05 | 在专用环境演练重入、暂停、取消与重启 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-14T02:33Z | reports/M0/M0-05/p0-05-execution.md（取消＋重启恢复 PASS）；代码步重入注入、agent 失败暂停、回执丢失模拟待做 |
 | M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | TODO | — | — |
 | M1-01 | 建立最小工作区、版本化合同和事件 Schema | TODO | — | — |
 | M1-02 | 建立事务账、单主 Run、证据索引和人工计时 | TODO | — | — |
