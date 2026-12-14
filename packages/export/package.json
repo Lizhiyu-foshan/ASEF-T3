@@ -1,0 +1,7 @@
+{
+  "name": "@asef/export",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF EXPORT_ONLY delivery: offline package builder (01 §9.3 structure), offline verifier (AC-23), zero-remote-write structural guarantee (AC-44), report dedup (AC-14)"
+}

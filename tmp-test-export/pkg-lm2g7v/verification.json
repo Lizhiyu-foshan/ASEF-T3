@@ -1,0 +1,12 @@
+[
+  {
+    "checkId": "unit",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "checkId": "e2e",
+    "status": "PASS",
+    "exitCode": 0
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "name": "@asef/checkrunner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF independent CheckRunner (PASS/FAIL/UNKNOWN/NOT_RUN) + technical candidate determination (AC-11/12/41, self-report structurally ignored)"
+}
