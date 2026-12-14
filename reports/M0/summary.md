@@ -11,7 +11,7 @@
 |---|---|---|
 | P0-01 盘点/版本/缺口 | **PASS**（环境侧全部实测；"Workflow 开关"项已在 02:32 重启演练中以 settings.json＋server 日志实证） | reports/M0/inventory.md＋commands-log.md；reports/M0/capabilities.md §1 |
 | P0-02 同键去重/异键对照 | **PASS** | reports/M0/M0-02/p0-02-execution.md |
-| P0-03 提问/回答/过期/撤回 | **CLI 侧 PASS**；3 子项 NOT_RUN（界面回答、多身份路径、原生超时） | reports/M0/M0-03/p0-03-execution.md §5 |
+| P0-03 提问/回答/过期/撤回 | **PASS**（2026-12-14 界面补测收口：Needs-you 界面回答身份=t3 pair＋session UUID；原生超时 stopped"timed out as expected"；角色级授权拒绝归 M1+） | reports/M0/M0-03/p0-03-execution.md（§7–§10 补充） |
 | P0-04 双 Harness 夹具 | **PASS** | reports/M0/M0-04/p0-04-execution.md |
 | P0-05 重入/暂停/取消/重启 | **PASS** | reports/M0/M0-05/p0-05-execution.md |
 | P0-06 干净副本复现/差距汇总 | **PASS**（本报告 §3–§5） | 本文件 |

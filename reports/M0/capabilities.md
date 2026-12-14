@@ -13,7 +13,7 @@
 | CLI 命令面 | 0.1.16 | `t3 --help`、`t3 workflow --help` | 子命令与文档一致 | start/list/show/resume/cancel/signal/withdraw/questions/hooks/store 全部在位；CLI 经 MCP 调 Server | 05 §3 17:48Z 日志 | 无 | **PASS** |
 | Labs Workflow 开关 | 0.1.16 | settings.json `workflowsEnabled:true`＋Server 启动 | 工作流可注册可运行 | "Workflows are on"；注册清单随热重载更新 | server 日志 Workflows registered | `workflowsEnabled` 需重启前写入 | **PASS** |
 | 同键去重（P0-02） | 0.1.16 | `workflow start --key` ×2 | 同键＝同一逻辑 Run，步骤仅执行一次 | 同一 runId，bump_counter attempts=1 | p0-02-execution.md §1 | 异键产生独立 Run（对照 ✓） | **PASS** |
-| 提问/回答/撤回/失效答案（P0-03） | 0.1.16 | ask/signal/withdraw + 重复/撤回后/无效选项 | 身份落库；失效答案无副作用 | answeredBy/answeredAt 落库；三场景全无副作用；无效选项 Schema 拒绝 | p0-03-execution.md §1–3 | Needs-you 界面回答、多身份路径、原生超时未测 | **CLI 侧 PASS**，三项待补 |
+| 提问/回答/撤回/失效答案/超时/界面身份（P0-03） | 0.1.16 | ask/signal/withdraw/timeout＋Needs-you 界面（用户） | 身份落库；失效答案无副作用；无效选项拒绝；超时→None→stop；界面回答身份=配对会话 | 全部按预期；三通道身份 distinct（signal/cli/pair＋session UUID）；角色级授权拒绝未测（归 M1+） | p0-03-execution.md §1–§10 | ask 原生 deadline 已验证（1 分钟） | **PASS** |
 | 双 Harness 探针（P0-04） | 0.1.16＋OpenCode 2.5.1＋Kimi CLI 1.49.0 | `thread start --provider … --model … --wait --json` ×2 | 两种真实 Harness 各自完成同一受限夹具 | 两 thread 均 completed，reply="OK"，error=null | p0-04-execution.md §1 | 夹具为无文件访问的连通探针 | **PASS** |
 | Run↔Thread 映射（P0-04） | 0.1.16 | workflow agent 步骤 ×2（按 model.instanceId 路由） | 步骤记录 threadId；thread 读回 provider/model/brief | 步骤含 threadId；thread show 显示 provider/slug/状态/系统消息 | p0-04-execution.md §2 | 无 | **PASS** |
 | 停止后读回（P0-04） | 0.1.16 | 运行中 cancel → show＋thread show | 取消生效、无重试、双侧状态可读 | run=cancelled（reason 落库），step=failed/cancelled attempts=1；thread=interrupted＋provider/model 可读 | p0-04-execution.md §3 | 未测暂停（pause/resume）路径 | **PASS** |

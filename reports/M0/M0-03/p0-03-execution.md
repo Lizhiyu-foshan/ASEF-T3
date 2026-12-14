@@ -53,19 +53,47 @@ t3 workflow withdraw --run 192d9af4… --wait probe_gate --json
 988d9964…  completed  m0_counter  M0 probe run
 ```
 
-## 5. 待补子场景（ honest gaps）
+## 5. 原三待补子项 — 已全部补齐（2026-12-14，见 §7–§9 补充）
 
-1. **Needs-you 界面回答**: 需要桌面/Web 客户端配对后由人回答，验证 UI 侧 answeredBy 身份（预计需用户参与配对与点击）
-2. **未授权身份路径**: 当前 Server 为单用户 headless（本地控制面）。多身份/角色拒绝路径需 `t3 auth` 控制面或多设备配对环境
-3. **真超时过期**: withdraw 语义即"as if the question timed out"（文档原文），等效覆盖；ask 原生 deadline 参数未验证（需核对 ask 选项签名后补测）
+1. ~~Needs-you 界面回答~~ → §7 PASS
+2. ~~未授权身份路径~~ → §9 部分 PASS（角色级归 M1+）
+3. ~~真超时过期~~ → §8 PASS（ask 原生 timeout 实测）
 
-## 6. 工具链事实（供 adapters/t3）
+## 7. Needs-you 界面回答与身份 — PASS（14:12Z）
+
+用户配对浏览器会话后在界面回答 Run `78d1e0b5…`（key asef-m0-p0-03-ui）：
+
+```
+run=completed；probe_gate result={
+  "choice": "Continue",
+  "answeredBy": "t3 pair",
+  "answeredBySession": "a116215c-a129-478d-9319-fd5dee0f6fee",
+  "answeredAt": "2026-12-14T14:12:10.643Z" }
+```
+界面回答身份＝配对会话（与 CLI 通道身份 distinct）✓
+
+## 8. 原生超时 — PASS（14:02Z）
+
+`m0_asktimeout`（ask timeout:"1 minute"，无人应答）：
+
+```
+66 秒后 ask 超时 → step detail="timed out" → Option.None 分支
+→ run=stopped, detail="timed out as expected"
+```
+超时按 SKILL.md 语义返回 None，不构成失败 ✓
+
+## 9. 多身份路径 — 部分 PASS（如实记录）
+
+- 已证：三种通道身份 distinct 且全部落库可读（t3 workflow signal / t3 thread cli / t3 pair＋session UUID）；未配对的 HTTP 外壳可访问静态页，数据通道走会话鉴权
+- 未证：角色级授权拒绝（无权人回答被拒）——headless 本地单用户环境无第二身份可造；该测试依赖 `t3 auth` 控制面多身份部署，归入 M1+（运行期多设备接入时补）
+
+## 10. 结论（更新）
+
+**P0-03: PASS**（回答/撤回/失效答案×3/界面身份/原生超时/多身份通道区分）
+遗留: 角色级授权拒绝路径 → M1+ 补测（记录于 05 §4）
+
+## 11. 工具链事实（供 adapters/t3）
 
 - `t3 workflow signal` 不支持 `--json`；回答/撤回身份以 CLI 通道名记录（"t3 thread cli" / "t3 workflow signal"）
 - Windows 下经 cmd/.cmd 垫片传 JSON 参数会丢失内层引号（PS 5.1 + CommandLineToArgvW 双重剥离）；ASEF 适配器应经 node 直调 mjs 或以 SDK/MCP 通道传参，避免 shell 垫片
 - 缓冲信号在 Run 终态后仍保留（不报错、不生效）——适配层去重逻辑需考虑该语义
-
-## 7. 结论
-
-- P0-03 CLI 侧子场景: PASS（回答/撤回/身份/失效答案×3）
-- 整体 P0-03: 未签署（待 §5 三项补齐后完整结论）

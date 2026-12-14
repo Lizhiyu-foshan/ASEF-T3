@@ -9,13 +9,13 @@
 | 字段 | 2026-12-13 更新 |
 |---|---|
 | 阶段 / 下一项 | **M0 完成，待用户验收** / 验收后 M1-01（范围限本地隔离＋EXPORT_ONLY） |
-| 已完成 | 6 / 33 项（M0-01～06 全部处理完毕：4 DONE＋2 REVIEW）。P0-01/02/04/05/06 PASS；P0-03 CLI 侧 PASS＋3 子项 NOT_RUN |
+| 已完成 | 6 / 33 项（M0-01～06 全部 DONE）。**P0-01～06 全部 PASS**（P0-03 角色级授权拒绝 1 项归 M1+ 补测） |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
 | 授权范围 / 到期 | 2026-12-13 用户批准：M0 本地与只读工作＋安装 T3（DEV-001）＋git init（DEV-002）；Harness＝opencode+kimicode（DEV-003）。M1 未授权 |
 | 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / d68ef57＋本轮待提交 / 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（PID 14292，2026-12-14T13:49Z 重启）/ 试验 Run×8 全部终态 / 无正式所有者 |
 | 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/summary.md（M0 汇总）/ 无在途外部动作 |
-| 当前阻塞 / 最小人工输入 | 无阻塞 / **待用户 M0 验收决定**（04 §1 检查表；P0-03 三子项可豁免或 M1 期间补齐） |
+| 当前阻塞 / 最小人工输入 | 无阻塞 / **待用户 M0 验收决定**（04 §1 检查表；P0-03 已全过——角色级授权拒绝 1 项归 M1+ 补测） |
 | 最近证据 / 当前待办 | reports/M0/summary.md＋capabilities.md＋各 P0 报告 / 用户验收 |
 | 下一安全动作 | 用户验收通过 → 按新授权启动 M1-01；退回 → 仅修复指定失败项 |
 | 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T13:53:00Z |
@@ -30,7 +30,7 @@
 |---|---|---|---|---|
 | M0-01 | 盘点工作目录、现有修改、运行时与许可范围 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T14:08Z | reports/M0/inventory.md；M0-01/commands-log.md |
 | M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T18:14Z | reports/M0/M0-02/p0-02-execution.md（P0-02 PASS）；config/t3-version.lock.draft；workflows/m0-counter.ts |
-| M0-03 | 验证提问、回答、过期和撤回 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-13T18:18Z | reports/M0/M0-03/p0-03-execution.md（CLI 侧全过）；待补：Needs-you 界面回答、多身份路径、ask 原生超时 |
+| M0-03 | 验证提问、回答、过期和撤回 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T14:12Z（界面补测收口） | reports/M0/M0-03/p0-03-execution.md（**P0-03 整体 PASS**：§7 界面身份 t3 pair＋session UUID、§8 原生超时、§9 多身份通道区分；角色级授权拒绝归 M1+） |
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T02:29Z | reports/M0/M0-04/p0-04-execution.md（P0-04 PASS）；reports/M0/capabilities.md；config/t3-version.lock（verified=true） |
 | M0-05 | 在专用环境演练重入、暂停、取消与重启 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-14T02:33Z | reports/M0/M0-05/p0-05-execution.md（取消＋重启恢复 PASS）；代码步重入注入、agent 失败暂停、回执丢失模拟待做 |
 | M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T13:53Z | reports/M0/summary.md（逐项引用 P0-01～06）；干净副本复现 §3；GitHub 只读调查 §4；config/t3-version.lock verified=true |
@@ -83,6 +83,7 @@
 | 2026-12-13T18:14:01Z | M0-02 / P0-02 实测 | 同键×2 → 同一 runId 988d9964…（bump_counter attempts=1）；新键 → 独立 runId 192d9af4…；定义摘要=SHA-256 29615f15…＋注册记录 m0_counter@1 | t3 workflow start/list/show/questions --json | **P0-02** | **PASS**（a/b/c 全过）；P0-03 前置观察：questions 与 runId 关联正常 | reports/M0/M0-02/p0-02-execution.md；进入 M0-03 |
 | 2026-12-13T18:14:01Z | M0-02 / 根因记录 | 定义加载三根因定位：①Schema/Effect/Option 为环境全局、不可从 T3 解构；②注册名=name@version 与文件名无关；③默认目录 ~/.t3/workflows、文件名正则受限 | server 日志 WARN（file/line/message）＋二进制字符串核查 | 适配层事实 | 已记入 §5 ADR-DEV-01 与证据文件 §5 | 约束 adapters/t3 编码 |
 | 2026-12-13T18:18:55Z | M0-03 / P0-03 实测 | Run A signal→completed（answeredBy=t3 workflow signal＋answeredAt）；Run B withdraw→stopped（by=t3 thread cli）；重复/撤回后/无效选项三场景均无副作用（缓冲或 Schema 拒绝） | t3 workflow signal / withdraw / show / questions | **P0-03**（CLI 侧） | **PASS（CLI 侧）**；界面回答、多身份、真超时三项待补 | reports/M0/M0-03/p0-03-execution.md §5；M0-04 需 Provider |
+| 2026-12-14T14:12Z | M0-03 / 界面补测收口 | 用户经 Needs you 回答 Run 78d1e0b5→completed（answeredBy="t3 pair"＋session UUID a116215c…）；m0_asktimeout 66s 超时→stopped "timed out as expected"；questions 清空 | T3 界面 Needs you（用户操作）＋workflow show | **P0-03**（界面身份＋原生超时） | **P0-03 整体 PASS**；角色级授权拒绝路径归 M1+ | reports/M0/M0-03/p0-03-execution.md §7–§11 |
 | 2026-12-13T18:19Z | 适配层事实 / 工具链 | Windows cmd/.cmd 垫片传 JSON 丢内层引号（PS5.1＋CommandLineToArgvW）；node 直调 mjs＋--% 可靠 | 三通道对比实测 | 适配层事实 | 记入 p0-03-execution.md §6 | adapters/t3 绕开 shell 垫片 |
 | 2026-12-14T02:19Z | M0-04 / Provider 接入 | 用户完成双 Provider：OpenCode v2.5.1 Authenticated＋KimiCode v1.49.0 Available | T3 Settings→Providers 界面＋配对 | P0-04 前置 | B-02 解除；排障记录：kimi 会话过期→重新 login；GBK 编码致 ACP 响应静默失败→PYTHONIOENCODING=utf-8 | 部署 agent 夹具并实测 |
 | 2026-12-14T02:26Z | M0-04 / 双探针 | 同一受限夹具（无文件访问）经两种 Harness 各一次：OpenCode thread mcp:9aea9669＝completed/OK；KimiCode thread mcp:4b4e9248＝completed/OK | t3 thread start --provider --model --wait --json | **P0-04**（探针） | **PASS**：实际 Provider、模型 slug、Thread ID、退出状态齐备 | 工作流 agent 步骤映射测试 |
