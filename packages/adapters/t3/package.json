@@ -1,0 +1,7 @@
+{
+  "name": "@asef/adapters-t3",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF T3 Code adapter: spawn-based CLI wrapper (array args, no shell), JSON parsing, full call audit trail"
+}

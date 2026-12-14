@@ -1,0 +1,7 @@
+{
+  "name": "@asef/policy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF policy engine: L0-L4 action classification, gate decisions (01 §3.3 order), budget checks, harness routing"
+}

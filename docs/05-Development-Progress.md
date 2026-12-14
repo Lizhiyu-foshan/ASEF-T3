@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | M1 进行中 / M1-03（接入锁定版 T3，L0/L1 路由及预算策略） |
-| 已完成 | M0 收口（已验收）＋M1-01 DONE＋M1-02 DONE（KimiCode 实现＋OpenCode 集成，跨 Harness 委派首例）。M1：2 / 6 |
+| 阶段 / 下一项 | M1 进行中 / M1-04（隔离工作副本、受限工具、预留预算、检查点） |
+| 已完成 | M0 收口（已验收）＋M1-01/02/03 DONE（后两项 KimiCode 跨 Harness 实现）。M1：3 / 6 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
 | 授权范围 / 到期 | DEV-004（2026-12-14T14:20Z）：M1-01～06 仅本地隔离执行＋EXPORT_ONLY；外部写入、合并、部署未授权 |
 | 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 3e141f6 / M1-01 进行中 |
 | T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773 / M0 试验 Run 8 个全部终态 / 无正式所有者 |
 | 最后安全点 / 在途外部动作 | 本表本版（M0 验收已落账 §5/§6）/ 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | 无阻塞 |
-| 最近证据 / 当前待办 | reports/M1/M1-02/execution.md（40/40＋双包 tsc 0 错）/ M1-03 路由设计 |
-| 下一安全动作 | M1-03：锁定版 T3 接入层＋L0/L1 路由＋预算策略（AC-01/10 基础） |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T14:57:25Z |
+| 最近证据 / 当前待办 | reports/M1/M1-03/execution.md（73 tests＋live 3/3＋四包 tsc 0 错）/ M1-04 沙箱设计 |
+| 下一安全动作 | M1-04：隔离工作副本＋受限工具＋检查点（AC-02/15/20/21/22） |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T15:10:56Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -36,7 +36,7 @@
 | M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T13:53Z | reports/M0/summary.md（逐项引用 P0-01～06）；干净副本复现 §3；GitHub 只读调查 §4；config/t3-version.lock verified=true |
 | M1-01 | 建立最小工作区、版本化合同和事件 Schema | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T14:33Z | reports/M1/M1-01/execution.md（TDD 23/23＋typecheck 0 错；完成条件四项核对全过）；AC-22 扫描器已测、AC-13 基础已备 |
 | M1-02 | 建立事务账、单主 Run、证据索引和人工计时 | DONE | **实现: KimiCode v1.49.0（T3 ACP）**；审查/集成: OpenCode 主对话 2026-12-14T14:57Z | reports/M1/M1-02/execution.md（沙箱 17/17→主仓 40/40＋双包 tsc 0 错）；DEV-005 委派协议；thread mcp:c7363fbc |
-| M1-03 | 接入锁定版 T3，建立 L0/L1 路由及预算策略 | TODO | — | — |
+| M1-03 | 接入锁定版 T3，建立 L0/L1 路由及预算策略 | DONE | **实现: KimiCode v1.49.0（T3 ACP 两回合）**；验收: OpenCode 主对话（含活体 3/3）2026-12-14T15:10Z | reports/M1/M1-03/execution.md（沙箱 33/33＋live 3/3→主仓 73 passed＋3 skipped＋四包 tsc 0 错）；AC-01/AC-10 基础已测 |
 | M1-04 | 隔离工作副本、受限工具、预留预算和检查点 | TODO | — | — |
 | M1-05 | 独立 CheckRunner 与技术候选判定 | TODO | — | — |
 | M1-06 | 打通 EXPORT_ONLY 并加入本地反馈与离线导出 | TODO | — | — |
@@ -88,6 +88,9 @@
 | 2026-12-14T14:36Z | DEV-005 / 跨 Harness 委派启动 | 沙箱 D:\ASEF-T3-sandbox（SPEC＋17 验收测试由统筹对话预写）＋T3 项目 70a38d44 | t3 project add；thread start --provider acpRegistry_kimicode --wait | M1-02 | 回合 1 请求限额失败（零写入）→ STAGE 分段重试 | thread mcp:c7363fbc |
 | 2026-12-14T14:52Z | M0-03 之外 / Kimi 交付 | STAGE 1 schema.sql（7 表）；STAGE 2 ledger.ts 409 行；报告 16/17＋统筹方测试缺陷 dbPath 未声明 | t3 thread send ×2；逐行审查 | M1-02 | 审查通过（事务/错误码/链哈希合规）；统筹方修复自身测试缺陷 | reports/M1/M1-02/execution.md §4 |
 | 2026-12-14T14:57Z | M1-02 / 集成验证 | packages/ledger 集成（3 文件审查后拷贝）→ 主仓全量 40/40（contracts 23＋ledger 17）＋双包 tsc 0 错 | vitest run；npx tsc ×2 | M1-02 完成条件 | **DONE**：跨 Harness 委派首例成功 | M1-03（L0/L1 路由）下一项 |
+| 2026-12-14T15:05Z | DEV-006 / M1-03 委派启动 | 新沙箱 D:\ASEF-T3-sandbox-m103（SPEC＋36 断言由统筹对话预写，适配器期望输出全部取自 M0 实测形状）＋T3 项目 7138c168 | t3 project add；thread start --provider acpRegistry_kimicode | M1-03 | 红基线 3 文件全红（实现不存在） | thread mcp:b76a2384 |
+| 2026-12-14T15:07Z | M1-03 / STAGE 1＋2 | policy.ts（24/24）→ t3adapter.ts（9/9，全量 33＋3 skip，tsc 0 错） | thread send ×2（分段防限额）；独立复跑 | M1-03 | 两回合全过；Kimi 报告含判定序/原型安全/稳定排序/finally 审计细节 | reports/M1/M1-03/execution.md |
+| 2026-12-14T15:10:56Z | M1-03 / 验收＋集成 | 活体验收 3/3（真实 Server 经适配器 workflowList≥5＋审计链全 ok）；集成主仓→73 passed＋3 skipped＋四包 tsc 0 错 | ASEF_T3_LIVE=1 vitest；vitest run（include 修复双层 glob）；npx tsc ×4 | M1-03 完成条件三项 | **DONE**：只读有引用、权限扩张被拦（AC-10）、实际调用可追踪 | reports/M1/M1-03/execution.md；M1-04 下一项 |
 | 2026-12-13T18:19Z | 适配层事实 / 工具链 | Windows cmd/.cmd 垫片传 JSON 丢内层引号（PS5.1＋CommandLineToArgvW）；node 直调 mjs＋--% 可靠 | 三通道对比实测 | 适配层事实 | 记入 p0-03-execution.md §6 | adapters/t3 绕开 shell 垫片 |
 | 2026-12-14T02:19Z | M0-04 / Provider 接入 | 用户完成双 Provider：OpenCode v2.5.1 Authenticated＋KimiCode v1.49.0 Available | T3 Settings→Providers 界面＋配对 | P0-04 前置 | B-02 解除；排障记录：kimi 会话过期→重新 login；GBK 编码致 ACP 响应静默失败→PYTHONIOENCODING=utf-8 | 部署 agent 夹具并实测 |
 | 2026-12-14T02:26Z | M0-04 / 双探针 | 同一受限夹具（无文件访问）经两种 Harness 各一次：OpenCode thread mcp:9aea9669＝completed/OK；KimiCode thread mcp:4b4e9248＝completed/OK | t3 thread start --provider --model --wait --json | **P0-04**（探针） | **PASS**：实际 Provider、模型 slug、Thread ID、退出状态齐备 | 工作流 agent 步骤映射测试 |
@@ -114,7 +117,8 @@
 |---|---|---|---|---|
 | ADR-DEV-01 / T3 v0.1.16 适配事实 | 假设：pinned 文档（bde3b737，晚于发行）描述与实际行为一致。实测发现差异，按实际行为约束编码：①T3 对象仅含 workflow/step/ask/stop/title（agent 待证），Schema/Effect/Option 为环境全局；②注册名＝workflow() 首参＋@version；③默认定义目录 ~/.t3/workflows，T3CODE_WORKFLOWS 可覆盖；④文件名正则 ^[A-Za-z0-9_][\w.-]*\.(ts\|mts\|js\|mjs)$；⑤--key 去重语义与 CLI 帮助一致；⑥CLI 经 MCP 调 Server（127.0.0.1:3773） | reports/M0/M0-02/p0-02-execution.md §5；server 日志 "Workflows registered" 与 WARN 记录；P0-02 PASS | 适用于 T3 v0.1.16（win32-x64）；升级时按 04 升级回归重验 | 无前版；回退＝回退 v0.1.16 运行时目录 |
 | DEV-004 / 门 / M1 授权 | M0 验收通过后的下一阶段授权 | 对象：main @ 3e141f6（M0 汇总 P0-01～06 全 PASS） | 问题：是否接受 M0 并授权 M1（04 §1 检查表） | 用户（仓库所有者） / 2026-12-14T14:20Z 原文："我接受 M0 报告…允许按清单继续 M1，仅本地隔离执行和 EXPORT_ONLY。外部写入、合并和部署不在本次授权内。" | M1-01～06 范围＝本地隔离＋EXPORT_ONLY；无网络写、无合并部署；撤销＝停止 M1 写入并对账 |
-| DEV-005 / 门 / M1-02 跨 Harness 委派 | M1-02（packages/ledger 实现） | 沙箱隔离＋ SPEC/验收测试由统筹对话预写；Kimi 只写沙箱；主仓集成由统筹对话执行（单写入者不变） | 用户提议："可以尝试安排别的harness去完成M1-02吗?" 统筹对话确认可行并定协议 | 用户（仓库所有者）提议 / 2026-12-14 | KimiCode v1.49.0 经 T3 ACP（thread 留证）；沙箱目录一次性；Kimi 输出未经审查不得入主仓；撤销＝弃沙箱 |
+| DEV-005 / 门 / M1-02 跨 Harness 委派 | M1-02（packages/ledger 实现） | 沙箱隔离＋ SPEC/验收测试由统筹对话预写；Kimi 只写沙箱；主仓集成由统筹对话执行（单写入者不变） | 用户提议："可以尝试安排别的harness去完成M1-02吗?" 统筹对话确认可行并定协议 | 用户（仓库所有者）提议 / 2026-12-14 | KimiCode v1.49.0 经 T3 ACP（thread mcp:c7363fbc 留证）；**结果：成功**（沙箱 17/17→集成 40/40） |
+| DEV-006 / 门 / M1-03 跨 Harness 委派 | M1-03（policy 引擎＋T3 适配器） | 同 DEV-005 协议；新沙箱 D:\ASEF-T3-sandbox-m103；分段回合（policy → adapter）防限额 | 用户指示："继续委派M1-03给Kimi完成，你来做验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 经 T3 ACP；统筹对话验收＝SPEC 审查＋假 runner 单测＋真实 Server 活体验收（workflow list/questions 经适配器＋审计链） |
 
 | 决策 ID / 门 / 用途 | 框架任务或业务 Run | 对象与版本摘要 | 问题、选项及默认动作 | 人与角色 / 原始引用 | 结果、范围、期限、撤销 |
 |---|---|---|---|---|---|
