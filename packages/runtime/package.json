@@ -1,0 +1,7 @@
+{
+  "name": "@asef/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF runtime: git worktree isolation, workspace path safety, restricted tool gate, file checkpoints (AC-15/20/21)"
+}
