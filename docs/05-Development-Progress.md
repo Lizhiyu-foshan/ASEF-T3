@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | M0 进行中 / M0-05 剩余三项（代码步重入、agent 失败暂停、回执丢失模拟）→ M0-06 汇总 |
-| 已完成 | 3 / 33 项 DONE（M0-01、02、04）＋M0-03/M0-05 REVIEW。P0-01～04 PASS，P0-05 核心过半；P0-06 未测 |
+| 阶段 / 下一项 | **M0 完成，待用户验收** / 验收后 M1-01（范围限本地隔离＋EXPORT_ONLY） |
+| 已完成 | 6 / 33 项（M0-01～06 全部处理完毕：4 DONE＋2 REVIEW）。P0-01/02/04/05/06 PASS；P0-03 CLI 侧 PASS＋3 子项 NOT_RUN |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
-| 授权范围 / 到期 | 2026-12-13 用户批准：M0 本地与只读工作＋安装 T3（DEV-001）＋git init（DEV-002）；Harness＝opencode+kimicode（DEV-003）。外部写入、生产均未授权 |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / a41a961＋本轮待提交 / 无未登记变更 |
-| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（PID 9252，2026-12-14T02:32Z 重启）/ 试验 Run×5 全部终态（3 completed、1 stopped、1 cancelled）/ 无正式所有者 |
-| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/M0-05/p0-05-execution.md / 无在途外部动作 |
-| 当前阻塞 / 最小人工输入 | 无阻塞；P0-03 界面子项与 Needs-you 验证需用户配合（非阻塞） |
-| 最近证据 / 当前待办 | reports/M0/M0-05/p0-05-execution.md / M0-05 剩余三项可自主推进 |
-| 下一安全动作 | 失败注入演练（缩短 retry schedule 的临时定义）→ M0-06 汇总报告＋干净副本复现＋GitHub 只读调查 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T02:33:55Z |
+| 授权范围 / 到期 | 2026-12-13 用户批准：M0 本地与只读工作＋安装 T3（DEV-001）＋git init（DEV-002）；Harness＝opencode+kimicode（DEV-003）。M1 未授权 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / d68ef57＋本轮待提交 / 无未登记变更 |
+| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（PID 14292，2026-12-14T13:49Z 重启）/ 试验 Run×8 全部终态 / 无正式所有者 |
+| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/summary.md（M0 汇总）/ 无在途外部动作 |
+| 当前阻塞 / 最小人工输入 | 无阻塞 / **待用户 M0 验收决定**（04 §1 检查表；P0-03 三子项可豁免或 M1 期间补齐） |
+| 最近证据 / 当前待办 | reports/M0/summary.md＋capabilities.md＋各 P0 报告 / 用户验收 |
+| 下一安全动作 | 用户验收通过 → 按新授权启动 M1-01；退回 → 仅修复指定失败项 |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T13:53:00Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -33,7 +33,7 @@
 | M0-03 | 验证提问、回答、过期和撤回 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-13T18:18Z | reports/M0/M0-03/p0-03-execution.md（CLI 侧全过）；待补：Needs-you 界面回答、多身份路径、ask 原生超时 |
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T02:29Z | reports/M0/M0-04/p0-04-execution.md（P0-04 PASS）；reports/M0/capabilities.md；config/t3-version.lock（verified=true） |
 | M0-05 | 在专用环境演练重入、暂停、取消与重启 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-14T02:33Z | reports/M0/M0-05/p0-05-execution.md（取消＋重启恢复 PASS）；代码步重入注入、agent 失败暂停、回执丢失模拟待做 |
-| M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | TODO | — | — |
+| M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T13:53Z | reports/M0/summary.md（逐项引用 P0-01～06）；干净副本复现 §3；GitHub 只读调查 §4；config/t3-version.lock verified=true |
 | M1-01 | 建立最小工作区、版本化合同和事件 Schema | TODO | — | — |
 | M1-02 | 建立事务账、单主 Run、证据索引和人工计时 | TODO | — | — |
 | M1-03 | 接入锁定版 T3，建立 L0/L1 路由及预算策略 | TODO | — | — |
@@ -121,7 +121,7 @@
 
 | 项目 | 初始结论 | 版本 / 报告摘要 | 有权确认人、时间与证据 | 退回项 / 后续范围 |
 |---|---|---|---|---|
-| M0 准入评审 | 未提交 | — | — | — |
+| M0 准入评审 | 已提交待验收 | M0 汇总 reports/M0/summary.md（P0-01～06：5 PASS＋P0-03 CLI 侧 PASS/3 子项 NOT_RUN）；a41a961→本轮 | 待用户按 04 §1 检查表判定（有权人：用户）；证据见 reports/M0/ | 退回则仅修复指定项；通过则 M1 限本地隔离＋EXPORT_ONLY |
 | CORE_DONE | 未签署 | — | — | — |
 | STAGING_DONE | 未签署 | — | — | — |
 | MVP_ENGINEERING_DONE | 未签署 | — | — | — |
