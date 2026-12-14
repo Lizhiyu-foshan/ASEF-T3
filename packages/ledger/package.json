@@ -1,0 +1,7 @@
+{
+  "name": "@asef/ledger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF transactional ledger: single-owner/attempt constraints, evidence hash chain, delivery dedup, time ledger, deployment locks (node:sqlite, zero external deps)"
+}
