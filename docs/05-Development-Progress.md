@@ -99,6 +99,7 @@
 | 2026-12-14T15:53Z | M1 / 端到端联调 | E2E-M1 18 leg 全绿：contract→ledger→worktree→L1 修复→check→policy→candidate→真实 T3 Run→export→离线校验→去重→收尾；发现缓冲信号自动投递语义并纳入编排 | scripts/e2e-m1.ts（tsx） | M1 退出条件（夹具级） | **E2E PASS**；诚实边界：夹具级任务，真实业务仓库 L1 待验收裁量 | reports/M1/M1-06/execution.md §4 |
 | 2026-12-14T15:55Z | 仓库卫生 | 测试临时输出 tmp-test-export（104 文件）误入索引→gitignore＋移出 | git rm --cached；.gitignore 追加 | — | 已清零 | 提交 f3fa29b |
 | 2026-12-15T00:00Z | 补账说明 | 2026-12-14 深夜的 05 更新块因 PowerShell 解析错误（双引号转义）整块未落盘，且提交后未核查→M1-05/06 状态、5 条日志、卡片滞后 | 逐行核查 git log＋文件实况 | — | 本组行与卡片更新为补记；教训：记账块执行后必须回读验证 | 见 git 86f0945（账实不符点） |
+| 2026-12-14T16:28Z | 流程 / 账实匹配工具落地 | scripts/audit-stage.mts 机械核对：DONE 报告存在/卡片 HEAD 在提交历史/测试计数一致/版本锁一致/Server 在线/阶段汇总存在/E2E 全绿；先抓出并修正 2 处工具解析缺陷（路径字符集、ANSI 色码） | npx tsx scripts/audit-stage.mts M1 | 验收前置门（DEV-008） | **ALL PASS 15/15**；报告 reports/audit/M1-20261214T162754.md（含逐项复验命令） | AGENTS.md 第 7 条＋docs/04 已写入 |
 | 2026-12-14T15:35Z | M1-04 / STAGE 2＋验收 | toolgate＋checkpoint 落地（替换统筹方 stub）；Kimi 抓到统筹方夹具矛盾（readonly 门授权 read）→统筹方修 tools:[] | vitest run；tsc --noEmit；逐行审查 | M1-04 | **22/22＋tsc 0 错**；集成主仓 95 passed＋3 skip＋runtime tsc 0 错 | reports/M1/M1-04/execution.md；M1-05 委派 |
 | 2026-12-13T18:19Z | 适配层事实 / 工具链 | Windows cmd/.cmd 垫片传 JSON 丢内层引号（PS5.1＋CommandLineToArgvW）；node 直调 mjs＋--% 可靠 | 三通道对比实测 | 适配层事实 | 记入 p0-03-execution.md §6 | adapters/t3 绕开 shell 垫片 |
 | 2026-12-14T02:19Z | M0-04 / Provider 接入 | 用户完成双 Provider：OpenCode v2.5.1 Authenticated＋KimiCode v1.49.0 Available | T3 Settings→Providers 界面＋配对 | P0-04 前置 | B-02 解除；排障记录：kimi 会话过期→重新 login；GBK 编码致 ACP 响应静默失败→PYTHONIOENCODING=utf-8 | 部署 agent 夹具并实测 |
@@ -129,6 +130,7 @@
 | DEV-005 / 门 / M1-02 跨 Harness 委派 | M1-02（packages/ledger 实现） | 沙箱隔离＋ SPEC/验收测试由统筹对话预写；Kimi 只写沙箱；主仓集成由统筹对话执行（单写入者不变） | 用户提议："可以尝试安排别的harness去完成M1-02吗?" 统筹对话确认可行并定协议 | 用户（仓库所有者）提议 / 2026-12-14 | KimiCode v1.49.0 经 T3 ACP（thread mcp:c7363fbc 留证）；**结果：成功**（沙箱 17/17→集成 40/40） |
 | DEV-006 / 门 / M1-03 跨 Harness 委派 | M1-03（policy 引擎＋T3 适配器） | 同 DEV-005 协议；新沙箱 D:\ASEF-T3-sandbox-m103；分段回合（policy → adapter）防限额 | 用户指示："继续委派M1-03给Kimi完成，你来做验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 经 T3 ACP；统筹对话验收＝SPEC 审查＋假 runner 单测＋真实 Server 活体验收（workflow list/questions 经适配器＋审计链） |
 | DEV-007 / 门 / M1-04＋M1-05 连续委派 | M1-04（packages/runtime：worktree 隔离/路径安全/工具门/检查点）＋M1-05（packages/checkrunner：独立检查＋候选判定） | 同 DEV-005/006 协议；两沙箱（m104、m105）；分段回合 | 用户指示："M1-04、M1-05连续推进，不用再问，按之前02、03的方式委派，M1-06由你来做，最后端到端联调由你来偏排和验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 实现＋统筹对话验收/集成；M1-06 与端到端联调由统筹对话亲做 |
+| DEV-008 / 门 / 验收前置门（账实匹配） | 全部阶段验收 | scripts/audit-stage.mts＋reports/audit/ | 用户指示："以后让我验收之前，先做好账实匹配的检查，这个要整理入框架，确保我能查帐来验收，而不是代码逐个检查" | 用户（仓库所有者）指示 / 2026-12-14 | AGENTS.md 第 7 条＋docs/04 验收前置段已写入；自检 DRIFT 不得提交验收 |
 
 | 决策 ID / 门 / 用途 | 框架任务或业务 Run | 对象与版本摘要 | 问题、选项及默认动作 | 人与角色 / 原始引用 | 结果、范围、期限、撤销 |
 |---|---|---|---|---|---|
