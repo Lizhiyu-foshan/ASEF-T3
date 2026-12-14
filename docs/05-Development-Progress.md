@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | M0 进行中 / M0-04（缺 Provider/Harness，BLOCKED 待用户；M0-05 可先行） |
-| 已完成 | 2 / 33 项 DONE ＋ M0-03 REVIEW（CLI 侧）。P0-02 PASS、P0-03 CLI 侧 PASS、P0-01 大部实测；P0-04～06 未测 |
+| 阶段 / 下一项 | M0 进行中 / M0-05（重入、暂停、取消与重启演练——取消已测，重启/重入待做） |
+| 已完成 | 3 / 33 项 DONE（M0-01、02、04）＋M0-03 REVIEW。P0-01/02/04 PASS，P0-03 CLI 侧 PASS；P0-05、06 未测 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
 | 授权范围 / 到期 | 2026-12-13 用户批准：M0 本地与只读工作＋安装 T3（DEV-001）＋git init（DEV-002）；Harness＝opencode+kimicode（DEV-003）。外部写入、生产均未授权 |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / b2c8218＋本轮待提交 / 无未登记变更 |
-| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（本机专用）/ 试验 Run×3：988d9964 completed、192d9af4 stopped、3d6a96a1 waiting / 无正式所有者 |
-| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/M0-02、M0-03 证据 / 无在途外部动作 |
-| 当前阻塞 / 最小人工输入 | M0-04 缺已认证 Provider 与第二 Harness / Provider 登录须用户在界面完成（不经手密钥）；P0-03 三子项待补（见 M0-03 证据 §5） |
-| 最近证据 / 当前待办 | reports/M0/M0-03/p0-03-execution.md / M0-05（取消与重启演练）可自主推进 |
-| 下一安全动作 | M0-05：cancel Run C、Server 重启恢复、快照与计数留证 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-13T18:19Z |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 3f241bd＋本轮待提交 / 无未登记变更 |
+| T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773 / 试验 Run：m0_counter×3（终态各异）＋m0_agent×2（957c2150 completed、2f479e43 cancelled）＋探针 thread×2 / 无正式所有者 |
+| 最后安全点 / 在途外部动作 | 本表本版 + reports/M0/{capabilities,M0-02,M0-03,M0-04} + config/t3-version.lock / 无在途外部动作 |
+| 当前阻塞 / 最小人工输入 | M0-05 可自主推进；P0-03 三子项与 Needs-you 界面验证需用户配合（非阻塞） |
+| 最近证据 / 当前待办 | reports/M0/capabilities.md、reports/M0/M0-04/p0-04-execution.md、config/t3-version.lock / M0-05 |
+| 下一安全动作 | M0-05：Server 重启恢复、代码步重入、暂停/恢复演练＋快照计数留证；随后 M0-06 汇总 |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T02:29:51Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -31,7 +31,7 @@
 | M0-01 | 盘点工作目录、现有修改、运行时与许可范围 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T14:08Z | reports/M0/inventory.md；M0-01/commands-log.md |
 | M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T18:14Z | reports/M0/M0-02/p0-02-execution.md（P0-02 PASS）；config/t3-version.lock.draft；workflows/m0-counter.ts |
 | M0-03 | 验证提问、回答、过期和撤回 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-13T18:18Z | reports/M0/M0-03/p0-03-execution.md（CLI 侧全过）；待补：Needs-you 界面回答、多身份路径、ask 原生超时 |
-| M0-04 | 分别运行两种 Harness 的最小隔离任务 | TODO | — | — |
+| M0-04 | 分别运行两种 Harness 的最小隔离任务 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T02:29Z | reports/M0/M0-04/p0-04-execution.md（P0-04 PASS）；reports/M0/capabilities.md；config/t3-version.lock（verified=true） |
 | M0-05 | 在专用环境演练重入、暂停、取消与重启 | TODO | — | — |
 | M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | TODO | — | — |
 | M1-01 | 建立最小工作区、版本化合同和事件 Schema | TODO | — | — |
@@ -84,6 +84,9 @@
 | 2026-12-13T18:14:01Z | M0-02 / 根因记录 | 定义加载三根因定位：①Schema/Effect/Option 为环境全局、不可从 T3 解构；②注册名=name@version 与文件名无关；③默认目录 ~/.t3/workflows、文件名正则受限 | server 日志 WARN（file/line/message）＋二进制字符串核查 | 适配层事实 | 已记入 §5 ADR-DEV-01 与证据文件 §5 | 约束 adapters/t3 编码 |
 | 2026-12-13T18:18:55Z | M0-03 / P0-03 实测 | Run A signal→completed（answeredBy=t3 workflow signal＋answeredAt）；Run B withdraw→stopped（by=t3 thread cli）；重复/撤回后/无效选项三场景均无副作用（缓冲或 Schema 拒绝） | t3 workflow signal / withdraw / show / questions | **P0-03**（CLI 侧） | **PASS（CLI 侧）**；界面回答、多身份、真超时三项待补 | reports/M0/M0-03/p0-03-execution.md §5；M0-04 需 Provider |
 | 2026-12-13T18:19Z | 适配层事实 / 工具链 | Windows cmd/.cmd 垫片传 JSON 丢内层引号（PS5.1＋CommandLineToArgvW）；node 直调 mjs＋--% 可靠 | 三通道对比实测 | 适配层事实 | 记入 p0-03-execution.md §6 | adapters/t3 绕开 shell 垫片 |
+| 2026-12-14T02:19Z | M0-04 / Provider 接入 | 用户完成双 Provider：OpenCode v2.5.1 Authenticated＋KimiCode v1.49.0 Available | T3 Settings→Providers 界面＋配对 | P0-04 前置 | B-02 解除；排障记录：kimi 会话过期→重新 login；GBK 编码致 ACP 响应静默失败→PYTHONIOENCODING=utf-8 | 部署 agent 夹具并实测 |
+| 2026-12-14T02:26Z | M0-04 / 双探针 | 同一受限夹具（无文件访问）经两种 Harness 各一次：OpenCode thread mcp:9aea9669＝completed/OK；KimiCode thread mcp:4b4e9248＝completed/OK | t3 thread start --provider --model --wait --json | **P0-04**（探针） | **PASS**：实际 Provider、模型 slug、Thread ID、退出状态齐备 | 工作流 agent 步骤映射测试 |
+| 2026-12-14T02:29Z | M0-04 / 映射＋取消读回 | agent 步骤 threadId 落库（opencode: workflow:8b855af9 completed；kimicode: workflow:f478651b interrupted）；运行中 cancel→run=cancelled（reason 落库）＋step attempts=1 无重试＋thread 双侧读回 | workflow start/show/cancel＋thread show | **P0-04**（映射＋停止读回） | **PASS**：P0-04 整体 PASS；暂停/恢复路径移交 M0-05 | capabilities.md＋version.lock（verified=true）→ M0-05 |
 | 2026-12-13T17:47:49Z | M0-02 / 安装完成 | 归档续传至 197975387/197975387 字节；SHA-256＝官方摘要 44af39d6…（gate1/gate2 均过）；tar 解压 exit=0；t3.exe --version＝v0.1.16；发布至 ~\.t3\runtime\versions\0.1.16；npm launcher 端到端 exit=0 | curl -C - 循环；Get-FileHash；System32 tar；t3 --version ×2 | P0-01（安装版本项） | PASS：T3 v0.1.16 实测安装完成，t3 命令可用 | 执行 02 §2 探测组合 |
 | 2026-12-13T17:48:06Z | M0-02 / CLI 探测 | t3 --help exit=0（完整子命令面）；workflow --help exit=0（start/list/show/resume/cancel/signal/withdraw/questions/hooks/store）；--key 必需且帮助原文＝同键同 Run 语义；CLI 经 MCP（mcp.tool.t3_workflow）与 Server 通信 | t3 --help / t3 workflow --help | P0-01（CLI 帮助项） | PASS（资料/接口级）；首次 list 触发 ~\.t3 数据库迁移 135 项 | 启动专用 Server 并实测工作流 |
 | 2026-12-13T17:49:12Z | M0-02 / 试验 Server | 创建 userdata/settings.json {workflowsEnabled:true}；分离进程启动 t3 serve --no-browser（PID 15640）；workflow list 由报错转 exit=0 | Start-Process t3.cmd serve --no-browser；t3 workflow list | P0-01（Workflow 开关项） | Server 运行、Labs 启用、list 连通（空） | 部署原型并执行 P0-02 |
@@ -96,7 +99,7 @@
 | 阻塞 ID / 任务 | 已知事实与未知项 | 冻结范围 / 逻辑键 | 最小缺口和责任人 | 读回证据 | 解除条件 / 时间 |
 |---|---|---|---|---|---|
 | B-01 / M0-02、M0-03、M0-05、M0-06 | ~~缺 T3~~ **已解除（2026-12-13T17:47Z）**：T3 v0.1.16 安装并实测可用（SHA-256 44af39d6… 与官方摘要一致）；试验 Server 运行于 127.0.0.1:3773；定义热重载与同键去重已验证 | 无冻结 | — | reports/M0/M0-02/p0-02-execution.md | 已关闭 |
-| B-02 / M0-04 | 已知：codex/claude/gemini/cursor-agent/aider CLI 均未安装；当前仅宿主 OpenCode 一种执行环境。未知：用户持有的 Harness 订阅与授权形态 | 不冻结其他工作；P0-04 及依赖 M0-04 的检查保持 NOT_RUN | 至少两种独立 Harness 的安装授权与凭据引用（不贴密钥） | 无外部效果 | 两种 Harness 各完成一次受限夹具实测后解除 |
+| B-02 / M0-04 | ~~缺 Harness~~ **已解除（2026-12-14）**：用户完成 Provider 接入——OpenCode v2.5.1（原生 Provider，Authenticated）＋KimiCode v1.49.0（Local ACP：kimi-cli.exe acp，Available）。排障记录：kimi 认证过期需重新 login；Python ACP 服务在 GBK 控制台下写响应崩溃，须设 PYTHONIOENCODING=utf-8＋PYTHONUNBUFFERED=1（Provider Environment 区块） | 无冻结 | — | T3 Providers 界面状态；本表 §3 日志 | 已关闭 |
 
 处于 UNKNOWN 时缺少记录不能解释为未执行。记录外部真实结果、补偿决定、恢复前后摘要和复验。确认无在途操作后才能解除冻结。
 

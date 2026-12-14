@@ -1,0 +1,39 @@
+schema_version: asef.t3-lock/v1
+verified: true
+source: https://github.com/pingdotgg/t3code
+commit: null
+release_version: 0.1.16
+artifact_sha256: 44af39d648fccec3ae5a5c9163d527432052812bd8025c774202f0db70012219
+platform: win32-x64
+workflow_definition_sha256: 0960f009da5e7edaefd098d068a6b7b7d42e48a32e3d082cbbe86bc3e0fa6809
+adapter_revision: asef-m0@3f241bd
+capability_matrix_ref: reports/M0/capabilities.md
+harnesses:
+  - id: opencode
+    kind: native-provider
+    executable: D:\OpenCode\resources\opencode-cli.exe
+    version: 2.5.1
+    model_slug: zai-coding-plan/glm-5.3
+    runtime_mode_tested: approval-required
+    evidence_ref: reports/M0/M0-04/p0-04-execution.md#m0-04a
+    tested_at: 2026-12-14T02:25Z
+  - id: acpRegistry_kimicode
+    kind: local-acp-command
+    executable: D:\kimi-code\Scripts\kimi-cli.exe
+    args: [acp]
+    version: 1.49.0
+    model_slug: kimi-code/kimi-for-coding
+    runtime_mode_tested: approval-required
+    env_required: { PYTHONIOENCODING: utf-8, PYTHONUNBUFFERED: "1" }
+    evidence_ref: reports/M0/M0-04/p0-04-execution.md#m0-04b
+    tested_at: 2026-12-14T02:27Z
+verified_at: 2026-12-14T02:29:51Z
+# 正式锁说明（取代同目录 draft；draft 保留作渠道史与回退参照）
+# - verified=true 的依据：发行归档 SHA-256 与官方 SHA256SUMS＋GitHub Asset digest 双核对；
+#   t3 CLI 全命令面探测；工作流注册/去重/问答/取消实测（reports/M0/capabilities.md）；
+#   两种 Harness 各一次受限夹具（P0-04 PASS）
+# - commit=null：npm 包无 gitHead，包版本↔仓库 commit 映射未定（见 draft 注释）。
+#   API 事实按 capabilities.md §3 记录，升级回归时重验
+# - workflow_definition_sha256 = m0-agent.ts（部署副本）；m0-counter.ts = 29615f15d644121d9b04fa6f3996a5ac62ac3f785858938aa5a2ff23432abb6b
+# - adapter_revision = 本仓库 main 提交
+# - 回退：删除 ~\.t3\runtime\versions\0.1.16 并卸载 npm t3；恢复 draft 时期无 T3 状态
