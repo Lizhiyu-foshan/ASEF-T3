@@ -8,7 +8,7 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | M1 进行中 / M1-01（最小工作区、版本化合同和事件 Schema） |
+| 阶段 / 下一项 | M1 进行中 / M1-02（事务账、单主 Run、证据索引、人工计时） |
 | 已完成 | M0 全部收口（P0-01～06 PASS，用户已验收，DEV-004）。M1：0 / 6 项，M1-01 启动 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者） |
 | 授权范围 / 到期 | DEV-004（2026-12-14T14:20Z）：M1-01～06 仅本地隔离执行＋EXPORT_ONLY；外部写入、合并、部署未授权 |
@@ -16,9 +16,9 @@
 | T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773 / M0 试验 Run 8 个全部终态 / 无正式所有者 |
 | 最后安全点 / 在途外部动作 | 本表本版（M0 验收已落账 §5/§6）/ 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | 无阻塞 |
-| 最近证据 / 当前待办 | reports/M0/summary.md（已验收）/ M1-01：脚手架＋合同/事件 Schema＋夹具＋校验测试 |
-| 下一安全动作 | M1-01 TDD：先写失败测试 → schemas/validate/digest/secretscan → 全绿后 REVIEW |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T14:20:23Z |
+| 最近证据 / 当前待办 | reports/M1/M1-01/execution.md（23/23＋typecheck 0 错）/ M1-02 事务账设计 |
+| 下一安全动作 | M1-02：SQLite 事务账＋单主 Run 约束＋证据流追加（AC-07/18/29 基础） |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-14T14:33:00Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -34,7 +34,7 @@
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T02:29Z | reports/M0/M0-04/p0-04-execution.md（P0-04 PASS）；reports/M0/capabilities.md；config/t3-version.lock（verified=true） |
 | M0-05 | 在专用环境演练重入、暂停、取消与重启 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-14T02:33Z | reports/M0/M0-05/p0-05-execution.md（取消＋重启恢复 PASS）；代码步重入注入、agent 失败暂停、回执丢失模拟待做 |
 | M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T13:53Z | reports/M0/summary.md（逐项引用 P0-01～06）；干净副本复现 §3；GitHub 只读调查 §4；config/t3-version.lock verified=true |
-| M1-01 | 建立最小工作区、版本化合同和事件 Schema | TODO | — | — |
+| M1-01 | 建立最小工作区、版本化合同和事件 Schema | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T14:33Z | reports/M1/M1-01/execution.md（TDD 23/23＋typecheck 0 错；完成条件四项核对全过）；AC-22 扫描器已测、AC-13 基础已备 |
 | M1-02 | 建立事务账、单主 Run、证据索引和人工计时 | TODO | — | — |
 | M1-03 | 接入锁定版 T3，建立 L0/L1 路由及预算策略 | TODO | — | — |
 | M1-04 | 隔离工作副本、受限工具、预留预算和检查点 | TODO | — | — |
@@ -84,6 +84,7 @@
 | 2026-12-13T18:14:01Z | M0-02 / 根因记录 | 定义加载三根因定位：①Schema/Effect/Option 为环境全局、不可从 T3 解构；②注册名=name@version 与文件名无关；③默认目录 ~/.t3/workflows、文件名正则受限 | server 日志 WARN（file/line/message）＋二进制字符串核查 | 适配层事实 | 已记入 §5 ADR-DEV-01 与证据文件 §5 | 约束 adapters/t3 编码 |
 | 2026-12-13T18:18:55Z | M0-03 / P0-03 实测 | Run A signal→completed（answeredBy=t3 workflow signal＋answeredAt）；Run B withdraw→stopped（by=t3 thread cli）；重复/撤回后/无效选项三场景均无副作用（缓冲或 Schema 拒绝） | t3 workflow signal / withdraw / show / questions | **P0-03**（CLI 侧） | **PASS（CLI 侧）**；界面回答、多身份、真超时三项待补 | reports/M0/M0-03/p0-03-execution.md §5；M0-04 需 Provider |
 | 2026-12-14T14:12Z | M0-03 / 界面补测收口 | 用户经 Needs you 回答 Run 78d1e0b5→completed（answeredBy="t3 pair"＋session UUID a116215c…）；m0_asktimeout 66s 超时→stopped "timed out as expected"；questions 清空 | T3 界面 Needs you（用户操作）＋workflow show | **P0-03**（界面身份＋原生超时） | **P0-03 整体 PASS**；角色级授权拒绝路径归 M1+ | reports/M0/M0-03/p0-03-execution.md §7–§11 |
+| 2026-12-14T14:33Z | M1-01 / 实现＋测试 | 3 文件红基线（Failed to load src/index）→ schemas×3＋validate/digest/secretscan＋bake → 23/23 绿、tsc strict 0 错 | npm workspaces＋vitest＋ajv2020＋canonicalize(RFC8785)；tsx bake-hash | M1-01 完成条件四项；AC-22 扫描器、AC-13 基础 | **DONE**：有效夹具可读、缺验收/超目标/摘要变化均被识别 | reports/M1/M1-01/execution.md；ADR-DEV-02 工具链选择 |
 | 2026-12-13T18:19Z | 适配层事实 / 工具链 | Windows cmd/.cmd 垫片传 JSON 丢内层引号（PS5.1＋CommandLineToArgvW）；node 直调 mjs＋--% 可靠 | 三通道对比实测 | 适配层事实 | 记入 p0-03-execution.md §6 | adapters/t3 绕开 shell 垫片 |
 | 2026-12-14T02:19Z | M0-04 / Provider 接入 | 用户完成双 Provider：OpenCode v2.5.1 Authenticated＋KimiCode v1.49.0 Available | T3 Settings→Providers 界面＋配对 | P0-04 前置 | B-02 解除；排障记录：kimi 会话过期→重新 login；GBK 编码致 ACP 响应静默失败→PYTHONIOENCODING=utf-8 | 部署 agent 夹具并实测 |
 | 2026-12-14T02:26Z | M0-04 / 双探针 | 同一受限夹具（无文件访问）经两种 Harness 各一次：OpenCode thread mcp:9aea9669＝completed/OK；KimiCode thread mcp:4b4e9248＝completed/OK | t3 thread start --provider --model --wait --json | **P0-04**（探针） | **PASS**：实际 Provider、模型 slug、Thread ID、退出状态齐备 | 工作流 agent 步骤映射测试 |

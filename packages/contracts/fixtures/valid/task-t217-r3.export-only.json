@@ -1,0 +1,101 @@
+{
+  "schema_version": "asef.task/v2",
+  "project_id": "mobile_web",
+  "task_id": "t217",
+  "revision": 3,
+  "proposal_ref": "prop217@2",
+  "owner_ref": "role/product_mobile",
+  "source_refs": [
+    "sig_im_17_2",
+    "sig_min_09_3",
+    "sig_log_20",
+    "sig_bug_217"
+  ],
+  "objective": "Fix mobile login page submit button not responding",
+  "non_goals": [
+    "Refactor auth service",
+    "Change public API"
+  ],
+  "repository": {
+    "id": "repo42",
+    "base_ref": "main",
+    "base_sha": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "login_mobile",
+      "given": "375px viewport with valid test account",
+      "when": "submit login once",
+      "then": "exactly one request and success page within 3s",
+      "claim_refs": [
+        "c_im17",
+        "c_min09",
+        "c_bug217"
+      ],
+      "checks": [
+        "e2e_mobile"
+      ],
+      "stage": "STAGING",
+      "judge": "RULE"
+    },
+    {
+      "id": "login_regression",
+      "given": "desktop and expired test account",
+      "when": "submit login",
+      "then": "stays on login page with auth failure message",
+      "claim_refs": [
+        "c_min09"
+      ],
+      "checks": [
+        "e2e_desktop_invalid"
+      ],
+      "stage": "STAGING",
+      "judge": "RULE"
+    }
+  ],
+  "scope": {
+    "read_paths": [
+      "src/**",
+      "tests/**"
+    ],
+    "write_paths": [
+      "src/login/**",
+      "tests/login/**"
+    ],
+    "network": "none",
+    "tools": [
+      "read",
+      "edit",
+      "approved_local_command"
+    ],
+    "data_class": "internal",
+    "harness_external_actions": []
+  },
+  "routing": {
+    "allowed_harnesses": [
+      "opencode",
+      "kimicode"
+    ],
+    "capabilities_by_step": true
+  },
+  "risk": {
+    "ceiling": "L2",
+    "policy_ref": "policy@4"
+  },
+  "budget": {
+    "attempts": 3,
+    "handoffs": 2,
+    "fixes": 2,
+    "active_minutes": 90,
+    "cost_usd_cents": 2000
+  },
+  "required_checks_ref": "login_suite@5",
+  "acceptance_mode": "RULE",
+  "delivery": {
+    "target": "EXPORT_ONLY",
+    "gateway_actions": [
+      "export_bundle"
+    ]
+  },
+  "contract_hash": "sha256:6e6fe18b2e2390422cfe24741a727660bac4033d1dc2d57189e09a02cd35ea35"
+}

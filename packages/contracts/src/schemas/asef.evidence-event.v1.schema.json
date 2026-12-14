@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asef.dev/schemas/asef.evidence-event.v1.json",
+  "title": "ASEF EvidenceEvent v1",
+  "description": "Append-only evidence event per ASEF requirements 01 section 4.3. stream_id + sequence unique; event_hash = sha256 of canonical JSON over the event with event_hash excluded; previous_hash chains the stream.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "stream_id",
+    "sequence",
+    "type",
+    "schema_version",
+    "actor",
+    "occurred_at",
+    "received_at",
+    "payload_ref",
+    "previous_hash",
+    "event_hash"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "stream_id": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "type": { "type": "string", "minLength": 1 },
+    "schema_version": { "const": "asef.evidence-event/v1" },
+    "actor": { "type": "string", "minLength": 1 },
+    "occurred_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" },
+    "received_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" },
+    "correlation_id": { "type": "string", "minLength": 1 },
+    "causation_id": { "type": "string", "minLength": 1 },
+    "payload_ref": { "type": "string", "minLength": 1 },
+    "artifact_hashes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+    },
+    "previous_hash": { "type": "string", "pattern": "^(sha256:[0-9a-f]{64}|genesis)$" },
+    "event_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

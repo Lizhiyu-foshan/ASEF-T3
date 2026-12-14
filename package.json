@@ -1,0 +1,19 @@
+{
+  "name": "asef-t3",
+  "private": true,
+  "version": "0.1.0-m0",
+  "description": "ASEF x T3 Code multi-harness orchestration thin kernel (M1 workspace)",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/contracts/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

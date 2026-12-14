@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asef.dev/schemas/asef.task.v2.json",
+  "title": "ASEF TaskContract v2",
+  "description": "Versioned task contract per ASEF requirements 01 section 4.1. task_id + revision immutable; contract_hash = sha256 of canonical JSON (RFC 8785) over the contract object with contract_hash excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "task_id",
+    "revision",
+    "proposal_ref",
+    "owner_ref",
+    "objective",
+    "non_goals",
+    "repository",
+    "acceptance_criteria",
+    "scope",
+    "routing",
+    "risk",
+    "budget",
+    "acceptance_mode",
+    "delivery",
+    "contract_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "asef.task/v2" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "proposal_ref": { "type": "string", "pattern": "^[A-Za-z0-9._-]+@[0-9]+$" },
+    "owner_ref": { "type": "string", "minLength": 1 },
+    "source_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "objective": { "type": "string", "minLength": 1 },
+    "non_goals": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "base_ref", "base_sha"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "base_ref": { "type": "string", "minLength": 1 },
+        "base_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "given", "when", "then", "checks", "stage", "judge"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "given": { "type": "string", "minLength": 1 },
+          "when": { "type": "string", "minLength": 1 },
+          "then": { "type": "string", "minLength": 1 },
+          "claim_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "checks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "stage": { "enum": ["CANDIDATE", "PR", "BUILD", "STAGING", "PRODUCTION", "OBSERVATION"] },
+          "judge": { "enum": ["RULE", "HUMAN", "MIXED"] }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read_paths", "write_paths", "network", "tools", "data_class"],
+      "properties": {
+        "read_paths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "write_paths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "network": { "enum": ["none", "approved-endpoints"] },
+        "tools": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "data_class": { "type": "string", "minLength": 1 },
+        "harness_external_actions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_harnesses"],
+      "properties": {
+        "allowed_harnesses": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "capabilities_by_step": { "type": "boolean" }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ceiling", "policy_ref"],
+      "properties": {
+        "ceiling": { "enum": ["L0", "L1", "L2", "L3"] },
+        "policy_ref": { "type": "string", "minLength": 1 }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempts", "handoffs", "fixes", "active_minutes", "cost_usd_cents"],
+      "properties": {
+        "attempts": { "type": "integer", "minimum": 1 },
+        "handoffs": { "type": "integer", "minimum": 0 },
+        "fixes": { "type": "integer", "minimum": 0 },
+        "active_minutes": { "type": "integer", "minimum": 1 },
+        "cost_usd_cents": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "required_checks_ref": { "type": "string", "minLength": 1 },
+    "acceptance_mode": { "enum": ["RULE", "HUMAN", "MIXED"] },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "gateway_actions"],
+      "properties": {
+        "target": { "enum": ["EXPORT_ONLY", "PR_ONLY", "STAGING", "PRODUCTION"] },
+        "gateway_actions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "environment_ref": { "type": "string", "minLength": 1 },
+        "observation_ref": { "type": "string", "minLength": 1 },
+        "recovery_ref": { "type": "string", "minLength": 1 },
+        "required_writebacks": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "contract_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

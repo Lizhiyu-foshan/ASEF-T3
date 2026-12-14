@@ -1,0 +1,11 @@
+{
+  "name": "@asef/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF versioned contracts: JSON Schema (draft 2020-12), canonical digests (RFC 8785), secret scanning",
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "canonicalize": "^2.1.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "event_id": "evt_000001",
+  "stream_id": "task/t217/r3",
+  "sequence": 0,
+  "type": "TASK_CONTRACTED",
+  "schema_version": "asef.evidence-event/v1",
+  "actor": "asef/contracts",
+  "occurred_at": "2026-12-14T14:00:00Z",
+  "received_at": "2026-12-14T14:00:01Z",
+  "correlation_id": "t217@3",
+  "payload_ref": "fixtures/valid/task-t217-r3.export-only.json",
+  "previous_hash": "genesis",
+  "event_hash": "sha256:8750cb8b80c872f6f79ec4dbf6960ced7ddd1ef5304cadadc68503fe461b2110"
+}
