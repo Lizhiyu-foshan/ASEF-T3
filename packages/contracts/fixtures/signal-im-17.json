@@ -1,0 +1,19 @@
+{
+  "schema_version": "asef.signal/v1",
+  "signal_id": "sig_im_17_2",
+  "project_id": "mobile_web",
+  "source": "IM",
+  "source_instance": "im_primary",
+  "source_object_id": "channel42/thread6/msg17",
+  "source_revision": "2",
+  "delivery_id": "evt_917",
+  "operation": "UPSERT",
+  "occurred_at": "2026-12-13T08:01:00Z",
+  "received_at": "2026-12-13T08:01:02Z",
+  "actor_ref": "principal/u19",
+  "locator": "msg17#lines=1-2",
+  "classification": "internal",
+  "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "links": ["github:repo42#217"],
+  "origin": "user"
+}

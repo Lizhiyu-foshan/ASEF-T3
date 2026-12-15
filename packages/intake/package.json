@@ -1,0 +1,9 @@
+﻿
+{
+  "name": "@asef/intake",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF intake: signal ingestion with delivery dedup, version ordering, withdrawal, forward-link and claim extraction (M2-01: IM + MINUTES)"
+}
+

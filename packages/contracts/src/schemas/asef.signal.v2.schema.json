@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asef.dev/schemas/asef.signal.v2.json",
+  "title": "ASEF Signal v2",
+  "description": "Normalized source signal v2: six sources plus optional document (REQUIREMENT_DOC) and prototype (REFERENCE_PROTOTYPE) detail objects. Delivery dedup key = (source_instance, delivery_id); business key = (project_id, source_instance, source_object_id).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "signal_id",
+    "project_id",
+    "source",
+    "source_instance",
+    "source_object_id",
+    "source_revision",
+    "delivery_id",
+    "operation",
+    "occurred_at",
+    "received_at",
+    "actor_ref",
+    "classification",
+    "content_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "asef.signal/v2" },
+    "signal_id": { "type": "string", "minLength": 1 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "source": {
+      "enum": ["IM", "MINUTES", "LOG", "BUG", "REQUIREMENT_DOC", "REFERENCE_PROTOTYPE"]
+    },
+    "source_instance": { "type": "string", "minLength": 1 },
+    "source_object_id": { "type": "string", "minLength": 1 },
+    "source_revision": { "type": "string", "minLength": 1 },
+    "delivery_id": { "type": "string", "minLength": 1 },
+    "operation": { "enum": ["UPSERT", "DELETE"] },
+    "occurred_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" },
+    "received_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$" },
+    "actor_ref": { "type": "string", "minLength": 1 },
+    "locator": { "type": "string", "minLength": 1 },
+    "classification": { "enum": ["public", "internal", "restricted"] },
+    "access_policy_ref": { "type": "string", "minLength": 1 },
+    "redacted_content_ref": { "type": "string", "minLength": 1 },
+    "content_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "links": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "origin": { "enum": ["user", "system", "import"] },
+    "excerpt": { "type": "string" },
+    "message": { "type": "string" },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "status", "snapshot_ref", "snapshot_sha256", "locator"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["APPROVED", "DRAFT", "SUPERSEDED"] },
+        "approval_ref": { "type": "string", "minLength": 1 },
+        "snapshot_ref": { "type": "string", "minLength": 1 },
+        "snapshot_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "locator": { "type": "string", "minLength": 1 },
+        "clause_id": { "type": "string", "minLength": 1 },
+        "excerpt": { "type": "string" }
+      }
+    },
+    "prototype": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "disposition", "capture_mode", "snapshot_ref", "snapshot_sha256"],
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "viewport": { "type": "string", "minLength": 1 },
+        "capture_mode": {
+          "enum": ["PROVIDED_SCREENSHOT", "CONTROLLED_CAPTURE", "MANUAL_DESCRIPTION"]
+        },
+        "snapshot_ref": { "type": "string", "minLength": 1 },
+        "snapshot_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "captured_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "locator": { "type": "string", "minLength": 1 },
+        "observed": { "type": "string" },
+        "reference_scope": { "type": "array", "items": { "type": "string" } },
+        "exclusions": { "type": "array", "items": { "type": "string" } },
+        "disposition": { "enum": ["REFERENCE_ONLY", "CANDIDATE"] }
+      }
+    }
+  },
+  "not": { "required": ["document", "prototype"] }
+}
