@@ -40,11 +40,15 @@
 | M1-04 | 隔离工作副本、受限工具、预留预算和检查点 | DONE | **实现: KimiCode v1.49.0（T3 ACP 三回合）**；验收/集成: OpenCode 主对话 2026-12-14T15:36Z | reports/M1/M1-04/execution.md（沙箱 22/22→主仓 95 passed＋3 skip＋tsc 0 错）；AC-20/21 已测、AC-15 检查点已测、AC-22 扫描器复用 |
 | M1-05 | 独立 CheckRunner＋技术候选判定 | DONE | **实现: KimiCode v1.49.0（单回合）**；验收: OpenCode 主对话 2026-12-14T15:40Z | reports/M1/M1-05/execution.md（17/17→主仓 112 passed）；AC-11/12 显式测试＋AC-41 前置 |
 | M1-06 | 打通 EXPORT_ONLY 并加入本地反馈与离线导出 | DONE | OpenCode 主对话（统筹方亲做，DEV-007）2026-12-14T15:48Z | reports/M1/M1-06/execution.md（8/8＋AC-44 零网络 API 自检＋AC-23 离线校验＋AC-14 去重） |
+| M2-00 | 兼容性盘点与隔离副本回归（AC-59） | DONE | OpenCode 主对话 2026-12-15T00:20Z | reports/M2/compatibility.md |
 | M2-01 | 接入 IM 和纪要的事件、文档版本与撤回 | TODO | — | — |
 | M2-02 | 接入日志聚合及 GitHub Issue 生命周期 | TODO | — | — |
+| M2-06 | 需求文档导入、定位、版本差异 | TODO | — | — |
+| M2-03 | 六源归并、优先级、冲突与 H1 | TODO | — | — |
 | M2-03 | 实现四源归并、冲突、优先级、依赖和 H1 | TODO | — | — |
 | M2-04 | 固化合同修订、影响分析和资产撤回 | TODO | — | — |
 | M2-05 | 联通正式待办、H2 计划、H2′ 偏离与决策校验 | TODO | — | — |
+| M2-08 | M1 兼容回归与 M2 六源签署 | TODO | — | — |
 | M3-01 | 上线能力目录、重试上限、子任务预算和路由切换 | TODO | — | — |
 | M3-02 | 实现包、只读接收与写权事务，双向实测 | TODO | — | — |
 | M3-03 | 建立受控网关、操作键、取消和 UNKNOWN 对账 | TODO | — | — |
@@ -132,6 +136,10 @@
 | DEV-006 / 门 / M1-03 跨 Harness 委派 | M1-03（policy 引擎＋T3 适配器） | 同 DEV-005 协议；新沙箱 D:\ASEF-T3-sandbox-m103；分段回合（policy → adapter）防限额 | 用户指示："继续委派M1-03给Kimi完成，你来做验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 经 T3 ACP；统筹对话验收＝SPEC 审查＋假 runner 单测＋真实 Server 活体验收（workflow list/questions 经适配器＋审计链） |
 | DEV-007 / 门 / M1-04＋M1-05 连续委派 | M1-04（packages/runtime：worktree 隔离/路径安全/工具门/检查点）＋M1-05（packages/checkrunner：独立检查＋候选判定） | 同 DEV-005/006 协议；两沙箱（m104、m105）；分段回合 | 用户指示："M1-04、M1-05连续推进，不用再问，按之前02、03的方式委派，M1-06由你来做，最后端到端联调由你来偏排和验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 实现＋统筹对话验收/集成；M1-06 与端到端联调由统筹对话亲做 |
 | DEV-008 / 门 / 验收前置门（账实匹配） | 全部阶段验收 | scripts/audit-stage.mts＋reports/audit/ | 用户指示："以后让我验收之前，先做好账实匹配的检查，这个要整理入框架，确保我能查帐来验收，而不是代码逐个检查" | 用户（仓库所有者）指示 / 2026-12-14 | AGENTS.md 第 7 条＋docs/04 验收前置段已写入；自检 DRIFT 不得提交验收 |
+| DEV-009 / 门 / M2 授权＋M2-00 完成 | M2 全阶段（六源接入与签署） | 兼容性检查通过（reports/M2/compatibility.md：1 项需增量适配＋其余兼容）后自动推进 | 用户指示："兼容性检查通过后，按新增文档中的任务依赖继续自动推进 M2 的全部开发和测试工作。完成 M2 后提交验收报告，等待我验收。开发的跨harness委托方式参考M1，可以让kimicode开发，你来分配和验收" | 用户（仓库所有者）指示 / 2026-12-15 | M2-01～08 本地隔离＋EXPORT_ONLY；停 M2 验收不启 M3；实现委派 KimiCode，统筹分配验收 |
+| 2026-12-15T00:15Z | DEV-009 / M2 进入＋M2-00 只读核对 | signal v1 source 封闭枚举实测确认；ledger/policy/runtime/checkrunner/export 零真实耦合（policy 3 处为子串误报） | 全文检索＋逐行核读 | M2-00 §3 表 | 唯一缺口：source 枚举（→P1 非破坏性 v2 双读） | 隔离副本回归 |
+| 2026-12-15T00:18Z | M2-00 / AC-59 隔离副本回归 | clone @39e74bc→install→vitest 118 passed＋3 skip exit=0；合同夹具 blob SHA bcfffe89… 两仓一致；全仓 90 条目 blob 逐条一致 | git clone；npm install；vitest run；git ls-files -s | **AC-59** | **PASS**（旧合同哈希/语义/权限一致） | reports/M2/compatibility.md |
+| 2026-12-15T00:22Z | M2-00 / 清单合并 | docs/03 增至 37 项（M2-00/06/07/08，M2-03 六源，M3-01 前置 M2-08）；docs/04 将附 AC-59～70；docs/05 任务表同步 | 行号法守卫编辑 | 文档增量（docs/06 §6/§7） | 完成 | P1 适配随 M2-01 实施 |
 
 | 决策 ID / 门 / 用途 | 框架任务或业务 Run | 对象与版本摘要 | 问题、选项及默认动作 | 人与角色 / 原始引用 | 结果、范围、期限、撤销 |
 |---|---|---|---|---|---|
