@@ -56,8 +56,9 @@ console.log(`[4/5] codex exit=${r.status} signal=${r.signal}`);
 const resultContent = existsSync(resultFile)
   ? readFileSync(resultFile, "utf8")
   : "";
-const verdict = /CONSISTENT/.test(resultContent) ? "CONSISTENT"
-  : /INCONSISTENT/.test(resultContent) ? "INCONSISTENT"
+// INCONSISTENT 必须先于 CONSISTENT 检查——"INCONSISTENT" 包含 "CONSISTENT" 子串
+const verdict = /\bINCONSISTENT\b/.test(resultContent) ? "INCONSISTENT"
+  : /\bCONSISTENT\b/.test(resultContent) ? "CONSISTENT"
   : "UNDETERMINED";
 const passCount = (resultContent.match(/PASS/g) ?? []).length;
 const failCount = (resultContent.match(/FAIL/g) ?? []).length;

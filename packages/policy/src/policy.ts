@@ -161,7 +161,16 @@ export function evaluate(request: PolicyRequest): PolicyDecision {
     };
   }
 
-  if (levelRank(actualLevel) > levelRank(request.riskCeiling)) {
+    if (levelRank(actualLevel) > levelRank(request.riskCeiling)) {
+    // AC-10 缺陷修复：预算检查在升级授权之前——预算耗尽时即使有有效授权也不放行
+    const preEscalationBudget = checkBudget(request.budgetUsage, request.budget);
+    if (!preEscalationBudget.ok) {
+      return {
+        decision: "REQUIRE_HUMAN",
+        gate: "H2",
+        reason: `budget exhausted: ${preEscalationBudget.exceeded.join(", ")}`,
+      };
+    }
     if (isAuthorizationValid(request.authorization, actualLevel)) {
       return {
         decision: "ALLOW",
