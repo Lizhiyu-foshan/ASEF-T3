@@ -69,3 +69,13 @@ describe("capture lifecycle (AC-64/65)", () => {
     expect(d.previousSha256Preserved).toBe("sha256:" + "a".repeat(64));
   });
 });
+
+
+describe("structural zero-network (AC-63 外部请求为 0)", () => {
+  it("prototype.ts source contains no network APIs", () => {
+    const src = readFileSync(new URL("../src/prototype.ts", import.meta.url), "utf8");
+    const banned = ["fetch(", "XMLHttpRequest", "axios", "http.request", "net.connect", "WebSocket", "https.get"];
+    const hits = banned.filter((b) => src.includes(b));
+    expect(hits).toEqual([]);
+  });
+});

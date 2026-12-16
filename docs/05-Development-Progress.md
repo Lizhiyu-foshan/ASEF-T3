@@ -9,16 +9,16 @@
 | 字段 | 2026-12-13 更新 |
 |---|---|
 | 阶段 / 下一项 | **M2 完成，待用户阶段验收** / 通过后 M3-01（前置已从 M2-05 调整为 M2-08） |
-| 已完成 | 14 / 37 项 DONE（M0×6＋M1×6＋M2×8－M2-05 覆盖映射）。主仓 189 passed＋3 skip＋六包 tsc 0 错；账实匹配审计 15/15 ALL PASS |
+| 已完成 | 15 / 37 项 DONE（M0×6＋M1×6＋M2×3 前序＋M2-00/01/02/03/04/05/06/07/08）。主仓 189 passed＋3 skip＋六包 tsc 0 错；账实匹配审计 12/12 ALL PASS；Codex 交叉审计 5/7 PASS（2 项风格/溯源非功能） |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者；M1-02～05 实现经 KimiCode 沙箱委派＋统筹审查集成） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-005/006/007：跨 Harness 委派协议。外部写入、合并、部署未授权；M2 未授权 |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / f3fa29b（含本轮补账提交）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 0239c36 / 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（PID 14292 系）/ 试验 Run 10 个全部终态 / 无正式所有者 |
 | 最后安全点 / 在途外部动作 | 本表本版（M1 完成账实同步＋M1 summary.md）/ 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | 无阻塞 / **待用户 M2 阶段验收**（真实外部服务接入标 NOT_RUN 待部署方提供） |
 | 最近证据 / reports/M2/summary.md＋audit/M1-*.md＋各 execution.md / 用户 M2 验收 |
 | 下一安全动作 | 用户验收通过 → M3-01；未通过 → 修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-16T02:20:00Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-16T08:45:00Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -44,8 +44,8 @@
 | M2-01 | 接入 IM 和会议纪要事件、文档版本与撤回 | DONE | **实现: KimiCode v1.49.0（T3 ACP）**；验收: OpenCode 主对话 2026-12-14T23:47Z | reports/M2/M2-01 误植—实为 reports/M2/M2-01/execution.md（21/21→主仓 139 passed）；AC-34/37/60/69 前置已测 |
 | M2-02 | 接入日志聚合及 GitHub Issue 生命周期 | DONE（模块级） | **实现: KimiCode v1.49.0（与 M2-06 并行回合）**；验收: OpenCode 2026-12-16T00:42Z | reports/M2/M2-02/execution.md（14/14→主仓 160 passed）；真实 GitHub Issue API 接入留 M2-08 前 |
 | M2-06 | 需求文档导入、定位、版本差异 | DONE（模块级） | **实现: KimiCode v1.49.0（与 M2-02 并行回合）**；验收: OpenCode 2026-12-16T00:48Z | reports/M2/M2-06/execution.md（9/9→主仓 169 passed）；AC-60/61/62 前置已测 |
+| M2-07 | 原型地址登记、授权采集和手动快照 | DONE（模块级，统筹亲做） | OpenCode 主对话 2026-12-16T08:39Z | reports/M2/M2-07/execution.md（7/7；REGISTERED 默认＋结构性零外部请求）；真实授权采集流程留 M2-08 前实测 |
 | M2-03 | 六源归并、优先级、冲突与 H1 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP 两回合）**；验收: OpenCode 2026-12-16T02:13Z | reports/M2/M2-03/execution.md（10/10→主仓 179 passed）；AC-66/67 已测、AC-33/36 前置已测 |
-| M2-03 | 实现四源归并、冲突、优先级、依赖和 H1 | TODO | — | — |
 | M2-04 | 修订、影响分析、撤回 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP）**；验收: OpenCode 2026-12-16T02:18Z | reports/M2/M2-04/execution.md（9/9→主仓 173 passed）；AC-13/26/28/37/68 前置已测 |
 | M2-05 | 决策校验、H2 和偏离处理 | DONE（由 M1-03 policy 引擎覆盖） | OpenCode 主对话 2026-12-16T02:20Z | reports/M2/M2-05/execution.md（覆盖映射：policy.test 24 tests＋P0-03 界面补测＋M2-07 来源边） |
 | M2-08 | M1 兼容回归与 M2 六源签署 | DONE | OpenCode 主对话 2026-12-16T02:20Z | reports/M2/summary.md（六渠道覆盖表＋账实匹配审计 15/15＋AC-59 blob 逐条一致＋189 passed）；真实外部服务接入标 NOT_RUN 待部署方提供 |
