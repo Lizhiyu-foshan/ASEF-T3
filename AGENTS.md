@@ -17,8 +17,8 @@
 4. 确认 diff、范围、工件摘要、证据是否可读以及敏感信息是否清除。实现者自测是开发证据，正式验收仍需独立检查或有权人判断。
 5. 同步 05 和报告。能在预算内继续时推进同阶段下一项，无需逐个请求确认。阶段范围用尽后提交证据。若用户只授权 M0，验收前不得进入 M1。
 6. 进度汇报使用“任务 ID / 可核实结果 / 证据 / 风险 / 下一步”。禁止以进度百分比替代检查结论。
-7. **阶段验收前置门（账实匹配）**：向用户提交阶段验收前，必须先运行账实匹配自检 `npx tsx scripts/audit-stage.mts <阶段>` 并将审计报告（`reports/audit/`）随验收材料提交。自检任何 DRIFT 先修复再提交。验收方以**查账**为主（审计报告＋逐项复验命令），不以逐个检查代码为前提；自检须覆盖：DONE 任务报告存在、卡片 HEAD 在提交历史中、测试全绿且计数一致、版本锁与实际版本一致、试验 Server 在线、阶段汇总存在、端到端链路全绿。（2026-12-14 用户指示 DEV-008 入框架）
-8. **跨 Harness 交叉审计（Codex CLI，自动化）**：在账实匹配自检通过后、提交用户验收前，运行 `npx tsx scripts/cross-audit.mts <阶段>` 自动完成 Codex CLI 交叉审计（检测二进制→构建提示→spawn 数组参数→捕获结果→输出报告至 `reports/audit/cross-audit-*.md`）。审计结论随验收材料提交。Codex exec 模式的 sandbox/approval 限制由脚本内置旗标绕行（`--dangerously-bypass-approvals-and-sandbox`＋`approval_policy=never`＋`danger-full-access`），无需人工介入。审计提示模板：`scripts/codex-audit-prompt.txt`。（2026-12-15 用户指示；2026-12-16 自动化改造）
+7. **阶段验收前置门（自动化收口循环）**：向用户提交阶段验收前，必须先运行 `npx tsx scripts/stage-close.mts <阶段>` 自动完成审计→修复→重审循环（内含账实匹配＋Codex 交叉审计，最多 3 轮）。ALL PASS 后审计报告（`reports/audit/`）随验收材料提交。任何 DRIFT 先修复再提交。验收方以**查账**为主（审计报告＋逐项复验命令），不以逐个检查代码为前提。3 轮不通过自动升级用户决策。（2026-12-14 DEV-008；2026-12-16 自动化改造＋三轮升级机制）
+8. **跨 Harness 交叉审计（Codex CLI，自动化）**：已并入第 7 条 stage-close.mts 自动流程（Step 2）。Codex exec 模式的 sandbox/approval 限制由脚本内置旗标绕行，无需人工介入。审计提示模板：`scripts/codex-audit-prompt.txt`。3 轮不通过自动升级用户决策。（2026-12-15 DEV-008；2026-12-16 自动化改造＋DEV-010 三轮升级机制）
 
 ## 3. 操作与决策边界
 
