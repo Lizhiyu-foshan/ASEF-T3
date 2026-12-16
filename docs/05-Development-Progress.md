@@ -43,7 +43,7 @@
 | M2-00 | 兼容性盘点与隔离副本回归（AC-59） | DONE | OpenCode 主对话 2026-12-15T00:20Z | reports/M2/compatibility.md |
 | M2-01 | 接入 IM 和会议纪要事件、文档版本与撤回 | DONE | **实现: KimiCode v1.49.0（T3 ACP）**；验收: OpenCode 主对话 2026-12-14T23:47Z | reports/M2/M1-01 误植—实为 reports/M2/M2-01/execution.md（21/21→主仓 139 passed）；AC-34/37/60/69 前置已测 |
 | M2-02 | 接入日志聚合及 GitHub Issue 生命周期 | DONE（模块级） | **实现: KimiCode v1.49.0（与 M2-06 并行回合）**；验收: OpenCode 2026-12-16T00:42Z | reports/M2/M2-02/execution.md（14/14→主仓 160 passed）；真实 GitHub Issue API 接入留 M2-08 前 |
-| M2-06 | 需求文档导入、定位、版本差异 | TODO | — | — |
+| M2-06 | 需求文档导入、定位、版本差异 | DONE（模块级） | **实现: KimiCode v1.49.0（与 M2-02 并行回合）**；验收: OpenCode 2026-12-16T00:48Z | reports/M2/M2-06/execution.md（9/9→主仓 169 passed）；AC-60/61/62 前置已测 |
 | M2-03 | 六源归并、优先级、冲突与 H1 | TODO | — | — |
 | M2-03 | 实现四源归并、冲突、优先级、依赖和 H1 | TODO | — | — |
 | M2-04 | 固化合同修订、影响分析和资产撤回 | TODO | — | — |

@@ -1,0 +1,9 @@
+﻿
+{
+  "name": "@asef/docparse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M2-06 requirement document parser (markdown clauses) + import gate (APPROVED/DRAFT) + version diff (AC-60/61/62)"
+}
+
