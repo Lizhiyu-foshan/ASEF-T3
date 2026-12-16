@@ -58,9 +58,10 @@ export interface MergedProposal {
 
 interface Envelope {
   signal_id: string;
-  project_id: string;
+  project_id?: unknown;
   source: string;
-  source_object_id: string;
+  source_instance?: unknown;
+  source_object_id?: unknown;
   source_revision: string;
   content_hash: string;
   links?: string[];
@@ -104,29 +105,56 @@ function resolveLinkRef(links: string[] | undefined): string {
   return githubLink ?? links[0] ?? "";
 }
 
+function asString(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+interface GroupKey {
+  linkRef: string;
+  projectId: string;
+  sourceInstance: string;
+  sourceObjectId: string;
+}
+
+function compareGroupKeys(a: GroupKey, b: GroupKey): number {
+  return (
+    compareStrings(a.linkRef, b.linkRef) ||
+    compareStrings(a.projectId, b.projectId) ||
+    compareStrings(a.sourceInstance, b.sourceInstance) ||
+    compareStrings(a.sourceObjectId, b.sourceObjectId)
+  );
+}
+
 function uniqueSorted<T>(items: T[], compare: (a: T, b: T) => number): T[] {
   return [...items].sort(compare).filter((item, index, sorted) => index === 0 || compare(sorted[index - 1] as T, item) !== 0);
 }
 
 export function mergeSignals(signals: readonly (object | undefined)[]): MergedProposal[] {
-  const groups = new Map<string, Envelope[]>();
+  const groups = new Map<string, { key: GroupKey; signals: Envelope[] }>();
 
   for (const raw of signals) {
     if (!raw) continue;
     const signal = raw as Envelope;
     const linkRef = resolveLinkRef(signal.links);
-    const group = groups.get(linkRef);
+    const projectId = asString(signal.project_id);
+    const sourceInstance = asString(signal.source_instance);
+    const sourceObjectId = asString(signal.source_object_id);
+    const key: GroupKey = linkRef !== ""
+      ? { linkRef, projectId, sourceInstance: "", sourceObjectId: "" }
+      : { linkRef, projectId, sourceInstance, sourceObjectId };
+    const mapKey = JSON.stringify([key.linkRef, key.projectId, key.sourceInstance, key.sourceObjectId]);
+    const group = groups.get(mapKey);
     if (group) {
-      group.push(signal);
+      group.signals.push(signal);
     } else {
-      groups.set(linkRef, [signal]);
+      groups.set(mapKey, { key, signals: [signal] });
     }
   }
 
   const proposals: MergedProposal[] = [];
 
-  for (const [linkRef, group] of [...groups.entries()].sort(([a], [b]) => compareStrings(a, b))) {
-    const projectIds = [...new Set(group.map((s) => s.project_id))].sort(compareStrings);
+  for (const { key, signals: group } of [...groups.values()].sort((a, b) => compareGroupKeys(a.key, b.key))) {
+    const { linkRef, projectId } = key;
 
     const sourceRefs = uniqueSorted(
       group.map((s): SourceRef => ({
@@ -228,7 +256,7 @@ export function mergeSignals(signals: readonly (object | undefined)[]): MergedPr
     );
 
     const withdrawn = uniqueSorted(
-      group.filter((s) => s.withdrawn === true).map((s) => s.source_object_id),
+      group.filter((s) => s.withdrawn === true).map((s) => asString(s.source_object_id)),
       compareStrings,
     );
 
@@ -265,7 +293,7 @@ export function mergeSignals(signals: readonly (object | undefined)[]): MergedPr
 
     proposals.push({
       linkRef,
-      projectId: projectIds[0] ?? "",
+      projectId,
       sourceRefs,
       requirementClauses,
       draftClauses,

@@ -21,7 +21,10 @@ function stripAnsi(s: string | null | undefined): string {
   return (s ?? "").replace(/\x1b\[[0-9;]*m/g, "");
 }
 
-console.log(`\n===== Stage Close Verification: ${stage} =====\n`);
+// 被核对对象在任何报告写入之前取定：审计结论只对这一个提交有效
+const auditedHead = sh("git", ["rev-parse", "HEAD"]).stdout?.trim() ?? "?";
+const dirty = sh("git", ["status", "--porcelain"]).stdout ?? "";
+console.log(`\n===== Stage Close Verification: ${stage} @ ${auditedHead} =====\n`);
 
 // ---- 1. 审计门（机械核对）----
 console.log("[Step 1] audit-stage.mts");
@@ -37,11 +40,11 @@ console.log("\n[Step 2] Codex cross-audit");
 const cross = sh("npx", ["tsx", "scripts/cross-audit.mts", stage, ...(fullAccess ? ["--allow-full-access"] : [])], repoRoot, 600_000);
 const crossOut = stripAnsi(cross.stdout);
 
-// INCONSISTENT 优先检查——"INCONSISTENT" 包含 "CONSISTENT" 子串，反向会误判
-const isInconsistent = /\bINCONSISTENT\b/.test(crossOut);
-const isConsistent = !isInconsistent && /\bCONSISTENT\b/.test(crossOut);
-const crossPass = cross.status === 0 && isConsistent;
-const crossVerdict = isInconsistent ? "INCONSISTENT" : isConsistent ? "CONSISTENT" : "UNDETERMINED";
+// 以 cross-audit.mts 打印的判定行为准：与 scripts/lib/verdict.mts 是同一套分类（含 PARTIAL）。
+// 此前这里用子串匹配自行重判，PARTIAL 会被标成 UNDETERMINED。
+const crossVerdict = [...crossOut.matchAll(/CROSS-AUDIT RESULT:\s*(\w+)/g)].pop()?.[1] ?? "UNDETERMINED";
+const crossReport = ([...crossOut.matchAll(/CROSS-AUDIT REPORT:\s*(\S.*)$/gm)].pop()?.[1] ?? "").trim();
+const crossPass = cross.status === 0 && crossVerdict === "CONSISTENT";
 console.log(`  → ${crossVerdict} (exit=${cross.status})`);
 findings.push({ id: "cross-audit", check: "Codex 语义审计", verdict: crossVerdict, detail: `exit=${cross.status}` });
 
@@ -60,8 +63,10 @@ const reportMd = [
   `# Stage Close Verification (${stage})`,
   "",
   `- Time: ${utc}`,
+  `- Audited commit: ${auditedHead}（工作树${dirty === "" ? "干净" : "有未提交变更"}；本结论只对该提交有效）`,
   `- audit-stage: ${auditPass ? "PASS" : "FAIL"}`,
-  `- cross-audit: ${crossPass ? "PASS" : "FAIL"}`,
+  `- cross-audit: ${crossPass ? "PASS" : "FAIL"}（${crossVerdict}；权限模式 ${fullAccess ? "full-access，用户授权 DEV-011a" : "read-only"}）`,
+  `- cross-audit report: ${crossReport || "(none)"}`,
   `- Overall: **${allPass ? "READY FOR ACCEPTANCE" : "NOT READY"}**`,
   "",
   "| Check | Verdict |",
