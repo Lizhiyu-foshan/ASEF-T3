@@ -1,0 +1,9 @@
+﻿
+{
+  "name": "@asef/revision",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M2-04 revision impact analysis, snapshot withdrawal, approval validity (AC-13/26/28/37/68)"
+}
+
