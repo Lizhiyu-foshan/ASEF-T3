@@ -17,8 +17,8 @@
 4. 确认 diff、范围、工件摘要、证据是否可读以及敏感信息是否清除。实现者自测是开发证据，正式验收仍需独立检查或有权人判断。
 5. 同步 05 和报告。能在预算内继续时推进同阶段下一项，无需逐个请求确认。阶段范围用尽后提交证据。若用户只授权 M0，验收前不得进入 M1。
 6. 进度汇报使用“任务 ID / 可核实结果 / 证据 / 风险 / 下一步”。禁止以进度百分比替代检查结论。
-7. **阶段验收前置门（自动化收口循环）**：向用户提交阶段验收前，必须先运行 `npx tsx scripts/stage-close.mts <阶段>` 自动完成审计→修复→重审循环（内含账实匹配＋Codex 交叉审计，最多 3 轮）。ALL PASS 后审计报告（`reports/audit/`）随验收材料提交。任何 DRIFT 先修复再提交。验收方以**查账**为主（审计报告＋逐项复验命令），不以逐个检查代码为前提。3 轮不通过自动升级用户决策。（2026-12-14 DEV-008；2026-12-16 自动化改造＋三轮升级机制）
-8. **跨 Harness 交叉审计（Codex CLI，自动化）**：已并入第 7 条 stage-close.mts 自动流程（Step 2）。Codex exec 模式的 sandbox/approval 限制由脚本内置旗标绕行，无需人工介入。审计提示模板：`scripts/codex-audit-prompt.txt`。3 轮不通过自动升级用户决策。（2026-12-15 DEV-008；2026-12-16 自动化改造＋DEV-010 三轮升级机制）
+7. **阶段验收前置门（验证＋三轮升级纪律）**：向用户提交阶段验收前，必须运行 `npx tsx scripts/stage-close.mts <阶段>`（单次验证：audit-stage.mts 机械核对 → cross-audit.mts Codex 语义审计 → 汇总）。任一 FAIL 则修复后**手动重跑**；**同一阶段累计 3 次未通过，必须停止修复并升级用户决策**，不得继续自行往返。只有输出 `ALL PASS — READY FOR ACCEPTANCE` 才可提交验收，审计报告（`reports/audit/`）随材料提交。验收方以查账为主。任务 DONE 的前提是其 03/06 完成条件已满足——完成条件含未满足项时必须标 BLOCKED 而非 DONE。（2026-12-14 DEV-008；2026-12-16 Round 5 后修订）
+8. **跨 Harness 交叉审计（Codex CLI）**：默认 `-s read-only`。Codex exec 非交互模式在 read-only 下命令会被拒绝（实测），此时交叉审计为 UNDETERMINED，**不得视为通过**。`--allow-full-access` 会启用 `--dangerously-bypass-approvals-and-sandbox`，与 §3"不得打开宿主全权限解决自动化卡点"冲突，**须经用户 H2 明确授权后才可使用**；未授权时改走 T3 界面由用户人工发起。判定门：INCONSISTENT 优先；`AUDIT RESULT: X/Y` 的 X≠Y 记 PARTIAL，不得视为 CONSISTENT。（2026-12-15 DEV-008；2026-12-16 Round 5 后修订）
 
 ## 3. 操作与决策边界
 

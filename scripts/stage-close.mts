@@ -11,11 +11,12 @@ const repoRoot = path.resolve(import.meta.dirname, "..");
 const findings: Array<{ id: string; check: string; verdict: string; detail: string }> = [];
 
 function sh(cmd: string, args: string[], cwd?: string, timeout?: number) {
-  return spawnSync(cmd, args, { encoding: "utf8", cwd, timeout, shell: args[0] === "npx" });
+  // Windows: npx 是 .cmd shim，必须经 shell 解析；判断对象是 cmd 而非 args[0]
+  return spawnSync(cmd, args, { encoding: "utf8", cwd, timeout, shell: cmd === "npx" });
 }
 
-function stripAnsi(s: string): string {
-  return s.replace(/\x1b\[[0-9;]*m/g, "");
+function stripAnsi(s: string | null | undefined): string {
+  return (s ?? "").replace(/\x1b\[[0-9;]*m/g, "");
 }
 
 console.log(`\n===== Stage Close Verification: ${stage} =====\n`);
