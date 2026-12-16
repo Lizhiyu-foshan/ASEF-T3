@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-16 更新（Round 6 审计后账实复核） |
 |---|---|
-| 阶段 / 下一项 | **M2 部分签署（DEV-011b），验收对象待用户确认**；复核后 M2 账目有更正，见 reports/M2/summary.md §6 / 下一项 M3-01（需用户明确授权，DEV-012） |
+| 阶段 / 下一项 | **M2 部分签署（DEV-011b）；收口验证 ALL PASS（2026-12-16T12:37Z，被核对提交 a5a3b98），验收对象待用户确认**。复核后 M2 账目有更正，见 reports/M2/summary.md §6 / 下一项 M3-01（需用户明确授权，DEV-012） |
 | 已完成 | M0×6 已验收；M1×6 已验收；M2-00～04、06、07 模块级 DONE（7 项）＋M2-05 WAITING＋M2-08 BLOCKED（真实接入顺延 M4-05）。主仓 236 passed（packages 202＋scripts/tests 34）＋3 live skip |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话 / 本对话（单写入者；实现经 KimiCode 沙箱委派＋统筹审查集成，DEV-010。例外：M2-07 由统筹方亲做，DEV-013 待裁定） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 97dcfef（验收对象：M2 复核更正定稿；其后的提交只含审计报告与本账本）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / a5a3b98（验收对象＝收口验证所核对的提交；内容定稿于 97dcfef；其后的提交只含审计报告与本账本）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（t3.exe pid 23440，2026-12-16T12:10:04Z 由统筹方恢复启动，见 §3；日志 %TEMP%\opencode\t3-out6.log）/ 21 条历史 Run 全部终态，无在途动作 / 无正式所有者 |
-| 最后安全点 / 在途外部动作 | 本表本版（M2 复核更正＋审计自动化修复＋门禁加固）/ 无在途外部动作 |
+| 最后安全点 / 在途外部动作 | 本表本版（M2 收口验证 ALL PASS，报告已入库）/ 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | 待用户决定四项：DEV-012（M3 授权＋M2-08 依赖例外）、DEV-013（M2-07 统筹亲做）、DEV-014（B-03 角色级授权拒绝的责任阶段）、DEV-015（M2-05、AC-66 后半句、AC-27 的证据口径） |
-| 最近证据 | reports/M2/summary.md（§4 AC 对照、§6 更正）＋reports/audit/（M2-*、cross-audit-*、stage-close-*、fixes/）＋各 execution.md |
+| 最近证据 | reports/audit/stage-close-M2-20261216T123701.md＋cross-audit-M2-20261216T123701.md＋M2-20261216T123238.md（收口验证三份）＋fixes/20261216-round6-findings.md；reports/M2/summary.md（§4 AC 对照、§6 更正）；各 execution.md |
 | 下一安全动作 | 用户确认验收对象并回答 DEV-012～015 → 按回答推进；退回 → 只修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T12:31:34Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T12:39:00Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -130,6 +130,9 @@
 | 2026-12-16T12:2xZ | 说明 / 三振计数口径 | AGENTS.md §2.7 的"累计 3 次未通过"自 6a05e09 起写入。M2 的 stage-close 未通过记录：T045749（只读，NOT READY，早于该规则入库 34 秒）、T063138（INCONSISTENT，上表记"第 1/3 次"）。统筹方按从严口径计为已 2 次：下一次再未通过即停止并升级用户 | — | — | 口径已说明 | reports/audit/stage-close-M2-20261216T045749.md、…T063138.md | — |
 | 2026-12-16T12:29:08Z | 提交前 / 机械核对预检 | 单跑 audit-stage：仅 git.clean 为 DRIFT（尚未提交，属预期），其余 18 项 PASS——7 行 DONE 证据、40 个文件的时间核对 0 处、236 passed、Server 恢复后 E2E 18 leg 全绿 | npx tsx scripts/audit-stage.mts M2 | — | **1 DRIFT (18/19)**（预期项） | reports/audit/M2-20261216T122908.md | 提交 |
 | 2026-12-16T12:31:04Z | 提交 / M2 复核更正定稿 | 29 个文件入库（+1436／−184）：归并隔离修复与穷举验收、审计自动化修复、门禁加固、账本与报告更正、M2 阶段总结；提交前敏感信息扫描 0 命中 | git commit 97dcfef | — | 工作树干净 | 提交 97dcfef | 同步卡片 HEAD 后运行 stage-close |
+| 2026-12-16T12:32:38Z | 收口验证 / 机械核对 | 在干净的 a5a3b98 上：ALL PASS 19/19——工作树干净、7 行 DONE 证据、卡片未滞后、44 个文件时间核对 0 处、236 passed／3 skip、版本锁一致、Server 在线、E2E 18 leg | npx tsx scripts/stage-close.mts M2 --allow-full-access（第 1 步） | — | **ALL PASS (19/19)** | reports/audit/M2-20261216T123238.md | 交叉审计 |
+| 2026-12-16T12:37:01Z | 收口验证 / Codex 交叉审计 | Codex v0.178.0 对 a5a3b98：7/7 PASS、CONSISTENT——测试 236／3 skip；19/19 任务行证据（含 5 行模块级 DONE）；M2-05 WAITING、DONE 7 项、DEV-012 待确认均已入账；10/10 委派线程经 T3 查询为 completed／acpRegistry_kimicode（含修复线程 mcp:ba755f24）；审计未改动仓库 | 同上（第 2 步，DEV-011a 授权范围内） | — | **7/7 PASS, CONSISTENT** | reports/audit/cross-audit-M2-20261216T123701.md | 汇总 |
+| 2026-12-16T12:37:01Z | 收口验证 / 汇总 | audit-stage PASS＋cross-audit CONSISTENT → ALL PASS — READY FOR ACCEPTANCE；报告记录被核对提交 a5a3b98、工作树干净。按上方"三振计数口径"的从严计法，这是 M2 的第 3 次 stage-close：**PASS** | npx tsx scripts/stage-close.mts M2 --allow-full-access | — | **ALL PASS — READY FOR ACCEPTANCE** | reports/audit/stage-close-M2-20261216T123701.md | 提交审计报告；等待用户 DEV-012～015 |
 
 对话结束前追加一段交接记录，明确“上一执行者已停写的依据、原 Run 与子进程状态、未提交工作、未决效果 ID、恢复前检查、下一合法动作、禁止重复操作”。新会话核验后再接手。
 
