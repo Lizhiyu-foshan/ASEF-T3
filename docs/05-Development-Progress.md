@@ -12,7 +12,7 @@
 | 已完成 | M0×6 已验收；M1×6 已验收；M2 已验收（部分签署范围：8 项模块级 DONE＋M2-08 BLOCKED 顺延 M4-05）。M3：01/02/03 DONE（M3-02 含真实双向线程 E2E；AC-04 跨 Harness 腿随 B-04）。主仓 312 passed（packages 275＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 31dd38a（M3-02 账本提交；本轮 M3-03/04 内容提交由下一提交同步本字段）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 1837239（本轮内容提交：M3-04＋M3 总结；其后的提交只含账本同步与审计报告）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16，试验 Server 127.0.0.1:3773 本轮在线，M1 试验 E2E 终态，未接管正式业务 Run。 |
 | 最后安全点 / 在途外部动作 | d95f118 收口验证通过。仅追加本账本与审计报告，无待重试动作，未推送、合并或部署。10 个沙箱已收纳至 D:\ASEF-T3\sandboxes\（新 T3 项目已注册，旧注册与线程历史保留）。 |
 | 当前阻塞 / 最小人工输入 | **B-04**：OpenCode API key 过期（您在 OpenCode Console 更换即可，或裁定跨 Harness 腿改用其他方式）；不阻塞 M3-03。其余无待决 |
