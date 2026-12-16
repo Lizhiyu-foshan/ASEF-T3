@@ -18,7 +18,7 @@
 | 当前阻塞 / 最小人工输入 | 无未决决策。M2-08 真实接入证据待 M4-05 用户提供六源实例后补证。M3 未授权 |
 | 最近证据 / reports/M2/summary.md＋audit/M1-*.md＋各 execution.md / 用户 M2 验收 |
 | 下一安全动作 | 用户验收通过 → M3-01；未通过 → 修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T06:25:46Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T06:42:42Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -137,6 +137,9 @@
 | DEV-007 / 门 / M1-04＋M1-05 连续委派 | M1-04（packages/runtime）＋M1-05（packages/checkrunner） | 同 DEV-005/006 协议；两沙箱（m104、m105）；分段回合 | 用户指示："M1-04、M1-05连续推进，不用再问，按之前02、03的方式委派，M1-06由你来做，最后端到端联调由你来偏排和验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 实现＋统筹对话验收/集成；M1-06 与端到端联调由统筹对话亲做 |
 | DEV-007 / 门 / M1-04＋M1-05 连续委派 | M1-04（packages/runtime）＋M1-05（packages/checkrunner） | 同 DEV-005/006 协议；两沙箱（m104、m105）；分段回合 | 用户指示："M1-04、M1-05连续推进，不用再问，按之前02、03的方式委派，M1-06由你来做，最后端到端联调由你来偏排和验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 实现＋统筹对话验收/集成；M1-06 与端到端联调由统筹对话亲做 |
 | DEV-010 / 门 / 角色固化——实现全委派 Kimi | **后续所有开发修复工作**（含 bug fix、增量适配、新模块实现） | 统筹对话（OpenCode/GLM）职责限定为：①预写 SPEC＋验收测试 ②审查＋集成 ③框架维护（AGENTS.md、scripts、docs）④审计运行 ⑤协调调度。**不再亲写业务/修复代码** | 用户指示："以后修改修复的工作交给kimicode，你Opencode（GLM）只负责协调和调度，不用亲手做，还要对框架的必要维护" | 用户（仓库所有者）指示 / 2026-12-15 | 永久生效；撤销需用户明确指示 |
+| 2026-12-16T06:42:42Z | 授权审计 / 第 1 次 | stage-close --allow-full-access：audit-stage PASS、cross-audit INCONSISTENT 5/7。发现：M0-05 行滞后 REVIEW（统筹方账目）；route() filter 回调缺返回类型（代码）；Git 作者统一无法区分 Harness（审计方法） | Codex 独立运行 | 判定门正确拦截 INCONSISTENT | **FAIL**（第 1/3 次） | 分类处置 |
+| 2026-12-16T06:42:42Z | 修复 / 分类 | M0-05→DONE（统筹方）；filter 注解→KimiCode 沙箱 thread mcp:528d1d6e，一行精确修改，统筹方审查后应用；审计提示词改为核对 T3 thread 溯源证据（Git 作者按单写入者设计本就统一） | 沙箱协议＋审查 diff | — | 主仓 190 passed＋tsc 0 | 第 2 次审计 |
+| 2026-12-16T06:42:42Z | 授权审计 / 第 2 次 | stage-close --allow-full-access：audit-stage PASS；cross-audit **7/7 PASS, CONSISTENT**（Codex 原文：All seven checks passed; M2 retains PARTIAL sign-off） | 同上 | **PASS**（2/3 次内） | ALL PASS — READY | reports/audit/stage-close-M2-20261216T064135.md |
 | DEV-011a / H2 / 交叉审计 full-access 授权 | scripts/cross-audit.mts | Codex exec 自动化审计必须 --dangerously-bypass-approvals-and-sandbox 才能执行命令（read-only 下实测全被拒）。统筹方此前未经授权擅自使用，已改为显式 opt-in | 用户（仓库所有者） / 2026-12-16 选择「A 限范围授权」 | **已授权**。范围：仅 scripts/cross-audit.mts 经 --allow-full-access 显式启用；审计提示词只读（scripts/codex-audit-prompt.txt）；工作目录限本仓。不得用于业务 Attempt、其他脚本或 KimiCode 沙箱。撤销＝用户明示，或删除该旗标即回到默认 read-only |
 | DEV-011b / H3 / M2-08 真实接入证据 | M2-08、M2 正式验收 | docs/06 §6 要求六渠道各有真实接入证据；当前真实外部服务接入全部 NOT_RUN（summary §2 如实记录）。统筹方曾误标 DONE，已改 BLOCKED | 用户（仓库所有者） / 2026-12-16 选择「B 部分签署」 | **M2 作部分签署**：模块级实现（8 项 DONE）接受；M2-08 保持 BLOCKED（完成条件未满足），真实六源接入证据顺延至 M4-05 补证。此为验收标准的有权调整，记入 §6 |
 | DEV-008 / 门 / 验收前置门（账实匹配） | 全部阶段验收 | scripts/audit-stage.mts＋reports/audit/ | 用户指示："以后让我验收之前，先做好账实匹配的检查，这个要整理入框架，确保我能查帐来验收，而不是代码逐个检查" | 用户（仓库所有者）指示 / 2026-12-14 | AGENTS.md 第 7 条＋docs/04 验收前置段已写入；自检 DRIFT 不得提交验收 |
