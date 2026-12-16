@@ -1,0 +1,39 @@
+You are auditing a software project for ledger-reality consistency. This is a formal acceptance audit.
+
+## What this project is
+An orchestration framework (ASEF × T3 Code) with 6 TypeScript packages under packages/, a test suite (vitest), a T3 Code version lock, and stage reports under reports/.
+
+## Your audit tasks (execute each and report findings)
+
+1. **Test suite health**: Run `npx vitest run --reporter=basic` and report: total tests passed, total failed, total skipped. Confirm exit code is 0.
+
+2. **Version lock consistency**: Read `config/t3-version.lock`. Extract the `release_version` field. Then run: node "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs" --version — and confirm the output version matches the lock file.
+
+3. **Stage report completeness**: Check that ALL of the following files exist and are non-empty:
+   - reports/M0/summary.md
+   - reports/M1/summary.md
+   - reports/M2/compatibility.md
+   - reports/M2/summary.md
+   - reports/M2/M2-01/execution.md
+   - reports/M2/M2-02/execution.md
+   - reports/M2/M2-03/execution.md
+   - reports/M2/M2-04/execution.md
+   - reports/M2/M2-05/execution.md
+   - reports/M2/M2-06/execution.md
+   - reports/M2/M2-07/execution.md
+
+4. **Task ledger spot-check**: Read docs/05-Development-Progress.md. Find all lines matching pattern `| M1-0` or `| M2-0` that contain `| DONE |`. For each, verify the referenced evidence file (in the last column) actually exists on disk.
+
+5. **Package integrity**: For each directory under packages/ (contracts, ledger, policy, adapters, runtime, checkrunner, export, intake, docparse), verify:
+   - A package.json exists
+   - At least one .ts file exists under src/
+   - At least one test file exists under tests/ (if the package has tests)
+
+6. **Cross-check summary**: After completing all checks, report:
+   - Total items audited
+   - Items PASS
+   - Items FAIL (with details)
+   - Your overall assessment: is the ledger consistent with reality?
+
+## Output format
+Use a numbered list with PASS/FAIL per item. Be factual. Do not speculate.
