@@ -15,10 +15,10 @@
 | 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 1837239（本轮内容提交：M3-04＋M3 总结；其后的提交只含账本同步与审计报告）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16，试验 Server 127.0.0.1:3773 本轮在线，M1 试验 E2E 终态，未接管正式业务 Run。 |
 | 最后安全点 / 在途外部动作 | d95f118 收口验证通过。仅追加本账本与审计报告，无待重试动作，未推送、合并或部署。10 个沙箱已收纳至 D:\ASEF-T3\sandboxes\（新 T3 项目已注册，旧注册与线程历史保留）。 |
-| 当前阻塞 / 最小人工输入 | **B-04**：OpenCode API key 过期（您在 OpenCode Console 更换即可，或裁定跨 Harness 腿改用其他方式）；不阻塞 M3-03。其余无待决 |
+| 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
 | 最近证据 | reports/audit/M2-20261216T134548.md（统筹方对 0c163de 复核）、reports/M2/local-recheck.md、reports/M2/summary.md、reports/audit/stage-close-M2-20261216T133632.md、reports/audit/M2-20261216T133323.md、reports/audit/cross-audit-M2-20261216T133631.md |
 | 下一安全动作 | 用户确认验收对象并回答 DEV-012～015 → 按回答推进；退回 → 只修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T15:08:05Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T16:40:37Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -50,7 +50,7 @@
 | M2-05 | 决策校验、H2 和偏离处理 | DONE（模块级） | 复核: OpenCode 2026-12-16T02:20Z；**补齐实现与用例: Codex 2026-12-16（用户授权直接修复轮）**；口径经 DEV-015 用户裁定 | reports/M2/M2-05/execution.md＋reports/M2/local-recheck.md：决策绑定（decisions.ts：项目/合同/计划/版本/动作/目标/身份/问题哈希/序号）＋projectReference 权限交集（AC-69）＋AC-08/43/66/68/69 反例用例；真实多身份拒绝随 DEV-014 顺延 M4 |
 | M2-08 | M1 兼容回归与 M2 六源签署 | BLOCKED | OpenCode 主对话 2026-12-16T04:58:21Z 状态修正；记录于 2026-12-16 自 reports/M2/summary.md 归位并重写 | reports/M2/M2-08/execution.md：完成条件"六渠道各有真实接入证据"未满足，六渠道真实接入全部 NOT_RUN；M1 回归部分已过。用户 DEV-011b 部分签署：回归部分接受，真实接入顺延 M4-05 |
 | M3-01 | 上线能力目录、重试上限、子任务预算和路由切换 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（先红后绿）；验收: OpenCode 2026-12-16T14:13:31Z | reports/M3/M3-01/execution.md（沙箱 26/26→policy 包 52/52；全量 273 passed＋3 skip）；AC-06/07/10 模块级已测 |
-| M3-02 | 实现包、只读接收与写权事务，双向实测 | DONE（模块级＋真实双向线程 E2E；AC-04 跨 Harness 对调腿随 B-04 解除后补一条） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（22 例先红）；E2E 编排: OpenCode（四真实线程，双向） | reports/M3/M3-02/execution.md＋reports/M3/M3-02/e2e-bidirectional.md（线程 mcp:51705757／af27ae9a／bbf3a552／bf0e002b；全量 295 passed＋3 skip） |
+| M3-02 | 实现包、只读接收与写权事务，双向实测 | DONE（模块级＋真实双向线程 E2E＋真实跨 Harness E2E，B-04 已解除） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（22 例先红）；E2E 编排: OpenCode（双向 4 线程＋跨 Harness 4 线程） | reports/M3/M3-02/execution.md＋e2e-bidirectional.md＋e2e-cross-harness.md（X1: mcp:b46c88e3→mcp:06ad5a34；X2: mcp:eed4a960→mcp:4a26fba9） |
 | M3-03 | 建立受控网关、操作键、取消和 UNKNOWN 对账 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（17 例先红）；验收: OpenCode 2026-12-16T14:51:54Z | reports/M3/M3-03/execution.md（沙箱 17/17→gateway 包 17/17；全量 312 passed＋3 skip）；AC-08/09/16/19 模块级已测；网关路径端到端随 M3-04 演练 |
 | M3-04 | 演练 R1–R7、H4 本地恢复、备份还原及旧定义回退 | DONE | 演练: OpenCode（统筹对话亲做，M0-05 先例）；验收: OpenCode 2026-12-16T15:00:35Z | reports/M3/M3-04/execution.md（AC-17 重启 32 Run 逐条一致；AC-25 回退演练；AC-24 冲突未覆盖；AC-15/23 复跑；AC-16/19/39/40 引用本轮模块级证据） |
 | M4-01 | 在授权测试仓库接入 PR_ONLY、保护检查与审查 | TODO | — | — |
@@ -155,6 +155,7 @@
 2026-12-16T15:08:05Z
  | M3 / 收口汇总＋DEV-018 双审计完成 | stage-close：audit-stage PASS＋cross-audit CONSISTENT → **ALL PASS — READY FOR ACCEPTANCE**（被核对提交 30356e9，工作树干净）；统筹对话独立审计报告出具，结论 CONSISTENT（双报告一致） | stage-close；人工撰写 opencode 审计报告 | DEV-018 | **READY FOR ACCEPTANCE** | stage-close-M3-20261216T150647.md＋opencode-audit-M3-20261216T151000.md | 提交用户做 M3 验收决定 |
 | 2026-12-16T14:3xZ | M3-02 / 双向 E2E | 四个真实线程双向交接：方向一 A=Kimi(mcp:51705757)→包 pkg-e2e-d1（digest 7013a40e…）→事务（消费前无写权→commit→写权转移→重复 commit 拒绝）→B=Kimi(mcp:af27ae9a) 零追问交付三文件；方向二同构（mcp:bbf3a552→pkg-e2e-d2→mcp:bf0e002b） | t3 thread start ×4 --wait；npx tsx 事务脚本（packages/handover 模块） | AC-03/40 | **PASS**；AC-04 跨 Harness 腿受 B-04 阻塞 | reports/M3/M3-02/e2e-bidirectional.md | M3-02 转 DONE；处理 B-04 |
+| 2026-12-16T16:40:37Z | B-04 / 根因定位与解除 | OpenCode 通道恢复：真正凭据库为 opencode.db 的 credential 表（integration_id=opencode，value 为 {"type":"key","key":"<67字符过期key>"}）。备份后原位更新该行 value.key 为新服务密钥（51 字符），探针 mcp:84483873 返回 OK | 备份＋UPDATE credential.value；t3 thread start 探针 | — | **PASS（探针 completed）** | reports/M3/M3-02/e2e-cross-harness.md §3 | 补 AC-04 跨 Harness 腿 | | 2026-12-16T16:40:37Z | M3-02 / AC-04 跨 Harness 对调腿 | X1：Kimi(mcp:b46c88e3)→pkg-xh-1→OpenCode(mcp:06ad5a34) 交付 mitigations＋regression-notes；X2：OpenCode(mcp:eed4a960)→pkg-xh-2→Kimi(mcp:4a26fba9) 交付 sign-off＋go-no-go；两向事务均消费前无写权→commit→写权转移→重复消费拒绝 | t3 thread start ×4 --wait；npx tsx 事务脚本 ×2 | AC-04 | **PASS（双向闭环）** | reports/M3/M3-02/e2e-cross-harness.md | M3-02 完整 DONE |
 | 
 2026-12-16T14:45:05Z
  | 阻塞 / B-04 登记 | OpenCode Provider API key 过期（thread mcp:38c5f691 failed：需在 OpenCode Console 更换 key）。跨 Harness 对调腿阻塞；不阻塞 M3-03 | — | — | **BLOCKED（仅该腿）** | §4 B-04 | 待用户换 key 或裁定替代方式 |
@@ -171,7 +172,7 @@
 | B-01 / M0-02、M0-03、M0-05、M0-06 | ~~缺 T3~~ **已解除（2026-12-13T17:47Z）**：T3 v0.1.16 安装并实测可用（SHA-256 44af39d6… 与官方摘要一致）；试验 Server 运行于 127.0.0.1:3773；定义热重载与同键去重已验证 | 无冻结 | — | reports/M0/M0-02/p0-02-execution.md | 已关闭 |
 | B-02 / M0-04 | ~~缺 Harness~~ **已解除（2026-12-14）**：用户完成 Provider 接入——OpenCode v2.5.1（原生 Provider，Authenticated）＋KimiCode v1.49.0（Local ACP：kimi-cli.exe acp，Available）。排障记录：kimi 认证过期需重新 login；Python ACP 服务在 GBK 控制台下写响应崩溃，须设 PYTHONIOENCODING=utf-8＋PYTHONUNBUFFERED=1（Provider Environment 区块） | 无冻结 | — | T3 Providers 界面状态；本表 §3 日志 | 已关闭 |
 | B-03 / M2-05（docs/02 ADR-08 指定；M0-03 遗留） | 角色级授权拒绝已补本地模块测试，真实路径未测：M0-03 时为单身份 headless 环境，无第二身份可造（reports/M0/M0-03/p0-03-execution.md §9）；当时记"归 M1+"，M1、M2 均未补。M0-03 与 M2-05 两处记录称"05 §4 已记录"，实际此前并无本条——2026-12-16 补登 | 无冻结 | 第二身份（t3 auth 控制面多身份部署）＋拒绝路径用例；责任阶段待用户指定（§5 DEV-014） | reports/M0/M0-03/p0-03-execution.md §9；reports/M2/M2-05/execution.md §3 | 补测 PASS 后关闭 |
-| B-04 / M3-02（AC-04 跨 Harness 对调腿） | OpenCode Provider API key 过期：thread mcp:38c5f691 failed，错误原文要求在 OpenCode Console 更换 API key（signing in again will not renew）。跨 Harness 对调腿（OpenCode 作为 E2E 接收方）因此阻塞；其余双向实测已完成 | 无冻结（不阻塞 M3-03 推进） | 用户在 OpenCode Console 更换 key（或裁定改用其他方式后补腿） | 本表本行；thread mcp:38c5f691 | key 更新并补跑对调腿 PASS 后关闭 |
+| B-04 / M3-02（AC-04 跨 Harness 对调腿） | **已解除（2026-12-16T16:40:37Z）**：根因为 `opencode.db` 的 `credential` 表存旧 key（`{"type":"key","key":"<67字符过期key>"}`）——auth.json/account.json 只是镜像。原位更新该行为新服务密钥后，探针 mcp:84483873 返回 OK，X1/X2 两腿全过 | 无冻结 | 已完成 | reports/M3/M3-02/e2e-cross-harness.md §3；备份 %TEMP%\opencode\opencode-db-backup.db | 已关闭 |
 
 处于 UNKNOWN 时缺少记录不能解释为未执行。记录外部真实结果、补偿决定、恢复前后摘要和复验。确认无在途操作后才能解除冻结。
 
