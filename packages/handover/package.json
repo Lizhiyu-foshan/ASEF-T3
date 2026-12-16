@@ -1,0 +1,7 @@
+{
+  "name": "@asef/handover",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M3-02 cross-harness handover: digest-sealed packages, read-only receive, single write-authority transfer (AC-03/04/05/06/07/40)"
+}
