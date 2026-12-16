@@ -50,3 +50,11 @@ Verify by checking git log for each file.
 Number each check 1-7. For each: PASS or FAIL with specific evidence.
 End with: "AUDIT RESULT: X/Y PASS" and "Ledger-reality consistency: CONSISTENT or INCONSISTENT".
 Be factual. Report only what you can verify. Do not speculate.
+
+## Note on M2-08 real integration (authorized decision, 2026-12-16)
+Real external-service integration evidence for M2-08 is NOT_RUN and is recorded as such in reports/M2/summary.md. The repository owner decided on 2026-12-16 (DEV-011b in docs/05 §5) to grant M2 a PARTIAL sign-off: module-level implementation accepted, M2-08 kept BLOCKED, real integration deferred to M4-05.
+Therefore: do NOT treat the NOT_RUN integration itself as an unresolved acceptance blocker. DO treat it as a finding if the ledger fails to record this decision or the deferral (check docs/05 §5 DEV-011b and §6 M2 sign-off row exist and are consistent).
+
+## Note on cross-harness provenance (where the evidence actually is)
+All commits share one Git author identity (ASEF Build Agent) because the coordinator is the single writer to main; KimiCode implements in isolated sandboxes and the coordinator reviews and integrates. Git author metadata therefore CANNOT distinguish harnesses by design.
+Verify provenance instead from the T3 thread records cited in each reports/**/execution.md header (threadId like mcp:...). For each thread, run: node "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs" thread show <threadId> — and confirm the thread exists and its provider/model line indicates KimiCode (acpRegistry_kimicode). Report FAIL if a cited thread is missing or does not show KimiCode; report PASS if the cited threads substantiate the recorded delegation. Do not fail provenance solely on uniform Git author identity.

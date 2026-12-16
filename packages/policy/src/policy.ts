@@ -217,7 +217,7 @@ export function route(
 ): RouteCandidate | null {
   const ceilingRank = levelRank(riskCeiling);
   const eligible = candidates.filter(
-    (candidate) =>
+    (candidate: RouteCandidate): boolean =>
       candidate.healthy &&
       candidate.authorized &&
       levelRank(candidate.level) <= ceilingRank,

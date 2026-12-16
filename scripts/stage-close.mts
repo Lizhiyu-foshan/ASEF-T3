@@ -6,7 +6,9 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
-const stage = (process.argv[2] ?? "M2").toUpperCase();
+const argv = process.argv.slice(2);
+const stage = (argv.find((a) => !a.startsWith("--")) ?? "M2").toUpperCase();
+const fullAccess = argv.includes("--allow-full-access"); // DEV-011a: user-authorized only
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const findings: Array<{ id: string; check: string; verdict: string; detail: string }> = [];
 
@@ -32,7 +34,7 @@ findings.push({ id: "audit-stage", check: "机械核对", verdict: auditPass ? "
 
 // ---- 2. Codex 交叉审计 ----
 console.log("\n[Step 2] Codex cross-audit");
-const cross = sh("npx", ["tsx", "scripts/cross-audit.mts", stage], repoRoot, 600_000);
+const cross = sh("npx", ["tsx", "scripts/cross-audit.mts", stage, ...(fullAccess ? ["--allow-full-access"] : [])], repoRoot, 600_000);
 const crossOut = stripAnsi(cross.stdout);
 
 // INCONSISTENT 优先检查——"INCONSISTENT" 包含 "CONSISTENT" 子串，反向会误判

@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-13 更新 |
 |---|---|
-| 阶段 / 下一项 | **M2 模块级完成，正式验收 BLOCKED 于 M2-08**（待用户决策：提供六源实例 or 部分签署）/ 审计自动化框架待用户 H2 决策（full-access 授权） |
-| 已完成 | M0×6 已验收；M1×6 已验收；M2：8 项 DONE（模块级）＋ **M2-08 BLOCKED**（真实六源接入证据 NOT_RUN）。主仓 190 passed＋3 skip。**M2 正式验收未就绪** |
+| 阶段 / 下一项 | **M2 部分签署（DEV-011b）**，M2-08 真实接入顺延 M4-05 / 下一项 M3-01（需用户授权 M3） |
+| 已完成 | M0×6 已验收；M1×6 已验收；M2×8 模块级 DONE＋M2-08 BLOCKED（真实接入顺延 M4-05，DEV-011b 部分签署）。主仓 190 passed＋3 skip |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者；M1-02～05 实现经 KimiCode 沙箱委派＋统筹审查集成） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-005/006/007：跨 Harness 委派协议。外部写入、合并、部署未授权；M2 未授权 |
 | 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 0239c36 / 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16 试验 Server @127.0.0.1:3773（PID 14292 系）/ 试验 Run 10 个全部终态 / 无正式所有者 |
 | 最后安全点 / 在途外部动作 | 本表本版（M1 完成账实同步＋M1 summary.md）/ 无在途外部动作 |
-| 当前阻塞 / 最小人工输入 | **两项待用户决策**（见 §5 DEV-011 提案）：①M2-08 真实六源接入证据（提供实例 or 部分签署）②交叉审计 full-access 授权（H2） |
+| 当前阻塞 / 最小人工输入 | 无未决决策。M2-08 真实接入证据待 M4-05 用户提供六源实例后补证。M3 未授权 |
 | 最近证据 / reports/M2/summary.md＋audit/M1-*.md＋各 execution.md / 用户 M2 验收 |
 | 下一安全动作 | 用户验收通过 → M3-01；未通过 → 修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T04:58:21Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T06:25:46Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -32,7 +32,7 @@
 | M0-02 | 锁定上游并写最小无业务副作用的工作流原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-13T18:14Z | reports/M0/M0-02/p0-02-execution.md（P0-02 PASS）；config/t3-version.lock.draft；workflows/m0-counter.ts |
 | M0-03 | 验证提问、回答、过期和撤回 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T14:12Z（界面补测收口） | reports/M0/M0-03/p0-03-execution.md（**P0-03 整体 PASS**：§7 界面身份 t3 pair＋session UUID、§8 原生超时、§9 多身份通道区分；角色级授权拒绝归 M1+） |
 | M0-04 | 分别运行两种 Harness 的最小隔离任务 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T02:29Z | reports/M0/M0-04/p0-04-execution.md（P0-04 PASS）；reports/M0/capabilities.md；config/t3-version.lock（verified=true） |
-| M0-05 | 在专用环境演练重入、暂停、取消与重启 | REVIEW | OpenCode·GLM-5.3-Flash 2026-12-14T02:33Z | reports/M0/M0-05/p0-05-execution.md（取消＋重启恢复 PASS）；代码步重入注入、agent 失败暂停、回执丢失模拟待做 |
+| M0-05 | 在专用环境演练重入、暂停、取消与重启 | DONE | OpenCode·GLM-5.4 2026-12-14T13:50Z（全部子场景完成）；2026-12-16 Codex 授权审计第 1 次发现行状态滞后，补正 | reports/M0/M0-05/p0-05-execution.md（取消＋重启恢复＋代码步重入＋agent 失败暂停＋回执丢失，P0-05 整体 PASS） |
 | M0-06 | 汇总适配差距、GitHub 只读调查、锁及可重现原型 | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T13:53Z | reports/M0/summary.md（逐项引用 P0-01～06）；干净副本复现 §3；GitHub 只读调查 §4；config/t3-version.lock verified=true |
 | M1-01 | 建立最小工作区、版本化合同和事件 Schema | DONE | OpenCode·GLM-5.3-Flash 2026-12-14T14:33Z | reports/M1/M1-01/execution.md（TDD 23/23＋typecheck 0 错；完成条件四项核对全过）；AC-22 扫描器已测、AC-13 基础已备 |
 | M1-02 | 建立事务账、单主 Run、证据索引和人工计时 | DONE | **实现: KimiCode v1.49.0（T3 ACP）**；审查/集成: OpenCode 主对话 2026-12-14T14:57Z | reports/M1/M1-02/execution.md（沙箱 17/17→主仓 40/40＋双包 tsc 0 错）；DEV-005 委派协议；thread mcp:c7363fbc |
@@ -137,8 +137,8 @@
 | DEV-007 / 门 / M1-04＋M1-05 连续委派 | M1-04（packages/runtime）＋M1-05（packages/checkrunner） | 同 DEV-005/006 协议；两沙箱（m104、m105）；分段回合 | 用户指示："M1-04、M1-05连续推进，不用再问，按之前02、03的方式委派，M1-06由你来做，最后端到端联调由你来偏排和验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 实现＋统筹对话验收/集成；M1-06 与端到端联调由统筹对话亲做 |
 | DEV-007 / 门 / M1-04＋M1-05 连续委派 | M1-04（packages/runtime）＋M1-05（packages/checkrunner） | 同 DEV-005/006 协议；两沙箱（m104、m105）；分段回合 | 用户指示："M1-04、M1-05连续推进，不用再问，按之前02、03的方式委派，M1-06由你来做，最后端到端联调由你来偏排和验收" | 用户（仓库所有者）指示 / 2026-12-14 | KimiCode 实现＋统筹对话验收/集成；M1-06 与端到端联调由统筹对话亲做 |
 | DEV-010 / 门 / 角色固化——实现全委派 Kimi | **后续所有开发修复工作**（含 bug fix、增量适配、新模块实现） | 统筹对话（OpenCode/GLM）职责限定为：①预写 SPEC＋验收测试 ②审查＋集成 ③框架维护（AGENTS.md、scripts、docs）④审计运行 ⑤协调调度。**不再亲写业务/修复代码** | 用户指示："以后修改修复的工作交给kimicode，你Opencode（GLM）只负责协调和调度，不用亲手做，还要对框架的必要维护" | 用户（仓库所有者）指示 / 2026-12-15 | 永久生效；撤销需用户明确指示 |
-| DEV-011a / H2 / 交叉审计 full-access 授权 | scripts/cross-audit.mts | Codex exec 自动化审计必须 `--dangerously-bypass-approvals-and-sandbox` 才能执行命令（read-only 下实测全被拒）。与 AGENTS.md §3 冲突 | Codex Round 5 审计指出该冲突；统筹方此前未经授权擅自使用，已改为显式 opt-in | 待用户决策 | 选项：A）授权该旗标仅用于 cross-audit.mts（审计提示词只读、工作目录限本仓）；B）不授权，交叉审计改走 T3 界面人工发起；默认等待＝B |
-| DEV-011b / H3 / M2-08 真实接入证据 | M2-08、M2 正式验收 | docs/06 §6 要求"六渠道各有真实接入证据"；当前真实外部服务接入全部 NOT_RUN（summary §2 如实记录）。统筹方曾误标 DONE，已改 BLOCKED | Codex Round 3/4/5 连续指出 | 待用户决策 | 选项：A）提供六源实例/凭据引用后由 KimiCode 实测补证；B）以"模块级完成＋接入缺口"作 M2 部分签署，真实接入顺延至 M4-05；C）退回。不得由统筹方自行决定 |
+| DEV-011a / H2 / 交叉审计 full-access 授权 | scripts/cross-audit.mts | Codex exec 自动化审计必须 --dangerously-bypass-approvals-and-sandbox 才能执行命令（read-only 下实测全被拒）。统筹方此前未经授权擅自使用，已改为显式 opt-in | 用户（仓库所有者） / 2026-12-16 选择「A 限范围授权」 | **已授权**。范围：仅 scripts/cross-audit.mts 经 --allow-full-access 显式启用；审计提示词只读（scripts/codex-audit-prompt.txt）；工作目录限本仓。不得用于业务 Attempt、其他脚本或 KimiCode 沙箱。撤销＝用户明示，或删除该旗标即回到默认 read-only |
+| DEV-011b / H3 / M2-08 真实接入证据 | M2-08、M2 正式验收 | docs/06 §6 要求六渠道各有真实接入证据；当前真实外部服务接入全部 NOT_RUN（summary §2 如实记录）。统筹方曾误标 DONE，已改 BLOCKED | 用户（仓库所有者） / 2026-12-16 选择「B 部分签署」 | **M2 作部分签署**：模块级实现（8 项 DONE）接受；M2-08 保持 BLOCKED（完成条件未满足），真实六源接入证据顺延至 M4-05 补证。此为验收标准的有权调整，记入 §6 |
 | DEV-008 / 门 / 验收前置门（账实匹配） | 全部阶段验收 | scripts/audit-stage.mts＋reports/audit/ | 用户指示："以后让我验收之前，先做好账实匹配的检查，这个要整理入框架，确保我能查帐来验收，而不是代码逐个检查" | 用户（仓库所有者）指示 / 2026-12-14 | AGENTS.md 第 7 条＋docs/04 验收前置段已写入；自检 DRIFT 不得提交验收 |
 | DEV-009 / 门 / M2 授权＋M2-00 完成 | M2 全阶段（六源接入与签署） | 兼容性检查通过（reports/M2/compatibility.md：1 项需增量适配＋其余兼容）后自动推进 | 用户指示："兼容性检查通过后，按新增文档中的任务依赖继续自动推进 M2 的全部开发和测试工作。完成 M2 后提交验收报告，等待我验收。开发的跨harness委托方式参考M1，可以让kimicode开发，你来分配和验收" | 用户（仓库所有者）指示 / 2026-12-15 | M2-01～08 本地隔离＋EXPORT_ONLY；停 M2 验收不启 M3；实现委派 KimiCode，统筹分配验收 |
 | 2026-12-15T00:15Z | DEV-009 / M2 进入＋M2-00 只读核对 | signal v1 source 封闭枚举实测确认；ledger/policy/runtime/checkrunner/export 零真实耦合（policy 3 处为子串误报） | 全文检索＋逐行核读 | M2-00 §3 表 | 唯一缺口：source 枚举（→P1 非破坏性 v2 双读） | 隔离副本回归 |
@@ -159,6 +159,7 @@
 |---|---|---|---|---|
 | M0 准入评审 | **已通过（2026-12-14T14:20Z 用户验收）** | reports/M0/summary.md（P0-01～06 全 PASS）对 main @ 3e141f6 | 用户（仓库所有者）原始引用："我接受 M0 报告（reports/M0/summary.md，P0-01～06 全 PASS）对仓库 main @ 3e141f6 的验证结论。允许按清单继续 M1，仅本地隔离执行和 EXPORT_ONLY。外部写入、合并和部署不在本次授权内。" | 通过；M1 授权范围：本地隔离执行＋EXPORT_ONLY；外部写入/合并/部署未授权 |
 | M1 准入评审 | **已通过（2026-12-15 用户验收，骨架冻结）** | reports/M1/summary.md＋reports/audit/M1-20261214T162754.md（15/15）对 main @ 85dd953 | 用户（仓库所有者）原始引用："好的，验收M1，把骨架先定下来，M2暂不开始，等我休息完再说" | 通过；M2-01 未授权、不启动；恢复时由用户决定 |
+| M2 准入评审 | **部分签署（2026-12-16 用户决定 DEV-011b）** | reports/M2/summary.md＋reports/audit/；main @ 6a05e09 | 用户选择「B 部分签署」：模块级实现接受；M2-08 真实六源接入证据 NOT_RUN，顺延 M4-05 | 保留缺口：真实接入（IM API/DOCX 解析/GitHub API/原型采集）待 M4-05 补证；M2 的签署不等于发布授权 |
 | CORE_DONE | 未签署 | — | — | — |
 | STAGING_DONE | 未签署 | — | — | — |
 | MVP_ENGINEERING_DONE | 未签署 | — | — | — |
