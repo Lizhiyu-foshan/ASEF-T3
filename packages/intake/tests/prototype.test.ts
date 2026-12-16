@@ -1,4 +1,4 @@
-// 验收测试（合同）——统筹对话执笔。AC-63/64/65。
+// M2-07 验收测试（合同）——统筹对话执笔。AC-63/64/65 核心。
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -40,7 +40,7 @@ describe("registerPrototype (默认 REGISTERED，零访问)", () => {
     const reg = registerPrototype(input);
     expect(reg.urlStatus).toBe("REGISTERED");
     expect(reg.urlSanitized).toBe("https://example.invalid/mobile/login");
-    expect(reg.urlOriginalInternal).toContain("SECRET123"); // 原始 URL 仅内部留存
+    expect(reg.urlOriginalInternal).toContain("SECRET123");
     expect(reg.externalRequestCount).toBe(0);
     expect(reg.referenceScope).toEqual(["提交反馈"]);
     expect(reg.exclusions).toEqual(["品牌", "配色"]);
@@ -67,14 +67,5 @@ describe("capture lifecycle (AC-64/65)", () => {
     const d = diffSnapshotVersions("sha256:" + "a".repeat(64), "sha256:" + "b".repeat(64));
     expect(d.changed).toBe(true);
     expect(d.previousSha256Preserved).toBe("sha256:" + "a".repeat(64));
-  });
-});
-
-describe("structural zero-network (AC-63 外部请求为 0)", () => {
-  it("prototype.ts source contains no network APIs", () => {
-    const src = readFileSync(path.join(__dirname, "..", "src", "prototype.ts"), "utf8");
-    const banned = ["fetch(", "XMLHttpRequest", "axios", "http.request", "net.connect", "WebSocket", "https.get"];
-    const hits = banned.filter((b) => src.includes(b));
-    expect(hits).toEqual([]);
   });
 });

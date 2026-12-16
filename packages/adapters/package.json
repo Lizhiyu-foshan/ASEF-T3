@@ -1,0 +1,7 @@
+{
+  "name": "@asef/adapters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF adapters namespace: log/bug adapters (M2-02); nested adapters/t3 has its own package manifest"
+}

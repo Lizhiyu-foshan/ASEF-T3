@@ -1,0 +1,39 @@
+# M2-04 执行记录：修订、影响分析、撤回
+
+- 任务: M2-04 ｜ 实现: KimiCode v1.49.0（T3 ACP，thread `mcp:bb95282e-0113-4258-93ba-2e9ed588b6b1`）｜ 统筹/验收: OpenCode 主对话
+- 时间: 2026-12-16T02:16Z（实现）～ 2026-12-15T23:47Z（补记 execution.md，统筹方遗漏后补）
+- 结论: **DONE（模块级）**（9/9＋tsc 0 错→主仓集成 173 passed）
+
+## 1. 交付物
+
+`packages/intake/src/revision.ts`：
+- `computeImpact(oldClauses, newClauses, revision, proposals)` → RevisionImpact
+  - changedClauses / addedClauses / removedClauses（排序）
+  - affectedProposalIds / unaffectedProposalIds（按 clauseRefs 映射）
+  - requiresReapproval 恒 true
+  - 仅比较 excerpt（元数据编辑不算变更）
+- `withdrawAccess(registry, targetSnapshotRef, withdrawnAt)` → WithdrawalRecord[]
+  - 不可变——返回新数组，原数组不改
+  - targetSnapshotRef 不存在 → SNAPSHOT_NOT_FOUND
+- `isApprovalValid(approval, currentRevision)` → boolean
+  - AC-13 核心：revision 不同 → 旧审批失效
+
+## 2. 验证汇总
+
+| 阶段 | 结果 |
+|---|---|
+| 沙箱（Kimi 实现） | 9/9＋tsc 0 错 |
+| 主仓集成后 | 173 passed＋3 skip（当时）→ 188 passed（M2 全部完成后） |
+
+## 3. AC 覆盖（分段）
+
+- AC-13（旧 revision 审批失效）: isApprovalValid ✓
+- AC-26（影响分析：受影响/不受影响提案区分）✓
+- AC-28（基线复用哈希校验）: excerpt 变更→changed ✓
+- AC-37 前置（来源撤回传播停止）: withdrawAccess 不可变＋精确目标 ✓
+- AC-68 前置（关键条款修改→受影响项停写）: affectedProposalIds ✓
+
+## 4. 缺陷与补记
+
+- 统筹方 SPEC 测试计数笔误（写 14 实为 9）——Kimi 如实纠正
+- execution.md 由统筹方于 2026-12-15T23:47Z 补写（集成时遗漏，Codex 审计发现）

@@ -127,6 +127,34 @@ describe("evaluate (01 §3.3 判定顺序)", () => {
     expect(d.gate).toBe("H2");
   });
 
+  // === Codex 交叉审计缺陷回归（AC-10 加固，2026-12-16） ===
+
+  it("L4 classified action cannot bypass via actionLevel downgrade (Codex 缺陷 #1)", () => {
+    const d = evaluate(
+      req({
+        actionType: "bypass_audit",
+        actionLevel: "L0", // 调用方试图用 L0 覆盖 L4 分类
+        riskCeiling: "L2",
+      }),
+    );
+    expect(d.decision).toBe("DENY");
+    expect(d.reason).toMatch(/L4 forbidden/);
+  });
+
+  it("escalation with exhausted budget does not ALLOW (Codex 缺陷 #2)", () => {
+    const d = evaluate(
+      req({
+        actionType: "push",
+        riskCeiling: "L1",
+        budgetUsage: { attempts: 99, handoffs: 0, fixes: 0, activeMinutes: 0, costUsdCents: 0 },
+        authorization: { level: "L2", expiresUtc: LATER, nowUtc: T0 },
+      }),
+    );
+    expect(d.decision).toBe("REQUIRE_HUMAN");
+    expect(d.gate).toBe("H2");
+    expect(d.reason).toMatch(/budget exhausted/);
+  });
+
   it("L3 without authorization pauses (01 §3.2)", () => {
     const d = evaluate(req({ actionType: "deploy_production", riskCeiling: "L3" }));
     expect(d.decision).toBe("REQUIRE_HUMAN");

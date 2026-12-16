@@ -9,7 +9,7 @@
 | 字段 | 2026-12-13 更新 |
 |---|---|
 | 阶段 / 下一项 | **M2 完成，待用户阶段验收** / 通过后 M3-01（前置已从 M2-05 调整为 M2-08） |
-| 已完成 | 14 / 37 项 DONE（M0×6＋M1×6＋M2×8－M2-05 覆盖映射）。主仓 188 passed＋3 skip＋六包 tsc 0 错；账实匹配审计 15/15 ALL PASS |
+| 已完成 | 14 / 37 项 DONE（M0×6＋M1×6＋M2×8－M2-05 覆盖映射）。主仓 189 passed＋3 skip＋六包 tsc 0 错；账实匹配审计 15/15 ALL PASS |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话 / 本对话（单写入者；M1-02～05 实现经 KimiCode 沙箱委派＋统筹审查集成） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-005/006/007：跨 Harness 委派协议。外部写入、合并、部署未授权；M2 未授权 |
 | 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / f3fa29b（含本轮补账提交）/ 无未登记变更 |
@@ -41,7 +41,7 @@
 | M1-05 | 独立 CheckRunner＋技术候选判定 | DONE | **实现: KimiCode v1.49.0（单回合）**；验收: OpenCode 主对话 2026-12-14T15:40Z | reports/M1/M1-05/execution.md（17/17→主仓 112 passed）；AC-11/12 显式测试＋AC-41 前置 |
 | M1-06 | 打通 EXPORT_ONLY 并加入本地反馈与离线导出 | DONE | OpenCode 主对话（统筹方亲做，DEV-007）2026-12-14T15:48Z | reports/M1/M1-06/execution.md（8/8＋AC-44 零网络 API 自检＋AC-23 离线校验＋AC-14 去重） |
 | M2-00 | 兼容性盘点与隔离副本回归（AC-59） | DONE | OpenCode 主对话 2026-12-15T00:20Z | reports/M2/compatibility.md |
-| M2-01 | 接入 IM 和会议纪要事件、文档版本与撤回 | DONE | **实现: KimiCode v1.49.0（T3 ACP）**；验收: OpenCode 主对话 2026-12-14T23:47Z | reports/M2/M1-01 误植—实为 reports/M2/M2-01/execution.md（21/21→主仓 139 passed）；AC-34/37/60/69 前置已测 |
+| M2-01 | 接入 IM 和会议纪要事件、文档版本与撤回 | DONE | **实现: KimiCode v1.49.0（T3 ACP）**；验收: OpenCode 主对话 2026-12-14T23:47Z | reports/M2/M2-01 误植—实为 reports/M2/M2-01/execution.md（21/21→主仓 139 passed）；AC-34/37/60/69 前置已测 |
 | M2-02 | 接入日志聚合及 GitHub Issue 生命周期 | DONE（模块级） | **实现: KimiCode v1.49.0（与 M2-06 并行回合）**；验收: OpenCode 2026-12-16T00:42Z | reports/M2/M2-02/execution.md（14/14→主仓 160 passed）；真实 GitHub Issue API 接入留 M2-08 前 |
 | M2-06 | 需求文档导入、定位、版本差异 | DONE（模块级） | **实现: KimiCode v1.49.0（与 M2-02 并行回合）**；验收: OpenCode 2026-12-16T00:48Z | reports/M2/M2-06/execution.md（9/9→主仓 169 passed）；AC-60/61/62 前置已测 |
 | M2-03 | 六源归并、优先级、冲突与 H1 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP 两回合）**；验收: OpenCode 2026-12-16T02:13Z | reports/M2/M2-03/execution.md（10/10→主仓 179 passed）；AC-66/67 已测、AC-33/36 前置已测 |

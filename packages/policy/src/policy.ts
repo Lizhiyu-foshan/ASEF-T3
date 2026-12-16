@@ -117,11 +117,18 @@ function isAuthorizationValid(
 }
 
 export function evaluate(request: PolicyRequest): PolicyDecision {
-  const actualLevel = request.actionLevel ?? classifyAction(request.actionType);
+  const classifiedLevel = classifyAction(request.actionType);
 
-  if (actualLevel === "L4") {
+  // L4 永远拒绝——即使调用方试图用 actionLevel 降级也不能绕过
+  if (classifiedLevel === "L4") {
     return { decision: "DENY", reason: "L4 forbidden action" };
   }
+
+  // actionLevel 只能升级（≥分类级别），不能降级（防止调用方绕过 L2/L3 检查）
+  const actualLevel =
+    request.actionLevel !== undefined && levelRank(request.actionLevel) >= levelRank(classifiedLevel)
+      ? request.actionLevel
+      : classifiedLevel;
 
   if (request.unknownSideEffects === true) {
     return {
@@ -139,6 +146,16 @@ export function evaluate(request: PolicyRequest): PolicyDecision {
     };
   }
 
+  // 预算检查在升级授权之前——预算耗尽时即使有有效授权也不放行（AC-10 缺陷修复）
+  const budgetCheck = checkBudget(request.budgetUsage, request.budget);
+  if (!budgetCheck.ok) {
+    return {
+      decision: "REQUIRE_HUMAN",
+      gate: "H2",
+      reason: `budget exhausted: ${budgetCheck.exceeded.join(", ")}`,
+    };
+  }
+
   if (levelRank(actualLevel) > levelRank(request.riskCeiling)) {
     if (isAuthorizationValid(request.authorization, actualLevel)) {
       return {
@@ -152,15 +169,6 @@ export function evaluate(request: PolicyRequest): PolicyDecision {
       gate: "H2",
       reason: `escalation to ${actualLevel} exceeds risk ceiling ${request.riskCeiling} and requires fresh authorization`,
       escalated: true,
-    };
-  }
-
-  const budgetCheck = checkBudget(request.budgetUsage, request.budget);
-  if (!budgetCheck.ok) {
-    return {
-      decision: "REQUIRE_HUMAN",
-      gate: "H2",
-      reason: `budget exhausted: ${budgetCheck.exceeded.join(", ")}`,
     };
   }
 
