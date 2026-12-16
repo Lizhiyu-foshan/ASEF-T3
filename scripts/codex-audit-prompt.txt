@@ -1,39 +1,52 @@
-You are auditing a software project for ledger-reality consistency. This is a formal acceptance audit.
+You are performing a formal cross-harness acceptance audit of the ASEF × T3 Code framework.
 
-## What this project is
-An orchestration framework (ASEF × T3 Code) with 6 TypeScript packages under packages/, a test suite (vitest), a T3 Code version lock, and stage reports under reports/.
+## Context
+This is a TypeScript monorepo (npm workspaces) with 6+ packages under packages/. Stage reports are under reports/. The development ledger is docs/05-Development-Progress.md. M0, M1, and M2 stages are marked as complete.
 
-## Your audit tasks (execute each and report findings)
+## Your audit tasks
 
-1. **Test suite health**: Run `npx vitest run --reporter=basic` and report: total tests passed, total failed, total skipped. Confirm exit code is 0.
+### 1. Test suite verification
+Run: npx vitest run --reporter=basic
+Report: total tests passed, failed, skipped, and exit code.
 
-2. **Version lock consistency**: Read `config/t3-version.lock`. Extract the `release_version` field. Then run: node "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs" --version — and confirm the output version matches the lock file.
+### 2. Version lock consistency
+Read config/t3-version.lock. Extract release_version.
+Run: node "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs" --version
+Confirm the versions match.
 
-3. **Stage report completeness**: Check that ALL of the following files exist and are non-empty:
-   - reports/M0/summary.md
-   - reports/M1/summary.md
-   - reports/M2/compatibility.md
-   - reports/M2/summary.md
-   - reports/M2/M2-01/execution.md
-   - reports/M2/M2-02/execution.md
-   - reports/M2/M2-03/execution.md
-   - reports/M2/M2-04/execution.md
-   - reports/M2/M2-05/execution.md
-   - reports/M2/M2-06/execution.md
-   - reports/M2/M2-07/execution.md
+### 3. Stage report completeness
+Verify ALL of these exist and are non-empty (check each):
+reports/M0/summary.md
+reports/M1/summary.md
+reports/M2/compatibility.md
+reports/M2/summary.md
+reports/M2/M2-01/execution.md through reports/M2/M2-07/execution.md
 
-4. **Task ledger spot-check**: Read docs/05-Development-Progress.md. Find all lines matching pattern `| M1-0` or `| M2-0` that contain `| DONE |`. For each, verify the referenced evidence file (in the last column) actually exists on disk.
+### 4. Task ledger audit
+Read docs/05-Development-Progress.md. Find all task rows containing "| DONE |".
+For each DONE row, check that the evidence file referenced in the last column exists on disk.
 
-5. **Package integrity**: For each directory under packages/ (contracts, ledger, policy, adapters, runtime, checkrunner, export, intake, docparse), verify:
-   - A package.json exists
-   - At least one .ts file exists under src/
-   - At least one test file exists under tests/ (if the package has tests)
+### 5. Package structural integrity
+For each package under packages/ (contracts, ledger, policy, adapters, runtime, checkrunner, export, intake, docparse):
+- Does package.json exist?
+- Does at least one src/*.ts file exist?
+- Does at least one tests/*.test.ts file exist?
 
-6. **Cross-check summary**: After completing all checks, report:
-   - Total items audited
-   - Items PASS
-   - Items FAIL (with details)
-   - Your overall assessment: is the ledger consistent with reality?
+### 6. Code quality spot-check
+Read packages/contracts/src/digest.ts and packages/policy/src/policy.ts.
+Verify: (a) functions have explicit return types, (b) no any types, (c) exports match what tests import.
+
+### 7. Cross-harness implementation provenance
+Check that the following files were produced by different harnesses:
+- packages/contracts/ + packages/ledger/ (M1-01/02, coordinator + KimiCode)
+- packages/policy/ (M1-03, KimiCode)
+- packages/runtime/ (M1-04, KimiCode)
+- packages/checkrunner/ (M1-05, KimiCode)
+- packages/export/ (M1-06, coordinator)
+- packages/docparse/ (M2-06, KimiCode)
+Verify by checking git log for each file.
 
 ## Output format
-Use a numbered list with PASS/FAIL per item. Be factual. Do not speculate.
+Number each check 1-7. For each: PASS or FAIL with specific evidence.
+End with: "AUDIT RESULT: X/Y PASS" and "Ledger-reality consistency: CONSISTENT or INCONSISTENT".
+Be factual. Report only what you can verify. Do not speculate.
