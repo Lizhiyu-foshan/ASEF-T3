@@ -8,8 +8,8 @@
 
 | 字段 | 2026-12-16 更新（复核＋Codex 修复轮＋沙箱收纳） |
 |---|---|
-| 阶段 / 下一项 | **M3 进行中**（DEV-012 授权，本地隔离＋EXPORT_ONLY）：M3-01 DONE（模块级）；下一项 M3-02（实现包、只读接收与写权事务，前置 M3-01 已满足）。验收阶段为 Codex＋OpenCode 双审计（DEV-018）。待决：无 |
-| 已完成 | M0×6 已验收；M1×6 已验收；M2 已验收（部分签署范围：M2-00～07 模块级 DONE 8 项＋M2-08 BLOCKED 顺延 M4-05）。M3-01 DONE（模块级）。主仓 273 passed（packages 236＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
+| 阶段 / 下一项 | **M3 进行中**（DEV-012 授权）：M3-01 DONE（模块级）；M3-02 REVIEW（模块级完成，真实双线程 E2E 待跑）。验收阶段为 Codex＋OpenCode 双审计（DEV-018）。待决：无 |
+| 已完成 | M0×6 已验收；M1×6 已验收；M2 已验收（部分签署范围：M2-00～07 模块级 DONE 8 项＋M2-08 BLOCKED 顺延 M4-05）。M3-01 DONE（模块级）；M3-02 REVIEW。主仓 295 passed（packages 258＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
 | 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 191b796（本轮内容提交：M3-02；其后的提交只含账本同步与审计报告）/ 无未登记变更 |
@@ -18,7 +18,7 @@
 | 当前阻塞 / 最小人工输入 | 无待决。M3 期间按 DEV-010：KimiCode 实现，统筹写 SPEC＋验收测试并审查集成；DEV-011a 已续期至 M3 收口（DEV-017）；每阶段验收须 Codex＋OpenCode 双审计报告（DEV-018） |
 | 最近证据 | reports/audit/M2-20261216T134548.md（统筹方对 0c163de 复核）、reports/M2/local-recheck.md、reports/M2/summary.md、reports/audit/stage-close-M2-20261216T133632.md、reports/audit/M2-20261216T133323.md、reports/audit/cross-audit-M2-20261216T133631.md |
 | 下一安全动作 | 用户确认验收对象并回答 DEV-012～015 → 按回答推进；退回 → 只修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T14:13:31Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T14:30:23Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -50,7 +50,7 @@
 | M2-05 | 决策校验、H2 和偏离处理 | DONE（模块级） | 复核: OpenCode 2026-12-16T02:20Z；**补齐实现与用例: Codex 2026-12-16（用户授权直接修复轮）**；口径经 DEV-015 用户裁定 | reports/M2/M2-05/execution.md＋reports/M2/local-recheck.md：决策绑定（decisions.ts：项目/合同/计划/版本/动作/目标/身份/问题哈希/序号）＋projectReference 权限交集（AC-69）＋AC-08/43/66/68/69 反例用例；真实多身份拒绝随 DEV-014 顺延 M4 |
 | M2-08 | M1 兼容回归与 M2 六源签署 | BLOCKED | OpenCode 主对话 2026-12-16T04:58:21Z 状态修正；记录于 2026-12-16 自 reports/M2/summary.md 归位并重写 | reports/M2/M2-08/execution.md：完成条件"六渠道各有真实接入证据"未满足，六渠道真实接入全部 NOT_RUN；M1 回归部分已过。用户 DEV-011b 部分签署：回归部分接受，真实接入顺延 M4-05 |
 | M3-01 | 上线能力目录、重试上限、子任务预算和路由切换 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（先红后绿）；验收: OpenCode 2026-12-16T14:13:31Z | reports/M3/M3-01/execution.md（沙箱 26/26→policy 包 52/52；全量 273 passed＋3 skip）；AC-06/07/10 模块级已测 |
-| M3-02 | 实现包、只读接收与写权事务，双向实测 | TODO | — | — |
+| M3-02 | 实现包、只读接收与写权事务，双向实测 | REVIEW（模块级完成；真实双线程 E2E 待跑） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（22 例先红）；验收: OpenCode 2026-12-16T14:30:23Z | reports/M3/M3-02/execution.md（沙箱 22/22→handover 包 22/22；全量 295 passed＋3 skip）；AC-04/05/06/07/40 模块级已测，AC-03 真实双线程 E2E 剩余 |
 | M3-03 | 建立受控网关、操作键、取消和 UNKNOWN 对账 | TODO | — | — |
 | M3-04 | 演练 R1–R7、H4 本地恢复、备份还原及旧定义回退 | TODO | — | — |
 | M4-01 | 在授权测试仓库接入 PR_ONLY、保护检查与审查 | TODO | — | — |
@@ -145,6 +145,8 @@
 | 2026-12-16T13:58:36Z | M2 / 用户验收（部分签署范围） | 用户原话："验收M2，M2-07问题不需kimicode重做，角色级拒绝的补测机制如何？不明，虚你先列明具体决策点，还有什么要决策的，希望先清楚列明，我决策后再授权开始M3" | 统筹对话记录并落账 | 部分签署范围（DEV-011b）：7 项模块级 DONE＋M2-05 WAITING＋M2-08 BLOCKED 顺延 M4-05 | **已通过**；DEV-013 同时裁定：M2-07 不经 KimiCode 重做（追认为 DEV-010 例外） | 剩余决策点见 §5.2（DEV-012 剩余、DEV-014、DEV-015、DEV-017）；回答后授权 M3 |
 | 2026-12-16T14:03:10Z | 决策 / DEV-012・014・015・017・018 裁定 | 用户原话："4；#1：A；#2：A；#3：A；#4：A，还有验收阶段要Codex与你一起交叉审计验收" | 统筹对话记录并落账 | M3 授权；B-03 顺延；AC 口径；DEV-011a 续期；验收阶段双重交叉审计 | **M3-01～04 已授权**（本地隔离＋EXPORT_ONLY）；M2-05 → DONE（模块级，8 项）；DEV-011a 续期至 M3 收口；M3 起验收阶段为 Codex＋OpenCode 双审计（DEV-018） | 上下文：上一行；决策文本见 §5.2 | 启动 M3-01 |
 | 2026-12-16T14:13:31Z | M3-01 / 委派＋红基线 | SPEC＋合同测试 26 例由统筹对话预写（沙箱 sandboxes\m301，T3 项目 3607c2a7）；src 不存在→红基线成立 | vitest run（沙箱）；t3 project add；t3 thread start --wait | AC-06/07/10 | 红基线 1 file failed（预期） | thread mcp:2dd72df6 | 审查后集成 | | 2026-12-16T14:13:31Z | M3-01 / 交付审查＋集成 | Kimi 交付 89 秒；审查：错误码/淘汰原因与 SPEC 逐字一致、usage 原样结转、无 IO 无依赖；测试/SPEC/配置哈希未变；统筹方独立复跑沙箱 26/26＋tsc 0 错；集成仅改类型导入（./policy），逻辑逐行一致 | git diff 审查；沙箱 vitest＋tsc；主仓 vitest＋tsc ×10 | AC-06/07/10 | **PASS**：policy 包 52/52；全量 273 passed＋3 skip | reports/M3/M3-01/execution.md | 更新账本；下一项 M3-02 |
+| 2026-12-16T14:1xZ | M3-02 / 委派＋红基线 | SPEC＋合同测试 22 例由统筹对话预写（沙箱 sandboxes\m302，T3 项目 ba483ed4）；src/handover 不存在→红基线成立 | vitest run（沙箱）；t3 project add；t3 thread start --wait | AC-03/04/05/06/07/40 | 红基线 1 file failed（预期） | thread mcp:2319af39 | 审查后集成 |
+| 2026-12-16T14:2xZ | M3-02 / 交付审查＋集成 | Kimi 交付 169 秒；审查：检查顺序/错误码与 SPEC 一致，一处合理偏差已记录（陈旧 epoch 先于 DUPLICATE_CONSUMED，附注释，与本合同争抢用例一致）；测试/SPEC/配置哈希未变；统筹方独立复跑沙箱 22/22＋tsc 0 错；集成为新包 @asef/handover，逻辑逐行一致。落账事故：一个包装脚本漏了 here-string 开头致解析失败未执行，而后续 git 命令照跑——191b796 只含包与报告，本行及上方各行于本提交补记 | git diff 审查；沙箱 vitest＋tsc；主仓 vitest＋tsc ×10 | AC-04/05/06/07/40 | **模块级 PASS**：handover 22/22；全量 295 passed＋3 skip | reports/M3/M3-02/execution.md | 真实双线程 E2E 后转 DONE；再进 M3-03 |
 
 对话结束前追加一段交接记录，明确“上一执行者已停写的依据、原 Run 与子进程状态、未提交工作、未决效果 ID、恢复前检查、下一合法动作、禁止重复操作”。新会话核验后再接手。
 
