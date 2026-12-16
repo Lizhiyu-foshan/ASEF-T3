@@ -210,7 +210,7 @@ export function route(
   );
 
   eligible.sort(
-    (a, b) =>
+    (a: RouteCandidate, b: RouteCandidate): number =>
       b.successRate - a.successRate ||
       a.costUsdCents - b.costUsdCents ||
       a.latencyMs - b.latencyMs ||
