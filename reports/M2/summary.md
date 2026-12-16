@@ -3,8 +3,10 @@
 - 阶段: M2 六类项目输入渠道（docs/06 V3.2）｜ 报告日期: 2026-12-16
 - 对象: main @ 见 05 交接卡 HEAD ｜ T3 v0.1.16（config/t3-version.lock verified=true）
 - 签署状态: **部分签署（用户决定 DEV-011b，2026-12-16）**——模块级实现接受；M2-08 保持 BLOCKED，真实六源接入证据顺延 M4-05。**本签署不是发布授权。**
-- 本版说明: 2026-12-16 对照 docs/04 的 AC 原文逐条复核后重写。**复核改变了此前账目对 M2 的四处判断**（§6）。DEV-011b 是依据复核前的账目作出的，请按本版重新确认。
+- 本版说明: 2026-12-16 对照 docs/04 的 AC 原文逐条复核后重写。**复核改变了此前账目对 M2 的七处判断**（§6）。DEV-011b 是依据复核前的账目作出的，请按本版重新确认。
 - 分工: 实现 KimiCode v1.49.0（T3 ACP，隔离沙箱）；统筹／审查／集成 OpenCode；交叉审计 Codex v0.178.0（DEV-011a 限范围授权）
+
+本轮 Codex 按用户要求本人直接修复，基线 91478f1。复现、命令和边界见 [本地复验](local-recheck.md)。§6 保留历史发现，当前覆盖见 §4。
 
 ## 1. 任务状态
 
@@ -34,7 +36,7 @@
 | adapters | `aggregateLogs`、`bugLifecycle` | `(service, version, fingerprint)` 滑窗聚合，1000 条同指纹→单窗口；bot 回声不改状态；重复投递计数；补采按时间归位 |
 | docparse | `parseMarkdownDoc`、`importDoc`、`compareDocVersions` | 条款定位；APPROVED／DRAFT 门；缺项标记不放行；版本差异 |
 
-主仓测试：**236 passed／0 failed／3 live skipped**（packages 202＋scripts/tests 34；live 用例需真实 Server，默认 skip）。类型检查：9 个包级 tsconfig＋脚本级 tsconfig 全部 0 错（`npx tsc -p <pkg>/tsconfig.json --noEmit`、`npm run typecheck:scripts`）。
+主仓测试：**247 passed／0 failed／3 live skipped**（packages 210＋scripts/tests 37，独立 live 实测 3/3）。类型检查：9 个包级 tsconfig＋脚本级 tsconfig 全部 0 错（`npx tsc -p <pkg>/tsconfig.json --noEmit`、`npm run typecheck:scripts`）。
 
 ## 3. 六渠道覆盖——如实区分
 
@@ -66,14 +68,14 @@
 | M2-07 | AC-63／64／65 | 部分（模块级＋结构性自检） | 零访问依据是"源码不含网络 API"的结构性检查，非真实环境实证 |
 | M2-03 | AC-33／67 | 直接（离线） | 24／720 种排列原始输出唯一 |
 | | AC-36 | 直接（模块级，FIX-1 后） | merge.isolation.test.ts；修复前不满足 |
-| | AC-66 | 部分 | 冲突检测→`h1Required` 已测；**"采用或排除有记录"无实现、无用例** |
+| | AC-66 | 直接（模块级） | 冲突检测、身份与快照绑定、四种 H1 选择和验收条款限制，见 decisions.test.ts |
 | M2-04 | AC-13／26 | 直接（模块级） | revision.test.ts |
-| | AC-28 | 间接 | 以"excerpt 变更→changed"用例映射，未覆盖"历史候选仍可核验" |
-| | AC-27 | **间接（无专门证据）** | 复核前记录未提及 AC-27；只能由 `isApprovalValid`"不同 revision→失效"映射 |
+| | AC-28 | 部分 | assets.test.ts 覆盖基线及摘要、历史引用保留。未重放真实候选 |
+| | AC-27 | 直接（模块级） | assets.test.ts 后继、撤回事件及 Attempt 拒用 |
 | | AC-37／68 | 部分 | `withdrawAccess` 不可变、受影响提案区分；全链停写未测 |
 | M2-05 | AC-08／09／43 | 部分 | 详见 M2-05/execution.md §1 |
 | | AC-10 | 直接（模块级） | policy.test 升级用例 |
-| | AC-69 | 部分 | "来源边不重复计数"已测；**"权限取交集"无实现，"外部文本无法改变计划"无用例** |
+| | AC-69 | 部分 | reference.test.ts 覆盖权限交集、页面工具提示不扩权、ToolGate 实测拒绝，真实沙箱未测 |
 | M2-08 | AC-59 | 直接 | 同 M2-00 |
 | | AC-67 | 部分 | 离线部分 PASS；真实六源样例 NOT_RUN |
 | | AC-70 | **无** | 需真实接入 |
@@ -115,8 +117,8 @@
 ## 7. 已知限制与顺延义务
 
 1. **M2-08 真实接入证据 → M4-05**（DEV-011b）：AC-70 及各 AC 的真实环境部分
-2. **M2-05**（WAITING）：「不把采集权限传给执行者」、AC-69 权限交集、AC-08 按范围越界拒绝——无实现或无用例
-3. **AC-66 后半句**（采用或排除有记录）、**AC-27**（无专门证据）——口径待裁定（DEV-015）
+2. **M2-05**（WAITING）：已补 AC-69 权限交集、AC-08 按范围越界拒绝等本地用例，待真实身份链路及证据裁定
+3. **AC-66 后半句**（采用或排除有记录）、**AC-27**（资产后继及撤回）均已补本地证据，口径待裁定（DEV-015）
 4. **intake 存储是模块级共享**：`createIntake()` 的多个实例共用一个存储（`packages/intake/src/intake.ts` 的 `sharedStore`）。这是实现方为满足验收测试里跨用例的状态累积而作的取舍（M2-01/execution.md §2），实例之间不隔离
 5. **M2-07 由统筹方亲做**（DEV-013 待裁定）
 6. 角色级授权拒绝未测（05 §4 B-03；责任阶段待指定，DEV-014）

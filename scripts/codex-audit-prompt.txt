@@ -1,7 +1,7 @@
 You are performing a formal cross-harness acceptance audit of the ASEF × T3 Code framework.
 
 ## Context
-This is a TypeScript monorepo (npm workspaces) with 6+ packages under packages/. Stage reports are under reports/. The development ledger is docs/05-Development-Progress.md. M0, M1, and M2 stages are marked as complete.
+This is a TypeScript monorepo (npm workspaces) with 6+ packages under packages/. Stage reports are under reports/. The development ledger is docs/05-Development-Progress.md. M0 and M1 are signed off. Verify the M2 partial status against the ledger. This is a read-only review. Do not edit files, change Git state, start workflows, invoke another audit, or perform external writes. Run the specified tests and read-only checks only.
 
 ## Your audit tasks
 

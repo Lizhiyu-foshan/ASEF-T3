@@ -8,6 +8,11 @@
 export const LEDGER_PATH = "docs/05-Development-Progress.md";
 const AUDIT_DIR = "reports/audit/";
 
+/** Only untracked reports from the current audit may coexist with committed inputs. */
+export function cleanAuditInputs(porcelain: string): boolean {
+  return porcelain.split(/\r?\n/).every(line => !line || /^\?\? reports\/audit\/[^/]+\.md$/.test(line));
+}
+
 export interface DoneRow {
   num: string;
   /** 证据列中第一个 reports/ 路径；没有则为空串 */

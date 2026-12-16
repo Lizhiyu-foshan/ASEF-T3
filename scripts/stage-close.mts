@@ -3,11 +3,16 @@
 // 流程: audit-stage.mts → Codex cross-audit.mts → 汇总判定
 // 退出码: 0=全部通过（可提交验收），1=有失败项（统筹方修复后重跑）
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { checkClosure } from "./lib/closure.mts";
+import { cleanAuditInputs } from "./lib/ledger.mts";
 import path from "node:path";
 
 const argv = process.argv.slice(2);
 const stage = (argv.find((a) => !a.startsWith("--")) ?? "M2").toUpperCase();
+if (!/^M[0-6]$/.test(stage) || process.env.CODEX_EXE) {
+  throw new Error("Stage closure requires a real auditor and a valid milestone");
+}
 const fullAccess = argv.includes("--allow-full-access"); // DEV-011a: user-authorized only
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const findings: Array<{ id: string; check: string; verdict: string; detail: string }> = [];
@@ -23,7 +28,11 @@ function stripAnsi(s: string | null | undefined): string {
 
 // 被核对对象在任何报告写入之前取定：审计结论只对这一个提交有效
 const auditedHead = sh("git", ["rev-parse", "HEAD"]).stdout?.trim() ?? "?";
-const dirty = sh("git", ["status", "--porcelain"]).stdout ?? "";
+function cleanInputs(): boolean {
+  const status = sh("git", ["status", "--porcelain", "--untracked-files=all"], repoRoot);
+  return status.status === 0 && cleanAuditInputs(status.stdout);
+}
+const startedClean = cleanInputs();
 console.log(`\n===== Stage Close Verification: ${stage} @ ${auditedHead} =====\n`);
 
 // ---- 1. 审计门（机械核对）----
@@ -49,7 +58,11 @@ console.log(`  → ${crossVerdict} (exit=${cross.status})`);
 findings.push({ id: "cross-audit", check: "Codex 语义审计", verdict: crossVerdict, detail: `exit=${cross.status}` });
 
 // ---- 汇总 ----
-const allPass = auditPass && crossPass;
+const allPass = checkClosure({
+  start: auditedHead, end: sh("git", ["rev-parse","HEAD"], repoRoot).stdout?.trim() ?? "",
+  clean: startedClean && cleanInputs(), auditPass, crossStatus: cross.status, verdict: crossVerdict,
+  testDouble: !!process.env.CODEX_EXE || !existsSync(crossReport)
+});
 console.log(`\n===== ${stage} Stage Close Result =====`);
 console.log(`  audit-stage: ${auditPass ? "PASS" : "FAIL"}`);
 console.log(`  cross-audit: ${crossPass ? "PASS" : "FAIL"}`);
@@ -63,7 +76,7 @@ const reportMd = [
   `# Stage Close Verification (${stage})`,
   "",
   `- Time: ${utc}`,
-  `- Audited commit: ${auditedHead}（工作树${dirty === "" ? "干净" : "有未提交变更"}；本结论只对该提交有效）`,
+  `- Audited commit: ${auditedHead}（工作树${startedClean ? "干净" : "有未提交变更"}；本结论只对该提交有效）`,
   `- audit-stage: ${auditPass ? "PASS" : "FAIL"}`,
   `- cross-audit: ${crossPass ? "PASS" : "FAIL"}（${crossVerdict}；权限模式 ${fullAccess ? "full-access，用户授权 DEV-011a" : "read-only"}）`,
   `- cross-audit report: ${crossReport || "(none)"}`,

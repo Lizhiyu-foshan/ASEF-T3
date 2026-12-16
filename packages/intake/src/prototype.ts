@@ -1,6 +1,5 @@
 // M2-07 原型登记（AC-63/64/65）：仅登记不访问（结构性零外部请求）。
 // 脱敏：URL query/fragment 全剥离（令牌/会话不残留）；userinfo（user:pass@host）拒绝。
-import path from "node:path";
 
 export interface PrototypeRegistration {
   system: string;
@@ -31,20 +30,14 @@ export interface PrototypeInput {
 
 /** 剥离 query 与 fragment（令牌/会话参数不残留）；userinfo 凭据拒绝。 */
 export function sanitizeUrl(url: string): string {
-  const credentials = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/@]+@/;
-  if (credentials.test(url)) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") throw new Error("URL_SCHEME");
+  if (parsed.username || parsed.password) {
     const err = new Error("URL contains embedded credentials");
     (err as Error & { code: string }).code = "URL_CREDENTIALS";
     throw err;
   }
-  const protoEnd = url.indexOf("://");
-  const rest = protoEnd >= 0 ? url.slice(protoEnd + 3) : url;
-  const slash = rest.indexOf("/");
-  const origin = slash >= 0 ? rest.slice(0, slash) : rest;
-  const pathPart = slash >= 0 ? rest.slice(slash) : "/";
-  const cleanPath = pathPart.split("?")[0]?.split("#")[0] ?? "/";
-  const proto = protoEnd >= 0 ? url.slice(0, protoEnd + 3) : "";
-  return proto + origin + cleanPath;
+  return parsed.origin + parsed.pathname;
 }
 
 export function registerPrototype(input: PrototypeInput): PrototypeRegistration {
@@ -90,5 +83,25 @@ export function diffSnapshotVersions(
   return { changed: previousSha256 !== newSha256, previousSha256Preserved: previousSha256 };
 }
 
-// path 导入保留供调用方扩展（当前无直接使用）
-void path;
+/** Project only a digest and authorized scope into a business attempt.
+ * The ACLs and approved plan come from trusted records, never from page text. */
+export function projectReference(
+  source: PrototypeRegistration & { withdrawn?: boolean },
+  acl: Record<"project" | "role" | "source" | "provider", readonly string[]>,
+  plan: { tools: readonly string[]; scopes: readonly string[] },
+): { snapshotSha256: string; scopes: string[]; tools: string[]; network: false } {
+  if (source.withdrawn) throw new Error("REFERENCE_WITHDRAWN");
+  const { snapshotSha256 } = source;
+  if (!snapshotSha256 || !/^sha256:[a-f0-9]{64}$/.test(snapshotSha256) || !source.snapshotRef) {
+    throw new Error("SNAPSHOT_REQUIRED");
+  }
+  const limits = [acl.project, acl.role, acl.source, acl.provider, source.referenceScope];
+  const scopes = [...new Set(plan.scopes)].filter(scope =>
+    scope.trim() && !source.exclusions.includes(scope) &&
+    limits.every(list => Array.isArray(list) && list.includes(scope))
+  );
+  if (!scopes.length) throw new Error("REFERENCE_OUT_OF_SCOPE");
+  // Only existing offline file permissions can cross this boundary.
+  const tools = plan.tools.filter(tool => tool === "read" || tool === "edit");
+  return { snapshotSha256, scopes, tools, network: false };
+}

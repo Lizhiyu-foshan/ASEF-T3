@@ -20,10 +20,12 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import { computeVerdict } from "./lib/verdict.mts";
 
 const argv = process.argv.slice(2);
 const stage = (argv.find((a) => !a.startsWith("--")) ?? "M2").toUpperCase();
+if (!/^M[0-6]$/.test(stage)) throw new Error("Invalid milestone");
 const fullAccess = argv.includes("--allow-full-access");
 const repoRoot = path.resolve(import.meta.dirname, "..");
 // CODEX_EXE：仅供受控测试注入替身。注入时不写审计报告——替身的输出不是审计证据。
@@ -35,7 +37,7 @@ const codexExe = injectedExe || path.join(
 );
 const promptFile = path.join(repoRoot, "scripts", "codex-audit-prompt.txt");
 const tmpDir = path.join(process.env.TEMP ?? "", "opencode");
-const resultFile = path.join(tmpDir, "codex-audit-result.txt");
+const resultFile = path.join(tmpDir, `codex-audit-${randomUUID()}.txt`);
 
 if (!existsSync(codexExe)) {
   console.error(`CROSS-AUDIT FAIL: Codex CLI not found at ${codexExe}`);
@@ -61,8 +63,7 @@ console.log(`[3/5] spawnSync args: ${args.length} elements (${isTestDouble ? "vi
 
 console.log("[4/5] Running codex exec...");
 mkdirSync(tmpDir, { recursive: true });
-// 先清旧结果：否则本次 Codex 失败时会读到上一次的成功文件（2026-12-16 审计复现）
-rmSync(resultFile, { force: true });
+// A per-run path prevents another concurrent audit from supplying this result.
 // 仅注入的测试替身需要 shell；真实 codex.exe 永不走 shell（避免参数拼接）
 const r = spawnSync(codexExe, args, { cwd: repoRoot, encoding: "utf8", timeout: 600_000, shell: isTestDouble });
 const spawnError = r.error ? ` error=${(r.error as NodeJS.ErrnoException).code ?? r.error.message}` : "";
@@ -102,6 +103,7 @@ if (isTestDouble) {
 
   const reportFile = path.join(auditDir, `cross-audit-${stage}-${utc.replace(/[:\-]/g, "").slice(0, 15)}.md`);
   writeFileSync(reportFile, reportMd, "utf8");
+  if (ranOk) rmSync(resultFile, { force: true });
   console.log(`\nCROSS-AUDIT REPORT: ${reportFile}`);
 }
 console.log(`CROSS-AUDIT RESULT: ${verdict}`);

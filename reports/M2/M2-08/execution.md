@@ -8,7 +8,7 @@
 
 - 账实匹配自检：当时 `npx tsx scripts/audit-stage.mts M1` ALL PASS 15/15（DONE 任务报告存在×6、HEAD 在历史、测试全绿且计数一致、版本锁一致、Server 在线、阶段汇总存在、E2E 全绿）。此后每次阶段机械核对都重跑同一组检查，最近一次结果见 `reports/audit/M2-*.md`
 - 隔离副本 AC-59 回归：blob SHA 90 条目逐条一致＋隔离副本 vitest 118 passed＋3 skip（`reports/M2/compatibility.md` §3）
-- 主仓全量：227 passed／3 live skipped（packages 193＋scripts/tests 34；2026-12-16 修订当日实测，逐次结果见 `reports/audit/M2-*.md`「全量测试」两行，与 05 交接卡一致）
+- 主仓全量：本轮 247 passed／3 live skipped，另行只读活体 3/3。此前 227 是历史计数。见 [复验记录](../local-recheck.md)。
 
 ## 2. M2 六源渠道覆盖
 

@@ -55,11 +55,19 @@ export interface TimeEntry {
   evidence_ref?: string;
 }
 
+export interface AssetPin {
+  asset_id: string;
+  baseline: string;
+  hash: string;
+}
+
 export interface LedgerDb {
   acquireOwnership(taskId: string, revision: number, runId: string, epoch: number, sinceUtc: string): void;
   releaseOwnership(taskId: string, runId: string): void;
   getOwnership(taskId: string): Ownership | null;
-  startAttempt(attemptId: string, taskId: string, revision: number, epoch: number, startedUtc: string): void;
+  registerAsset(asset: AssetPin & { predecessor_asset_id?: string }, actor: string, at: string): void;
+  withdrawAsset(assetId: string, actor: string, at: string): void;
+  startAttempt(attemptId: string, taskId: string, revision: number, epoch: number, startedUtc: string, assets?: readonly AssetPin[]): void;
   finishAttempt(attemptId: string, endState: "SUCCEEDED" | "FAILED" | "CANCELLED", endedUtc: string): void;
   getAttempt(attemptId: string): Attempt | null;
   prepareHandoff(bundleId: string, fromAttempt: string, toAttempt: string, preparedUtc: string): void;
@@ -70,6 +78,7 @@ export interface LedgerDb {
     actor: string,
     payload: unknown,
     occurredUtc: string,
+    expectedSequence?: number,
   ): AppendEvidenceResult;
   getEvidence(streamId: string): EvidenceEvent[];
   registerDelivery(deliveryId: string, payloadHash: string, firstSeenUtc: string): { created: boolean };
@@ -222,6 +231,33 @@ export function openLedger(dbPath: string): LedgerDb {
     "DELETE FROM deployment_lock WHERE project = ? AND environment = ? AND run_id = ?",
   );
 
+  // Called only inside BEGIN IMMEDIATE. The expected sequence makes competing
+  // answers, withdrawals and uses conditional on the same evidence snapshot.
+  function append(streamId: string, type: string, actor: string, payload: unknown,
+                  occurredUtc: string, expectedSequence?: number): AppendEvidenceResult {
+    const last = selectLastEvidence.get(streamId) as { sequence: number; event_hash: string } | undefined;
+    const sequence = last ? last.sequence + 1 : 0;
+    if (expectedSequence !== undefined && expectedSequence !== sequence) {
+      throw ledgerError("EVIDENCE_CONFLICT", "EVIDENCE_CONFLICT: stream changed");
+    }
+    const previousHash = last ? last.event_hash : "genesis";
+    const canonicalPayload = canonicalize(payload ?? null);
+    const eventHash = computeEventHash({
+      actor, occurred_utc: occurredUtc, payload: canonicalPayload, previous_hash: previousHash,
+      sequence, stream_id: streamId, type,
+    });
+    const result = insertEvidence.run(streamId, sequence, type, actor, JSON.stringify(canonicalPayload),
+      occurredUtc, previousHash, eventHash);
+    return { event_id: Number(result.lastInsertRowid), sequence, previous_hash: previousHash, event_hash: eventHash };
+  }
+
+  function activeAsset(id: string): AssetPin {
+    const events = selectEvidence.all("asset:" + id) as unknown as EvidenceEvent[];
+    if (events[0]?.type !== "REGISTERED") throw ledgerError("ASSET_UNKNOWN", "ASSET_UNKNOWN");
+    if (events.length !== 1) throw ledgerError("ASSET_WITHDRAWN", "ASSET_WITHDRAWN");
+    return JSON.parse(events[0].payload) as AssetPin;
+  }
+
   return {
     acquireOwnership(taskId, revision, runId, epoch, sinceUtc) {
       runInTransaction(db, () => {
@@ -257,11 +293,41 @@ export function openLedger(dbPath: string): LedgerDb {
       return row ? { ...row } : null;
     },
 
-    startAttempt(attemptId, taskId, revision, epoch, startedUtc) {
+    registerAsset(asset, actor, at) {
+      runInTransaction(db, () => {
+        const { asset_id, predecessor_asset_id, baseline, hash } = asset;
+        if (!asset_id.trim() || !baseline.trim() || !/^sha256:[a-f0-9]{64}$/.test(hash)) {
+          throw ledgerError("ASSET_INVALID", "ASSET_INVALID");
+        }
+        const stream = "asset:" + asset_id;
+        if (selectLastEvidence.get(stream)) throw ledgerError("ASSET_EXISTS", "ASSET_EXISTS");
+        if (predecessor_asset_id !== undefined) activeAsset(predecessor_asset_id);
+        append(stream, "REGISTERED", actor, { asset_id, predecessor_asset_id, baseline, hash }, at, 0);
+      });
+    },
+
+    withdrawAsset(assetId, actor, at) {
+      runInTransaction(db, () => {
+        activeAsset(assetId);
+        append("asset:" + assetId, "WITHDRAWN", actor, { asset_id: assetId }, at, 1);
+      });
+    },
+
+    startAttempt(attemptId, taskId, revision, epoch, startedUtc, assets = []) {
       runInTransaction(db, () => {
         const active = selectActiveAttempt.get(taskId);
         if (active) {
           throw ledgerError("ATTEMPT_ACTIVE_EXISTS", `Task ${taskId} already has an ACTIVE attempt`);
+        }
+        if (assets.length) {
+          const pins = assets.map(({ asset_id, baseline, hash }) => {
+            const registered = activeAsset(asset_id);
+            if (registered.baseline !== baseline || registered.hash !== hash) {
+              throw ledgerError("ASSET_MISMATCH", "ASSET_MISMATCH");
+            }
+            return { asset_id, baseline, hash };
+          });
+          append("attempt-assets:" + attemptId, "PINNED", "ledger", pins, startedUtc, 0);
         }
         try {
           insertAttempt.run(attemptId, taskId, revision, epoch, startedUtc);
@@ -300,41 +366,9 @@ export function openLedger(dbPath: string): LedgerDb {
       });
     },
 
-    appendEvidence(streamId, type, actor, payload, occurredUtc) {
-      return runInTransaction(db, () => {
-        const last = selectLastEvidence.get(streamId) as
-          | { sequence: number; event_hash: string }
-          | undefined;
-        const sequence = last ? last.sequence + 1 : 0;
-        const previousHash = last ? last.event_hash : "genesis";
-        const canonicalPayload = canonicalize(payload ?? null);
-        const payloadJson = JSON.stringify(canonicalPayload);
-        const eventHash = computeEventHash({
-          actor,
-          occurred_utc: occurredUtc,
-          payload: canonicalPayload,
-          previous_hash: previousHash,
-          sequence,
-          stream_id: streamId,
-          type,
-        });
-        const result = insertEvidence.run(
-          streamId,
-          sequence,
-          type,
-          actor,
-          payloadJson,
-          occurredUtc,
-          previousHash,
-          eventHash,
-        );
-        return {
-          event_id: Number(result.lastInsertRowid),
-          sequence,
-          previous_hash: previousHash,
-          event_hash: eventHash,
-        };
-      });
+    appendEvidence(streamId, type, actor, payload, occurredUtc, expectedSequence) {
+      if (/^(asset|attempt-assets):/.test(streamId)) throw ledgerError("RESERVED_STREAM", streamId);
+      return runInTransaction(db, () => append(streamId, type, actor, payload, occurredUtc, expectedSequence));
     },
 
     getEvidence(streamId) {

@@ -34,6 +34,9 @@ export function computeVerdict(input: VerdictInput): VerdictOutput {
   if (/\bINCONSISTENT\b/.test(text)) return { verdict: "INCONSISTENT", ratio };
   if (ratio === null || ratio[0] === 0 || ratio[1] === 0) return { verdict: "UNDETERMINED", ratio };
   if (ratio[0] !== ratio[1]) return { verdict: "PARTIAL", ratio };
-  if (/\bCONSISTENT\b/.test(text)) return { verdict: "CONSISTENT", ratio };
+  // An earlier passing report quoted in the body is not the final ledger verdict.
+  const lastResult = text.slice(text.lastIndexOf("AUDIT RESULT:"));
+  const ledger = [...lastResult.matchAll(/Ledger-reality(?: consistency)?\s*:\s*[*`_ ]*([A-Z]+)/g)].pop();
+  if (ledger?.[1] === "CONSISTENT") return { verdict: "CONSISTENT", ratio };
   return { verdict: "UNDETERMINED", ratio };
 }

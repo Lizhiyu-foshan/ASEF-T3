@@ -93,6 +93,7 @@ interface Envelope {
     currentState: string;
   };
   withdrawn?: boolean;
+  operation?: string;
 }
 
 function compareStrings(a: string, b: string): number {
@@ -131,10 +132,13 @@ function uniqueSorted<T>(items: T[], compare: (a: T, b: T) => number): T[] {
 
 export function mergeSignals(signals: readonly (object | undefined)[]): MergedProposal[] {
   const groups = new Map<string, { key: GroupKey; signals: Envelope[] }>();
+  const revokedKeys = new Set<string>();
+  const objectKey = (s: Envelope): string => JSON.stringify([s.project_id, s.source_instance, s.source_object_id]);
 
   for (const raw of signals) {
     if (!raw) continue;
     const signal = raw as Envelope;
+    if (signal.withdrawn || signal.operation === "DELETE") revokedKeys.add(objectKey(signal));
     const linkRef = resolveLinkRef(signal.links);
     const projectId = asString(signal.project_id);
     const sourceInstance = asString(signal.source_instance);
@@ -153,11 +157,14 @@ export function mergeSignals(signals: readonly (object | undefined)[]): MergedPr
 
   const proposals: MergedProposal[] = [];
 
-  for (const { key, signals: group } of [...groups.values()].sort((a, b) => compareGroupKeys(a.key, b.key))) {
+  for (const { key, signals: history } of [...groups.values()].sort((a, b) => compareGroupKeys(a.key, b.key))) {
     const { linkRef, projectId } = key;
+    // A revoked object keeps its references but contributes no active content.
+    const revoked = history.filter(s => revokedKeys.has(objectKey(s)));
+    const group = history.filter(s => !revokedKeys.has(objectKey(s)));
 
     const sourceRefs = uniqueSorted(
-      group.map((s): SourceRef => ({
+      history.map((s): SourceRef => ({
         signalId: s.signal_id,
         source: s.source,
         revision: s.source_revision,
@@ -256,13 +263,12 @@ export function mergeSignals(signals: readonly (object | undefined)[]): MergedPr
     );
 
     const withdrawn = uniqueSorted(
-      group.filter((s) => s.withdrawn === true).map((s) => asString(s.source_object_id)),
+      revoked.map((s) => asString(s.source_object_id)),
       compareStrings,
     );
 
     const directivesByTopic = new Map<string, Map<string, string>>();
     for (const s of group) {
-      if (s.withdrawn === true) continue;
       const isApprovedRequirement = s.source === "REQUIREMENT_DOC" && s.document?.status === "APPROVED";
       const isApprovedDecision = s.source === "MINUTES" && s.document?.status === "APPROVED";
       if (!isApprovedRequirement && !isApprovedDecision) continue;
