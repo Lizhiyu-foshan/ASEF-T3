@@ -130,6 +130,11 @@ export function evaluate(request: PolicyRequest): PolicyDecision {
       ? request.actionLevel
       : classifiedLevel;
 
+  // L4 在 classifiedLevel 和 actualLevel 两条路径均拒绝（AC-10 加固：升级路径也不放过）
+  if (actualLevel === "L4") {
+    return { decision: "DENY", reason: "L4 forbidden action" };
+  }
+
   if (request.unknownSideEffects === true) {
     return {
       decision: "REQUIRE_HUMAN",

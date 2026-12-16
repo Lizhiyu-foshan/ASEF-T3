@@ -1,7 +1,7 @@
 # M2-08 执行记录：M1 兼容回归＋M2 六源签署
 
 - 任务: M2-08 ｜ 统筹/验收: OpenCode 主对话
-- 结论: **DONE**（账实匹配审计 15/15 ALL PASS＋主仓 188 passed＋3 skip＋隔离副本 AC-59 回归 blob 逐条一致）
+- 结论: **DONE**（账实匹配审计 15/15 ALL PASS＋主仓 189 passed＋3 skip＋隔离副本 AC-59 回归 blob 逐条一致）
 
 ## 1. M1 兼容回归
 

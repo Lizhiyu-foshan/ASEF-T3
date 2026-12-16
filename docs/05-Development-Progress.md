@@ -48,7 +48,7 @@
 | M2-03 | 实现四源归并、冲突、优先级、依赖和 H1 | TODO | — | — |
 | M2-04 | 修订、影响分析、撤回 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP）**；验收: OpenCode 2026-12-16T02:18Z | reports/M2/M2-04/execution.md（9/9→主仓 173 passed）；AC-13/26/28/37/68 前置已测 |
 | M2-05 | 决策校验、H2 和偏离处理 | DONE（由 M1-03 policy 引擎覆盖） | OpenCode 主对话 2026-12-16T02:20Z | reports/M2/M2-05/execution.md（覆盖映射：policy.test 24 tests＋P0-03 界面补测＋M2-07 来源边） |
-| M2-08 | M1 兼容回归与 M2 六源签署 | DONE | OpenCode 主对话 2026-12-16T02:20Z | reports/M2/summary.md（六渠道覆盖表＋账实匹配审计 15/15＋AC-59 blob 逐条一致＋188 passed）；真实外部服务接入标 NOT_RUN 待部署方提供 |
+| M2-08 | M1 兼容回归与 M2 六源签署 | DONE | OpenCode 主对话 2026-12-16T02:20Z | reports/M2/summary.md（六渠道覆盖表＋账实匹配审计 15/15＋AC-59 blob 逐条一致＋189 passed）；真实外部服务接入标 NOT_RUN 待部署方提供 |
 | M3-01 | 上线能力目录、重试上限、子任务预算和路由切换 | TODO | — | — |
 | M3-02 | 实现包、只读接收与写权事务，双向实测 | TODO | — | — |
 | M3-03 | 建立受控网关、操作键、取消和 UNKNOWN 对账 | TODO | — | — |
