@@ -8,17 +8,17 @@
 
 | 字段 | 2026-12-16 更新（复核＋Codex 修复轮＋沙箱收纳） |
 |---|---|
-| 阶段 / 下一项 | **M3 进行中**（DEV-012 授权）：M3-01 DONE；M3-02 DONE；M3-03 DONE；下一项 M3-04（R1–R7 演练、H4 本地恢复、备份还原、旧定义回退）。验收阶段为 Codex＋OpenCode 双审计（DEV-018）。待决：B-04（OpenCode key） |
+| 阶段 / 下一项 | **M3 开发完成（01～04 全 DONE）**，双重交叉审计收口进行中（DEV-018）。待决：B-04（OpenCode key，仅阻塞 AC-04 补腿）；M3 验收通过后按 DEV-019 自动进入 M4 |
 | 已完成 | M0×6 已验收；M1×6 已验收；M2 已验收（部分签署范围：8 项模块级 DONE＋M2-08 BLOCKED 顺延 M4-05）。M3：01/02/03 DONE（M3-02 含真实双向线程 E2E；AC-04 跨 Harness 腿随 B-04）。主仓 312 passed（packages 275＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 011d714（本轮内容提交：M3-03；其后的提交只含账本同步与审计报告）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 31dd38a（M3-02 账本提交；本轮 M3-03/04 内容提交由下一提交同步本字段）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16，试验 Server 127.0.0.1:3773 本轮在线，M1 试验 E2E 终态，未接管正式业务 Run。 |
 | 最后安全点 / 在途外部动作 | d95f118 收口验证通过。仅追加本账本与审计报告，无待重试动作，未推送、合并或部署。10 个沙箱已收纳至 D:\ASEF-T3\sandboxes\（新 T3 项目已注册，旧注册与线程历史保留）。 |
 | 当前阻塞 / 最小人工输入 | **B-04**：OpenCode API key 过期（您在 OpenCode Console 更换即可，或裁定跨 Harness 腿改用其他方式）；不阻塞 M3-03。其余无待决 |
 | 最近证据 | reports/audit/M2-20261216T134548.md（统筹方对 0c163de 复核）、reports/M2/local-recheck.md、reports/M2/summary.md、reports/audit/stage-close-M2-20261216T133632.md、reports/audit/M2-20261216T133323.md、reports/audit/cross-audit-M2-20261216T133631.md |
 | 下一安全动作 | 用户确认验收对象并回答 DEV-012～015 → 按回答推进；退回 → 只修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T14:51:54Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T15:00:35Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -52,7 +52,7 @@
 | M3-01 | 上线能力目录、重试上限、子任务预算和路由切换 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（先红后绿）；验收: OpenCode 2026-12-16T14:13:31Z | reports/M3/M3-01/execution.md（沙箱 26/26→policy 包 52/52；全量 273 passed＋3 skip）；AC-06/07/10 模块级已测 |
 | M3-02 | 实现包、只读接收与写权事务，双向实测 | DONE（模块级＋真实双向线程 E2E；AC-04 跨 Harness 对调腿随 B-04 解除后补一条） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（22 例先红）；E2E 编排: OpenCode（四真实线程，双向） | reports/M3/M3-02/execution.md＋reports/M3/M3-02/e2e-bidirectional.md（线程 mcp:51705757／af27ae9a／bbf3a552／bf0e002b；全量 295 passed＋3 skip） |
 | M3-03 | 建立受控网关、操作键、取消和 UNKNOWN 对账 | DONE（模块级） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（17 例先红）；验收: OpenCode 2026-12-16T14:51:54Z | reports/M3/M3-03/execution.md（沙箱 17/17→gateway 包 17/17；全量 312 passed＋3 skip）；AC-08/09/16/19 模块级已测；网关路径端到端随 M3-04 演练 |
-| M3-04 | 演练 R1–R7、H4 本地恢复、备份还原及旧定义回退 | TODO | — | — |
+| M3-04 | 演练 R1–R7、H4 本地恢复、备份还原及旧定义回退 | DONE | 演练: OpenCode（统筹对话亲做，M0-05 先例）；验收: OpenCode 2026-12-16T15:00:35Z | reports/M3/M3-04/execution.md（AC-17 重启 32 Run 逐条一致；AC-25 回退演练；AC-24 冲突未覆盖；AC-15/23 复跑；AC-16/19/39/40 引用本轮模块级证据） |
 | M4-01 | 在授权测试仓库接入 PR_ONLY、保护检查与审查 | TODO | — | — |
 | M4-02 | 受控合并、读回与按 merge SHA 构建 | TODO | — | — |
 | M4-03 | 部署实际预发布环境并独立运行正反向测试 | TODO | — | — |
@@ -148,6 +148,7 @@
 | 2026-12-16T14:1xZ | M3-02 / 委派＋红基线 | SPEC＋合同测试 22 例由统筹对话预写（沙箱 sandboxes\m302，T3 项目 ba483ed4）；src/handover 不存在→红基线成立 | vitest run（沙箱）；t3 project add；t3 thread start --wait | AC-03/04/05/06/07/40 | 红基线 1 file failed（预期） | thread mcp:2319af39 | 审查后集成 |
 | 2026-12-16T14:2xZ | M3-02 / 交付审查＋集成 | Kimi 交付 169 秒；审查：检查顺序/错误码与 SPEC 一致，一处合理偏差已记录（陈旧 epoch 先于 DUPLICATE_CONSUMED，附注释，与本合同争抢用例一致）；测试/SPEC/配置哈希未变；统筹方独立复跑沙箱 22/22＋tsc 0 错；集成为新包 @asef/handover，逻辑逐行一致。落账事故：一个包装脚本漏了 here-string 开头致解析失败未执行，而后续 git 命令照跑——191b796 只含包与报告，本行及上方各行于本提交补记 | git diff 审查；沙箱 vitest＋tsc；主仓 vitest＋tsc ×10 | AC-04/05/06/07/40 | **模块级 PASS**：handover 22/22；全量 295 passed＋3 skip | reports/M3/M3-02/execution.md | 真实双线程 E2E 后转 DONE；再进 M3-03 |
 | 2026-12-16T14:51:54Z | M3-03 / 委派＋红基线 | SPEC＋合同测试 17 例由统筹对话预写（沙箱 sandboxes\m303，T3 项目 bb5b7987）；src/gateway 不存在→红基线成立 | vitest run（沙箱）；t3 project add；t3 thread start --wait | AC-08/09/16/19 | 红基线 1 file failed（预期） | thread mcp:f550b60b | 审查后集成 | | 2026-12-16T14:51:54Z | M3-03 / 交付审查＋集成 | Kimi 交付 105 秒；审查：状态机/错误码与 SPEC 逐字一致，一个防御性补充（瞬态 DISPATCHED 态拒绝并发派）安全；测试/SPEC/配置哈希未变；统筹方独立复跑沙箱 17/17＋tsc 0 错；集成为新包 @asef/gateway，逻辑逐行一致 | git diff 审查；沙箱 vitest＋tsc；主仓 vitest＋tsc ×10 | AC-08/09/16/19 | **模块级 PASS**：gateway 17/17；全量 312 passed＋3 skip | reports/M3/M3-03/execution.md | 下一项 M3-04；M3 收口走 DEV-018 双审计 |
+| 2026-12-16T15:00:35Z | M3-04 / AC-17 重启演练 | 试验 Server 重启（pid 23440→taskkill→WMI 重启 pid 23224）：重启前后 32 条 Run 逐条一致（runId/定义/状态），0 非终态 | taskkill；Invoke-CimMethod；t3 workflow list --json 前后比对 | AC-17 | **PASS** | runs-before/after-restart.txt | AC-25 演练 | | 2026-12-16T15:00:35Z | M3-04 / AC-25 定义回退演练 | 部署不兼容 m0_counter@2（payload 强制 forceV2）→ 平台拒绝启动（Missing key ["forceV2"]）→ 回退删除 @2 → @1 摘要不变（29615f15…）→ 旧版继续出 Run（ff142176，signal 收口 completed） | 写定义文件；热重载；workflow start ×2；对比 ADR-DEV-01 基线摘要 | AC-25 | **PASS** | 本文件 §2（execution.md） | AC-24 演练 | | 2026-12-16T15:00:35Z | M3-04 / AC-24 演练＋AC-15/23 复跑 | 临时 git 仓：agent WIP（stash）→同文件人工改动→stash pop 产生冲突（未静默覆盖）→合并保留三行；runtime 22 例＋export 6 例合同测试复跑全绿 | git stash/pop/commit；vitest run packages/runtime packages/export | AC-24/15/23 | **PASS**（恢复未覆盖人工改动: True） | 本文件 §3（execution.md） | 写 M3 收口材料 |
 | 2026-12-16T14:3xZ | M3-02 / 双向 E2E | 四个真实线程双向交接：方向一 A=Kimi(mcp:51705757)→包 pkg-e2e-d1（digest 7013a40e…）→事务（消费前无写权→commit→写权转移→重复 commit 拒绝）→B=Kimi(mcp:af27ae9a) 零追问交付三文件；方向二同构（mcp:bbf3a552→pkg-e2e-d2→mcp:bf0e002b） | t3 thread start ×4 --wait；npx tsx 事务脚本（packages/handover 模块） | AC-03/40 | **PASS**；AC-04 跨 Harness 腿受 B-04 阻塞 | reports/M3/M3-02/e2e-bidirectional.md | M3-02 转 DONE；处理 B-04 |
 | 
 2026-12-16T14:45:05Z
