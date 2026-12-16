@@ -1,0 +1,7 @@
+{
+  "name": "@asef/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M3-03 controlled gateway: operation keys, policy gate (no action without authorization), UNKNOWN reconciliation, cancel without replacement (AC-08/09/16/19)"
+}
