@@ -1,0 +1,47 @@
+[
+  {
+    "stage": "(a) 无审查",
+    "headSha": "fa11b4c6e3",
+    "reviewDecision": "",
+    "decision": "BLOCKED",
+    "reasons": [
+      "NOT_REVIEWED"
+    ]
+  },
+  {
+    "stage": "(b) 平台自批准尝试",
+    "ok": false,
+    "platformResponse": "failed to create review: GraphQL: Review Can not approve your own pull request (addPullRequestReview)"
+  },
+  {
+    "stage": "(c) 破坏注入后",
+    "headSha": "3cc6ee2696",
+    "reviewDecision": "",
+    "decision": "BLOCKED",
+    "reasons": [
+      "CHECK_FAILED:unit",
+      "CHECK_FAILED:unit",
+      "NOT_REVIEWED"
+    ]
+  },
+  {
+    "stage": "(d) CI 恢复后",
+    "headSha": "5f6060ee9b",
+    "reviewDecision": "",
+    "decision": "BLOCKED",
+    "reasons": [
+      "NOT_REVIEWED"
+    ]
+  },
+  {
+    "stage": "(e) 真实合并（admin，单身份环境既定处置）",
+    "ok": true,
+    "note": "模块评估 (d) 状态干净；GitHub 平台禁止自批准（见 (b)），故由仓库所有者以 admin 显式合并并留痕；真实多身份审查随 M4-05（同 DEV-014 语义）",
+    "output": ""
+  },
+  {
+    "stage": "(f) 合并读回",
+    "state": "MERGED",
+    "mergeCommit": "2447fd62501c8a538340fb6040494163167aa5fc"
+  }
+]
