@@ -8,7 +8,7 @@
 
 | 字段 | 2026-12-16 更新（复核＋Codex 修复轮＋沙箱收纳） |
 |---|---|
-| 阶段 / 下一项 | **M4 进行中**（DEV-019 自动推进）：M4-01 DONE（模块层）；下一项 M4-02。待决：M4 真实测试仓库接入属高风险操作，边界方案草案已备，待报审批准（不阻塞模块层推进） |
+| 阶段 / 下一项 | **M4 进行中**（DEV-019 自动推进）：M4-01 模块层 DONE；GitHub 测试仓库 T3-ASEF 已建（私有，CI 绿），真实 PR 流程演练中。待决：分支保护 ruleset 的可用性待验证（私有仓免费层） |
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项＋M2-08 顺延 M4-05）；M3×4 已验收——全部 USER 签署。M4-01 DONE（模块层）。主仓 330 passed（packages 293＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
@@ -18,7 +18,7 @@
 | 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
 | 最近证据 | reports/audit/M2-20261216T134548.md（统筹方对 0c163de 复核）、reports/M2/local-recheck.md、reports/M2/summary.md、reports/audit/stage-close-M2-20261216T133632.md、reports/audit/M2-20261216T133323.md、reports/audit/cross-audit-M2-20261216T133631.md |
 | 下一安全动作 | 用户确认验收对象并回答 DEV-012～015 → 按回答推进；退回 → 只修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-17T14:25:01Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-17T14:58:33Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -154,6 +154,10 @@
 | 
 2026-12-16T15:08:05Z
  | M3 / 收口汇总＋DEV-018 双审计完成 | stage-close：audit-stage PASS＋cross-audit CONSISTENT → **ALL PASS — READY FOR ACCEPTANCE**（被核对提交 30356e9，工作树干净）；统筹对话独立审计报告出具，结论 CONSISTENT（双报告一致） | stage-close；人工撰写 opencode 审计报告 | DEV-018 | **READY FOR ACCEPTANCE** | stage-close-M3-20261216T150647.md＋opencode-audit-M3-20261216T151000.md | 提交用户做 M3 验收决定 |
+| 2026-12-17T13:5xZ | M4-01 / GitHub 仓库接入 | 用户批准方案 A → gh repo create T3-ASEF（私有）→ 克隆至 m4-repo\ → 初始内容（README＋CI workflow＋fixture app）→ 推送被拒（token 缺 workflow scope）→ 用户设备码授权补 scope → 推送成功 | gh repo create/auth setup-git/auth refresh -s workflow；git push | AC-44 | **CI 首跑 success**：unit＋integration check runs 均 success | github.com/Lizhiyu-foshan/T3-ASEF | 主仓 .gitignore 增 m4-repo/；真实 PR 流程 |
+| 
+2026-12-17T14:58:33Z
+ | 决策 / DEV-020 登记 | GitHub 测试仓库接入（方案 A）获用户批准并已执行 | — | H2 | **已执行**：私有仓 T3-ASEF 建成；密钥经 gh keyring 设备码授权（用户浏览器操作），未经过对话 | §5.2 DEV-020 | M4-01 真实 PR 流程演练 |
 | 2026-12-17T13:47:18Z | M3 / 用户验收 | 用户原话："M3验收，继续推进M4，高风险操作请提交给我审核" | 统筹对话记录并落账 | 部分签署范围延续；B-04 已解除并补齐 AC-04 跨 Harness 腿；收口双审计 ALL PASS | **已通过**；DEV-019 生效：自动推进 M4-01～04，例外＝重要决策与高风险操作（真实仓库写入等须逐项报审） | 启动 M4-01 |
 | 2026-12-17T14:25:01Z | M4-01 / 委派＋红基线 | SPEC＋合同测试 18 例由统筹对话预写（沙箱 sandboxes\m401，T3 项目 463026d2）；src 不存在→红基线成立 | vitest run（沙箱）；t3 project add；t3 thread start --wait | AC-44/45/46 | 红基线 1 file failed（预期） | thread mcp:0ba07550 | 首回合触限额→分段续 | | 2026-12-17T14:25:01Z | M4-01 / 交付审查＋集成 | Kimi 三回合：首回合触限（15/18）；续指令又触限且按统筹方错误指令改错一行；统筹方纠偏（恢复实现原行＋修正合同测试 3 处——SPEC/测试缺陷为统筹方责任）后沙箱 18/18；集成为新包 @asef/prpolicy，逻辑逐行一致 | t3 thread send；git diff 审查；沙箱 vitest＋tsc；主仓 vitest＋tsc ×10 | AC-44/45/46 | **模块层 PASS**：全量 330 passed＋3 skip | reports/M4/M4-01/execution.md | 真实仓库接入报审后继续 |
 | 2026-12-16T14:3xZ | M3-02 / 双向 E2E | 四个真实线程双向交接：方向一 A=Kimi(mcp:51705757)→包 pkg-e2e-d1（digest 7013a40e…）→事务（消费前无写权→commit→写权转移→重复 commit 拒绝）→B=Kimi(mcp:af27ae9a) 零追问交付三文件；方向二同构（mcp:bbf3a552→pkg-e2e-d2→mcp:bf0e002b） | t3 thread start ×4 --wait；npx tsx 事务脚本（packages/handover 模块） | AC-03/40 | **PASS**；AC-04 跨 Harness 腿受 B-04 阻塞 | reports/M3/M3-02/e2e-bidirectional.md | M3-02 转 DONE；处理 B-04 |
@@ -213,6 +217,7 @@
 | DEV-017 / H2 / DEV-011a 续期（M3 收口审计） | scripts/cross-audit.mts | M3 每次阶段收口的 Codex 交叉审计仍需 --allow-full-access | 问题：是否按 DEV-011a 原范围续期？ | 用户（仓库所有者） / 2026-12-16 原话（节选）："#2：A" | **已续期至 M3 阶段收口完成**：范围同 DEV-011a（仅该脚本、只读提示词、限本仓）；撤销＝用户明示 |
 | DEV-018 / 门 / M3 验收阶段双重交叉审计 | 各阶段收口（AGENTS.md §2.7） | 用户原话（节选）："验收阶段要Codex与你一起交叉审计验收"。要求：验收阶段除 Codex 交叉审计（cross-audit.mts）外，统筹对话（OpenCode）必须独立出具自己的审计报告（账实、测试、门禁输出、抽样核对），两份报告一并随验收材料提交 | 用户（仓库所有者）指示 / 2026-12-16 | M3 起执行：每阶段收口产出 opencode-audit-<阶段>-<UTC>.md＋cross-audit-<阶段>-<UTC>.md 双报告；两份结论都不得为 UNDETERMINED／PARTIAL |
 | DEV-019 / 门 / M3 验收后自动推进 | M3 收口之后的所有阶段 | 用户原话："我希望在M3开发结束并验收后，不需要我再每一步确认，而是自动推进，除了重要决策和高风险操作"。语义：①阶段内与阶段间自动推进，不逐步确认；②例外＝重要决策（H1/H2/H3，含各阶段验收与发布）与高风险操作（推送、合并、部署、外部写入、共享服务变更）——仍须用户决定；③每阶段收口仍按 DEV-018 双审计提交材料，验收后自动进入下一阶段 | 用户（仓库所有者）指示 / 2026-12-16 | 生效：M3 验收通过后即适用；撤销＝用户明示 |
+| DEV-020 / H2 / GitHub 测试仓库接入（M4 真实仓库层） | M4-01～02 的真实远端层 | 用户批准方案 A："A批准进入Github，开新的仓库：T3-ASEF放置"。执行：gh repo create T3-ASEF（私有，账号 Lizhiyu-foshan）；gh auth setup-git；本地工作副本 D:\ASEF-T3\m4-repo\T3-ASEF（主仓 gitignore 内）；初始内容含 CI workflow（unit/integration 两检查）；推送曾被拒（缺 workflow scope）→ 用户设备码授权补 scope → 推送成功，Actions 首跑 success（unit＋integration check runs） | 用户（仓库所有者） / 2026-12-16 指示："A批准进入Github，开新的仓库：T3-ASEF放置" | 仓库：github.com/Lizhiyu-foshan/T3-ASEF（PRIVATE）；凭据经 gh keyring（用户设备码授权补 workflow scope，key 未经过对话）；撤销＝删除该仓库 |
 
 建设期将对话决定记为 DEV。正式业务决定仅索引经身份核验的 DecisionRecord。不得把 DEV 记录转换成 H3 生产批准。对已撤回、已过期或被修订替代的决定追加失效说明。
 
