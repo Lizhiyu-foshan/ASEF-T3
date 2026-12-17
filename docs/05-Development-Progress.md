@@ -8,7 +8,7 @@
 
 | 字段 | 2026-12-16 更新（复核＋Codex 修复轮＋沙箱收纳） |
 |---|---|
-| 阶段 / 下一项 | **M3 开发完成，双重交叉审计收口 ALL PASS（被核对提交 30356e9）——待用户做 M3 验收决定**；验收通过后按 DEV-019 自动进入 M4-01。待决：B-04（OpenCode key） |
+| 阶段 / 下一项 | **M3 开发完成，收口双审计 ALL PASS；应客户质疑现场重跑 Codex 交叉审计亦 7/7 CONSISTENT（覆盖 B-04 解除后的最新 HEAD 7f8649d）**——待用户做 M3 验收决定；通过后按 DEV-019 自动进入 M4-01。待决：无（B-04 已解除） |
 | 已完成 | M0×6 已验收；M1×6 已验收；M2 已验收（部分签署范围：8 项模块级 DONE＋M2-08 BLOCKED 顺延 M4-05）。M3：01/02/03 DONE（M3-02 含真实双向线程 E2E；AC-04 跨 Harness 腿随 B-04）。主仓 312 passed（packages 275＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
@@ -18,7 +18,7 @@
 | 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
 | 最近证据 | reports/audit/M2-20261216T134548.md（统筹方对 0c163de 复核）、reports/M2/local-recheck.md、reports/M2/summary.md、reports/audit/stage-close-M2-20261216T133632.md、reports/audit/M2-20261216T133323.md、reports/audit/cross-audit-M2-20261216T133631.md |
 | 下一安全动作 | 用户确认验收对象并回答 DEV-012～015 → 按回答推进；退回 → 只修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-16T16:40:37Z |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-17T13:42:32Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -156,6 +156,8 @@
  | M3 / 收口汇总＋DEV-018 双审计完成 | stage-close：audit-stage PASS＋cross-audit CONSISTENT → **ALL PASS — READY FOR ACCEPTANCE**（被核对提交 30356e9，工作树干净）；统筹对话独立审计报告出具，结论 CONSISTENT（双报告一致） | stage-close；人工撰写 opencode 审计报告 | DEV-018 | **READY FOR ACCEPTANCE** | stage-close-M3-20261216T150647.md＋opencode-audit-M3-20261216T151000.md | 提交用户做 M3 验收决定 |
 | 2026-12-16T14:3xZ | M3-02 / 双向 E2E | 四个真实线程双向交接：方向一 A=Kimi(mcp:51705757)→包 pkg-e2e-d1（digest 7013a40e…）→事务（消费前无写权→commit→写权转移→重复 commit 拒绝）→B=Kimi(mcp:af27ae9a) 零追问交付三文件；方向二同构（mcp:bbf3a552→pkg-e2e-d2→mcp:bf0e002b） | t3 thread start ×4 --wait；npx tsx 事务脚本（packages/handover 模块） | AC-03/40 | **PASS**；AC-04 跨 Harness 腿受 B-04 阻塞 | reports/M3/M3-02/e2e-bidirectional.md | M3-02 转 DONE；处理 B-04 |
 | 2026-12-16T16:40:37Z | B-04 / 根因定位与解除 | OpenCode 通道恢复：真正凭据库为 opencode.db 的 credential 表（integration_id=opencode，value 为 {"type":"key","key":"<67字符过期key>"}）。备份后原位更新该行 value.key 为新服务密钥（51 字符），探针 mcp:84483873 返回 OK | 备份＋UPDATE credential.value；t3 thread start 探针 | — | **PASS（探针 completed）** | reports/M3/M3-02/e2e-cross-harness.md §3 | 补 AC-04 跨 Harness 腿 | | 2026-12-16T16:40:37Z | M3-02 / AC-04 跨 Harness 对调腿 | X1：Kimi(mcp:b46c88e3)→pkg-xh-1→OpenCode(mcp:06ad5a34) 交付 mitigations＋regression-notes；X2：OpenCode(mcp:eed4a960)→pkg-xh-2→Kimi(mcp:4a26fba9) 交付 sign-off＋go-no-go；两向事务均消费前无写权→commit→写权转移→重复消费拒绝 | t3 thread start ×4 --wait；npx tsx 事务脚本 ×2 | AC-04 | **PASS（双向闭环）** | reports/M3/M3-02/e2e-cross-harness.md | M3-02 完整 DONE |
+| 2026-12-17T13:30:36Z | 审计 / 用户质疑 Codex 运行真实性 | 用户在 T3 线程记录中未见 Codex 痕迹，要求确认。说明：交叉审计按 DEV-011a 为直接 codex exec（非 T3 线程），T3 记录本就不含；Codex 自身痕迹在 ~\.codex\sessions（rollout 文件与历次审计时间一一对应） | 现场重跑 cross-audit M3 --allow-full-access | — | 第一次 Codex 会话中途终止（rollout 16 行、无工具调用、无最终回复、exit 1）→ 判定门按设计降级 **UNDETERMINED**，未放行 | reports/audit/cross-audit-M3-20261217T133454.md＋新 rollout 文件 | 按失败重试纪律原样重试 |
+| 2026-12-17T13:41:37Z | 审计 / 重试成功＋补充覆盖 | 原样重试：**7/7 PASS、CONSISTENT**（312 passed／0 failed；15 行字面 DONE；9 包结构；M2 部分签署账实一致）。本次顺带补上 B-04 解除记录（7f8649d）尚无审计覆盖的缺口 | 同一命令原样重试（codex login status 确认 ChatGPT 登录正常） | 7 项 | **PASS（7/7, CONSISTENT）** | reports/audit/cross-audit-M3-20261217T134137.md | 提交审计报告与日志 |
 | 
 2026-12-16T14:45:05Z
  | 阻塞 / B-04 登记 | OpenCode Provider API key 过期（thread mcp:38c5f691 failed：需在 OpenCode Console 更换 key）。跨 Harness 对调腿阻塞；不阻塞 M3-03 | — | — | **BLOCKED（仅该腿）** | §4 B-04 | 待用户换 key 或裁定替代方式 |
