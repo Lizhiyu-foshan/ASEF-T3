@@ -1,0 +1,7 @@
+{
+  "name": "@asef/staging",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M4-03 staging registry: candidate display, exact deploy readback, three-mode acceptance with signatories (AC-41/42/48 module level)"
+}
