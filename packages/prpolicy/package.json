@@ -1,0 +1,7 @@
+{
+  "name": "@asef/prpolicy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M4-01 PR_ONLY delivery policy: branch protection intent, ruleset-driven gate evaluation (AC-27/66/69 module level)"
+}

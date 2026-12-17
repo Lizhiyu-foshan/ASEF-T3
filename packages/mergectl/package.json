@@ -1,0 +1,7 @@
+{
+  "name": "@asef/mergectl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M4-02 controlled merge transaction: lost-response -> UNKNOWN -> readback reconciliation (no double merge), build/release bound to real merge SHA (AC-45/46/47)"
+}
