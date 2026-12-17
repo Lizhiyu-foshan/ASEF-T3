@@ -55,7 +55,7 @@
 | M3-04 | 演练 R1–R7、H4 本地恢复、备份还原及旧定义回退 | DONE | 演练: OpenCode（统筹对话亲做，M0-05 先例）；验收: OpenCode 2026-12-16T15:00:35Z | reports/M3/M3-04/execution.md（AC-17 重启 32 Run 逐条一致；AC-25 回退演练；AC-24 冲突未覆盖；AC-15/23 复跑；AC-16/19/39/40 引用本轮模块级证据） |
 | M4-01 | 在授权测试仓库接入 PR_ONLY、保护检查与审查 | DONE（模块层＋真实仓库接入） | **实现: KimiCode v1.49.0（T3 ACP，三回合）**；SPEC＋验收: OpenCode（18 例先红）；真实接入: OpenCode（2026-12-17T15:10:10Z） | reports/M4/M4-01/execution.md（沙箱 18/18→prpolicy 包 18/18；全量 330 passed＋3 skip）＋pr-flow-evaluation.json＋§6 真实仓库接入（PR #1 合并 merge SHA 2447fd6；ruleset 基础版生效）；AC-44/45/46 模块级＋真实远端已测 |
 | M4-02 | 受控合并、读回与按 merge SHA 构建 | DONE（模块层） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（16 例先红）；验收: OpenCode 2026-12-17T15:33:39Z | reports/M4/M4-02/execution.md（沙箱 16/16→mergectl 包 16/16；全量 346 passed＋3 skip）；AC-45/46/47 模块级已测；真实丢响应注入演练随 M4-05 |
-| M4-03 | 部署实际预发布环境并独立运行正反向测试 | TODO | — | — |
+| M4-03 | 部署实际预发布环境并独立运行正反向测试 | DONE（模块层；本机受控 staging 服务演练随 M4-04 批次） | **实现: KimiCode v1.49.0（T3 ACP）**；SPEC＋验收: OpenCode（13 例先红）；验收: OpenCode 2026-12-17T16:5xZ | reports/M4/M4-03/execution.md（沙箱 13/13→staging 包 13/13；全量 359 passed＋3 skip）；AC-41/42 模块级已测；AC-48 真实 STAGING 随 M4-05 |
 | M4-04 | 联通观察、工单回写、复发和通知 | TODO | — | — |
 | M4-05 | 第 10 章真实 STAGING 全链验证 | TODO | — | — |
 | M5-01 | 实现生产授权、制品绑定、窗口和环境互斥 | TODO | — | — |
