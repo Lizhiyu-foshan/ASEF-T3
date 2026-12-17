@@ -32,5 +32,36 @@
 
 ## 4. 边界与后续
 
-- 本模块为登记簿语义层；**本机受控 staging HTTP 服务**（DEV-021 方案 A 的实际环境）由统筹方按同语义搭建并做正反向实测（随 M4-04 批次执行）。
+- 本模块为登记簿语义层；**本机受控 staging HTTP 服务**（DEV-021 方案 A 的实际环境）由统筹方按同语义搭建并做正反向实测——已于 2026-12-17T16:39Z 完成，见 §5。
 - 真实 STAGING 全链（AC-48：部署→验收→观察→工单回写）随 M4-05。
+
+## 5. 实际环境演练（DEV-021 方案 A：本机受控 staging）——2026-12-17T16:39Z
+
+环境形态：`scripts/staging-service.mts`（统筹对话自建的验收基础设施，非框架模块）——真模块 @asef/staging 的 HTTP 壳；仅绑 `127.0.0.1:4773`（独立端口）、独立临时数据目录（`asef-m403-staging-*`）、非系统服务；**部署走真实字节落盘，读回哈希一律从磁盘文件重算**（环境观测，非内存声明）。演练驱动 `scripts/tests/m403-drill.test.mts`（12 例，纳入常驻套件防回归）。
+
+### 正向（全部通过）
+
+| 项 | 结果 |
+|---|---|
+| AC-41 部署读回精确匹配 | 真实字节（3072 B，`sha256=809fef5074222ed5907632612af51534957bf159dad8c356dbbf14d65182564d`）落盘 → 磁盘重算读回＝候选摘要；读回含 `{env:STAGING, artifactId, sha256, deployedAt}` |
+| 独立三算一致 | 驱动独立哈希＝服务磁盘读回＝落盘文件（`Buffer.compare=0` 逐字节一致） |
+| 幂等读回 | 同字节重复部署不产生第二次部署（保留首次 `deployedAt`） |
+| AC-42 三模式签署人 | RULE(`rule:asef-policy-v1`)／HUMAN(`user:Lizhiyu`)／HYBRID(`hybrid:rule+user`) 分别 ACCEPTED → `accepted=true`、`releaseReady=true`（staged＋ACCEPTED）；`stagedAt`＝首次部署时刻 |
+| releaseReady 门控 | 已 ACCEPTED 未 staged → `false`；HUMAN **REJECTED**（反向人工量表）→ staged 但不放行 |
+
+### 反向（全部按预期拒绝，零副作用）
+
+| 注入 | 结果 |
+|---|---|
+| 重复候选登记 | `DUPLICATE_ARTIFACT` |
+| 坏摘要（`sha256:zz`） | `INVALID_SHA` |
+| 篡改字节（3200 B，`sha256=26ec5fd54198a53d4d793c6e915f62f4ea210fca4af2f29c51dde5c80f6fbb54`） | `DEPLOY_DIGEST_MISMATCH`，环境保持未部署 |
+| 未知候选部署／验收 | `UNKNOWN_ARTIFACT` |
+| 同模式重签 | `DUPLICATE_ACCEPTANCE` |
+| 非法模式 `AUTO` | `INVALID_MODE` |
+
+### 验证与落账
+
+- 演练单跑 **12/12**；全量 **371 passed＋3 skipped**（35 文件，1 skip 为 live 门控）；tsc（14 包配置＋scripts）0 错。
+- 工件字节固定 → 摘要确定性可复现（上表两个 SHA-256）。
+- M4-03 任务行升 **DONE（模块层＋实际环境演练）**；AC-48 真实 STAGING 全链仍随 M4-05。
