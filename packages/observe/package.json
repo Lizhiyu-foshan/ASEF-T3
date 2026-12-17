@@ -1,0 +1,7 @@
+{
+  "name": "@asef/observe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M4-04 observation ledger + echo-suppressing ingest + exactly-once ticket bridge + recurrence-linked incidents (AC-14/38/55/56 module level)"
+}
