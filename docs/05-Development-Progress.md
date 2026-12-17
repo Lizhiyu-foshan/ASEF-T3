@@ -8,7 +8,7 @@
 
 | 字段 | 2026-12-16 更新（复核＋Codex 修复轮＋沙箱收纳） |
 |---|---|
-| 阶段 / 下一项 | **M4 进行中**（DEV-019 自动推进）：M4-01 DONE；M4-02 DONE（模块层）；下一项 M4-03（部署实际预发布环境并独立运行正反向测试）——涉及真实 STAGING 环境部署，启动前将环境方案报审。待决：M4-03 环境方案 |
+| 阶段 / 下一项 | **M4 进行中**（DEV-019 自动推进）：M4-01/02 DONE；M4-03 进行中（DEV-021 裁定 A：本机受控 staging）。待决：无 |
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项＋M2-08 顺延 M4-05）；M3×4 已验收——全部 USER 签署。M4：01/02 DONE（模块层）。主仓 346 passed（packages 309＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
@@ -168,6 +168,7 @@
 | 
 2026-12-17T15:33:39Z
  | M4-02 / 交付审查＋集成 | 全新线程 mcp:ac6e5201（252 秒）交付；审查：状态机/错误码与 SPEC 逐字一致；测试/SPEC/配置哈希未变；统筹方独立复跑沙箱 16/16＋tsc 0 错；集成为新包 @asef/mergectl，逻辑逐行一致 | git diff 审查；沙箱 vitest＋tsc；主仓 vitest＋tsc ×10 | AC-45/46/47 | **模块层 PASS**：全量 346 passed＋3 skip | reports/M4/M4-02/execution.md | 下一项 M4-03（环境方案报审） |
+| 2026-12-17T15:38:29Z | 决策 / M4-03 环境选型 | 统筹方列 A/B/C 三项并建议 C；用户裁定 A（本机受控 staging：独立端口＋独立数据目录＋非系统服务） | 统筹对话记录并落账 | AC-41/42/48 | **已裁定 A** | §5.2 DEV-021 | M4-03 模块层启动 |
 | 2026-12-16T14:3xZ | M3-02 / 双向 E2E | 四个真实线程双向交接：方向一 A=Kimi(mcp:51705757)→包 pkg-e2e-d1（digest 7013a40e…）→事务（消费前无写权→commit→写权转移→重复 commit 拒绝）→B=Kimi(mcp:af27ae9a) 零追问交付三文件；方向二同构（mcp:bbf3a552→pkg-e2e-d2→mcp:bf0e002b） | t3 thread start ×4 --wait；npx tsx 事务脚本（packages/handover 模块） | AC-03/40 | **PASS**；AC-04 跨 Harness 腿受 B-04 阻塞 | reports/M3/M3-02/e2e-bidirectional.md | M3-02 转 DONE；处理 B-04 |
 | 2026-12-16T16:40:37Z | B-04 / 根因定位与解除 | OpenCode 通道恢复：真正凭据库为 opencode.db 的 credential 表（integration_id=opencode，value 为 {"type":"key","key":"<67字符过期key>"}）。备份后原位更新该行 value.key 为新服务密钥（51 字符），探针 mcp:84483873 返回 OK | 备份＋UPDATE credential.value；t3 thread start 探针 | — | **PASS（探针 completed）** | reports/M3/M3-02/e2e-cross-harness.md §3 | 补 AC-04 跨 Harness 腿 | | 2026-12-16T16:40:37Z | M3-02 / AC-04 跨 Harness 对调腿 | X1：Kimi(mcp:b46c88e3)→pkg-xh-1→OpenCode(mcp:06ad5a34) 交付 mitigations＋regression-notes；X2：OpenCode(mcp:eed4a960)→pkg-xh-2→Kimi(mcp:4a26fba9) 交付 sign-off＋go-no-go；两向事务均消费前无写权→commit→写权转移→重复消费拒绝 | t3 thread start ×4 --wait；npx tsx 事务脚本 ×2 | AC-04 | **PASS（双向闭环）** | reports/M3/M3-02/e2e-cross-harness.md | M3-02 完整 DONE |
 | 2026-12-17T13:30:36Z | 审计 / 用户质疑 Codex 运行真实性 | 用户在 T3 线程记录中未见 Codex 痕迹，要求确认。说明：交叉审计按 DEV-011a 为直接 codex exec（非 T3 线程），T3 记录本就不含；Codex 自身痕迹在 ~\.codex\sessions（rollout 文件与历次审计时间一一对应） | 现场重跑 cross-audit M3 --allow-full-access | — | 第一次 Codex 会话中途终止（rollout 16 行、无工具调用、无最终回复、exit 1）→ 判定门按设计降级 **UNDETERMINED**，未放行 | reports/audit/cross-audit-M3-20261217T133454.md＋新 rollout 文件 | 按失败重试纪律原样重试 |
@@ -226,6 +227,7 @@
 | DEV-018 / 门 / M3 验收阶段双重交叉审计 | 各阶段收口（AGENTS.md §2.7） | 用户原话（节选）："验收阶段要Codex与你一起交叉审计验收"。要求：验收阶段除 Codex 交叉审计（cross-audit.mts）外，统筹对话（OpenCode）必须独立出具自己的审计报告（账实、测试、门禁输出、抽样核对），两份报告一并随验收材料提交 | 用户（仓库所有者）指示 / 2026-12-16 | M3 起执行：每阶段收口产出 opencode-audit-<阶段>-<UTC>.md＋cross-audit-<阶段>-<UTC>.md 双报告；两份结论都不得为 UNDETERMINED／PARTIAL |
 | DEV-019 / 门 / M3 验收后自动推进 | M3 收口之后的所有阶段 | 用户原话："我希望在M3开发结束并验收后，不需要我再每一步确认，而是自动推进，除了重要决策和高风险操作"。语义：①阶段内与阶段间自动推进，不逐步确认；②例外＝重要决策（H1/H2/H3，含各阶段验收与发布）与高风险操作（推送、合并、部署、外部写入、共享服务变更）——仍须用户决定；③每阶段收口仍按 DEV-018 双审计提交材料，验收后自动进入下一阶段 | 用户（仓库所有者）指示 / 2026-12-16 | 生效：M3 验收通过后即适用；撤销＝用户明示 |
 | DEV-020 / H2 / GitHub 测试仓库接入（M4 真实仓库层） | M4-01～02 的真实远端层 | 用户批准方案 A："A批准进入Github，开新的仓库：T3-ASEF放置"。执行：gh repo create T3-ASEF（私有，账号 Lizhiyu-foshan）；gh auth setup-git；本地工作副本 D:\ASEF-T3\m4-repo\T3-ASEF（主仓 gitignore 内）；初始内容含 CI workflow（unit/integration 两检查）；推送曾被拒（缺 workflow scope）→ 用户设备码授权补 scope → 推送成功，Actions 首跑 success（unit＋integration check runs） | 用户（仓库所有者） / 2026-12-16 指示："A批准进入Github，开新的仓库：T3-ASEF放置" | 仓库：github.com/Lizhiyu-foshan/T3-ASEF（PRIVATE）；凭据经 gh keyring（用户设备码授权补 workflow scope，key 未经过对话）；撤销＝删除该仓库 |
+| DEV-021 / H2 / M4-03 预发布环境选型 | M4-03（部署实际预发布环境并独立运行正反向测试） | 环境选型是环境决策，统筹方列出 A 本机隔离 staging／B 云端 staging／C 随 M4-05 真实环境三项并给建议 C；用户裁定："M4-03 选A" | 用户（仓库所有者） / 2026-12-17 原话（节选）："M4-03 选A" | **已裁定：A 本机受控 staging**——独立端口、独立数据目录、非系统服务；环境读回精确匹配为 M4-03 验收证据；真实云端 STAGING 仍随 M4-05（第 10 章），不受本裁定影响 |
 | 2026-12-17T15:26:27Z | 环境 / OpenCode Provider 升级故障 | 用户重启电脑后 T3 Providers 页显示 OpenCode "Not found"。诊断：OpenCode 自动升级 v2.5.1→v2.6.1（12-17T13:08Z），CLI 由 resources\ 子目录移至应用根目录，旧 binaryPath 失效；opencode 命令亦不在 PATH（T3 先查 PATH 再查 binaryPath）。处置：更新 settings.json 的 binaryPath 为 D:\OpenCode\opencode-cli.exe 并重启 T3 Server；凭据库（~\.local\share\opencode）未被升级触动，新服务密钥仍生效 | 读 settings.json/文件系统比对；探针线程 mcp:4b4a90c6（provider opencode）返回 OK | — | **已修复**：provider opencode v2.6.1 可用；B-04 的凭据修复在升级后依然有效 | settings 备份 %TEMP%\opencode\settings-backup-232445.json | M4-02 继续推进 |
 
 建设期将对话决定记为 DEV。正式业务决定仅索引经身份核验的 DecisionRecord。不得把 DEV 记录转换成 H3 生产批准。对已撤回、已过期或被修订替代的决定追加失效说明。
