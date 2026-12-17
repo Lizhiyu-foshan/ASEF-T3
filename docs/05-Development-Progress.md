@@ -8,7 +8,7 @@
 
 | 字段 | 2026-12-16 更新（复核＋Codex 修复轮＋沙箱收纳） |
 |---|---|
-| 阶段 / 下一项 | **M4 进行中**（DEV-019 自动推进）：M4-01 DONE（模块层＋真实仓库接入：PR #1 合并、CI 绿、ruleset 基础版生效）；下一项 M4-02（受控合并、读回与按 merge SHA 构建）。已知限制：平台级 PR-only 强制需付费套餐（披露于 M4-01/execution.md §6.3） |
+| 阶段 / 下一项 | **M4 进行中**（DEV-019 自动推进）：M4-01 DONE（模块层＋真实仓库接入）；M4-02 进行中（受控合并模块）。OpenCode Provider 已修复（升级致路径变更，现 v2.6.1 可用）；B-04 已解除 |
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项＋M2-08 顺延 M4-05）；M3×4 已验收——全部 USER 签署。M4-01 DONE（模块层）。主仓 330 passed（packages 293＋scripts/tests 37）＋3 live skip，live 单独实测 3/3 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）。推送、合并、部署、外部写入未授权；**M3 未授权** |
@@ -222,6 +222,7 @@
 | DEV-018 / 门 / M3 验收阶段双重交叉审计 | 各阶段收口（AGENTS.md §2.7） | 用户原话（节选）："验收阶段要Codex与你一起交叉审计验收"。要求：验收阶段除 Codex 交叉审计（cross-audit.mts）外，统筹对话（OpenCode）必须独立出具自己的审计报告（账实、测试、门禁输出、抽样核对），两份报告一并随验收材料提交 | 用户（仓库所有者）指示 / 2026-12-16 | M3 起执行：每阶段收口产出 opencode-audit-<阶段>-<UTC>.md＋cross-audit-<阶段>-<UTC>.md 双报告；两份结论都不得为 UNDETERMINED／PARTIAL |
 | DEV-019 / 门 / M3 验收后自动推进 | M3 收口之后的所有阶段 | 用户原话："我希望在M3开发结束并验收后，不需要我再每一步确认，而是自动推进，除了重要决策和高风险操作"。语义：①阶段内与阶段间自动推进，不逐步确认；②例外＝重要决策（H1/H2/H3，含各阶段验收与发布）与高风险操作（推送、合并、部署、外部写入、共享服务变更）——仍须用户决定；③每阶段收口仍按 DEV-018 双审计提交材料，验收后自动进入下一阶段 | 用户（仓库所有者）指示 / 2026-12-16 | 生效：M3 验收通过后即适用；撤销＝用户明示 |
 | DEV-020 / H2 / GitHub 测试仓库接入（M4 真实仓库层） | M4-01～02 的真实远端层 | 用户批准方案 A："A批准进入Github，开新的仓库：T3-ASEF放置"。执行：gh repo create T3-ASEF（私有，账号 Lizhiyu-foshan）；gh auth setup-git；本地工作副本 D:\ASEF-T3\m4-repo\T3-ASEF（主仓 gitignore 内）；初始内容含 CI workflow（unit/integration 两检查）；推送曾被拒（缺 workflow scope）→ 用户设备码授权补 scope → 推送成功，Actions 首跑 success（unit＋integration check runs） | 用户（仓库所有者） / 2026-12-16 指示："A批准进入Github，开新的仓库：T3-ASEF放置" | 仓库：github.com/Lizhiyu-foshan/T3-ASEF（PRIVATE）；凭据经 gh keyring（用户设备码授权补 workflow scope，key 未经过对话）；撤销＝删除该仓库 |
+| 2026-12-17T15:26:27Z | 环境 / OpenCode Provider 升级故障 | 用户重启电脑后 T3 Providers 页显示 OpenCode "Not found"。诊断：OpenCode 自动升级 v2.5.1→v2.6.1（12-17T13:08Z），CLI 由 resources\ 子目录移至应用根目录，旧 binaryPath 失效；opencode 命令亦不在 PATH（T3 先查 PATH 再查 binaryPath）。处置：更新 settings.json 的 binaryPath 为 D:\OpenCode\opencode-cli.exe 并重启 T3 Server；凭据库（~\.local\share\opencode）未被升级触动，新服务密钥仍生效 | 读 settings.json/文件系统比对；探针线程 mcp:4b4a90c6（provider opencode）返回 OK | — | **已修复**：provider opencode v2.6.1 可用；B-04 的凭据修复在升级后依然有效 | settings 备份 %TEMP%\opencode\settings-backup-232445.json | M4-02 继续推进 |
 
 建设期将对话决定记为 DEV。正式业务决定仅索引经身份核验的 DecisionRecord。不得把 DEV 记录转换成 H3 生产批准。对已撤回、已过期或被修订替代的决定追加失效说明。
 
