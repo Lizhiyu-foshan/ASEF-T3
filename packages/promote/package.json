@@ -1,0 +1,7 @@
+{
+  "name": "@asef/promote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M5-02 batch promotion (canary): same-digest per-batch readback, observation gates, stop conditions (AC-50/52)"
+}
