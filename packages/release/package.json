@@ -1,0 +1,7 @@
+{
+  "name": "@asef/release",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M5-01 production gate: authorization decisions, artifact binding, windows, environment mutex (AC-09/43/49/51)"
+}
