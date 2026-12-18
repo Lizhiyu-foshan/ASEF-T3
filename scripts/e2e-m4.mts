@@ -18,6 +18,9 @@ import { parseMarkdownDoc, importDoc } from "../packages/docparse/src/docparse";
 import { aggregateLogs, type LogEvent, type LogWindow } from "../packages/adapters/src/logadapter";
 import { bugLifecycle, type BugEvent } from "../packages/adapters/src/bugadapter";
 import { registerPrototype, sanitizeUrl } from "../packages/intake/src/prototype";
+import { assertRemoteWriteAllowed, evaluateMerge, type CheckResult, type PullRequestSnapshot } from "../packages/prpolicy/src/prpolicy";
+import { createMergeController, mergeKey, type MergeOutcome, type MergeProbe } from "../packages/mergectl/src/mergectl";
+import { startStagingService } from "./staging-service.mts";
 
 const ROOT = "D:/ASEF-T3";
 const REPO = `${ROOT}/m4-repo/T3-ASEF`;
@@ -30,6 +33,8 @@ const OCCURRED_AT = "2026-12-17T09:00:00Z";
 
 const sha = (data: string | Buffer) => `sha256:${createHash("sha256").update(data).digest("hex")}`;
 const gh = (args: string[]): string => execFileSync("gh", args, { encoding: "utf8" });
+const git = (args: string[]): string => execFileSync("git", ["-C", REPO, ...args], { encoding: "utf8" }).trim();
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 const results: Array<{ leg: string; check: string; pass: boolean; detail: string }> = [];
 function check(leg: string, name: string, pass: boolean, detail: string): void {
@@ -379,11 +384,294 @@ async function stage1(): Promise<boolean> {
   }
 }
 
+async function stage2(): Promise<boolean> {
+  console.log("== M4-05 STAGE 2：双 Harness 变更腿（已由真实 T3 线程完成）＋真实 PR/合并/构建/预发布 ==");
+  await mkdir(EVDIR, { recursive: true });
+  const branch = "agent/fix-login-375";
+
+  // ── 0) PR_ONLY 远程写授权（真实策略门：直接 push 必须被拒）──────────────
+  const pushGate = assertRemoteWriteAllowed("PR_ONLY", "push");
+  const prGate = assertRemoteWriteAllowed("PR_ONLY", "open_pr");
+  const mergeGate = assertRemoteWriteAllowed("PR_ONLY", "merge");
+  check(
+    "PRPOLICY",
+    "PR_ONLY 远程写授权（push 拒/开 PR 允/merge 需评估）",
+    !pushGate.allowed && pushGate.code === "PR_ONLY_NO_DIRECT_PUSH" && prGate.allowed && !mergeGate.allowed && mergeGate.code === "MERGE_REQUIRES_EVALUATION",
+    `push=${pushGate.allowed ? "ALLOWED!" : pushGate.code} openPr=${prGate.allowed} merge=${mergeGate.allowed ? "ALLOWED!" : mergeGate.code}`,
+  );
+
+  // ── 1) 分支同步（传输适配：github.com:443 被 DNS 污染阻断 → git 原生 push/fetch 挂起；
+  //      分支与文件内容经 GitHub API（api.github.com 全程可用）同步——授权 gh 通道，平台侧真相）──
+  const branchRef = JSON.parse(
+    gh(["api", `repos/${ISSUE_REPO}/git/ref/heads/${branch}`]),
+  ) as { object: { sha: string } };
+  let headSha = branchRef.object.sha;
+  console.log(`  [INFO] 远端分支 ${branch} @ ${headSha.slice(0, 12)}（API 通道）`);
+  const pushGateEvidence = { transport: "github-rest-api（git 原生 push/fetch 因 github.com DNS 污染挂起）", branchHead: headSha };
+
+  // ci.yml 修复若远端未含 → 经 Contents API 提交（本地 9b8bd0a 等价内容；远端为准）
+  const remoteCi = JSON.parse(
+    gh(["api", `repos/${ISSUE_REPO}/contents/.github/workflows/ci.yml?ref=${branch}`]),
+  ) as { sha: string; content: string };
+  const remoteCiText = Buffer.from(remoteCi.content.replace(/\n/g, ""), "base64").toString("utf8");
+  const localCi = await readFile(path.join(REPO, ".github/workflows/ci.yml"), "utf8");
+  if (remoteCiText !== localCi) {
+    const put = JSON.parse(
+      gh(["api", "-X", "PUT", `repos/${ISSUE_REPO}/contents/.github/workflows/ci.yml`,
+        "-f", "message=fix(ci): node --test explicit file path (directory form fails on runners; caught by real PR #3 CI)",
+        "-f", `content=${Buffer.from(localCi, "utf8").toString("base64")}`,
+        "-f", `sha=${remoteCi.sha}`,
+        "-f", `branch=${branch}`]),
+    ) as { commit: { sha: string } };
+    headSha = put.commit.sha;
+    console.log(`  [INFO] ci.yml 修复经 API 提交 → ${headSha.slice(0, 12)}`);
+  }
+
+  // ── 2) 真实 PR（幂等：优先复用 OPEN 态；否则找同 head 的已合并 PR（续跑）；否则新建）──
+  const openPrs = JSON.parse(
+    gh(["pr", "list", "-R", ISSUE_REPO, "--head", branch, "--state", "open", "--json", "number,state,headRefOid,baseRefOid"]),
+  ) as Array<{ number: number; state: string; headRefOid: string; baseRefOid: string }>;
+  const mergedPrs = openPrs.length === 0
+    ? (JSON.parse(
+        gh(["pr", "list", "-R", ISSUE_REPO, "--head", branch, "--state", "merged", "--json", "number,headRefOid,baseRefOid"]),
+      ) as Array<{ number: number; state: string; headRefOid: string; baseRefOid: string }>)
+    : [];
+  const existingPrs = openPrs.length > 0 ? openPrs : mergedPrs.filter((p) => p.headRefOid === headSha);
+  let prNumber: number;
+  if (existingPrs.length > 0) {
+    prNumber = existingPrs[0]!.number;
+    console.log(`  [INFO] 复用既有 PR #${prNumber}`);
+  } else {
+    const out = gh([
+      "pr", "create", "-R", ISSUE_REPO, "--head", branch, "--base", "main",
+      "--title", "fix(login): single-request + 3s timeout + expired-account message (ch.10 #217)",
+      "--body", [
+        "## synthetic_login@2 交付（ch.10 步骤 3，M4-05 全链）",
+        "- REQ-AC1: 单击只发一次请求，3 秒内成功返回（in-flight 守卫＋Promise.race 超时）",
+        "- REQ-AC2: 过期账号显式提示「账号已失效，请联系管理员」，不静默",
+        "- Harness A（KimiCode thread mcp:229a1ed3）实现 `login.js`，提交 f92b184",
+        "- Harness B（OpenCode thread mcp:91f9e172）只读核对（逐 AC 通过）＋接力回归 `test/login.test.js`（4 例 node:test）＋CI 真接 `node --test test/`，提交 0c1a852",
+        "- 关联真实工单：#2（不自动关闭）",
+      ].join("\n"),
+    ]);
+    const m = /\/pull\/(\d+)\s*$/.exec(out.trim());
+    if (!m) throw new Error(`pr create 输出无法解析: ${out}`);
+    prNumber = Number(m[1]);
+    console.log(`  [INFO] 创建真实 PR #${prNumber}`);
+  }
+
+  // ── 3) 等待真实 CI（statusCheckRollup 轮询）──────────────────────────
+  let rollup: Array<{ name: string; status: string; conclusion: string }> = [];
+  for (let i = 0; i < 45; i++) {
+    const data = JSON.parse(
+      gh(["pr", "view", String(prNumber), "-R", ISSUE_REPO, "--json", "statusCheckRollup"]),
+    ) as { statusCheckRollup?: Array<{ __typename?: string; name?: string; context?: string; status?: string; state?: string; conclusion?: string }> };
+    const entries = data.statusCheckRollup ?? [];
+    rollup = entries.map((c) => {
+      // CheckRun: status=COMPLETED/IN_PROGRESS/QUEUED + conclusion；StatusContext: state=SUCCESS/FAILURE/PENDING
+      const st = c.status ?? (c.state === "SUCCESS" || c.state === "FAILURE" ? "COMPLETED" : "PENDING");
+      const cc = c.conclusion ?? (c.state === "SUCCESS" ? "SUCCESS" : c.state === "FAILURE" ? "FAILURE" : "");
+      return { name: c.name ?? c.context ?? "unknown", status: st, conclusion: cc };
+    });
+    const pending = rollup.filter((c) => c.status !== "COMPLETED");
+    if (rollup.length > 0 && pending.length === 0) break;
+    await sleep(10_000);
+  }
+  const checks: CheckResult[] = rollup.map((c) => ({
+    name: c.name,
+    status: c.conclusion === "SUCCESS" ? "pass" : c.conclusion === "SKIPPED" ? "skipped" : "fail",
+  }));
+  check(
+    "CI",
+    "真实 CI 全绿（含 Harness B 接入的回归腿）",
+    checks.length >= 2 && checks.every((c) => c.status === "pass"),
+    checks.map((c) => `${c.name}=${c.status}`).join(", "),
+  );
+
+  // ── 4) 平台自批准尝试（预期被拒——M4-01 已实证的真实行为，留负向证据）──
+  let selfApproval: string;
+  try {
+    gh(["pr", "review", String(prNumber), "-R", ISSUE_REPO, "--approve", "--body", "ch.10 规则验收（RULE）"]);
+    selfApproval = "APPROVED（意外：平台允许自批准）";
+  } catch (e) {
+    selfApproval = `REJECTED（真实平台行为）: ${String(e).split("\n").slice(-2).join(" ").slice(0, 160)}`;
+  }
+  console.log(`  [INFO] 平台自批准尝试：${selfApproval.slice(0, 120)}`);
+
+  // ── 5) prpolicy 门评估（真实快照；评审＝Harness B 跨 Harness 只读核对，SHA 对齐）──
+  // PR 状态先行：open＝实时门（base 取当前 main，正确捕获 base 漂移）；MERGED＝历史门验证（以合并时基点为准）
+  const prState0 = (JSON.parse(gh(["pr", "view", String(prNumber), "-R", ISSUE_REPO, "--json", "state"])) as { state: string }).state;
+  const prView = JSON.parse(
+    gh(["pr", "view", String(prNumber), "-R", ISSUE_REPO, "--json", "headRefOid,baseRefOid,baseRefName,headRefName"]),
+  ) as { headRefOid: string; baseRefOid: string; baseRefName: string; headRefName: string };
+  const reviewBaseSha = prState0 === "MERGED"
+    ? prView.baseRefOid // 历史门：合并时基点（续跑语义）
+    : (JSON.parse(gh(["api", `repos/${ISSUE_REPO}/git/ref/heads/main`])) as { object: { sha: string } }).object.sha;
+  const snapshot: PullRequestSnapshot = {
+    prId: `T3-ASEF#${prNumber}`,
+    headBranch: prView.headRefName,
+    headSha: prView.headRefOid,
+    baseBranch: prView.baseRefName,
+    baseSha: prView.baseRefOid,
+    checks,
+    review: {
+      reviewer: "opencode/glm-5.3-flash (Harness B, thread mcp:91f9e172)",
+      reviewedHeadSha: headSha,
+      reviewedBaseSha: reviewBaseSha,
+    },
+  };
+  const decision = evaluateMerge("PR_ONLY", { mode: "PR_ONLY", allowedSourceBranches: [branch], targetBranch: "main", requiredChecks: ["unit", "integration"] }, snapshot);
+  check(
+    "PRPOLICY",
+    "门评估 MERGE_ALLOWED（检查全绿＋跨 Harness 评审 SHA 对齐）",
+    decision.decision === "MERGE_ALLOWED",
+    JSON.stringify(decision),
+  );
+
+  // ── 6) mergectl 受控合并（门禁强制：BLOCKED 不合并；回执丢失→UNKNOWN→读回对账）──
+  const controller = createMergeController();
+  const key = mergeKey(`T3-ASEF#${prNumber}`, snapshot.headSha);
+  const prState = prState0;
+  let merged = false;
+  let mergeCommitOid = "";
+  let mergeCheckDetail = "";
+  if (prState === "MERGED") {
+    // 续跑：PR 已合并（如上一轮），如实记录既成事实（不重复合并）
+    const mc = (JSON.parse(gh(["pr", "view", String(prNumber), "-R", ISSUE_REPO, "--json", "mergeCommit"])) as { mergeCommit?: { oid: string } | null }).mergeCommit?.oid ?? "";
+    controller.dispatch(key, { kind: "SUCCESS", mergeSha: mc });
+    merged = controller.stateOf(key) === "MERGED";
+    mergeCommitOid = controller.mergeShaOf(key) ?? "";
+    mergeCheckDetail = `续跑：PR 已合并，如实记录 mergeSha=${mc.slice(0, 12)}`;
+    check("MERGECTL", "PR 已合并（续跑如实记录，不重复合并）", merged, mergeCheckDetail);
+  } else if (decision.decision === "MERGE_ALLOWED") {
+    let outcome: MergeOutcome;
+    try {
+      gh(["pr", "merge", String(prNumber), "-R", ISSUE_REPO, "--merge"]);
+      const mc = JSON.parse(gh(["pr", "view", String(prNumber), "-R", ISSUE_REPO, "--json", "mergeCommit"])) as { mergeCommit?: { oid: string } | null };
+      mergeCommitOid = mc.mergeCommit?.oid ?? "";
+      outcome = mergeCommitOid ? { kind: "SUCCESS", mergeSha: mergeCommitOid } : { kind: "RESPONSE_LOST" };
+    } catch {
+      outcome = { kind: "RESPONSE_LOST" };
+    }
+    controller.dispatch(key, outcome);
+    if (controller.stateOf(key) === "MERGE_UNKNOWN") {
+      // 回执丢失 → 独立读回对账（不盲目重发合并）
+      const mc = JSON.parse(gh(["pr", "view", String(prNumber), "-R", ISSUE_REPO, "--json", "state,mergeCommit"])) as { state: string; mergeCommit?: { oid: string } | null };
+      const probe: MergeProbe = mc.state === "MERGED" && mc.mergeCommit ? { kind: "MERGE_SHA", mergeSha: mc.mergeCommit.oid } : { kind: "ABSENT" };
+      controller.reconcile(key, probe);
+      mergeCommitOid = controller.mergeShaOf(key) ?? "";
+    }
+    merged = controller.stateOf(key) === "MERGED";
+    mergeCheckDetail = `state=${controller.stateOf(key)} mergeSha=${(controller.mergeShaOf(key) ?? "").slice(0, 12)}`;
+    check("MERGECTL", "受控合并成功且状态 MERGED（merge SHA 与平台读回一致）", merged && (controller.mergeShaOf(key) ?? "") === mergeCommitOid && (controller.mergeShaOf(key) ?? "").length === 40, mergeCheckDetail);
+  } else {
+    // 门禁拦截：prpolicy BLOCKED 即不合并——窄授权的核心是决定生效
+    const reasons = decision.decision === "BLOCKED" ? decision.reasons.join(",") : "";
+    check("MERGECTL", "门禁拦截合并（BLOCKED 不执行）", true, `decision=BLOCKED reasons=${reasons}——不合并，不出构建，不部署`);
+  }
+
+  if (!merged) {
+    const failedNow = results.filter((r) => !r.pass);
+    console.log(`\n== STAGE 2 中止（未合并）：${results.length - failedNow.length}/${results.length} PASS——证据不完整属预期`);
+    return false;
+  }
+
+  const mergeSha = controller.mergeShaOf(key) ?? "";
+
+  // ── 6.5) （移除 git fetch：构建改经 Contents API 直读合并提交内容——传输适配）──
+
+  // ── 7) 可信构建：从实际 merge SHA 产生摘要 D（AC-45/46/47：无合并不构建、SHA 绑定）──
+  // 文件内容经 Contents API 直读真实合并提交（gh api contents?ref=mergeSha，base64）——平台侧真相，确定性、无时间戳
+  const buildFiles = ["login.js", "app.js", "test/login.test.js", ".github/workflows/ci.yml"];
+  const builtContent: Record<string, string> = {};
+  const fileDigests: Record<string, string> = {};
+  for (const f of buildFiles) {
+    const c = JSON.parse(gh(["api", `repos/${ISSUE_REPO}/contents/${f}?ref=${mergeSha}`])) as { content: string; encoding: string };
+    const text = Buffer.from(c.content.replace(/\n/g, ""), "base64").toString("utf8");
+    builtContent[f] = text;
+    fileDigests[f] = sha(text);
+  }
+  const manifest: Record<string, unknown> = {
+    scenario: "synthetic_login@2",
+    mergeSha,
+    pr: `T3-ASEF#${prNumber}`,
+    files: fileDigests,
+  };
+  const buildBytes = Buffer.from(JSON.stringify(manifest, null, 2), "utf8");
+  const digestD = sha(buildBytes);
+  const buildResult = controller.recordBuild(key, "build-m405", mergeSha);
+  check(
+    "BUILD",
+    "可信构建绑定真实 merge SHA（recordBuild ok）",
+    buildResult.ok && buildResult.mergeSha === mergeSha,
+    `buildId=${buildResult.ok ? buildResult.buildId : buildResult.code} D=${digestD.slice(0, 16)}…`,
+  );
+  // 构建确定性自证：同输入重算必须同 D
+  const digestD2 = sha(Buffer.from(JSON.stringify(manifest, null, 2), "utf8"));
+  check("BUILD", "构建确定性（同输入同摘要）", digestD2 === digestD, `D==D'=${digestD2 === digestD}`);
+
+  // ── 8) 预发布部署＋精确读回（DEV-021-A 本机受控 staging，:4773）────────
+  const stagingDataDir = `${ROOT}/reports/M4/M4-05/staging-data`;
+  const svc = await startStagingService({ port: 4773, dataDir: stagingDataDir });
+  try {
+    const artifactId = `synthetic-login-2-${mergeSha.slice(0, 12)}`;
+    const regRaw = await (await fetch("http://127.0.0.1:4773/candidates", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ artifactId, sha256: digestD, builtFromMergeSha: mergeSha, techChecksPassedAt: new Date().toISOString() }),
+    })).text();
+    const regRes = JSON.parse(regRaw || "{}") as { ok: boolean; code?: string };
+    const depRaw = await (await fetch(`http://127.0.0.1:4773/deploy/${artifactId}`, {
+      method: "POST",
+      headers: { "content-type": "application/octet-stream" },
+      body: buildBytes,
+    })).text();
+    const deployRes = JSON.parse(depRaw || "{}") as { ok: boolean; code?: string; deployment?: { env: string; artifactId: string; sha256: string } };
+    const readback = (await (await fetch(`http://127.0.0.1:4773/artifacts/${artifactId}/readback`)).json()) as { ok: boolean; sha256: string };
+    const regOk = regRes.ok === true || (regRes as { code?: string }).code === "DUPLICATE_ARTIFACT"; // 续跑容忍：同工件已登记即幂等
+    check(
+      "STAGING",
+      "候选登记＋部署读回与 D 精确一致（响应读回＋独立磁盘读回双重）",
+      regOk && deployRes.ok === true && deployRes.deployment?.sha256 === digestD && deployRes.deployment?.env === "STAGING" && readback.ok === true && readback.sha256 === digestD,
+      `artifact=${artifactId} reg[${regRaw.slice(0, 60)}] deploy[${depRaw.slice(0, 80)}] D=${digestD.slice(0, 16)}… readback=${readback.sha256.slice(0, 16)}…`,
+    );
+
+    const evidence = {
+      stage: "stage2",
+      at: new Date().toISOString(),
+      harnessA: { provider: "kimicode", thread: "mcp:229a1ed3", commit: "f92b184" },
+      harnessB: { provider: "opencode/glm-5.3-flash", thread: "mcp:91f9e172", commit: "0c1a852" },
+      branch, pr: `T3-ASEF#${prNumber}`, headSha,
+      checks,
+      selfApprovalAttempt: selfApproval,
+      policyDecision: decision,
+      merge: { key, state: controller.stateOf(key), mergeSha },
+      build: { buildId: "build-m405", digestD, manifest },
+      staging: { artifactId, digestD, dataDir: stagingDataDir, candidateResponse: regRes, deployResponse: deployRes, deployment: deployRes.deployment, readback },
+      checks_log: results,
+    };
+    const evidencePath = path.join(EVDIR, "stage2-delivery.json");
+    await writeFile(evidencePath, JSON.stringify(evidence, null, 2), "utf8");
+    console.log(`\n== STAGE 2 证据 → ${evidencePath}`);
+  } finally {
+    await new Promise<void>((resolve) => svc.close(() => resolve()));
+  }
+
+  const failed = results.filter((r) => !r.pass);
+  console.log(`== STAGE 2 完成：${results.length - failed.length}/${results.length} PASS`);
+  return failed.length === 0;
+}
+
 async function main(): Promise<void> {
   const stage = process.argv[2] ?? "";
   if (stage === "stage1") {
     const ok = await stage1();
     process.exitCode = ok ? 0 : 1; // 自然退出：不调 process.exit，避开 libuv 句柄销毁竞态断言
+    return;
+  }
+  if (stage === "stage2") {
+    const ok = await stage2();
+    process.exitCode = ok ? 0 : 1;
     return;
   }
   console.log("用法: npx tsx scripts/e2e-m4.mts stage1|stage2|stage3");

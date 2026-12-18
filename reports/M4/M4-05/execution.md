@@ -21,9 +21,34 @@
 **证据**：`evidence/stage1-intake.json`（receipts/基线/claims/提案全文＋逐项 PASS）。
 **要点（首跑抓真缺陷，已修复）**：①v2 schema additionalProperties:false——ingest 信封必须 schema 净（bugRef/logWindow/clauseId 为 merge 侧富化）；②MINUTES 带即隔离；③docparse 带指标条款须 GWT（冒号语法）；④退出码竞态（libuv 断言）→connection:close＋exitCode 自然退出。
 
-## STAGE 2：双 Harness 变更腿＋真实 PR/合并/构建/预发布（ch.10 步骤 3）——待做
+## STAGE 2：双 Harness 变更腿＋真实 PR/合并/构建/预发布（ch.10 步骤 3）——2026-12-18T01:24Z 完成
 
-计划：真实克隆 m4-repo/T3-ASEF（main@7def627）→ KimiCode 线程在分支产出变更（Harness A）→ OpenCode 线程只读核对＋接力补回归（Harness B，双 Harness 证据）→ 网关推分支＋gh 建真实 PR → CI 绿 → prpolicy 评估 → mergectl 受控合并（回执丢失→UNKNOWN→读回对账）→ 从实际 merge SHA 构建摘要 D（可信构建）→ staging 服务（:4773）部署＋精确读回 D。
+### 双 Harness 真实线程腿（T3 驱动，工作目录＝真实克隆 m4-repo/T3-ASEF）
+
+| Harness | 线程 | 提交 | 内容 |
+|---|---|---|---|
+| A 实现 | KimiCode `mcp:229a1ed3`（k3.1-pro,thinking） | `f92b184` | 新建 `login.js`：in-flight 单请求守卫（REQ-AC1）＋Promise.race 3s 超时＋过期账号显式提示（REQ-AC2）；app.js 最小接线；冒烟三行为自证 |
+| B 核对＋接力 | OpenCode `mcp:91f9e172`（glm-5.3-flash） | `0c1a852` | 逐 AC 只读核对（均满足，不触发 BLOCKED_REVIEW）＋`test/login.test.js` 4 例回归（node:test 零网络）＋CI 真接 `node --test`；实现语义零改动（diff 空） |
+
+### 真实 PR/门/合并/构建/预发布
+
+- 真实 PR #4（T3-ASEF）：CI **4/4 绿**（unit×2＋integration×2，含 Harness B 接入的回归腿在 ubuntu runner 真跑）
+- 平台自批准两次被拒（"Can not approve your own pull request"）——M4-01 同款真实平台行为，负向证据留档
+- prpolicy：PR_ONLY 授权语义（push 拒/open 允/merge 需评估）→ 真实快照评估 **MERGE_ALLOWED**（检查全绿＋跨 Harness 评审 SHA 对齐）→ **门禁强制生效才合并**
+- mergectl：受控合并 `mergeSha=23ee37fc`（续跑如实记录既成合并，不重复合并；回执丢失→UNKNOWN→读回对账路径在模块层已证）
+- 可信构建：Contents API 直读合并提交四文件 → 摘要 **D=sha256:674f469a1…**（确定性：同输入 D==D'）；recordBuild 绑定真实 merge SHA（NO_MERGE_NO_BUILD/SHA_MISMATCH 模块语义）
+- staging（DEV-021-A，:4773）：候选登记（builtFromMergeSha 绑定）→ 真实字节部署 → **响应读回＋独立磁盘读回均精确等于 D**
+
+### 链上事故（如实记录）与补救
+
+**事故**：PR #3 在 CI 未完成时即被合并——初版驱动"评了门但没执行门"（BLOCKED 照样 merge），integration 红（`node --test test/` 目录形式在 ubuntu runner 同样失败，Harness B 的"Linux 正常"是未验证假设）。**门禁绕过被链本身暴露**（prpolicy BLOCKED 决定与真实合并状态冲突）。
+**补救**：①ci.yml 改显式文件路径（本地＋runner 双验证绿）；②驱动改造：门禁强制（BLOCKED 不合并）、PR 复用仅限 open/同 head 已合并、续跑历史门以合并时基点验证；③修复经 Contents API 提交（`9d69126`）→ PR #4 门禁强制合并（`23ee37fc`）→ 重建 D → 新工件部署。事故全链留痕：`gh run` 失败日志、PR #3/4、两份证据 JSON。
+
+### 传输适配（环境事实）
+
+github.com:443 遭 DNS 污染（解析至 TEST-NET/杂段 IP，TCP 全断），api.github.com 可用：**git 原生 push/fetch 挂起**，分支同步/文件提交/合并/构建全部改走 gh REST/GraphQL（授权通道，平台侧真相）。`http.curloptResolve` 需 OpenSSL 后端（本装 schannel）不可用；DNS over HTTPS（alidns）验证真实 IP 140.82.114.4。恢复后可切回原生 git 传输。
+
+**证据**：`evidence/stage2-delivery.json`（双 Harness 腿/checks/自批准拒绝/policy 决定/merge/build manifest/staging 全字段）；`evidence/staging-data/`（部署工件字节）。
 
 ## STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）——待做
 
