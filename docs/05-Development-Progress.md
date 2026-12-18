@@ -12,7 +12,7 @@
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项；M2-08 顺延件已随 M4-05 完成真实接入）；M3×4——全部 USER 签署。**M4×5 全部完成并已 USER 验收（2026-12-18T15:36Z）**。主仓 **391 passed（packages 342＋scripts/tests 49）＋3 live skip**（live 单独门控）；ENV-01（一键部署＋指引）M4 后第一项 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 058ce36（本轮内容提交：M4 阶段汇总＋卡片收口行；其后提交只含账本同步与审计报告）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / ae1753c（本轮内容提交：M4 USER ACCEPTANCE；其后提交只含账本同步与审计报告）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16，试验 Server 127.0.0.1:3773 本轮在线，M1 试验 E2E 终态，未接管正式业务 Run。 |
 | 最后安全点 / 在途外部动作 | **M4 全部任务 DONE**（M4-01～05；全量 391/3；M4-05 三段 STAGE 1 9/9＋STAGE 2 10 PASS＋STAGE 3 10/10；ch.10 步骤 1/3/4 真实复现；AC-48/55/57 全绿；真实工单 Issue #2 回写；零生产动作；链上两起事故——PR #3 门禁绕过、工单重发竞态——均已如实记录并补救）；**下一步＝M4 阶段收口**（summary＋audit-stage＋DEV-018 双审计→提交用户验收）；ENV-01（一键部署＋指引）M4 后；github.com DNS 污染→gh API 传输适配（恢复后可切回）/ 无在途外部动作；ADR-DEV-03 待用户裁定（不阻塞） |
 | 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
