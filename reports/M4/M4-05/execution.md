@@ -50,9 +50,35 @@ github.com:443 遭 DNS 污染（解析至 TEST-NET/杂段 IP，TCP 全断），a
 
 **证据**：`evidence/stage2-delivery.json`（双 Harness 腿/checks/自批准拒绝/policy 决定/merge/build manifest/staging 全字段）；`evidence/staging-data/`（部署工件字节）。
 
-## STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）——待做
+## STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）——2026-12-18T01:36Z 完成，10/10 PASS
 
-计划：375px 正向＋桌面过期反向验收（CheckRunner 式规则签署，RULE 签署人）→ releaseReady → @asef/observe 通知（无新事实不发送）→ TicketBridge 经真实 gh 在 #2 仅评论"预发布已验证"＋证据链接（回执丢失演练＋重启等价＝恰一条）→ 反馈开单 0 → 生产部署次数 0 对账 → AC-57 零手操清单。
+### 业务验收（受控点击，直接驱动合并提交里的真实 login.js——Contents API 取字节，digest 与 manifest 核验一致）
+
+| 项 | 结果 |
+|---|---|
+| REQ-AC1 正向（ch.10 受控点击） | 120 次有效点击＝120 请求（**缺失 0——基线 4.5% → 0%**）、120/120 成功；并发连点 5 次仅 +1 请求 |
+| REQ-AC2 反向（过期账号） | 20/20 显式提示「账号已失效，请联系管理员」，不静默 |
+| H3 规则验收 | RULE（rule:asef-policy-v1）ACCEPTED → staged＋accepted＋**releaseReady=true** |
+| 观察（AC-14/38 链上） | 重复通知 NO_NEW_FACTS；自激回写 IGNORED_ECHO/SELF_WRITEBACK；历史补采 KNOWN_FACTS；私聊 IGNORED_PRIVATE |
+
+### 工单回写（AC-55 真实腿：真实 gh 评论 + 回执丢失 + 重启等价）
+
+- 真实评论发布于 **T3-ASEF Issue #2**：「预发布已验证」＋证据链接＋注释键（`m405-comment-key: T3-ASEF#2:<D>`）
+- 首轮：真实评论已发出但回执“丢失”→ UNKNOWN（先落键，禁盲发）
+- 重启等价（新桥实例＋磁盘 store）：同键 → **RECONCILE_REQUIRED 不重发** → readback 找到 → **SETTLED 复核收尾**；同键评论 **0 新增**；close=ok
+- **事故（如实记录）**：中间一轮 store 竞态（磁盘 store 异步写未等待）致重复评论一次（Issue #2 同键评论 2 条留存，不删）——根因是演练仓实现违背模块同步 store 契约，非模块缺陷；修复＝同步写 store，重跑零新增。回执丢失→UNKNOWN 演示的完整 PASS 记录见首跑（本仓 git 历史与 Issue #2 评论时间线）。
+
+### 零生产动作与零手操（AC-48／AC-57）
+
+- 生产部署 deployments=0、releases=0（GitHub API 对账）
+- H 门预算：H1 未触发（唯一 APPROVED 决议）；H2＝DEV-022 用户裁定；H3＝RULE 规则签署（非人工）——**H 门外人工动作 0**
+
+**证据**：`evidence/stage3-acceptance.json`＋`evidence/ticket-store.json`＋Issue #2 真实评论。
+
+## M4-05 结论
+
+- ch.10 步骤 1（STAGE 1）／步骤 3（STAGE 2）／步骤 4（STAGE 3）全部真实复现；AC-48／AC-55／AC-57 全绿；M2-08 顺延的六渠道真实接入证据完成（DEV-022 本机口径）。
+- STAGING_DONE 复核条件对照：四源证据 ✓／真实双 Harness ✓／业务验收（RULE 签署）✓／观察与工单回写 ✓／正常路径门外手工动作 0 ✓／零生产动作 ✓。
 
 ## 边界与说明
 

@@ -18,6 +18,8 @@ export interface StagingServiceHandle {
   port: number;
   dataDir: string;
   close(): Promise<void>;
+  /** 强制回收：先掐断空闲 keep-alive 连接再 close（undici 客户端套接字会让 close 回调悬置） */
+  forceClose(): Promise<void>;
 }
 
 export async function startStagingService(opts: {
@@ -121,6 +123,14 @@ export async function startStagingService(opts: {
     close: () =>
       new Promise<void>((resolve, reject) => {
         server.close((err) => (err ? reject(err) : resolve()));
+      }),
+    forceClose: () =>
+      new Promise<void>((resolve) => {
+        server.closeIdleConnections?.();
+        server.close(() => {
+          server.closeAllConnections?.();
+          resolve();
+        });
       }),
   };
 }

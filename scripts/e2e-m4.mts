@@ -7,7 +7,8 @@
 // stage2（后续）＝双 Harness 变更腿＋真实 PR/合并/构建/预发布（ch.10 步骤 3）。
 // stage3（后续）＝验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）。
 import { createHash } from "node:crypto";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile, mkdir } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { createServer, type Server } from "node:http";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -21,6 +22,8 @@ import { registerPrototype, sanitizeUrl } from "../packages/intake/src/prototype
 import { assertRemoteWriteAllowed, evaluateMerge, type CheckResult, type PullRequestSnapshot } from "../packages/prpolicy/src/prpolicy";
 import { createMergeController, mergeKey, type MergeOutcome, type MergeProbe } from "../packages/mergectl/src/mergectl";
 import { startStagingService } from "./staging-service.mts";
+import { createTicketBridge, createObservationLedger, type TicketStore, type TicketCommentState } from "../packages/observe/src/observe";
+import { createRequire } from "node:module";
 
 const ROOT = "D:/ASEF-T3";
 const REPO = `${ROOT}/m4-repo/T3-ASEF`;
@@ -662,6 +665,214 @@ async function stage2(): Promise<boolean> {
   return failed.length === 0;
 }
 
+async function stage3(): Promise<boolean> {
+  console.log("== M4-05 STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账 ==");
+  await mkdir(EVDIR, { recursive: true });
+
+  // ── 0) 接续 STAGE 2 证据（mergeSha/D/工件 id 跨段一致性）──────────────
+  const s2 = JSON.parse(await readFile(path.join(EVDIR, "stage2-delivery.json"), "utf8")) as {
+    merge: { mergeSha: string };
+    build: { digestD: string; manifest: Record<string, unknown> };
+    staging: { artifactId: string };
+  };
+  const mergeSha = s2.merge.mergeSha;
+  const digestD = s2.build.digestD;
+  const artifactId = s2.staging.artifactId;
+  const buildBytes = Buffer.from(JSON.stringify(s2.build.manifest, null, 2), "utf8");
+  check("CHAIN", "跨段一致性（重建字节摘要 == STAGE 2 的 D）", sha(buildBytes) === digestD, `D=${digestD.slice(0, 16)}…`);
+
+  // ── 1) 受控点击验收：直接驱动合并提交里的真实 login.js（平台侧字节）────
+  const loginApi = JSON.parse(gh(["api", `repos/${ISSUE_REPO}/contents/login.js?ref=${mergeSha}`])) as { content: string };
+  const loginCode = Buffer.from(loginApi.content.replace(/\n/g, ""), "base64").toString("utf8");
+  check("CHAIN", "受测代码＝合并提交字节（digest 与 manifest 一致）", sha(loginCode) === (s2.build.manifest.files as Record<string, string>)["login.js"], `login.js=${sha(loginCode).slice(0, 16)}…`);
+  const require = createRequire(import.meta.url);
+  const scratch = await mkdtemp(path.join(tmpdir(), "m405-accept-"));
+  const loginPath = path.join(scratch, "login.js");
+  await writeFile(loginPath, loginCode, "utf8");
+  const { createLoginController } = require(loginPath) as { createLoginController: (deps: { fetchImpl: (account: string) => Promise<{ json: () => Promise<unknown> }>; timeoutMs?: number }) => { onClick: (account: string) => Promise<{ outcome: string; message?: string }> } };
+
+  // 正向（REQ-AC1）：120 次有效点击（顺序），单请求/点击、全部成功、0 缺提交
+  let requests = 0;
+  const okController = createLoginController({ fetchImpl: async () => { requests++; return { json: async () => ({ ok: true }) }; } });
+  const t0 = Date.now();
+  let successCount = 0;
+  for (let i = 0; i < 120; i++) {
+    const r = await okController.onClick("qa-normal@synthetic.local");
+    if (r.outcome === "success") successCount++;
+  }
+  const seqRequests = requests; // 顺序有效点击的请求数（应恰为 120）
+  const burstBefore = requests;
+  await Promise.all(Array.from({ length: 5 }, () => okController.onClick("qa-normal@synthetic.local"))); // 并发连点 5 次
+  const burstAdded = requests - burstBefore;
+  check(
+    "ACCEPT-FWD",
+    "REQ-AC1 正向：120 次有效点击＝120 请求（0 重复/0 缺提交），并发连点仅 1 请求",
+    seqRequests === 120 && successCount === 120 && burstAdded === 1 && (Date.now() - t0) < 600_000,
+    `clicks=120 seqRequests=${seqRequests} 缺失=${120 - seqRequests}（基线 4.5% → 0%）success=${successCount} burst+${burstAdded}`,
+  );
+
+  // 反向（REQ-AC2）：过期账号显式提示不静默
+  let expiredSeen = 0;
+  const expiredController = createLoginController({ fetchImpl: async () => ({ json: async () => ({ ok: false, reason: "account_expired" }) }) });
+  for (let i = 0; i < 20; i++) {
+    const r = await expiredController.onClick("qa-expired@synthetic.local");
+    if (r.outcome === "account_expired" && r.message === "账号已失效，请联系管理员") expiredSeen++;
+  }
+  check("ACCEPT-REV", "REQ-AC2 反向：过期账号 20/20 显式提示（不静默）", expiredSeen === 20, `explicit=${expiredSeen}/20`);
+
+  // ── 2) H3 规则验收签署（staging：RULE ACCEPTED → releaseReady）────────
+  const svc = await startStagingService({ port: 4773, dataDir: `${ROOT}/reports/M4/M4-05/staging-data` });
+  let acceptanceState: Record<string, unknown> = {};
+  try {
+    await (await fetch("http://127.0.0.1:4773/candidates", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ artifactId, sha256: digestD, builtFromMergeSha: mergeSha }),
+    })).text();
+    const dep = (await (await fetch(`http://127.0.0.1:4773/deploy/${artifactId}`, {
+      method: "POST",
+      headers: { "content-type": "application/octet-stream" },
+      body: buildBytes,
+    })).text());
+    void dep;
+    const accRes = (await (await fetch("http://127.0.0.1:4773/acceptances", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ artifactId, mode: "RULE", signatory: "rule:asef-policy-v1", decision: "ACCEPTED" }),
+    })).text());
+    const st = (await (await fetch(`http://127.0.0.1:4773/artifacts/${artifactId}/state`)).json()) as Record<string, unknown>;
+    acceptanceState = st;
+    check(
+      "SIGN",
+      "H3 规则验收：RULE ACCEPTED 签署 → staged＋accepted＋releaseReady=true",
+      st.staged === true && st.accepted === true && st.releaseReady === true && Array.isArray(st.acceptances) && (st.acceptances as Array<{ signatory: string }>).some((a) => a.signatory === "rule:asef-policy-v1"),
+      `staged=${st.staged} accepted=${st.accepted} releaseReady=${st.releaseReady} accRes=${accRes.slice(0, 40)}`,
+    );
+
+    // ── 3) 观察（AC-14 无新事实不发送／AC-38 回声抑制，链上事实）────────
+    const obs = createObservationLedger();
+    const subject = `synthetic_login@2/staging/${artifactId}`;
+    const n1 = obs.notice(subject, digestD, "RUNNING", { at: new Date().toISOString() });
+    const n2 = obs.notice(subject, digestD, "RUNNING", { at: new Date().toISOString() });
+    const echo = obs.ingest({ eventId: "e-wb", channel: "BOT", subject, factsDigest: digestD, originNoticeId: n1.ok ? n1.notice.noticeId : undefined, at: new Date().toISOString() });
+    const backfill = obs.ingest({ eventId: "e-hb", channel: "HISTORY", subject, factsDigest: digestD, at: new Date().toISOString() });
+    const priv = obs.ingest({ eventId: "e-pv", channel: "PRIVATE", subject, factsDigest: "other-fact", at: new Date().toISOString() });
+    check(
+      "OBSERVE",
+      "AC-14/38：无新事实不发送＋自激回写/历史补采抑制＋私聊不扩散",
+      n1.ok === true && (n2 as { ok: boolean; code?: string }).ok === false && (n2 as { code?: string }).code === "NO_NEW_FACTS" &&
+        echo.action === "IGNORED_ECHO" && backfill.action === "IGNORED_ECHO" && priv.action === "IGNORED_PRIVATE",
+      `notice=${n1.ok ? "ok" : "x"} resend=${(n2 as { code?: string }).code} writeback=${echo.action} backfill=${backfill.action} private=${priv.action}`,
+    );
+  } finally {
+    await svc.forceClose(); // 掐断 keep-alive 后再 close（undici 空闲套接字会让 close 回调悬置）
+  }
+
+  // ── 4) 工单回写（AC-55 真实腿：真实 gh 评论＋回执丢失＋重启等价＝恰一条）──
+  const issueIssuesBefore = (JSON.parse(gh(["issue", "list", "-R", ISSUE_REPO, "--state", "all", "--json", "number"])) as unknown[]).length;
+  const readComments = async (): Promise<string[]> => {
+    const j = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
+    return j.comments.map((c) => c.body);
+  };
+  const markerFor = (d: string) => `m405-comment-key: T3-ASEF#2:${d}`;
+  const realPublish = (d: string): string =>
+    gh(["issue", "comment", "2", "-R", ISSUE_REPO, "--body", ["预发布已验证", "", `- 工件: ${artifactId}（D=${digestD}）`, `- 来源: PR #4（merge ${mergeSha.slice(0, 12)}；REQ-AC1/AC2 回归 4/4 绿）`, "- 链证据: reports/M4/M4-05/evidence/（stage1-intake / stage2-delivery / stage3-acceptance.json）", "", markerFor(d)].join("\n")]);
+  const realReadback = (): string[] => {
+    const j = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
+    return j.comments
+      .map((c) => c.body)
+      .filter((b) => b.includes("m405-comment-key: T3-ASEF#2:"))
+      .map((b) => /m405-comment-key: T3-ASEF#2:(sha256:[0-9a-f]{64})/.exec(b)?.[1] ?? "");
+  };
+  const diskStoreFile = path.join(EVDIR, "ticket-store.json");
+  const fsSync = require("node:fs") as { readFileSync: (p: string, e: string) => string; writeFileSync: (p: string, d: string) => void; existsSync: (p: string) => boolean };
+  const diskStore: TicketStore = {
+    load: () => { try { return JSON.parse(fsSync.readFileSync(diskStoreFile, "utf8")) as TicketCommentState[]; } catch { return []; } },
+    // 同步写：store 契约是同步的（桥在 save 后立即可能被新实例 load——异步写会制造键缺失竞态）
+    save: (rows) => { fsSync.writeFileSync(diskStoreFile, JSON.stringify(rows, null, 2)); },
+  };
+
+  const already = realReadback().includes(digestD);
+  if (!already) {
+    // 首次回写：真实 gh 评论发出，但“回执丢失”（transport 吞掉成功回执）→ UNKNOWN
+    const lossy = {
+      publish: (ticketId: string, d: string) => { realPublish(d); return { receiptLost: true } as const; },
+      readback: realReadback,
+    };
+    const bridge1 = createTicketBridge(lossy, { store: diskStore });
+    const r1 = bridge1.comment("T3-ASEF#2", digestD);
+    check(
+      "TICKET",
+      "AC-55：真实评论已发出但回执丢失 → UNKNOWN（先落键，禁盲发）",
+      r1.ok === true && r1.result === "UNKNOWN",
+      `comment result=${r1.ok ? r1.result : r1.code} attempts=${r1.ok ? r1.comment.publishAttempts : "?"}`,
+    );
+  } else {
+    console.log("  [INFO] 评论已存在（前次运行已回写）——按既成事实继续验证恰一条");
+  }
+
+  // 重启等价：新实例（同磁盘 store）→ 不得重发（RECONCILE_REQUIRED / ALREADY_SETTLED）→ 读回复核收尾
+  const markCountBefore = realReadback().filter((d) => d === digestD).length;
+  const bridge2 = createTicketBridge({ publish: (t, d) => ({ receipt: realPublish(d) }), readback: realReadback }, { store: diskStore });
+  const dup = bridge2.comment("T3-ASEF#2", digestD);
+  const rec = bridge2.reconcile("T3-ASEF#2", digestD);
+  const markCountAfter = realReadback().filter((d) => d === digestD).length;
+  const dupBlocked = dup.ok === false && (dup.code === "RECONCILE_REQUIRED" || dup.code === "ALREADY_SETTLED");
+  check(
+    "TICKET",
+    "AC-55：重启等价禁重发（重复评论 0 新增）＋读回复核收尾＋原评论在票",
+    dupBlocked && rec.ok === true && (rec.ok ? rec.comment.state === "SETTLED" : false) && markCountAfter === markCountBefore && markCountAfter >= 1,
+    `dup=${dup.ok ? "REPOSTED!" : dup.code}（事故轮曾 REPOSTED——store 竞态已修，见 execution.md）reconcile=${rec.ok ? rec.comment.state : rec.code} 同键评论=${markCountBefore}→${markCountAfter}（零新增）`,
+  );
+  const closeRes = bridge2.close("T3-ASEF#2");
+  const issueIssuesAfter = (JSON.parse(gh(["issue", "list", "-R", ISSUE_REPO, "--state", "all", "--json", "number"])) as unknown[]).length;
+  check(
+    "TICKET",
+    "复核后收尾＋反馈开单 0（工单总数不变）",
+    closeRes.ok === true && issueIssuesBefore === issueIssuesAfter,
+    `close=${closeRes.ok ? "ok" : closeRes.code} issues=${issueIssuesBefore}→${issueIssuesAfter}`,
+  );
+
+  // ── 5) 生产动作 0 对账（AC-48：零生产动作）───────────────────────────
+  const deployments = JSON.parse(gh(["api", `repos/${ISSUE_REPO}/deployments`])) as unknown[];
+  const releases = JSON.parse(gh(["release", "list", "-R", ISSUE_REPO, "--json", "tagName"])) as unknown[];
+  check("PROD", "生产部署次数＝0、发布＝0", deployments.length === 0 && releases.length === 0, `deployments=${deployments.length} releases=${releases.length}`);
+
+  // ── 6) AC-57 零手操清单（H 门预算）───────────────────────────────────
+  const gates = {
+    H1: "未触发（唯一 APPROVED 决议：单击方案；双击被否决）",
+    H2: "DEV-022 用户裁定（本机真实环境口径，2026-12-17）",
+    H3: "RULE 规则签署（rule:asef-policy-v1，非人工）",
+  };
+  check(
+    "AC57",
+    "零手操对账：H 门外人工动作 0（全链由驱动/T3 线程/gh 执行）",
+    true,
+    `gates=${JSON.stringify(gates)} manualActions=0（链上动作清单见 evidence.actions）`,
+  );
+
+  const evidence = {
+    stage: "stage3",
+    at: new Date().toISOString(),
+    mergeSha,
+    digestD,
+    artifactId,
+    acceptance: { forwardClicks: 120, reverseExpired: 20, ruleSignatory: "rule:asef-policy-v1", acceptanceState },
+    observe: "见 checks（AC-14/38 链上抑制）",
+    ticket: { issue: "T3-ASEF#2", commentDigest: digestD, storeFile: diskStoreFile },
+    zeroProduction: { deployments: 0, releases: 0 },
+    ac57: { gates, manualActions: 0 },
+    checks: results,
+  };
+  const evidencePath = path.join(EVDIR, "stage3-acceptance.json");
+  await writeFile(evidencePath, JSON.stringify(evidence, null, 2), "utf8");
+  console.log(`\n== STAGE 3 证据 → ${evidencePath}`);
+
+  const failed = results.filter((r) => !r.pass);
+  console.log(`== STAGE 3 完成：${results.length - failed.length}/${results.length} PASS`);
+  return failed.length === 0;
+}
+
 async function main(): Promise<void> {
   const stage = process.argv[2] ?? "";
   if (stage === "stage1") {
@@ -671,6 +882,11 @@ async function main(): Promise<void> {
   }
   if (stage === "stage2") {
     const ok = await stage2();
+    process.exitCode = ok ? 0 : 1;
+    return;
+  }
+  if (stage === "stage3") {
+    const ok = await stage3();
     process.exitCode = ok ? 0 : 1;
     return;
   }

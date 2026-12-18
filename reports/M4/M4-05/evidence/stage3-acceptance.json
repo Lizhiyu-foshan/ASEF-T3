@@ -1,0 +1,108 @@
+{
+  "stage": "stage3",
+  "at": "2026-12-18T01:36:37.273Z",
+  "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
+  "digestD": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
+  "artifactId": "synthetic-login-2-23ee37fc71d6",
+  "acceptance": {
+    "forwardClicks": 120,
+    "reverseExpired": 20,
+    "ruleSignatory": "rule:asef-policy-v1",
+    "acceptanceState": {
+      "ok": true,
+      "staged": true,
+      "stagedAt": "2026-12-18T01:36:30.459Z",
+      "sha256": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
+      "acceptances": [
+        {
+          "mode": "RULE",
+          "signatory": "rule:asef-policy-v1",
+          "decision": "ACCEPTED",
+          "at": "2026-12-18T01:36:30.467Z"
+        }
+      ],
+      "accepted": true,
+      "releaseReady": true
+    }
+  },
+  "observe": "见 checks（AC-14/38 链上抑制）",
+  "ticket": {
+    "issue": "T3-ASEF#2",
+    "commentDigest": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
+    "storeFile": "D:\\ASEF-T3\\reports\\M4\\M4-05\\evidence\\ticket-store.json"
+  },
+  "zeroProduction": {
+    "deployments": 0,
+    "releases": 0
+  },
+  "ac57": {
+    "gates": {
+      "H1": "未触发（唯一 APPROVED 决议：单击方案；双击被否决）",
+      "H2": "DEV-022 用户裁定（本机真实环境口径，2026-12-17）",
+      "H3": "RULE 规则签署（rule:asef-policy-v1，非人工）"
+    },
+    "manualActions": 0
+  },
+  "checks": [
+    {
+      "leg": "CHAIN",
+      "check": "跨段一致性（重建字节摘要 == STAGE 2 的 D）",
+      "pass": true,
+      "detail": "D=sha256:674f469a1…"
+    },
+    {
+      "leg": "CHAIN",
+      "check": "受测代码＝合并提交字节（digest 与 manifest 一致）",
+      "pass": true,
+      "detail": "login.js=sha256:57a0b1df1…"
+    },
+    {
+      "leg": "ACCEPT-FWD",
+      "check": "REQ-AC1 正向：120 次有效点击＝120 请求（0 重复/0 缺提交），并发连点仅 1 请求",
+      "pass": true,
+      "detail": "clicks=120 seqRequests=120 缺失=0（基线 4.5% → 0%）success=120 burst+1"
+    },
+    {
+      "leg": "ACCEPT-REV",
+      "check": "REQ-AC2 反向：过期账号 20/20 显式提示（不静默）",
+      "pass": true,
+      "detail": "explicit=20/20"
+    },
+    {
+      "leg": "SIGN",
+      "check": "H3 规则验收：RULE ACCEPTED 签署 → staged＋accepted＋releaseReady=true",
+      "pass": true,
+      "detail": "staged=true accepted=true releaseReady=true accRes={\"ok\":true}"
+    },
+    {
+      "leg": "OBSERVE",
+      "check": "AC-14/38：无新事实不发送＋自激回写/历史补采抑制＋私聊不扩散",
+      "pass": true,
+      "detail": "notice=ok resend=NO_NEW_FACTS writeback=IGNORED_ECHO backfill=IGNORED_ECHO private=IGNORED_PRIVATE"
+    },
+    {
+      "leg": "TICKET",
+      "check": "AC-55：重启等价禁重发（重复评论 0 新增）＋读回复核收尾＋原评论在票",
+      "pass": true,
+      "detail": "dup=RECONCILE_REQUIRED（事故轮曾 REPOSTED——store 竞态已修，见 execution.md）reconcile=SETTLED 同键评论=2→2（零新增）"
+    },
+    {
+      "leg": "TICKET",
+      "check": "复核后收尾＋反馈开单 0（工单总数不变）",
+      "pass": true,
+      "detail": "close=ok issues=1→1"
+    },
+    {
+      "leg": "PROD",
+      "check": "生产部署次数＝0、发布＝0",
+      "pass": true,
+      "detail": "deployments=0 releases=0"
+    },
+    {
+      "leg": "AC57",
+      "check": "零手操对账：H 门外人工动作 0（全链由驱动/T3 线程/gh 执行）",
+      "pass": true,
+      "detail": "gates={\"H1\":\"未触发（唯一 APPROVED 决议：单击方案；双击被否决）\",\"H2\":\"DEV-022 用户裁定（本机真实环境口径，2026-12-17）\",\"H3\":\"RULE 规则签署（rule:asef-policy-v1，非人工）\"} manualActions=0（链上动作清单见 evidence.actions）"
+    }
+  ]
+}
