@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登录页参考原型（375px）</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 375px; margin: 0 auto; padding: 24px; }
+    input, button { width: 100%; box-sizing: border-box; padding: 12px; margin: 6px 0; font-size: 16px; }
+    button { background: #0a7cff; color: #fff; border: 0; border-radius: 8px; }
+    .hint { color: #b00; font-size: 14px; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <h2>登录</h2>
+  <input id="account" type="text" placeholder="账号" />
+  <input id="password" type="password" placeholder="密码" />
+  <button id="login">登 录</button>
+  <div id="hint" class="hint"></div>
+  <script>
+    // 参考原型：单击 → 一次请求；3s 超时；过期账号显式提示（synthetic_login@2 参考实现）
+    var inflight = false;
+    document.getElementById("login").addEventListener("click", function () {
+      if (inflight) return;
+      inflight = true;
+      var hint = document.getElementById("hint");
+      hint.textContent = "";
+      var done = function (msg) { inflight = false; hint.textContent = msg; };
+      var t0 = Date.now();
+      fetch("/api/login", { method: "POST" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          done(j.ok ? "" : (j.reason === "account_expired" ? "账号已失效，请联系管理员" : "登录失败"));
+          if (Date.now() - t0 > 3000) done("登录超时");
+        })
+        .catch(function () { done("网络错误"); });
+    });
+  </script>
+</body>
+</html>

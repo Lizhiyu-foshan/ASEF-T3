@@ -1,0 +1,214 @@
+{
+  "stage": "stage1",
+  "at": "2026-12-18T00:02:48.249Z",
+  "instanceBaseUrl": "http://127.0.0.1:4901（仅运行期，文件实例持久于 instances/）",
+  "realIssue": {
+    "repo": "Lizhiyu-foshan/T3-ASEF",
+    "number": 2,
+    "state": "open",
+    "url": "https://github.com/Lizhiyu-foshan/T3-ASEF/issues/2"
+  },
+  "receipts": {
+    "im": [
+      "ACCEPTED",
+      "DUPLICATE",
+      "DUPLICATE"
+    ],
+    "minutes": [
+      "ACCEPTED",
+      "DUPLICATE"
+    ],
+    "log": "ACCEPTED",
+    "bug": "ACCEPTED",
+    "requirementDoc": [
+      "ACCEPTED",
+      "ACCEPTED"
+    ]
+  },
+  "logBaseline": {
+    "clicks": 400,
+    "submits": 382,
+    "missing": 18,
+    "ratio": "4.5%"
+  },
+  "doc": {
+    "parsed": 4,
+    "accepted": 4,
+    "unparsed": 0
+  },
+  "prototype": {
+    "urlSanitized": "http://127.0.0.1:4901/prototype/login-prototype.html",
+    "externalRequestCount": 0,
+    "httpStatus": 200
+  },
+  "claims": [
+    {
+      "source": "IM",
+      "claims": [
+        "OBSERVATION:手机 375px，点登录没反应，见 #217"
+      ]
+    },
+    {
+      "source": "MINUTES",
+      "claims": [
+        "DECISION:负责人定稿（纪要 09 第 3 版第 4 段）：登录按钮单击"
+      ]
+    },
+    {
+      "source": "LOG",
+      "claims": []
+    },
+    {
+      "source": "BUG",
+      "claims": []
+    },
+    {
+      "source": "REQUIREMENT_DOC",
+      "claims": [
+        "REQUIREMENT:单击只发一次请求，3 秒内成功返回"
+      ]
+    },
+    {
+      "source": "REQUIREMENT_DOC",
+      "claims": [
+        "REQUIREMENT:过期账号单击后仍提示失败，不得静默"
+      ]
+    }
+  ],
+  "proposal": {
+    "count": 1,
+    "linkRef": "github:T3-ASEF#2",
+    "sourceRefs": [
+      {
+        "signalId": "sig-m405-001",
+        "source": "IM",
+        "revision": "2",
+        "contentHash": "sha256:e0e75eb8c86de5a85f85808ebfd256c5094b3ca964cb6f196b5a3420968fc9bd",
+        "locator": "http://127.0.0.1:4901/im/message-17.v2.json（本机实例）"
+      },
+      {
+        "signalId": "sig-m405-002",
+        "source": "MINUTES",
+        "revision": "3",
+        "contentHash": "sha256:1d26eb96846b02c593ba39c959497d501ed244db3a61756d90f0139774205b38",
+        "locator": "instances/minutes/minutes-09.v3.md 第 4 段（决议快照见 evidence.stage1）"
+      },
+      {
+        "signalId": "sig-m405-003",
+        "source": "LOG",
+        "revision": "1",
+        "contentHash": "sha256:3af4d9798a2634d25000eb1499973cc2e1b73f41d20ffd6063eb7c2fb22d07da",
+        "locator": "instances/logs/app-20.log（滑窗 60s）"
+      },
+      {
+        "signalId": "sig-m405-004",
+        "source": "REQUIREMENT_DOC",
+        "revision": "2",
+        "contentHash": "sha256:beb5b7777439d34031304a8147c412934d9c8e76e8b6521bad5fc1518fd4430f"
+      },
+      {
+        "signalId": "sig-m405-005",
+        "source": "REQUIREMENT_DOC",
+        "revision": "2",
+        "contentHash": "sha256:beb5b7777439d34031304a8147c412934d9c8e76e8b6521bad5fc1518fd4430f"
+      },
+      {
+        "signalId": "sig-m405-006",
+        "source": "BUG",
+        "revision": "1",
+        "contentHash": "sha256:3437a32b69193b8500f06438e9b8d0d09c69d36a553a41691728b3c485a1b2b5"
+      }
+    ],
+    "requirementClauses": [
+      {
+        "clauseId": "REQ-AC1",
+        "excerpt": "单击只发一次请求，3 秒内成功返回",
+        "status": "APPROVED",
+        "docRevision": "2"
+      },
+      {
+        "clauseId": "REQ-AC2",
+        "excerpt": "过期账号单击后仍提示失败，不得静默",
+        "status": "APPROVED",
+        "docRevision": "2"
+      }
+    ],
+    "decisionClauses": [
+      {
+        "excerpt": "负责人定稿（纪要 09 第 3 版第 4 段）：登录按钮单击只发一次请求，3 秒内必须成功返回；过期账号单击后仍提示失败，不得静默；双击确认方案被否决",
+        "draft": false
+      }
+    ],
+    "logWindows": [
+      {
+        "fingerprint": "login-click",
+        "count": 400,
+        "windowStart": "2026-12-17T09:10:00Z",
+        "windowEnd": "2026-12-17T09:11:11.820Z"
+      }
+    ],
+    "bugRefs": [
+      {
+        "bugId": "github:T3-ASEF#2",
+        "currentState": "open"
+      }
+    ],
+    "h1Required": false
+  },
+  "checks": [
+    {
+      "leg": "IM",
+      "check": "真实实例接入＋重投三次仅收一次",
+      "pass": true,
+      "detail": "ACCEPTED → DUPLICATE → DUPLICATE"
+    },
+    {
+      "leg": "MINUTES",
+      "check": "真实文件接入＋重新导入去重",
+      "pass": true,
+      "detail": "ACCEPTED → DUPLICATE"
+    },
+    {
+      "leg": "LOG",
+      "check": "真实文件滑窗聚合症状基线",
+      "pass": true,
+      "detail": "clicks=400 submits=382 missing=18（4.5%）windows=2"
+    },
+    {
+      "leg": "LOG",
+      "check": "症状信封入库",
+      "pass": true,
+      "detail": "receipt=ACCEPTED"
+    },
+    {
+      "leg": "REQUIREMENT_DOC",
+      "check": "真实文档解析与导入",
+      "pass": true,
+      "detail": "clauses=4 accepted=4 unparsed=0 AC1 指标=3秒"
+    },
+    {
+      "leg": "REQUIREMENT_DOC",
+      "check": "两条业务 AC 信封入库",
+      "pass": true,
+      "detail": "ACCEPTED / ACCEPTED"
+    },
+    {
+      "leg": "BUG",
+      "check": "真实 GitHub Issue 接入",
+      "pass": true,
+      "detail": "issue=#2 receipt=ACCEPTED lifecycle=open"
+    },
+    {
+      "leg": "REFERENCE_PROTOTYPE",
+      "check": "真实 URL 登记＋脱敏＋零外访",
+      "pass": true,
+      "detail": "HTTP=200 sanitized=http://127.0.0.1:4901/prototype/login-prototype.html externalRequests=0"
+    },
+    {
+      "leg": "MERGE",
+      "check": "ch.10 步骤 1：一提案/四源引用/两业务 AC/H1 不触发",
+      "pass": true,
+      "detail": "proposals=1 sources=IM,MINUTES,LOG,REQUIREMENT_DOC,REQUIREMENT_DOC,BUG AC=REQ-AC1/REQ-AC2 decisions=1(draft=false) logWindows=1 bugRefs=1 h1Required=false"
+    }
+  ]
+}
