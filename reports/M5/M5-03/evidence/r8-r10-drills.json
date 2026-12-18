@@ -1,0 +1,104 @@
+{
+  "stage": "M5-03-drills",
+  "at": "2026-12-18T16:33:36.475Z",
+  "chainContinuity": {
+    "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
+    "digestD": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
+    "curArtifactId": "synthetic-login-2-23ee37fc71d6",
+    "oldArtifactId": "synthetic-login-2-3bf5d7597cac",
+    "digestOld": "sha256:5ce495361462bf6f4dc15e4d002b62785de22d1e2236c85f84ef98f6b6c523db"
+  },
+  "drills": [
+    {
+      "drill": "CHAIN",
+      "check": "真实链续用：D 与旧版字节摘要核验",
+      "pass": true,
+      "detail": "D=sha256:674f469a1… old=sha256:5ce495361…"
+    },
+    {
+      "drill": "R8",
+      "check": "合并回执丢失 → UNKNOWN → 真实 SHA 读回对账",
+      "pass": true,
+      "detail": "state=MERGED sha=23ee37fc71d6"
+    },
+    {
+      "drill": "R8",
+      "check": "构建绑定真实合并 SHA（AC-47）",
+      "pass": true,
+      "detail": "buildId=build-m503"
+    },
+    {
+      "drill": "R8",
+      "check": "注入：漂移摘要 → ARTIFACT_DRIFT 拒绝（零写入）",
+      "pass": true,
+      "detail": "code=ARTIFACT_DRIFT"
+    },
+    {
+      "drill": "R9",
+      "check": "真实部署 + 独立读回精确匹配",
+      "pass": true,
+      "detail": "D=sha256:674f469a1…"
+    },
+    {
+      "drill": "R9",
+      "check": "授权链：H3 决策 → 发布获权",
+      "pass": true,
+      "detail": "decisionId=dec-cur"
+    },
+    {
+      "drill": "R9",
+      "check": "注入：两任务争用 → ENV_MUTEX_HELD（至多一个发布权）",
+      "pass": true,
+      "detail": "code=ENV_MUTEX_HELD"
+    },
+    {
+      "drill": "R9",
+      "check": "注入：回执丢失 UNKNOWN 保持锁 → 读回对账 COMPLETED 解锁",
+      "pass": true,
+      "detail": "held=true reconcile=COMPLETED"
+    },
+    {
+      "drill": "R10",
+      "check": "注入：样本不足 → HOLD 不扩量（AC-52）",
+      "pass": true,
+      "detail": "code=SAMPLE_SHORTFALL state=HOLD"
+    },
+    {
+      "drill": "R10",
+      "check": "补录达标 → OBSERVED → 推进 rollout 批",
+      "pass": true,
+      "detail": "advance=RUNNING"
+    },
+    {
+      "drill": "R10",
+      "check": "注入：指标越限 → STOPPED 转 H4（AC-52）",
+      "pass": true,
+      "detail": "stopReason=METRIC_BREACH"
+    },
+    {
+      "drill": "R10",
+      "check": "AC-53 有效 H4 预案：自动执行已签回滚并复验（读回=旧摘要）",
+      "pass": true,
+      "detail": "rollback→sha256:5ce495361…"
+    },
+    {
+      "drill": "R10",
+      "check": "AC-53 失效预案：撤销 → 拒绝＋无盲目补偿（环境状态不变）",
+      "pass": true,
+      "detail": "code=DECISION_REVOKED env 仍=sha256:5ce495361…"
+    },
+    {
+      "drill": "R10",
+      "check": "AC-54 人工已更新 → 不覆盖（先读回再动作；两版本记录保留）",
+      "pass": true,
+      "detail": "当前 env=sha256:f535d9705… ≠ 预案目标 sha256:5ce495361… → 拒绝执行过时预案"
+    },
+    {
+      "drill": "R10",
+      "check": "AC-55 引用：工单回执丢失恰一条（M4-05 真实腿在票留痕）",
+      "pass": true,
+      "detail": "Issue #2 同键评论 2 条（含事故轮 1 条，事故已记录）；完整实证见 reports/M4/M4-05/execution.md §STAGE 3"
+    }
+  ],
+  "ac55Reference": "reports/M4/M4-05/execution.md §STAGE 3（真实 gh 评论回执丢失＋重启等价＝恰一条）"
+}

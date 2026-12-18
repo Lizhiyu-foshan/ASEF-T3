@@ -1,0 +1,11 @@
+{
+  "scenario": "synthetic_login@2",
+  "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
+  "pr": "T3-ASEF#4",
+  "files": {
+    "login.js": "sha256:57a0b1df14b7bdec14f56a2a144239027d02b2491627793942fd4c1bffffa22c",
+    "app.js": "sha256:9c634a0aef00cc5769f90d65ab2dc040dbbdd83f18c90dca8362dfde6e561363",
+    "test/login.test.js": "sha256:02897fc4d1c760343029c3c123d58dbb5bcb8b39e1b36d9d6885e1292f6ef3d4",
+    ".github/workflows/ci.yml": "sha256:eb491df64f4bec58d4409d3db508470a01878f94b77080b2db2ac25dbe9625f4"
+  }
+}
