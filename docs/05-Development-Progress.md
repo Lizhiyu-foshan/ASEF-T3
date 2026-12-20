@@ -12,7 +12,7 @@
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项；M2-08 顺延件已随 M4-05 完成真实接入）；M3×4；M4×5——全部 USER 签署。**M5×4 全部完成并已 USER 验收（2026-12-18T16:56:02Z）——`MVP_ENGINEERING_DONE` 签署（工程 MVP 成立；`PROD_VERIFIED=false`）**。主仓 **429 passed（packages 380＋scripts/tests 49）＋3 live skip**；ENV-01（一键部署＋指引）已完成 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / a03317c（本轮内容提交：M5 USER ACCEPTANCE＋MVP_ENGINEERING_DONE 签署；其后提交只含账本同步与审计报告）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 83d6145（本轮内容提交：账本补齐至最新——C 盘扫描决策表＋乱码事故＋配对规程三行＋scan-c.mjs 工具入库（含 USER 侧 7c4140b）；其后提交只含账本同步与审计报告）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16，试验 Server 127.0.0.1:3773 本轮在线，M1 试验 E2E 终态，未接管正式业务 Run。 |
 | 最后安全点 / 在途外部动作 | M4 已 USER 验收（12-18 15:36Z）；ENV-01 DONE（一键部署＋docs/07 指引）；M5×4 全 DONE 并已 USER 验收（12-18 16:56Z，**MVP_ENGINEERING_DONE 签署**，PROD_VERIFIED=false）；**ADR-DEV-03 已裁定（12-18 17:01Z）：T3 主干维持＋Codex 交叉审计改经 T3**（裁定详情见 §3 同日行与 §5.2 ADR 行）；下一步＝M6 试点预登记（规划可做）——真实试点执行需用户届时独立批准；github.com/OpenAI DNS 污染→gh API 与代理适配在用 / 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
