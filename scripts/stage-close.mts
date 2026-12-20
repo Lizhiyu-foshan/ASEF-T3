@@ -46,7 +46,7 @@ findings.push({ id: "audit-stage", check: "机械核对", verdict: auditPass ? "
 
 // ---- 2. Codex 交叉审计 ----
 console.log("\n[Step 2] Codex cross-audit");
-const cross = sh("npx", ["tsx", "scripts/cross-audit.mts", stage, ...(fullAccess ? ["--allow-full-access"] : [])], repoRoot, 600_000);
+const cross = sh("npx", ["tsx", "scripts/cross-audit.mts", stage, "--via-t3", ...(fullAccess ? ["--allow-full-access"] : [])], repoRoot, 600_000);
 const crossOut = stripAnsi(cross.stdout);
 
 // 以 cross-audit.mts 打印的判定行为准：与 scripts/lib/verdict.mts 是同一套分类（含 PARTIAL）。
