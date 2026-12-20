@@ -1,0 +1,7 @@
+{
+  "name": "@asef/meter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M6-01 time ledger + ch.14 net-value verdict meter (AC-29/30/31)"
+}
