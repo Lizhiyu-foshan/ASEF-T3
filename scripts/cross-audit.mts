@@ -86,7 +86,7 @@ function main(): void {
   console.log(`[2/5] Audit prompt loaded (${prompt.length} chars)`);
 
   const args = viaT3
-    ? [t3Mjs, "thread", "start", auditProjectPath, prompt, "--provider", "codex", "--model", t3Model, "--wait", "--json"]
+    ? [t3Mjs, "thread", "start", auditProjectPath, "-", "--provider", "codex", "--model", t3Model, "--wait", "--json"]
     : [
         "exec",
         "-C", repoRoot,
@@ -108,6 +108,7 @@ function main(): void {
     encoding: "utf8",
     timeout: 600_000,
     shell: isTestDouble,
+    ...(viaT3 ? { input: prompt } : {}), // 消息经 stdin 传入：规避 Windows argv 引号/换行截断（M0-02 适配层事实）
   });
   const spawnError = r.error ? ` error=${(r.error as NodeJS.ErrnoException).code ?? r.error.message}` : "";
   console.log(`[4/5] ${viaT3 ? "t3" : "codex"} exit=${r.status} signal=${r.signal}${spawnError}`);
