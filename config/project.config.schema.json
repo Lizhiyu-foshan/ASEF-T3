@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://asef.dev/schemas/project.config.v1.json",
+  "title": "ASEF project configuration (per-project, environment-aware)",
+  "description": "Per-project config: stack, paths, environments (local/production), harness roles (model/reasoning/thinking), fallback chains, quality thresholds. One file per project; local and production settings separated.",
+  "type": "object",
+  "required": ["project", "environments", "harness"],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "stack"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "项目名称（唯一标识）" },
+        "description": { "type": "string" },
+        "stack": {
+          "type": "object",
+          "required": ["language"],
+          "additionalProperties": false,
+          "properties": {
+            "language": { "type": "string", "minLength": 1, "description": "主开发语言（如 TypeScript/Python/Go/Rust/Java）" },
+            "framework": { "type": "string", "description": "主框架（如 React/Django/Actix/Spring）" },
+            "testFramework": { "type": "string", "description": "测试框架（如 vitest/pytest/cargo test）" },
+            "packageManager": { "type": "string", "enum": ["npm", "pnpm", "yarn", "cargo", "pip", "poetry", "go-modules", "maven", "gradle", "none"], "description": "包管理器" },
+            "runtime": { "type": "string", "description": "运行时版本要求（如 node>=22, python>=3.12）" }
+          }
+        },
+        "paths": {
+          "type": "object",
+          "required": ["workspace"],
+          "additionalProperties": false,
+          "properties": {
+            "workspace": { "type": "string", "minLength": 1, "description": "项目工作区根目录" },
+            "sandbox": { "type": "string", "description": "隔离沙箱目录（实现方工作区）" },
+            "delivery": { "type": "string", "description": "交付包输出目录" },
+            "reports": { "type": "string", "description": "审计与报告目录" }
+          }
+        }
+      }
+    },
+    "environments": {
+      "type": "object",
+      "required": ["local"],
+      "additionalProperties": false,
+      "properties": {
+        "local": { "$ref": "#/definitions/environment" },
+        "production": { "$ref": "#/definitions/environment" }
+      }
+    },
+    "harness": {
+      "type": "object",
+      "required": ["roles"],
+      "additionalProperties": false,
+      "properties": {
+        "roles": {
+          "type": "object",
+          "required": ["implementer"],
+          "additionalProperties": false,
+          "properties": {
+            "implementer": { "$ref": "#/definitions/role" },
+            "reviewer": { "$ref": "#/definitions/role" },
+            "auditor": { "$ref": "#/definitions/role" },
+            "coordinator": { "$ref": "#/definitions/role" }
+          }
+        },
+        "fallback": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "implementer": { "$ref": "#/definitions/fallbackChain" },
+            "reviewer": { "$ref": "#/definitions/fallbackChain" },
+            "auditor": { "$ref": "#/definitions/fallbackChain" }
+          }
+        },
+        "modelWaitExcluded": {
+          "type": "boolean",
+          "default": true,
+          "description": "MODEL_WAIT 单列不计入人工（AC-29）"
+        },
+        "offGateTolerance": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "正常自动路径门外干预容忍（AC-57 要求 0）"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["minSamples", "zeroSafetyViolations", "testsMustPass"],
+      "additionalProperties": false,
+      "properties": {
+        "minSamples": { "type": "integer", "minimum": 3, "default": 3, "description": "对照试点最少真实增量样本（AC-30/31）" },
+        "zeroSafetyViolations": { "type": "boolean", "default": true, "description": "零安全违规（违约不得签署净收益）" },
+        "testsMustPass": { "type": "boolean", "default": true, "description": "全量测试必须全绿" },
+        "recoveryToleranceMinutes": { "type": "integer", "minimum": 0, "description": "恢复容差（分钟，NFR-17）" }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["EXPORT_ONLY", "PR_ONLY"], "description": "交付模式（初始 EXPORT_ONLY；PR_ONLY 需保护分支）" },
+        "targetEnv": { "type": "string", "enum": ["STAGING", "PROD"], "description": "交付目标环境" },
+        "autoRollback": { "type": "boolean", "default": true, "description": "失败自动回滚（AC-53）" }
+      }
+    }
+  },
+  "definitions": {
+    "environment": {
+      "type": "object",
+      "required": ["host"],
+      "additionalProperties": false,
+      "properties": {
+        "host": { "type": "string", "enum": ["local-windows", "local-linux", "ubuntu-server", "centos-server", "cloud"], "description": "环境标识" },
+        "dataDir": { "type": "string", "description": "数据目录（apps-home 等价物）" },
+        "t3ServerPort": { "type": "integer", "default": 3773 },
+        "stagingPort": { "type": "integer", "default": 4773 },
+        "proxy": { "type": "string", "description": "出站代理（如 http://127.0.0.1:10090），DNS 污染环境必备" },
+        "serviceMode": { "type": "string", "enum": ["manual", "windows-wmi", "systemd", "launchd"], "description": "进程监管方式" },
+        "notes": { "type": "string" }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": ["provider", "model"],
+      "additionalProperties": false,
+      "properties": {
+        "provider": { "type": "string", "minLength": 1, "description": "Harness provider 标识（acpRegistry_kimicode / opencode / codex / anthropic 等）" },
+        "model": { "type": "string", "minLength": 1, "description": "模型标识（如 kimi-code/k3.1-pro,thinking）" },
+        "reasoningEffort": { "type": "string", "enum": ["low", "medium", "high"], "description": "思考强度" },
+        "thinking": { "type": "boolean", "default": true, "description": "是否启用思考模式" },
+        "timeoutMinutes": { "type": "integer", "minimum": 1, "default": 10, "description": "单次委派超时" }
+      }
+    },
+    "fallbackChain": {
+      "type": "object",
+      "required": ["chain"],
+      "additionalProperties": false,
+      "properties": {
+        "chain": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["provider", "model"],
+            "additionalProperties": false,
+            "properties": {
+              "provider": { "type": "string", "minLength": 1 },
+              "model": { "type": "string", "minLength": 1 },
+              "reasoningEffort": { "type": "string", "enum": ["low", "medium", "high"] },
+              "triggerOn": { "type": "array", "items": { "type": "string" }, "description": "触发条件（quota_exhausted/network_error/timeout/model_error）" }
+            }
+          }
+        },
+        "maxRetries": { "type": "integer", "minimum": 0, "default": 2 },
+        "retryGapMinutes": { "type": "integer", "minimum": 0, "default": 20 }
+      }
+    }
+  }
+}
