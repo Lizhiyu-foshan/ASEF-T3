@@ -12,7 +12,7 @@
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项；M2-08 顺延件已随 M4-05 完成真实接入）；M3×4；M4×5；M5×4；M6×3——**全部 USER 签署（路线图 M0–M6 完成）**。分层终态：CORE_DONE ✅／STAGING_DONE ✅／MVP_ENGINEERING_DONE ✅／MVP_DUAL_GOAL_DONE ✅（FROZEN 口径初步签署，3 样本零违约净省 1419 分钟；生产实证未执行如实披露）/PROD_VERIFIED=false。主仓 **458 passed（packages 398＋scripts/tests 60）＋3 live skip**；18 包＋scripts tsc 0 错 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
-| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / a839c84→（见 git log；HEAD 行随每次账本同步推进）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\ASEF-T3 / main / 51f3950（本轮内容提交：M6 USER ACCEPTANCE＋card-sync 工具；其后提交只含账本同步与审计报告）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.16，试验 Server 127.0.0.1:3773 本轮在线，M1 试验 E2E 终态，未接管正式业务 Run。 |
 | 最后安全点 / 在途外部动作 | M4/M5 已 USER 验收（MVP_ENGINEERING_DONE）；ENV-01 DONE；C 盘迁移第一批＋VS Code DONE（10.32GB）；**M6 进行中：M6-01/02 DONE（预登记 FROZEN＋对照试点 3 任务全 ACCEPTED，净省 1419 分钟，集合级 G2=ACHIEVED/PROCEED）**；M6-03 分层评审待做（工程/生产实证/双目标——生产实证层未执行将如实报告）；之后 M6 收口双审计→USER 验收；生产试点执行需届时独立批准；ADR-DEV-03 已裁定（Codex 审计经 T3 已实战验证）/ 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
