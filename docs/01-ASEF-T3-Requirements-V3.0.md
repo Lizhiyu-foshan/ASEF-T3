@@ -895,3 +895,14 @@ NetSavedPerDone      = 基线 MinutesPerDone - ASEF MinutesPerDone
 
 本文没有对具体 T3 安装、两种 Harness、实际 IM 或日志产品、GitHub 仓库以及部署环境执行集成测试。第 11.3 节项目参数须由实施环境提供。本文的协议、目录、门禁和示例阈值属于 ASEF 设计，不代表 T3 或 GitHub 原生保证。
 
+
+## 16. USER 加项（M0–M6 路线图完成后的扩展交付）
+
+> **状态：已交付（2026-12-21，DEV-022 ENV-01 依据）**——以下为 USER 在 M6 收口后明确要求的扩展能力，不属于原 M0–M6 基线范围。
+
+| 加项 | 内容 | 交付物 | 依据 |
+|---|---|---|---|
+| 逐项目配置体系 | config/project.config.schema.json（draft-07）＋project.example.json＋结构校验脚本——每项目一份配置，覆盖 stack/paths/environments(local|production)/harness.roles(4 角色)/fallback(降级链)/quality/delivery | DEV-022 ENV-01 | 本机与生产分离；配置按项目独立 |
+| Linux 生产部署 | scripts/deploy/production.sh（Ubuntu apt/CentOS yum-dnf 双支持＋systemd 服务＋Node 自动安装＋健康检查） | 跨 OS 部署能力 | |
+| Wiki 格式文档 | docs/09-Deployment-Wiki.md（11 节 TOC 导航 hub） | 可跳转 Wiki 格式 | |
+| 真实生产试点 | 未执行——需 USER 届时独立批准（ch.14 第 4 层 PROD_VERIFIED） | — | |
