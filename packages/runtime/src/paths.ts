@@ -69,12 +69,19 @@ function checkRealPath(realRoot: string, resolvedTarget: string): void {
 }
 
 export function resolveSafePath(root: string, userPath: string): string {
-  if (isUncPath(userPath) || isUncPath(root)) {
+  // Cross-platform normalization (AC-20): a "\" on Linux/macOS is a valid
+  // filename character — if left un-normalized, Windows-style escape attempts
+  // (e.g. "..\\escape.txt") would bypass the isInside() check because
+  // path.resolve() on POSIX does not treat "\" as a separator.
+  // Normalizing to "/" ensures uniform traversal detection on ALL platforms.
+  const normalized = userPath.replace(/\\/g, "/");
+
+  if (isUncPath(normalized) || isUncPath(root)) {
     throw pathError(`UNC paths are not allowed: ${userPath}`);
   }
 
   const resolvedRoot = path.resolve(root);
-  const resolvedTarget = path.resolve(resolvedRoot, userPath);
+  const resolvedTarget = path.resolve(resolvedRoot, normalized);
 
   if (!isInside(resolvedRoot, resolvedTarget)) {
     throw pathError(`Path escapes root: ${userPath}`);
