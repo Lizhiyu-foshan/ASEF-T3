@@ -2,7 +2,7 @@ schema_version: asef.t3-lock/v1
 verified: true
 source: https://github.com/pingdotgg/t3code
 commit: null
-release_version: 0.1.16
+release_version: 0.1.17
 artifact_sha256: 44af39d648fccec3ae5a5c9163d527432052812bd8025c774202f0db70012219
 platform: win32-x64
 workflow_definition_sha256: 0960f009da5e7edaefd098d068a6b7b7d42e48a32e3d082cbbe86bc3e0fa6809
