@@ -76,6 +76,12 @@ export function resolveSafePath(root: string, userPath: string): string {
   // Normalizing to "/" ensures uniform traversal detection on ALL platforms.
   const normalized = userPath.replace(/\\/g, "/");
 
+  // Windows absolute path detection (C:\ or C:/) — always outside the sandbox
+  // on POSIX systems (there is no "C:" drive on Linux/macOS).
+  if (/^[A-Za-z]:[\\/]/.test(normalized)) {
+    throw pathError(`Windows absolute path outside sandbox: ${normalized}`);
+  }
+
   if (isUncPath(normalized) || isUncPath(root)) {
     throw pathError(`UNC paths are not allowed: ${userPath}`);
   }
