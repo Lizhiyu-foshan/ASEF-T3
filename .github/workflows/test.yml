@@ -1,0 +1,53 @@
+name: cross-platform-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  vitest:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+      fail-fast: false
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run test suite
+        run: npx vitest run
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck all packages
+        run: |
+          FAIL=0
+          for cfg in packages/*/tsconfig.json; do
+            echo "  tsc: $cfg"
+            npx tsc -p "$cfg" --noEmit || FAIL=$((FAIL+1))
+          done
+          npx tsc -p tsconfig.scripts.json --noEmit
+          echo "  typecheck FAIL count: $FAIL"
+          exit $FAIL
