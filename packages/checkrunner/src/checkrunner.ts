@@ -26,6 +26,11 @@ export interface CheckResult {
   endedUtc: string;
   outputHash: string;
   errorDetail?: string;
+  subjectSha?: string;
+  round?: number;
+  source?: string;
+  reportRef?: string;
+  testCounts?: { executed: number; passed: number };
 }
 
 export type InjectableRunner = (
@@ -43,10 +48,16 @@ export type InjectableRunner = (
 const DEFAULT_TIMEOUT_MS = 60_000;
 
 const realRunner: InjectableRunner = (spec, cwd, timeoutMs) => {
-  // Fall back to the current process cwd if the requested workspace does not exist.
-  const effectiveCwd = existsSync(cwd) ? cwd : process.cwd();
+  if (!existsSync(cwd)) {
+    return {
+      stdout: "",
+      stderr: "",
+      spawnError: `workspace does not exist: ${cwd}`,
+    };
+  }
+
   const result = spawnSync(spec.command, spec.args ?? [], {
-    cwd: effectiveCwd,
+    cwd,
     timeout: timeoutMs,
     encoding: "utf8",
   });
@@ -129,6 +140,7 @@ export function runChecks(
       startedUtc,
       endedUtc,
       outputHash,
+      subjectSha: context.subjectSha,
     };
     if (errorDetail !== undefined) {
       result.errorDetail = errorDetail;

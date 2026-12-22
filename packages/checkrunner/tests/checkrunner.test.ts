@@ -1,5 +1,7 @@
 // 验收测试（合同）——统筹对话执笔，实现方不得修改。
 import { describe, it, expect } from "vitest";
+import { resolve } from "node:path";
+import { randomUUID } from "node:crypto";
 import { runChecks, type CheckSpec, type InjectableRunner } from "../src/checkrunner";
 
 const ctx = { workspace: "C:/tmp/wt", subjectSha: "a".repeat(40) };
@@ -55,17 +57,22 @@ describe("runChecks status semantics", () => {
   });
 
   it("real spawn: node exit 0 passes", () => {
+    // M7-01 裁决（统筹，2026-12-22）：原用例借用不存在的 C:/tmp/wt，依赖 realRunner 的
+    // process.cwd() 回退缺陷（评审 R03）。改为真实存在的 cwd——保留用例本意（真实 spawn 可跑通），
+    // 不再依赖缺陷路径。历史版本见主仓 git（严禁静默删测）。
+    const realCtx = { workspace: process.cwd(), subjectSha: "a".repeat(40) };
     const res = runChecks(
       [{ checkId: "real", command: process.execPath, args: ["-e", "process.exit(0)"] }],
-      ctx,
+      realCtx,
     );
     expect(res[0]?.status).toBe("PASS");
   });
 
   it("real spawn: node exit 3 fails", () => {
+    const realCtx = { workspace: process.cwd(), subjectSha: "a".repeat(40) };
     const res = runChecks(
       [{ checkId: "real2", command: process.execPath, args: ["-e", "process.exit(3)"] }],
-      ctx,
+      realCtx,
     );
     expect(res[0]?.status).toBe("FAIL");
     expect(res[0]?.exitCode).toBe(3);
@@ -73,5 +80,33 @@ describe("runChecks status semantics", () => {
 
   it("empty specs -> empty results (NOT_RUN 语义在 candidate 层)", () => {
     expect(runChecks([], ctx)).toEqual([]);
+  });
+});
+
+// ─── M7-01 契约新增（统筹执笔，2026-12-22，评审 R03＋backlog M7-01）——实现方不得修改 ───
+describe("runChecks M7-01 (R03)", () => {
+  it("missing workspace must NOT borrow caller cwd: no PASS from a foreign directory (R03)", () => {
+    const missing = resolve("missing-" + randomUUID());
+    const res = runChecks(
+      [{ checkId: "noop", command: process.execPath, args: ["-e", "process.exit(0)"] }],
+      { workspace: missing, subjectSha: "a".repeat(40) },
+    );
+    expect(res).toHaveLength(1);
+    expect(res[0]?.status).not.toBe("PASS");
+    expect(["UNKNOWN", "FAIL", "NOT_RUN"]).toContain(res[0]?.status);
+    expect(res[0]?.errorDetail).toMatch(/workspace/i);
+  });
+
+  it("results bind subjectSha from context (M7-01 版本绑定)", () => {
+    const res = runChecks([{ checkId: "u", command: "node", args: ["-e", ""] }], ctx, runnerFrom({ u: { exitCode: 0 } }));
+    expect(res[0]?.subjectSha).toBe("a".repeat(40));
+  });
+
+  it("existing workspace still runs the real command (no false UNKNOWN)", () => {
+    const res = runChecks(
+      [{ checkId: "ok", command: process.execPath, args: ["-e", "process.exit(0)"] }],
+      { workspace: process.cwd(), subjectSha: "a".repeat(40) },
+    );
+    expect(res[0]?.status).toBe("PASS");
   });
 });
