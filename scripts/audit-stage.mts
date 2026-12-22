@@ -22,7 +22,7 @@ import {
 } from "./lib/ledger.mts";
 
 const stage = (process.argv[2] ?? "M1").toUpperCase();
-if (!/^M[0-6]$/.test(stage)) throw new Error("Invalid milestone");
+if (!/^M[0-7]$/.test(stage)) throw new Error("Invalid milestone");
 const items: Array<{ id: string; name: string; pass: boolean; detail: string; cmd: string }> = [];
 function check(id: string, name: string, ok: boolean, detail: string, cmd: string): void {
   items.push({ id, name, pass: !!ok, detail, cmd });
@@ -149,13 +149,32 @@ const summaryPath = path.join("reports", stage, "summary.md");
 check(`${stage}.summary`, "阶段汇总报告存在", existsSync(summaryPath), summaryPath, "查 reports/" + stage + "/summary.md");
 
 // ---- 8. E2E 全绿（真实链路）----
-const e2ePath = "scripts/e2e-m1.ts";
-if (existsSync(e2ePath)) {
-  const e2e = sh("npx", ["tsx", e2ePath], undefined, 300000);
+// M7 起（评审驱动阶段）：E2E 门等价替换为独立评审用例门——R01–R03、R07–R17 必须 14/14 绿，
+// 余红仅允许 M8 范围（R04–R06）。评审 §8「M7 退出条件」原文如此；同时修复评审 §4 第 6 条
+// 指出的「audit-stage 端到端项固定执行 M1」问题（M7+ 不再重跑 M1）。
+const reviewTestPath = "scripts/review/asef-review.test.mjs";
+if (stage >= "M7" && existsSync(reviewTestPath)) {
+  const rev = sh("node", ["--import", "tsx", "--test", "--test-reporter=tap", reviewTestPath], undefined, 300000);
+  const tap = (rev.stdout ?? "");
+  const pass = Number(tap.match(/^# pass (\d+)/m)?.[1] ?? -1);
+  const fail = Number(tap.match(/^# fail (\d+)/m)?.[1] ?? -1);
+  const failedIds = [...tap.matchAll(/^not ok \d+ - (R\d+)/gm)].map((m) => m[1]);
+  const allowedRed = ["R04", "R05", "R06"]; // M8 范围（backlog 拓扑：M8-02 R04、M8-04 R05/R06）
+  const inRange = [...tap.matchAll(/^ok \d+ - (R\d+)/gm)].map((m) => m[1]);
+  const green = pass >= 20 && failedIds.length === fail && failedIds.every((id) => allowedRed.includes(id));
+  check(
+    "review.gate",
+    "评审独立用例门：R01–R03＋R07–R17 全绿（14/14），余红仅 M8 范围（R04–R06）",
+    green,
+    `pass=${pass} fail=${fail}; 绿=${inRange.length}项 红=${failedIds.join(",") || "无"}`,
+    `node --import tsx --test ${reviewTestPath}`,
+  );
+} else if (existsSync("scripts/e2e-m1.ts")) {
+  const e2e = sh("npx", ["tsx", "scripts/e2e-m1.ts"], undefined, 300000);
   const result = e2e.stdout?.match(/E2E-M1 RESULT: [A-Z]+ \(\d+ legs\)/)?.[0];
-  check("e2e", "E2E 全 leg 绿（真实执行）", e2e.status === 0 && !!result?.includes("PASS"), result ?? "no result line", `npx tsx ${e2ePath}`);
+  check("e2e", "E2E 全 leg 绿（真实执行）", e2e.status === 0 && !!result?.includes("PASS"), result ?? "no result line", `npx tsx scripts/e2e-m1.ts`);
 } else {
-  check("e2e", "E2E 全 leg 绿（真实执行）", false, "missing script", e2ePath);
+  check("e2e", "E2E 全 leg 绿（真实执行）", false, "missing script", "scripts/e2e-m1.ts");
 }
 
 // ---- 汇总 ----
