@@ -100,12 +100,19 @@
     },
     "delivery": {
       "type": "object",
-      "required": ["mode"],
+      "required": ["mode", "target", "allowed_targets"],
       "additionalProperties": false,
       "properties": {
-        "mode": { "type": "string", "enum": ["EXPORT_ONLY", "PR_ONLY"], "description": "交付模式（初始 EXPORT_ONLY；PR_ONLY 需保护分支）" },
+        "mode": { "type": "string", "enum": ["EXPORT_ONLY", "PR_ONLY"], "description": "交付模式（须 ∈ allowed_targets，合同每单只选一档；初始 EXPORT_ONLY；PR_ONLY 需保护分支）" },
+        "target": { "type": "string", "enum": ["EXPORT_ONLY", "PR_ONLY", "STAGING", "PRODUCTION"], "description": "合同交付目标（四档之一，且须 ∈ allowed_targets）" },
+        "allowed_targets": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["EXPORT_ONLY", "PR_ONLY", "STAGING", "PRODUCTION"] },
+          "minItems": 1,
+          "description": "项目允许的交付目标上限"
+        },
         "targetEnv": { "type": "string", "enum": ["STAGING", "PROD"], "description": "交付目标环境" },
-        "autoRollback": { "type": "boolean", "default": true, "description": "失败自动回滚（AC-53）" }
+        "autoRollback": { "type": "boolean", "default": true, "description": "失败自动回滚（AC-53）；仅表示功能可用，不构成 H4 恢复授权" }
       }
     }
   },

@@ -10,6 +10,9 @@
     "scripts/audit-stage.mts",
     "scripts/cross-audit.mts",
     "scripts/stage-close.mts",
+    "scripts/e2e-m1.ts",
+    "scripts/e2e-m4.mts",
+    "scripts/e2e-m5.mts",
     "scripts/tests/**/*.test.mts"
   ]
 }

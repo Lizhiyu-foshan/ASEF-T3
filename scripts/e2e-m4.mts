@@ -657,7 +657,7 @@ async function stage2(): Promise<boolean> {
     await writeFile(evidencePath, JSON.stringify(evidence, null, 2), "utf8");
     console.log(`\n== STAGE 2 证据 → ${evidencePath}`);
   } finally {
-    await new Promise<void>((resolve) => svc.close(() => resolve()));
+    await svc.close();
   }
 
   const failed = results.filter((r) => !r.pass);
@@ -757,12 +757,15 @@ async function stage3(): Promise<boolean> {
     const echo = obs.ingest({ eventId: "e-wb", channel: "BOT", subject, factsDigest: digestD, originNoticeId: n1.ok ? n1.notice.noticeId : undefined, at: new Date().toISOString() });
     const backfill = obs.ingest({ eventId: "e-hb", channel: "HISTORY", subject, factsDigest: digestD, at: new Date().toISOString() });
     const priv = obs.ingest({ eventId: "e-pv", channel: "PRIVATE", subject, factsDigest: "other-fact", at: new Date().toISOString() });
+    const echoAction = echo.ok ? echo.action : undefined;
+    const backfillAction = backfill.ok ? backfill.action : undefined;
+    const privateAction = priv.ok ? priv.action : undefined;
     check(
       "OBSERVE",
       "AC-14/38：无新事实不发送＋自激回写/历史补采抑制＋私聊不扩散",
       n1.ok === true && (n2 as { ok: boolean; code?: string }).ok === false && (n2 as { code?: string }).code === "NO_NEW_FACTS" &&
-        echo.action === "IGNORED_ECHO" && backfill.action === "IGNORED_ECHO" && priv.action === "IGNORED_PRIVATE",
-      `notice=${n1.ok ? "ok" : "x"} resend=${(n2 as { code?: string }).code} writeback=${echo.action} backfill=${backfill.action} private=${priv.action}`,
+        echoAction === "IGNORED_ECHO" && backfillAction === "IGNORED_ECHO" && privateAction === "IGNORED_PRIVATE",
+      `notice=${n1.ok ? "ok" : "x"} resend=${(n2 as { code?: string }).code} writeback=${echoAction} backfill=${backfillAction} private=${privateAction}`,
     );
   } finally {
     await svc.forceClose(); // 掐断 keep-alive 后再 close（undici 空闲套接字会让 close 回调悬置）

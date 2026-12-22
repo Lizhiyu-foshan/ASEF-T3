@@ -77,7 +77,6 @@ const checkResults = runChecks(
       checkId: "content-check",
       command: process.execPath,
       args: ["-e", "const c = require('fs').readFileSync('file.txt','utf8'); if (c !== 'fixed content\\n') process.exit(1);"],
-      cwd: wt,
     },
   ],
   { workspace: wt, subjectSha: headSha },

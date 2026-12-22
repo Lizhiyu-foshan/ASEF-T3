@@ -63,7 +63,8 @@ async function drills(): Promise<boolean> {
   gate.bindArtifact("rel-cur", { digest: digestD, mergeSha, builtAt: AT });
   gate.bindArtifact("rel-drift", { digest: digestOld, mergeSha: "3bf5d7597caccbccb9ca7f937d00bd22219d87f8", builtAt: AT });
   const drift = gate.requestRelease("rel-drift", "stage-equivalent", digestD, AT);
-  check("R8", "注入：漂移摘要 → ARTIFACT_DRIFT 拒绝（零写入）", !drift.ok && drift.code === "ARTIFACT_DRIFT" && !gate.envState("stage-equivalent").active, `code=${drift.ok ? "?" : drift.code}`);
+  const envAfterDrift = gate.envState("stage-equivalent");
+  check("R8", "注入：漂移摘要 → ARTIFACT_DRIFT 拒绝（零写入）", !drift.ok && drift.code === "ARTIFACT_DRIFT" && envAfterDrift.ok && !envAfterDrift.active, `code=${drift.ok ? "?" : drift.code}`);
 
   // ══ R9 部署及流量 ══
   console.log("\n== R9 部署及流量 ==");
@@ -103,7 +104,7 @@ async function drills(): Promise<boolean> {
     // 灰度推广：3 批；批次 1 样本不足 → HOLD；补录达标 → 推进；批次 2 指标越限 → STOPPED 转 H4
     promo.start({ promotionId: "promo-r10", releaseId: "rel-cur", digest: digestD, batches: [{ batchId: "canary", target: 10 }, { batchId: "rollout", target: 100 }, { batchId: "full", target: 500 }] });
     const short = promo.recordObservation("promo-r10", { samples: 499, metricsOk: true, latencyOk: true });
-    check("R10", "注入：样本不足 → HOLD 不扩量（AC-52）", !short.ok && short.code === "SAMPLE_SHORTFALL" && short.promotionState === "HOLD", `code=${short.code} state=${short.promotionState}`);
+    check("R10", "注入：样本不足 → HOLD 不扩量（AC-52）", !short.ok && short.code === "SAMPLE_SHORTFALL" && short.promotionState === "HOLD", `code=${short.ok ? undefined : short.code} state=${short.ok || short.code === "SAMPLE_SHORTFALL" ? short.promotionState : undefined}`);
     const ok1 = promo.recordObservation("promo-r10", { samples: 600, metricsOk: true, latencyOk: true });
     const adv1 = promo.advance("promo-r10");
     check("R10", "补录达标 → OBSERVED → 推进 rollout 批", ok1.ok && adv1.ok && (adv1 as { state: string }).state === "RUNNING", `advance=${adv1.ok ? (adv1 as { state: string }).state : "x"}`);

@@ -96,7 +96,9 @@
     "recoveryToleranceMinutes": 5
   },
   "delivery": {
-    "mode": "PR_ONLY",
+    "mode": "EXPORT_ONLY",
+    "target": "EXPORT_ONLY",
+    "allowed_targets": ["EXPORT_ONLY", "PR_ONLY", "STAGING", "PRODUCTION"],
     "targetEnv": "STAGING",
     "autoRollback": true
   }
