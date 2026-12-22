@@ -158,9 +158,9 @@ if (stage >= "M7" && existsSync(reviewTestPath)) {
   const tap = (rev.stdout ?? "");
   const pass = Number(tap.match(/^# pass (\d+)/m)?.[1] ?? -1);
   const fail = Number(tap.match(/^# fail (\d+)/m)?.[1] ?? -1);
-  const failedIds = [...tap.matchAll(/^not ok \d+ - (R\d+)/gm)].map((m) => m[1]);
+  const failedIds = [...tap.matchAll(/^not ok \d+ - (R\d+)/gm)].map((m) => m[1]!);
   const allowedRed = ["R04", "R05", "R06"]; // M8 范围（backlog 拓扑：M8-02 R04、M8-04 R05/R06）
-  const inRange = [...tap.matchAll(/^ok \d+ - (R\d+)/gm)].map((m) => m[1]);
+  const inRange = [...tap.matchAll(/^ok \d+ - (R\d+)/gm)].map((m) => m[1]!);
   const green = pass >= 20 && failedIds.length === fail && failedIds.every((id) => allowedRed.includes(id));
   check(
     "review.gate",
