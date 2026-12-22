@@ -131,9 +131,10 @@ describe("C. 观察门（AC-52：缺数不扩量／越限停止）", () => {
 });
 
 describe("D. 分批推进与完成（AC-50：末批完整观察后才可完成）", () => {
-  it("D16 两批全流程：b1 观察→推进 b2→读回→观察→推进 → COMPLETED", () => {
+  it("D16 两批全流程：读回→b1 观察→推进 b2→读回→观察→推进 → COMPLETED（M7-03 裁决，R13：原流程缺首批评回——R13 要求每批 advance 前必须有本批有效读回；历史版本见主仓 git）", () => {
     const g = mk();
     start2(g);
+    expect(g.readback("promo-1", D)).toEqual({ ok: true, currentIndex: 0 });
     g.recordObservation("promo-1", OK);
     expect(g.advance("promo-1")).toEqual({ ok: true, state: "RUNNING", currentBatchId: "b2" });
     expect(g.readback("promo-1", D)).toEqual({ ok: true, currentIndex: 1 });
@@ -144,9 +145,10 @@ describe("D. 分批推进与完成（AC-50：末批完整观察后才可完成�
     expect(s.currentIndex).toBe(2);
     expect(s.batches.every((b) => b.state === "OBSERVED")).toBe(true);
   });
-  it("D17 单批推广：观察→推进即 COMPLETED", () => {
+  it("D17 单批推广：读回→观察→推进即 COMPLETED（M7-03 裁决，R13：补首批评回，同上）", () => {
     const g = mk();
     g.start({ promotionId: "solo", releaseId: "rel-1", digest: D, batches: [{ batchId: "only", target: 1 }] });
+    expect(g.readback("solo", D)).toEqual({ ok: true, currentIndex: 0 });
     g.recordObservation("solo", OK);
     expect(g.advance("solo")).toEqual({ ok: true, state: "COMPLETED", currentBatchId: undefined });
   });

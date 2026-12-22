@@ -153,40 +153,44 @@ describe("D. 公式与判定（AC-31：样本不足 UNPROVEN/HOLD）", () => {
       mvpDualGoalEligible: false,
     });
   });
-  it("D17 达标：3 个 ACCEPTED 且净节省为正 → ACHIEVED＋PROCEED＋eligible", () => {
-    const g = frozen();
-    for (let i = 0; i < 3; i++) {
-      g.recordManual({ taskId: "t1", category: "CODE_TEST", person: "p", minutes: 100, at: AT, evidence: "e" + i });
-      g.recordAttempt({ taskId: "t1", outcome: "ACCEPTED", noTouch: true, offGateManualMinutes: 0, modelWaitMinutes: 0, at: AT });
+  it("D17 达标：3 个去重任务各 1 次 ACCEPTED 且净节省为正 → 试点级 ACHIEVED＋PROCEED＋eligible；任务级各 1 样本仍 UNPROVEN（M7-07 裁决，R14：原用例单任务 3 次 ACCEPTED 得 ACHIEVED 正是评审指控的缺陷——样本按去重任务计数；历史版本见主仓 git）", () => {
+    const g = createMeter({ minSamples: 3 });
+    for (const t of ["t1", "t2", "t3"]) {
+      expect(g.registerTask({ taskId: t, ...BASE })).toEqual({ ok: true });
     }
-    expect(g.compute("t1")).toMatchObject({
-      ok: true,
-      g2Value: "ACHIEVED",
-      scaleRecommendation: "PROCEED",
-      mvpDualGoalEligible: true,
-    });
-  });
-  it("D18 指标明确不达：净节省 ≤0 → NOT_ACHIEVED＋HOLD", () => {
-    const g = frozen();
-    for (let i = 0; i < 3; i++) {
-      g.recordManual({ taskId: "t1", category: "CODE_TEST", person: "p", minutes: 600, at: AT, evidence: "e" + i });
-      g.recordAttempt({ taskId: "t1", outcome: "DONE", noTouch: false, offGateManualMinutes: 0, modelWaitMinutes: 0, at: AT });
+    expect(g.freeze(AT)).toEqual({ ok: true, frozenAt: AT });
+    for (const t of ["t1", "t2", "t3"]) {
+      g.recordManual({ taskId: t, category: "CODE_TEST", person: "p", minutes: 100, at: AT, evidence: "e-" + t });
+      g.recordAttempt({ taskId: t, outcome: "ACCEPTED", noTouch: true, offGateManualMinutes: 0, modelWaitMinutes: 0, at: AT });
     }
-    expect(g.compute("t1")).toMatchObject({
-      ok: true,
-      g2Value: "NOT_ACHIEVED",
-      scaleRecommendation: "HOLD",
-      mvpDualGoalEligible: false,
-    });
+    expect(g.compute("t1")).toMatchObject({ ok: true, g2Value: "UNPROVEN" });
+    expect(g.computePilot()).toMatchObject({ ok: true, g2Value: "ACHIEVED", scaleRecommendation: "PROCEED", mvpDualGoalEligible: true });
   });
-  it("D19 质量违约 cap：即便净节省为正也不得签署 → NOT_ACHIEVED", () => {
-    const g = frozen();
-    for (let i = 0; i < 3; i++) {
-      g.recordManual({ taskId: "t1", category: "CODE_TEST", person: "p", minutes: 100, at: AT, evidence: "e" + i });
-      g.recordAttempt({ taskId: "t1", outcome: "ACCEPTED", noTouch: true, offGateManualMinutes: 0, modelWaitMinutes: 0, at: AT });
+  it("D18 指标明确不达：净节省 ≤0 → 试点级 NOT_ACHIEVED＋HOLD（M7-07 裁决：改 3 个去重任务，样本口径同 R14）", () => {
+    const g = createMeter({ minSamples: 3 });
+    for (const t of ["t1", "t2", "t3"]) {
+      expect(g.registerTask({ taskId: t, ...BASE })).toEqual({ ok: true });
+    }
+    expect(g.freeze(AT)).toEqual({ ok: true, frozenAt: AT });
+    for (const t of ["t1", "t2", "t3"]) {
+      g.recordManual({ taskId: t, category: "CODE_TEST", person: "p", minutes: 600, at: AT, evidence: "e-" + t });
+      g.recordAttempt({ taskId: t, outcome: "DONE", noTouch: false, offGateManualMinutes: 0, modelWaitMinutes: 0, at: AT });
+    }
+    expect(g.computePilot()).toMatchObject({ ok: true, g2Value: "NOT_ACHIEVED", scaleRecommendation: "HOLD", mvpDualGoalEligible: false });
+  });
+  it("D19 质量违约 cap：样本达标（3 个去重任务）即便净节省为正也不得签署 → 试点级 NOT_ACHIEVED（M7-07 裁决：去重任务口径）", () => {
+    const g = createMeter({ minSamples: 3 });
+    for (const t of ["t1", "t2", "t3"]) {
+      expect(g.registerTask({ taskId: t, ...BASE })).toEqual({ ok: true });
+    }
+    expect(g.freeze(AT)).toEqual({ ok: true, frozenAt: AT });
+    for (const t of ["t1", "t2", "t3"]) {
+      g.recordManual({ taskId: t, category: "CODE_TEST", person: "p", minutes: 100, at: AT, evidence: "e-" + t });
+      g.recordAttempt({ taskId: t, outcome: "ACCEPTED", noTouch: true, offGateManualMinutes: 0, modelWaitMinutes: 0, at: AT });
     }
     expect(g.recordQualityBreach("t1", "安全容差超限（注入演练发现）")).toEqual({ ok: true });
-    expect(g.compute("t1")).toMatchObject({ ok: true, g2Value: "NOT_ACHIEVED", qualityBreach: true, scaleRecommendation: "HOLD", mvpDualGoalEligible: false });
+    expect(g.computePilot()).toMatchObject({ ok: true, g2Value: "NOT_ACHIEVED", scaleRecommendation: "HOLD", mvpDualGoalEligible: false });
+    expect(g.compute("t1")).toMatchObject({ ok: true, qualityBreach: true });
     expect(g.recordQualityBreach("ghost", "x")).toEqual({ ok: false, code: "UNKNOWN_TASK" });
     expect(g.recordQualityBreach("", "x")).toEqual({ ok: false, code: "INVALID_INPUT" });
   });

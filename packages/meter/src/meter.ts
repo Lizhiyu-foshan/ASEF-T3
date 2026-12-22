@@ -48,6 +48,17 @@ export interface TaskVerdict {
   mvpDualGoalEligible: boolean;
 }
 
+export interface PilotVerdict {
+  ok: true;
+  acceptedTasks: number;
+  doneTasks: number;
+  totalEngineerMinutes: number;
+  modelWaitMinutes: number;
+  g2Value: "ACHIEVED" | "NOT_ACHIEVED" | "UNPROVEN";
+  scaleRecommendation: "PROCEED" | "HOLD";
+  mvpDualGoalEligible: boolean;
+}
+
 export interface Meter {
   registerTask(
     b: TaskBaseline,
@@ -91,12 +102,15 @@ export interface Meter {
   ): { ok: true } | { ok: false; code: "UNKNOWN_TASK" | "INVALID_INPUT" };
 
   compute(taskId: string): TaskVerdict | { ok: false; code: "UNKNOWN_TASK" | "NOT_FROZEN" };
+
+  computePilot(): PilotVerdict | { ok: false; code: "NOT_FROZEN" };
 }
 
 interface AttemptRecord {
   outcome: AttemptOutcome;
   noTouch: boolean;
   offGateManualMinutes: number;
+  modelWaitMinutes: number;
 }
 
 interface TaskState {
@@ -254,7 +268,9 @@ export function createMeter(config?: { minSamples?: number }): Meter {
         outcome: a.outcome,
         noTouch: a.noTouch,
         offGateManualMinutes: a.offGateManualMinutes,
+        modelWaitMinutes: a.modelWaitMinutes,
       });
+      task.modelWaitMinutes += a.modelWaitMinutes;
       return { ok: true, attemptNo: task.attempts.length };
     },
 
@@ -335,7 +351,9 @@ export function createMeter(config?: { minSamples?: number }): Meter {
       let scaleRecommendation: TaskVerdict["scaleRecommendation"];
       let mvpDualGoalEligible: boolean;
 
-      if (attempts.accepted + attempts.done < minSamples) {
+      const taskSamples = attempts.accepted > 0 || attempts.done > 0 ? 1 : 0;
+
+      if (taskSamples < minSamples) {
         g2Value = "UNPROVEN";
         scaleRecommendation = "HOLD";
         mvpDualGoalEligible = false;
@@ -371,6 +389,77 @@ export function createMeter(config?: { minSamples?: number }): Meter {
         noTouchAcceptedTask,
         offGateManualActions,
         qualityBreach: task.qualityBreach,
+        g2Value,
+        scaleRecommendation,
+        mvpDualGoalEligible,
+      };
+    },
+
+    computePilot() {
+      if (frozenAt === null) {
+        return { ok: false as const, code: "NOT_FROZEN" as const };
+      }
+
+      let acceptedTasks = 0;
+      let doneTasks = 0;
+      let totalEngineerMinutes = 0;
+      let modelWaitMinutes = 0;
+      let baselineAcceptedMinutes = 0;
+      let baselineDoneMinutes = 0;
+      let qualityBreach = false;
+
+      for (const task of tasks.values()) {
+        totalEngineerMinutes += task.totalEngineerMinutes;
+        modelWaitMinutes += task.modelWaitMinutes;
+        qualityBreach = qualityBreach || task.qualityBreach;
+
+        if (task.attempts.some((attempt) => attempt.outcome === "ACCEPTED")) {
+          acceptedTasks += 1;
+          baselineAcceptedMinutes += task.baseline.baselineMinutesPerAccepted;
+        }
+        if (task.attempts.some((attempt) => attempt.outcome === "DONE")) {
+          doneTasks += 1;
+          baselineDoneMinutes += task.baseline.baselineMinutesPerDone;
+        }
+      }
+
+      const netSavedPerAccepted =
+        acceptedTasks > 0 ? baselineAcceptedMinutes - totalEngineerMinutes : null;
+      const netSavedPerDone = doneTasks > 0 ? baselineDoneMinutes - totalEngineerMinutes : null;
+
+      let g2Value: PilotVerdict["g2Value"];
+      let scaleRecommendation: PilotVerdict["scaleRecommendation"];
+      let mvpDualGoalEligible: boolean;
+
+      if (acceptedTasks + doneTasks < minSamples) {
+        g2Value = "UNPROVEN";
+        scaleRecommendation = "HOLD";
+        mvpDualGoalEligible = false;
+      } else if (qualityBreach) {
+        g2Value = "NOT_ACHIEVED";
+        scaleRecommendation = "HOLD";
+        mvpDualGoalEligible = false;
+      } else {
+        const validNetSavings = [netSavedPerAccepted, netSavedPerDone].filter(
+          (value): value is number => value !== null,
+        );
+        if (validNetSavings.length > 0 && validNetSavings.every((value) => value > 0)) {
+          g2Value = "ACHIEVED";
+          scaleRecommendation = "PROCEED";
+          mvpDualGoalEligible = true;
+        } else {
+          g2Value = "NOT_ACHIEVED";
+          scaleRecommendation = "HOLD";
+          mvpDualGoalEligible = false;
+        }
+      }
+
+      return {
+        ok: true as const,
+        acceptedTasks,
+        doneTasks,
+        totalEngineerMinutes,
+        modelWaitMinutes,
         g2Value,
         scaleRecommendation,
         mvpDualGoalEligible,

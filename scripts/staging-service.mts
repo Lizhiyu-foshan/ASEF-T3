@@ -1,8 +1,8 @@
 // M4-03 实际环境演练基础设施（DEV-021 方案 A：本机受控 staging——独立端口＋独立数据目录＋非系统服务）。
 // 职责：把真模块 @asef/staging 包成 HTTP 壳；部署走真实字节落盘，读回哈希一律从磁盘文件重算——
 // 环境读回是真实观测，不是内存声明。本文件是验收基础设施（统筹对话维护），不是框架模块。
-import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash, randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -58,16 +58,27 @@ export async function startStagingService(opts: {
           return reply(registry.registerCandidate(body));
         }
 
-        // POST /deploy/:id —— 原始字节落盘 → 从磁盘读回计算观测摘要 → 交真模块精确比对
+        // POST /deploy/:id —— 临时文件落盘并读回 → 校验通过才原子切换，拒绝则保留原制品
         const deployMatch = /^\/deploy\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})$/.exec(url.pathname);
         if (req.method === "POST" && deployMatch) {
           const artifactId = deployMatch[1]!;
           const bytes = await readBody(req);
           const file = path.join(artifactsDir, artifactId);
-          await writeFile(file, bytes); // 覆盖写：落盘事实始终保留，幂等重部署由模块侧门控
-          const observed = sha256File(await readFile(file)); // 读回 = 磁盘重算
-          const result = registry.stage(artifactId, observed, new Date().toISOString());
-          return reply(result, result.ok ? 200 : 409);
+          const temporaryFile = path.join(artifactsDir, `${artifactId}.tmp-${randomUUID()}`);
+          try {
+            await writeFile(temporaryFile, bytes);
+            const observed = sha256File(await readFile(temporaryFile)); // 读回 = 临时文件磁盘重算
+            const result = registry.stage(artifactId, observed, new Date().toISOString());
+            if (!result.ok) {
+              await unlink(temporaryFile);
+              return reply(result, 409);
+            }
+            await rename(temporaryFile, file);
+            return reply(result);
+          } catch (err) {
+            await unlink(temporaryFile).catch(() => undefined);
+            throw err;
+          }
         }
 
         // GET /artifacts/:id/readback —— 独立环境读回（不经模块状态）

@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { performance } from "node:perf_hooks";
 
 export interface T3CallRecord {
@@ -64,6 +65,11 @@ class T3AdapterError extends Error {
   }
 }
 
+function redactSignalPayload(payload: string): string {
+  const digest = createHash("sha256").update(payload, "utf8").digest("hex").slice(0, 16);
+  return `redacted-payload:sha256:${digest}`;
+}
+
 function parseJson<T>(stdout: string): T {
   try {
     return JSON.parse(stdout) as T;
@@ -107,10 +113,11 @@ export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
   const { launcherPath, nodePath, runner, nowUtc = () => new Date().toISOString() } = options;
   const trail: T3CallRecord[] = [];
 
-  const runCommand = (args: string[]): T3RunnerResult => {
+  const runCommand = (args: string[], trailArgs: string[] = args): T3RunnerResult => {
     const utc = nowUtc();
     const startedAt = performance.now();
     const fullArgs = ["workflow", ...args];
+    const fullTrailArgs = ["workflow", ...trailArgs];
     let result: T3RunnerResult | undefined;
 
     try {
@@ -131,7 +138,7 @@ export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
       trail.push({
         utc,
         command: fullArgs[0] ?? "",
-        args: [...fullArgs],
+        args: [...fullTrailArgs],
         exitCode: result?.exitCode ?? null,
         durationMs: performance.now() - startedAt,
         ok: result?.exitCode === 0,
@@ -139,8 +146,8 @@ export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
     }
   };
 
-  const runChecked = (args: string[]): T3RunnerResult => {
-    const result = runCommand(args);
+  const runChecked = (args: string[], trailArgs: string[] = args): T3RunnerResult => {
+    const result = runCommand(args, trailArgs);
     if (result.exitCode !== 0) {
       throw new T3AdapterError(
         "T3_COMMAND_FAILED",
@@ -184,14 +191,11 @@ export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
     },
 
     workflowSignal(runId: string, waitName: string, value: unknown): "delivered" | "buffered" {
-      const { stdout } = runChecked([
-        "signal",
-        JSON.stringify(value),
-        "--run",
-        runId,
-        "--wait",
-        waitName,
-      ]);
+      const payload = JSON.stringify(value);
+      const args = ["signal", payload, "--run", runId, "--wait", waitName];
+      const trailArgs = [...args];
+      trailArgs[1] = redactSignalPayload(payload);
+      const { stdout } = runChecked(args, trailArgs);
       if (stdout.includes("Delivered.")) {
         return "delivered";
       }

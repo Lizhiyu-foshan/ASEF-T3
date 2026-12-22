@@ -66,7 +66,7 @@ export interface PromotionGate {
 
   advance(promotionId: string):
     | { ok: true; state: "RUNNING" | "COMPLETED"; currentBatchId: string | undefined }
-    | { ok: false; code: "UNKNOWN_PROMOTION" | "NOT_OBSERVED" | "TERMINAL" };
+    | { ok: false; code: "UNKNOWN_PROMOTION" | "NOT_OBSERVED" | "READBACK_REQUIRED" | "TERMINAL" };
 
   state(promotionId: string): PromotionSnapshot | undefined;
 }
@@ -78,6 +78,7 @@ interface PromotionRecord {
   state: PromotionState;
   currentIndex: number;
   batches: BatchState[];
+  readbackCredential?: { batchIndex: number; digest: string };
   stopReason?: StopReason;
 }
 
@@ -143,10 +144,15 @@ export function createPromotion(config: { minSamples?: number } = {}): Promotion
         return { ok: false, code: "UNKNOWN_PROMOTION" };
       }
       if (observedDigest !== promotion.digest) {
+        delete promotion.readbackCredential;
         promotion.state = "STOPPED";
         promotion.stopReason = "READBACK_MISMATCH";
         return { ok: false, code: "READBACK_MISMATCH" };
       }
+      promotion.readbackCredential = {
+        batchIndex: promotion.currentIndex,
+        digest: observedDigest,
+      };
       return { ok: true, currentIndex: promotion.currentIndex };
     },
 
@@ -216,6 +222,16 @@ export function createPromotion(config: { minSamples?: number } = {}): Promotion
       if (batch?.state !== "OBSERVED") {
         return { ok: false, code: "NOT_OBSERVED" };
       }
+      const credential = promotion.readbackCredential;
+      if (
+        credential === undefined ||
+        credential.batchIndex !== promotion.currentIndex ||
+        credential.digest !== promotion.digest
+      ) {
+        return { ok: false, code: "READBACK_REQUIRED" };
+      }
+      delete promotion.readbackCredential;
+
       if (promotion.currentIndex === promotion.batches.length - 1) {
         promotion.state = "COMPLETED";
         promotion.currentIndex = promotion.batches.length;

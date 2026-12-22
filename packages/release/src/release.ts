@@ -58,7 +58,7 @@ export interface ProductionGate {
     { ok: true; state: "COMPLETED" | "FAILED" } | { ok: false; code: "NOT_UNKNOWN" | "UNKNOWN_ENV" };
 
   releaseMutex(envId: string, releaseId: string, at: string):
-    { ok: true } | { ok: false; code: "NOT_HOLDER" | "UNKNOWN_ENV" | "INVALID_INPUT" };
+    { ok: true } | { ok: false; code: "NOT_HOLDER" | "UNKNOWN_ENV" | "INVALID_INPUT" | "RECONCILE_REQUIRED" };
 
   envState(envId: string):
     | { ok: true; envId: string; protection: EnvProtection; window?: WindowSpec;
@@ -255,6 +255,9 @@ export function createProductionGate(): ProductionGate {
       const active = env.active;
       if (active === undefined || active.releaseId !== releaseId) {
         return { ok: false, code: "NOT_HOLDER" };
+      }
+      if (active.state === "UNKNOWN") {
+        return { ok: false, code: "RECONCILE_REQUIRED" };
       }
 
       appendHistory(env, active, "RELEASED", at);
