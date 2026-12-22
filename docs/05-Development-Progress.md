@@ -8,7 +8,7 @@
 
 | 字段 | 2026-12-22 更新（M7 评审改进轮启动：外部架构评审入库＋红灯基线） |
 |---|---|
-| 阶段 / 下一项 | **M7 可靠性批次全部任务完成（M7-01～07 模块级 DONE）**，评审用例 6/23→**20/23**（R01–03、R07–17 十四项关闭；余红 R04–R06 属 M8 范围）。下一合法动作：M7 收口（stage-close M7＋双交叉审计 DEV-018）→ 提交用户验收；其后按 DEV-019 自动推进 M8 |
+| 阶段 / 下一项 | **M7 已用户验收（2026-12-23T00:5xZ："验收M7，推送Github"）＋推送 GitHub 执行中**。下一合法动作：按 DEV-019 自动推进 **M8 业务自动化**（M8-01 正式 Workflow→M8-02 六源→M8-03 评审→M8-04 清单→M8-05 测试生成→M8-06 双案例，含 R04–R06 关闭）；高风险操作仍逐项报审 |
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项；M2-08 顺延件已随 M4-05 完成真实接入）；M3×4；M4×5；M5×4；M6×3——**全部 USER 签署（路线图 M0–M6 完成）**。分层终态：CORE_DONE ✅／STAGING_DONE ✅／MVP_ENGINEERING_DONE ✅／MVP_DUAL_GOAL_DONE ✅（FROZEN 口径初步签署，3 样本零违约净省 1419 分钟；生产实证未执行如实披露）/PROD_VERIFIED=false。主仓 **530 passed（含评审改进轮 72 项新契约）＋3 live skip**；24 包配置＋scripts（含 E2E）tsc 0 错 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话（单写入者）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
@@ -309,6 +309,7 @@
 | M6 准入评审 | **已通过（2026-12-21T16:14:00Z 用户验收）** | 交付：M6-01～03 全 DONE；全量 458 passed＋3 skip；收口双审计 ALL PASS（Codex-over-T3 CONSISTENT 思考 HIGH＋OpenCode 独立 10/10，DEV-018）；被核对提交链（收口报告 stage-close-M6-20261221T003117.md）。用户原话："验收M6" | 收口报告＋双审计＋summary＋预登记 FROZEN＋coverage/limits | M6 准入评审 | **已通过**——**MVP_DUAL_GOAL_DONE 按 FROZEN 口径初步签署**（3 样本初步比较，USER 知情接受；PROD_VERIFIED=false 维持，生产实证未执行如实披露） | §14.2 分层完成定义 | 路线图 M0–M6 完成；生产试点/批量推广为可选后续（需独立授权） |
 | M6 准入评审 | **已通过（2026-12-21T14:48:04Z 用户验收）** | 交付：M6-01～03 全 DONE；全量 458 passed＋3 skip；收口双审计 ALL PASS（Codex-over-T3 CONSISTENT 思考 HIGH＋OpenCode 独立 10/10，DEV-018）；被核对提交链（收口报告 stage-close-M6-20261221T003117.md，被核对 HEAD 见审计文件）。用户原话："验收M6" | 收口报告＋双审计＋summary＋预登记 FROZEN＋coverage/limits | M6 准入评审 | **已通过**——**MVP_DUAL_GOAL_DONE 按 FROZEN 口径初步签署**（3 样本初步比较，USER 知情接受；PROD_VERIFIED=false 维持，生产实证未执行如实披露） | §14.2 分层完成定义 | 路线图 M0–M6 完成；生产试点/批量推广为可选后续（需独立授权） |
 | CORE_DONE | 未签署 | — | — | — |
+| M7 准入评审（评审改进轮） | **已通过（2026-12-23T00:5xZ 用户验收："验收M7，推送Github"）** | 交付：M7-01～07 全 DONE（外部评审 R01–03＋R07–17 十四项关闭；余红 R04–R06＝M8 范围）；评审用例 6/23→**20/23**；全量 **530 passed＋3 skip 零回归**；收口三腿：audit-stage **19/19 ALL PASS**＋Codex **CONSISTENT 7/7**（被核对提交 7647002）＋统筹独立 **CONSISTENT 10/10**；stage-close **ALL PASS—READY FOR ACCEPTANCE** | reports/audit/stage-close-M7-20261222T165621.md＋cross-audit-M7-20261222T165258.md＋cross-audit-M7-opencode-independent-20261222T165142.md＋reports/M7/（六份报告） | 用户（仓库所有者）原始引用："验收M7，推送Github" | 通过；M7 关闭评审 17 个边界行为中的 14 项＋§7.1 框架工程 7 缺陷；M8（业务自动化，R04–R06）按 DEV-019 自动推进 |
 | STAGING_DONE | 未签署 | — | — | — |
 | MVP_ENGINEERING_DONE | 未签署 | — | — | — |
 | PROD_VERIFIED | false | — | — | — |
