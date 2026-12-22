@@ -8,7 +8,7 @@
 
 | 字段 | 2026-12-22 更新（M7 评审改进轮启动：外部架构评审入库＋红灯基线） |
 |---|---|
-| 阶段 / 下一项 | **M7 可靠性批次进行中**（用户 2026-12-22 上传外部架构评审并指令"安排开发、测试，同步更新对应文件夹"）：批次 1＝M7-01/02/04/05（无依赖）；批次 2＝M7-03（依赖 02）/06（依赖 05）/07（依赖 04）。待决：无 |
+| 阶段 / 下一项 | **M7 可靠性批次进行中**（用户 2026-12-22 上传外部架构评审并指令"安排开发、测试，同步更新对应文件夹"）：**批次 1 全部 DONE**（M7-01/02/04/05，评审用例 6/23→14/23）；批次 2 三线程并行实现中（M7-03/06/07，契约已先红）。待决：无 |
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项；M2-08 顺延件已随 M4-05 完成真实接入）；M3×4；M4×5；M5×4；M6×3——**全部 USER 签署（路线图 M0–M6 完成）**。分层终态：CORE_DONE ✅／STAGING_DONE ✅／MVP_ENGINEERING_DONE ✅／MVP_DUAL_GOAL_DONE ✅（FROZEN 口径初步签署，3 样本零违约净省 1419 分钟；生产实证未执行如实披露）/PROD_VERIFIED=false。主仓 **458 passed（packages 398＋scripts/tests 60）＋3 live skip**；18 包＋scripts tsc 0 错 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话（单写入者）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
@@ -68,11 +68,11 @@
 | M6-03 | 分别评审工程、生产实证和双目标 | **DONE（分层评审报告）** | 统筹对话评审（签署决定权在 USER） | reports/M6/M6-03/execution.md：工程层 PASS（MVP_ENGINEERING_DONE 维持）/生产实证层**未执行保持未验证**（PROD_VERIFIED=false）/双目标层 G2 初步 ACHIEVED＋完整签署建议 HOLD（3 样本仅初步比较＋生产实证缺失——最终签署决定权呈 USER） | AC-31/32/58 |
 | M7-01 | 修复候选判定与被测版本绑定（评审 R01–R03：显式 NOT_RUN 阻断、冲突轮次禁止择优、工作区缺失不借目录＋结果绑定实际 SHA） | **DONE（模块级，2026-12-22T16:0xZ；集成提交 ce80b60）** | **实现: KimiCode v1.49.x（T3 ACP，thread mcp:b74fe34a，kimi-code/k3.1-pro,thinking）**；SPEC＋契约测试: OpenCode（12 例先红，沙箱 m701 基线 7 红/22 绿）；审查＋集成: OpenCode（独立复跑 29/29＋tsc 0） | 全量 **470 passed＋3 skip 零回归**（458→470＝+12 契约例）；checkrunner＋scripts tsc 0 错；评审用例 6/23→**9/23**（R01/R02/R03 转绿）；R03 裁决：real-spawn 旧用例借不存在的 cwd 依赖缺陷路径，改真实 cwd（文件内注释留痕，未静默删测）；CheckResult v2 可选字段落地 |
 | M7-02 | 统一交付上限和业务验收判定（评审 R10–R11：PR_ONLY 不产生合并许可、人工拒绝压过规则通过；DeliveryTarget/AcceptanceRecord 判定表） | **DONE（模块级，2026-12-23T00:0xZ；集成提交 8a8f795）** | **实现: KimiCode（T3 ACP，thread mcp:faa0decd，kimi-code/k3.1-pro,thinking）**；SPEC＋契约＋裁决: OpenCode（11 例先红，沙箱 m702 基线 7 红/35 绿）；审查＋集成: OpenCode（独立复跑 42/42＋tsc 0） | 四档 DeliveryMode×操作判定表落地；staging 全称判定＋MIXED 规范词/HYBRID 别名；prpolicy 三处裁决留痕（合法路径/多违规数组/队列改 STAGING 合同，文件内注释）；全量 493/3；评审用例 **14/23**；reports/M7/M7-02/execution.md |
-| M7-03 | 堵住预发布写入、灰度与解锁的错误路径（评审 R12/R13/R17：UNKNOWN 期间普通解锁拒绝、缺批次读回不扩量、拒绝后磁盘读回不变） | TODO（依赖 M7-02） | 待批次 2 | 同上 #M7-03；R12/R13/R17；reports/M7/ |
+| M7-03 | 堵住预发布写入、灰度与解锁的错误路径（评审 R12/R13/R17：UNKNOWN 期间普通解锁拒绝、缺批次读回不扩量、拒绝后磁盘读回不变） | **ACTIVE（批次 2，2026-12-23T00:3xZ 委派；依赖 M7-02 ✅）** | SPEC＋契约: OpenCode（11 例契约，沙箱 m703 部分树基线 5 红/44 绿）；实现: KimiCode 委派中 | 同上 #M7-03；R12/R13/R17；reports/M7/ |
 | M7-04 | 使 CI 和安装入口如实报告失败（production.sh 吞错、递归类型检查、配置加载器脱离绝对路径、契约 target 对齐） | **DONE（模块级，2026-12-23T00:2xZ；集成提交 1ef50c5）** | **实现: KimiCode（T3 ACP，thread mcp:b253d105，全量克隆沙箱 m704）**；SPEC＋契约: OpenCode（14 例先红 10 红/4 绿）；审查＋集成: OpenCode（独立复跑 14/14＋全量 507/3） | production.sh fail() 退出＋吞错消除＋前置断言前置；CI 递归枚举（adapters/t3 不再漏检）；tsconfig.scripts 含三份 E2E＋11 条诊断全修（类型层，行为不变）；validate-config 参数化＋跨字段检查；schema allowed_targets 四档＋autoRollback H4 注记；**Kimi 抓统筹缺陷第 5 例×3**（相对 argv×子 cwd、harness.roles 夹具路径、18/19 tsconfig 计数——统筹证伪后修订留痕）；全量 507/3＋bash -n 0；评审用例 14/23 维持 |
 | M7-05 | 将交接和写权放进同一事务（评审 R07–R09：旧 epoch 拒绝、同刻并发消费、接收者身份绑定；迁移脚本＋写入时所有权复验） | **DONE（模块级，2026-12-23T00:0xZ；集成提交 8a8f795，两轮）** | **实现: KimiCode（T3 ACP，thread mcp:2834184e，两轮——主轮＋close() 追加轮）**；SPEC＋契约＋裁决: OpenCode（12 例先红，沙箱 m705 基线 9 红/42 绿）；审查＋集成: OpenCode（独立复跑 51/51＋tsc 0） | startAttempt 复验 epoch/revision；consumed_utc 全局唯一索引幂等迁移＋条件更新消费一次；WRONG_RECEIVER 绑定；commitHandoffTransfer 单事务（BEGIN IMMEDIATE＋全回滚＋账本计算新 epoch＋双证据事件）；close() 资源 API；**Kimi 抓到统筹测试缺陷第 4 例**（Windows EPERM rmSync，未改测试按红线上报→裁决 close()＋测试修订留痕）；全量 493/3；评审用例 14/23；reports/M7/M7-05/execution.md |
-| M7-06 | 收紧执行范围并生成可验证的交互证据（评审 R16：受限原文不进普通轨迹；按步骤授权、脱敏事件、离线验证器） | TODO（依赖 M7-05） | 待批次 2 | 同上 #M7-06；R16；reports/M7/ |
-| M7-07 | 重新校准证据与收益基线（评审 R14/R15：按任务去重的 Accepted/Done、模型等待单列不计人工；基于证据的阶段卡片） | TODO（依赖 M7-04） | 待批次 2 | 同上 #M7-07；R14/R15；reports/M7/ |
+| M7-06 | 收紧执行范围并生成可验证的交互证据（评审 R16：受限原文不进普通轨迹；按步骤授权、脱敏事件、离线验证器） | **ACTIVE（批次 2，2026-12-23T00:3xZ 委派；依赖 M7-05 ✅；本轮只做 R16 数据保留行为）** | SPEC＋契约: OpenCode（5 例契约，沙箱 m706 基线 4 红/1 绿）；实现: KimiCode 委派中 | 同上 #M7-06；R16；reports/M7/ |
+| M7-07 | 重新校准证据与收益基线（评审 R14/R15：按任务去重的 Accepted/Done、模型等待单列不计人工；基于证据的阶段卡片） | **ACTIVE（批次 2，2026-12-23T00:3xZ 委派；依赖 M7-04 ✅；本轮只做 R14/R15 计量语义，阶段卡片随收口评估）** | SPEC＋契约＋裁决: OpenCode（7 例契约＋D17/D18/D19 裁决改写——单任务多次尝试→去重任务口径，留痕见文件内注释，沙箱 m707 基线 10 红/17 绿）；实现: KimiCode 委派中 | 同上 #M7-07；R14/R15；reports/M7/ |
 
 ## 3. 执行与测试日志
 
