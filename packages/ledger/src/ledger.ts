@@ -27,6 +27,25 @@ export interface Attempt {
   ended_utc: string | null;
 }
 
+export interface HandoffRecord {
+  bundle_id: string;
+  from_attempt: string;
+  to_attempt: string;
+  prepared_utc: string;
+  consumed_utc: string | null;
+}
+
+export interface CommitHandoffTransferInput {
+  bundleId: string;
+  receiverRunId: string;
+  newAttemptId: string;
+  consumedUtc: string;
+}
+
+export type CommitHandoffTransferResult =
+  | { ok: true; newEpoch: number }
+  | { ok: false; code: string };
+
 export interface EvidenceEvent {
   id: number;
   sequence: number;
@@ -72,6 +91,8 @@ export interface LedgerDb {
   getAttempt(attemptId: string): Attempt | null;
   prepareHandoff(bundleId: string, fromAttempt: string, toAttempt: string, preparedUtc: string): void;
   consumeHandoff(bundleId: string, consumedUtc: string): void;
+  commitHandoffTransfer(input: CommitHandoffTransferInput): CommitHandoffTransferResult;
+  getHandoff(bundleId: string): HandoffRecord | null;
   appendEvidence(
     streamId: string,
     type: string,
@@ -86,6 +107,7 @@ export interface LedgerDb {
   timeTotalsByCategory(taskId?: string): Record<string, number>;
   acquireDeployLock(project: string, environment: string, runId: string, sinceUtc: string): void;
   releaseDeployLock(project: string, environment: string, runId: string): void;
+  close(): void;
 }
 
 function ledgerError(code: string, message: string): Error {
@@ -172,6 +194,9 @@ export function openLedger(dbPath: string): LedgerDb {
   const updateOwnership = db.prepare(
     "UPDATE task_owner SET revision = ?, epoch = ?, since_utc = ? WHERE task_id = ? AND run_id = ?",
   );
+  const transferOwnership = db.prepare(
+    "UPDATE task_owner SET run_id = ?, epoch = ?, since_utc = ? WHERE task_id = ? AND run_id = ?",
+  );
   const deleteOwnership = db.prepare("DELETE FROM task_owner WHERE task_id = ? AND run_id = ?");
 
   const selectAttempt = db.prepare(
@@ -189,6 +214,9 @@ export function openLedger(dbPath: string): LedgerDb {
 
   const insertHandoff = db.prepare(
     "INSERT INTO handoff (bundle_id, from_attempt, to_attempt, prepared_utc, consumed_utc) VALUES (?, ?, ?, ?, NULL)",
+  );
+  const selectHandoff = db.prepare(
+    "SELECT bundle_id, from_attempt, to_attempt, prepared_utc, consumed_utc FROM handoff WHERE bundle_id = ?",
   );
   const consumeHandoffStmt = db.prepare(
     "UPDATE handoff SET consumed_utc = ? WHERE bundle_id = ? AND consumed_utc IS NULL",
@@ -315,6 +343,21 @@ export function openLedger(dbPath: string): LedgerDb {
 
     startAttempt(attemptId, taskId, revision, epoch, startedUtc, assets = []) {
       runInTransaction(db, () => {
+        const ownership = selectOwnership.get(taskId) as Ownership | undefined;
+        if (ownership) {
+          if (epoch !== ownership.epoch) {
+            throw ledgerError(
+              "EPOCH_MISMATCH",
+              `EPOCH_MISMATCH: attempt epoch ${epoch} does not match ownership epoch ${ownership.epoch} for task ${taskId}`,
+            );
+          }
+          if (revision !== ownership.revision) {
+            throw ledgerError(
+              "REVISION_MISMATCH",
+              `REVISION_MISMATCH: attempt revision ${revision} does not match ownership revision ${ownership.revision} for task ${taskId}`,
+            );
+          }
+        }
         const active = selectActiveAttempt.get(taskId);
         if (active) {
           throw ledgerError("ATTEMPT_ACTIVE_EXISTS", `Task ${taskId} already has an ACTIVE attempt`);
@@ -364,6 +407,76 @@ export function openLedger(dbPath: string): LedgerDb {
           throw ledgerError("HANDOFF_ALREADY_CONSUMED", `Handoff ${bundleId} is already consumed or missing`);
         }
       });
+    },
+
+    commitHandoffTransfer({ bundleId, receiverRunId, newAttemptId, consumedUtc }) {
+      try {
+        return runInTransaction<CommitHandoffTransferResult>(db, () => {
+          const handoff = selectHandoff.get(bundleId) as HandoffRecord | undefined;
+          if (!handoff || handoff.consumed_utc !== null) {
+            return { ok: false, code: "HANDOFF_ALREADY_CONSUMED" };
+          }
+
+          const fromAttempt = selectAttempt.get(handoff.from_attempt) as Attempt | undefined;
+          if (!fromAttempt) {
+            return { ok: false, code: "ATTEMPT_UNKNOWN" };
+          }
+          if (
+            fromAttempt.state !== "SUCCEEDED" &&
+            fromAttempt.state !== "FAILED" &&
+            fromAttempt.state !== "CANCELLED"
+          ) {
+            return { ok: false, code: "FROM_ATTEMPT_NOT_FINISHED" };
+          }
+
+          const ownership = selectOwnership.get(fromAttempt.task_id) as Ownership | undefined;
+          if (!ownership) {
+            return { ok: false, code: "OWNERSHIP_REQUIRED" };
+          }
+
+          const oldRunId = ownership.run_id;
+          const oldEpoch = ownership.epoch;
+          const newEpoch = oldEpoch + 1;
+          transferOwnership.run(receiverRunId, newEpoch, consumedUtc, fromAttempt.task_id, oldRunId);
+          insertAttempt.run(newAttemptId, fromAttempt.task_id, ownership.revision, newEpoch, consumedUtc);
+
+          const consumed = consumeHandoffStmt.run(consumedUtc, bundleId);
+          if (Number(consumed.changes) === 0) {
+            throw ledgerError("HANDOFF_ALREADY_CONSUMED", `Handoff ${bundleId} is already consumed or missing`);
+          }
+
+          const streamId = "handoff:" + bundleId;
+          append(streamId, "HANDOFF_CONSUMED", "ledger", {
+            bundle_id: bundleId,
+            from: fromAttempt.attempt_id,
+            to: newAttemptId,
+            newEpoch,
+          }, consumedUtc);
+          append(streamId, "OWNERSHIP_TRANSFERRED", "ledger", {
+            bundle_id: bundleId,
+            task_id: fromAttempt.task_id,
+            from_run: oldRunId,
+            to_run: receiverRunId,
+            old_epoch: oldEpoch,
+            new_epoch: newEpoch,
+          }, consumedUtc);
+          return { ok: true, newEpoch };
+        });
+      } catch (err) {
+        if (
+          typeof err === "object" &&
+          err !== null &&
+          (err as { code?: unknown }).code === "HANDOFF_ALREADY_CONSUMED"
+        ) {
+          return { ok: false, code: "HANDOFF_ALREADY_CONSUMED" };
+        }
+        throw err;
+      }
+    },
+
+    getHandoff(bundleId) {
+      const row = selectHandoff.get(bundleId) as HandoffRecord | undefined;
+      return row ? { ...row } : null;
     },
 
     appendEvidence(streamId, type, actor, payload, occurredUtc, expectedSequence) {
@@ -439,6 +552,10 @@ export function openLedger(dbPath: string): LedgerDb {
       runInTransaction(db, () => {
         deleteDeployLock.run(project, environment, runId);
       });
+    },
+
+    close() {
+      db.close();
     },
   };
 }

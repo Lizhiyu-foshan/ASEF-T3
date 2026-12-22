@@ -1,4 +1,4 @@
-﻿export type DeliveryMode = "EXPORT_ONLY" | "PR_ONLY";
+﻿export type DeliveryMode = "EXPORT_ONLY" | "PR_ONLY" | "STAGING" | "PRODUCTION";
 
 export interface BranchProtection {
   mode: DeliveryMode;
@@ -39,6 +39,9 @@ export function evaluateMerge(
 
   if (mode === "EXPORT_ONLY") {
     reasons.push("EXPORT_ONLY_MODE_NO_MERGE");
+  }
+  if (mode === "PR_ONLY") {
+    reasons.push("PR_ONLY_MODE_NO_MERGE");
   }
   if (pr.baseBranch !== config.targetBranch) {
     reasons.push("TARGET_BRANCH_NOT_ALLOWED");
@@ -90,6 +93,9 @@ export function assertRemoteWriteAllowed(
 ): { allowed: true } | { allowed: false; code: string } {
   if (mode === "EXPORT_ONLY") {
     return { allowed: false, code: "EXPORT_ONLY_NO_REMOTE_WRITE" };
+  }
+  if ((mode === "STAGING" || mode === "PRODUCTION") && op === "merge") {
+    return { allowed: true };
   }
   switch (op) {
     case "push":

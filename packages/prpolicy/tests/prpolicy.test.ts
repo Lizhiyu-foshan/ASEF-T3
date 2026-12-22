@@ -30,6 +30,11 @@ const pr = (over: Partial<PullRequestSnapshot> = {}): PullRequestSnapshot => ({
   ...over,
 });
 const EXPORT: BranchProtection = { ...config, mode: "EXPORT_ONLY" };
+// M7-02 裁决（统筹，2026-12-23，评审 R10/基线 §7）：PR_ONLY 到 PR 为止，合并权属 STAGING 及以上。
+// 原用例在 PR_ONLY 下期待 MERGE_ALLOWED 与基线冲突——按评审建议改用 STAGING 合同表达
+// "全绿合法 PR 可获合并评估通过"，PR_ONLY 全绿必 BLOCKED 由 m702-contract.test.ts 覆盖。
+// 历史版本见主仓 git（未静默删测）。
+const STAGING_CONFIG: BranchProtection = { ...config, mode: "STAGING" };
 
 describe("B.2 assertRemoteWriteAllowed（AC-44）", () => {
   it("EXPORT_ONLY：push／open_pr／merge 全部拒绝", () => {
@@ -123,11 +128,11 @@ describe("B.1 审查与 SHA 新鲜度（AC-46）", () => {
 });
 
 describe("B.1 合法路径与原因累积", () => {
-  it("合法 PR → MERGE_ALLOWED", () => {
-    expect(evaluateMerge("PR_ONLY", config, pr())).toEqual({ decision: "MERGE_ALLOWED", prId: "pr-1" });
+  it("合法 PR → MERGE_ALLOWED（M7-02 裁决：改用 STAGING 合同，见文件头注）", () => {
+    expect(evaluateMerge("STAGING", STAGING_CONFIG, pr())).toEqual({ decision: "MERGE_ALLOWED", prId: "pr-1" });
   });
 
-  it("多违规 → 原因按 1→10 顺序累积（非短路）", () => {
+  it("多违规 → 原因按 1→10 顺序累积（非短路；M7-02 起模式原因居首）", () => {
     const r = evaluateMerge("PR_ONLY", config, pr({
       baseBranch: "dev",
       headBranch: "feature/other",
@@ -137,6 +142,7 @@ describe("B.1 合法路径与原因累积", () => {
     expect(r.decision).toBe("BLOCKED");
     if (r.decision === "BLOCKED") {
       expect(r.reasons).toEqual([
+        "PR_ONLY_MODE_NO_MERGE",
         "TARGET_BRANCH_NOT_ALLOWED",
         "SOURCE_BRANCH_NOT_ALLOWED",
         "CHECK_SKIPPED:lint",
@@ -149,14 +155,14 @@ describe("B.1 合法路径与原因累积", () => {
   });
 });
 
-describe("B.3 合并队列（AC-46）", () => {
+describe("B.3 合并队列（AC-46；M7-02 裁决：队列语义属 STAGING＋，见文件头注）", () => {
   it("队列目标未动 → 合法 PR 可入队", () => {
-    const r = evaluateMergeQueueEntry("PR_ONLY", config, pr(), "bbb222");
+    const r = evaluateMergeQueueEntry("STAGING", STAGING_CONFIG, pr(), "bbb222");
     expect(r).toEqual({ decision: "MERGE_ALLOWED", prId: "pr-1" });
   });
 
   it("队列目标前进 → QUEUE_TARGET_MOVED（需重测）", () => {
-    const r = evaluateMergeQueueEntry("PR_ONLY", config, pr(), "eee555");
+    const r = evaluateMergeQueueEntry("STAGING", STAGING_CONFIG, pr(), "eee555");
     expect(r).toEqual({ decision: "BLOCKED", prId: "pr-1", reasons: ["QUEUE_TARGET_MOVED"] });
   });
 

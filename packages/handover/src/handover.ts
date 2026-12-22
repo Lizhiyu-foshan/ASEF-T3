@@ -99,6 +99,7 @@ export function verifyDigest(pkg: HandoverPackage): void {
 interface LedgerEntry {
   state: Exclude<PackageState, "ABSENT">;
   receiptId: string;
+  receiverHarness: string;
   writerEpoch?: number;
 }
 
@@ -153,18 +154,25 @@ export function createHandoverLedger(): HandoverLedger {
       const receiptId = `${pkg.packageId}/${input.receiverHarness}`;
       const duplicate = existing?.state === "RECEIVED";
       if (!duplicate) {
-        entries.set(pkg.packageId, { state: "RECEIVED", receiptId });
+        entries.set(pkg.packageId, {
+          state: "RECEIVED",
+          receiptId,
+          receiverHarness: input.receiverHarness,
+        });
       }
       return { ok: true, receiptId, duplicate };
     },
 
-    commit(packageId, _receiverHarness, writerEpoch): CommitResult {
+    commit(packageId, receiverHarness, writerEpoch): CommitResult {
       const entry = entries.get(packageId);
       if (entry?.state === "COMMITTED") {
         return { ok: false, code: "DUPLICATE_CONSUMED" };
       }
       if (entry?.state !== "RECEIVED") {
         return { ok: false, code: "NOT_RECEIVED" };
+      }
+      if (receiverHarness !== entry.receiverHarness) {
+        return { ok: false, code: "WRONG_RECEIVER" };
       }
       entry.state = "COMMITTED";
       entry.writerEpoch = writerEpoch;

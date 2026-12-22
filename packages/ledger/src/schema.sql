@@ -32,10 +32,9 @@ CREATE TABLE IF NOT EXISTS handoff (
   consumed_utc  TEXT
 );
 
--- A consumed bundle is recorded at most once across the whole database.
-CREATE UNIQUE INDEX IF NOT EXISTS idx_handoff_consumed_once
-  ON handoff (consumed_utc)
-  WHERE consumed_utc IS NOT NULL;
+-- Migrate away from the old global consumed_utc uniqueness constraint.
+-- Consume-once is enforced per bundle by conditional UPDATE in ledger.ts.
+DROP INDEX IF EXISTS idx_handoff_consumed_once;
 
 CREATE TABLE IF NOT EXISTS evidence (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,

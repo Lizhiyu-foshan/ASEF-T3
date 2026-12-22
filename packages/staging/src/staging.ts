@@ -5,7 +5,7 @@ export interface CandidateRecord {
   techChecksPassedAt?: string;
 }
 
-export type AcceptanceMode = "RULE" | "HUMAN" | "HYBRID";
+export type AcceptanceMode = "RULE" | "HUMAN" | "MIXED" | "HYBRID";
 export type AcceptanceDecision = "ACCEPTED" | "REJECTED";
 
 export interface AcceptanceRecord {
@@ -58,7 +58,7 @@ export interface StagingRegistry {
 }
 
 const SHA256_PATTERN = /^sha256:[a-f0-9]{64}$/;
-const ACCEPTANCE_MODES: readonly AcceptanceMode[] = ["RULE", "HUMAN", "HYBRID"];
+const ACCEPTANCE_MODES: readonly AcceptanceMode[] = ["RULE", "HUMAN", "MIXED", "HYBRID"];
 
 interface Entry {
   candidate: CandidateRecord;
@@ -129,7 +129,7 @@ export function createStagingRegistry(): StagingRegistry {
         return { ok: false, code: "UNKNOWN_ARTIFACT" };
       }
       const acceptances = entry.acceptances.map((a) => ({ ...a }));
-      const accepted = acceptances.some((a) => a.decision === "ACCEPTED");
+      const accepted = acceptances.length > 0 && acceptances.every((a) => a.decision === "ACCEPTED");
       const staged = entry.deployment !== undefined;
       return {
         ok: true,
