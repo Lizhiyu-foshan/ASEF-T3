@@ -6,19 +6,19 @@
 
 ## 1. 当前交接卡
 
-| 字段 | 2026-12-16 更新（复核＋Codex 修复轮＋沙箱收纳） |
+| 字段 | 2026-12-22 更新（M7 评审改进轮启动：外部架构评审入库＋红灯基线） |
 |---|---|
-| 阶段 / 下一项 | **M4 进行中**（DEV-019 自动推进）：M4-01/02 DONE；M4-03 进行中（DEV-021 裁定 A：本机受控 staging）。待决：无 |
+| 阶段 / 下一项 | **M7 可靠性批次进行中**（用户 2026-12-22 上传外部架构评审并指令"安排开发、测试，同步更新对应文件夹"）：批次 1＝M7-01/02/04/05（无依赖）；批次 2＝M7-03（依赖 02）/06（依赖 05）/07（依赖 04）。待决：无 |
 | 已完成 | M0×6；M1×6；M2（部分签署：8 项；M2-08 顺延件已随 M4-05 完成真实接入）；M3×4；M4×5；M5×4；M6×3——**全部 USER 签署（路线图 M0–M6 完成）**。分层终态：CORE_DONE ✅／STAGING_DONE ✅／MVP_ENGINEERING_DONE ✅／MVP_DUAL_GOAL_DONE ✅（FROZEN 口径初步签署，3 样本零违约净省 1419 分钟；生产实证未执行如实披露）/PROD_VERIFIED=false。主仓 **458 passed（packages 398＋scripts/tests 60）＋3 live skip**；18 包＋scripts tsc 0 错 |
-| 当前统筹对话 / 写入者 | OpenCode（GLM-5.4）主对话（单写入者；上轮修复由用户授权 Codex 直接执行，本轮验收落账与沙箱收纳由 OpenCode）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
+| 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话（单写入者）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
-| 工作目录 / 分支 / HEAD / WIP | D:\\ASEF-T3 / main / a03317c→HEAD（M6 验收＋路线图 M0–M6 完成；其后提交只含账本同步与审计报告）/ 无未登记变更 |
-| T3 环境 / 主 Run / epoch | v0.1.16，试验 Server 127.0.0.1:3773 本轮在线，M1 试验 E2E 终态，未接管正式业务 Run。 |
-| 最后安全点 / 在途外部动作 | **路线图 M0–M6 全部完成＋ENV-01 完成**（全量 458/3；M6 预登记 FROZEN＋试点净省 1419 分钟＋分层评审 ALL PASS 收口）；ENV-01 逐项目配置＋Linux 部署＋Wiki 文档完成；C 盘第一批＋VS Code 迁移 DONE（10.32GB）；剩余可选：生产试点（需独立批准）/C 盘二三批/跨平台移植 / 无在途外部动作 |
+| 工作目录 / 分支 / HEAD / WIP | D:\\ASEF-T3 / main / a03317c→e82b04a（M6 验收＋路线图 M0–M6 完成＋T3 0.1.17）；本轮新增：评审工件入库＋账本登记（详见 §3 2026-12-22 行）/ 评审用例红灯基线已录 |
+| T3 环境 / 主 Run / epoch | v0.1.17（版本锁 config/t3-version.lock），试验 Server 127.0.0.1:3773 本轮在线（WMI 脱钩 t3-serve6.cmd 重启），未接管正式业务 Run。 |
+| 最后安全点 / 在途外部动作 | **路线图 M0–M6 全部完成＋ENV-01 完成**；**M7 评审改进轮启动**（2026-12-22）：外部评审三件入库（docs/10、docs/10a、scripts/review/asef-review.test.mjs），红灯基线 **6/23 通过（17 红＝评审预期）** 已录；批次 1（M7-01/02/04/05）委派进行中 / 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
 | 最近证据 | reports/audit/M2-20261216T134548.md（统筹方对 0c163de 复核）、reports/M2/local-recheck.md、reports/M2/summary.md、reports/audit/stage-close-M2-20261216T133632.md、reports/audit/M2-20261216T133323.md、reports/audit/cross-audit-M2-20261216T133631.md |
-| 下一安全动作 | 用户确认验收对象并回答 DEV-012～015 → 按回答推进；退回 → 只修复指定项 |
-| 最后更新人 / UTC 时间 | OpenCode（GLM-5.4） / 2026-12-17T15:33:39Z |
+| 下一安全动作 | M7 批次 1：KimiCode 沙箱实现（m701 等）→ 统筹逐行审查集成 → 全量回归＋评审用例转绿 → 批次 2（M7-03/06/07）→ M7 收口双审计（DEV-018）提交验收 |
+| 最后更新人 / UTC 时间 | OpenCode（GLM-5.3-Flash） / 2026-12-22T15:46Z |
 
 每次开工、交接、受阻、验收后更新本卡和下表，历史变化追加到第 3～6 节。不要用密钥或私人对话全文填表。正式提交或公开仓库只保留允许公开的证据索引。
 
@@ -66,6 +66,13 @@
 | M6-01 | 预登记同类试点、成本口径、基线、质量和样本阈值 | DONE（模块 20/20→449/3＋预登记书 USER 批准冻结 2026-12-19T13:17:51Z） | SPEC＋验收: OpenCode（20 例先红；Kimi 交付 thread mcp:9f370fc4＋**如实指出统筹测试 2 处公式/夹具缺陷**，统筹修正后全绿）；集成: @asef/meter 新包（SHA256 与沙箱一致） | reports/M6/M6-01/execution.md＋pre-registration-draft.md（FROZEN v1.0）；全量 **449 passed＋3 skip**；18 包＋scripts tsc 0 错 | AC-29/30/31 |
 | M6-02 | 执行对照试点并复核资产演进和净收益 | DONE（2026-12-20T13:52Z（原误记 16:37Z 为本地时间误标 UTC：据引入提交 3c93dd4 更正）；3 任务 2 轮＋1 轮＋1 轮全 ACCEPTED，统筹人工 21 分钟 vs 基线 1440 分钟） | KimiCode 委派×3（线程 mcp:71d803d6／290feaa3／6ea22dda，路径式定位 asef-root）；记账: Meter 回放（reports/M6/M6-02/evidence/） | reports/M6/M6-02/execution.md＋evidence/pilot-ledger.json＋meter-replay.mts；全量 **458 passed＋3 skip**；逐任务 UNPROVEN（任务级阈值）／集合级 ACHIEVED（AC-30 口径）；失败 Attempt 纳入 | AC-26/27/28/29/30/31/32/57 |
 | M6-03 | 分别评审工程、生产实证和双目标 | **DONE（分层评审报告）** | 统筹对话评审（签署决定权在 USER） | reports/M6/M6-03/execution.md：工程层 PASS（MVP_ENGINEERING_DONE 维持）/生产实证层**未执行保持未验证**（PROD_VERIFIED=false）/双目标层 G2 初步 ACHIEVED＋完整签署建议 HOLD（3 样本仅初步比较＋生产实证缺失——最终签署决定权呈 USER） | AC-31/32/58 |
+| M7-01 | 修复候选判定与被测版本绑定（评审 R01–R03：显式 NOT_RUN 阻断、冲突轮次禁止择优、工作区缺失不借目录＋结果绑定实际 SHA） | ACTIVE（批次 1，2026-12-22T15:46Z 登记） | SPEC＋验收: OpenCode（评审用例即验收基线）；实现: KimiCode 委派（DEV-010） | docs/10a-Review-Backlog-M7-M9.json #M7-01；scripts/review/asef-review.test.mjs R01–R03；证据目录 reports/M7/ |
+| M7-02 | 统一交付上限和业务验收判定（评审 R10–R11：PR_ONLY 不产生合并许可、人工拒绝压过规则通过；DeliveryTarget/AcceptanceRecord 判定表） | TODO（批次 1，无依赖） | 待委派 | 同上 #M7-02；R10–R11；reports/M7/ |
+| M7-03 | 堵住预发布写入、灰度与解锁的错误路径（评审 R12/R13/R17：UNKNOWN 期间普通解锁拒绝、缺批次读回不扩量、拒绝后磁盘读回不变） | TODO（依赖 M7-02） | 待批次 2 | 同上 #M7-03；R12/R13/R17；reports/M7/ |
+| M7-04 | 使 CI 和安装入口如实报告失败（production.sh 吞错、递归类型检查、配置加载器脱离绝对路径、契约 target 对齐） | TODO（批次 1，无依赖） | 待委派 | 同上 #M7-04；评审 §7.1；reports/M7/ |
+| M7-05 | 将交接和写权放进同一事务（评审 R07–R09：旧 epoch 拒绝、同刻并发消费、接收者身份绑定；迁移脚本＋写入时所有权复验） | TODO（批次 1，无依赖） | 待委派 | 同上 #M7-05；R07–R09；reports/M7/ |
+| M7-06 | 收紧执行范围并生成可验证的交互证据（评审 R16：受限原文不进普通轨迹；按步骤授权、脱敏事件、离线验证器） | TODO（依赖 M7-05） | 待批次 2 | 同上 #M7-06；R16；reports/M7/ |
+| M7-07 | 重新校准证据与收益基线（评审 R14/R15：按任务去重的 Accepted/Done、模型等待单列不计人工；基于证据的阶段卡片） | TODO（依赖 M7-04） | 待批次 2 | 同上 #M7-07；R14/R15；reports/M7/ |
 
 ## 3. 执行与测试日志
 
@@ -225,6 +232,8 @@
 | 
 2026-12-16T14:45:05Z
  | 决策 / DEV-019 登记 | 用户常设指令：M3 验收后自动推进，不逐步确认；例外＝重要决策与高风险操作 | — | — | **生效**（语义三条见 §5.2） | §5.2 DEV-019 | 按 DEV-019 推进 M3-03 |
+| 2026-12-22T15:46Z | M7 / ROUND-1 登记 | 用户上传外部架构评审三件（评审路线 270 行＋16 任务 backlog＋23 例独立用例，对象 main @ e82b04a＝当前 HEAD）并指令"安排开发、测试，同时同步更新进对应的文件夹"→ 工件入库：docs/10-Architecture-Review-M7-M9.md＋docs/10a-Review-Backlog-M7-M9.json＋scripts/review/asef-review.test.mjs；T3 Server 重启在线（3773） | node fs.copyFileSync ×3；net 探测 3773 DOWN→WMI 脱钩 t3-serve6.cmd（pid=2832）→UP | 评审 R01–R17＋对照 C01–C06 | 登记完成；M7 七项入 §2（批次 1＝01/02/04/05，批次 2＝03/06/07） | 批次 1 委派（m701 起） |
+| 2026-12-22T15:4xZ | M7 / 红灯基线 | scripts/review/asef-review.test.mjs → **23 例：6 通过（C01–C06）/17 失败（R01–R17）＝与评审报告数字完全一致**，红灯基线成立 | node --import tsx --test --test-reporter=tap scripts/review/asef-review.test.mjs（exit=1，期望红灯） | 17 项建议断言全红 | 基线留档于本行；M7 验收＝全绿＋原有测试不静默删除 | 按 backlog 依赖拓扑推进批次 1 |
 
 对话结束前追加一段交接记录，明确“上一执行者已停写的依据、原 Run 与子进程状态、未提交工作、未决效果 ID、恢复前检查、下一合法动作、禁止重复操作”。新会话核验后再接手。
 

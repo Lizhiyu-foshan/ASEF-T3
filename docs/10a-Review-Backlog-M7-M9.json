@@ -1,0 +1,1494 @@
+{
+  "title": "ASEF-T3 改进实施清单与验收索引",
+  "repository": "Lizhiyu-foshan/ASEF-T3",
+  "reviewed_commit": "e82b04a3def093dda61d0d8920d84755af56fd97",
+  "scope": "建议稿。未写入 GitHub，未授权执行。M7–M9 是本次评审建议的编号。",
+  "usage": "按 depends_on 拓扑顺序实施。AC 是原需求引用，不能由此推断已通过。literal_test_references 仅为现有测试文本中的精确编号，含注释，不展开编号范围。R 编号对应附带的本地评审用例。",
+  "tasks": [
+    {
+      "id": "M7-01",
+      "title": "修复候选判定与被测版本绑定",
+      "depends_on": [],
+      "existing_paths": [
+        "packages/checkrunner",
+        "scripts/e2e-m1.ts"
+      ],
+      "proposed_output": "CheckResult v2 与强制检查清单",
+      "baseline_ac": [
+        "AC-02",
+        "AC-11",
+        "AC-12",
+        "AC-45"
+      ],
+      "review_tests": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "acceptance": {
+        "positive": "每项必需检查有唯一有效 PASS，来源、轮次、受测快照、测试数和报告可查",
+        "negative": "显式 NOT_RUN、零例、重复冲突、旧 SHA、缺工作区分别阻断",
+        "evidence": "逐检查报告、工作树快照、退出码、冲突判定"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M7-02",
+      "title": "统一交付上限和业务验收判定",
+      "depends_on": [],
+      "existing_paths": [
+        "packages/contracts",
+        "packages/prpolicy",
+        "packages/staging",
+        "packages/release",
+        "config/project.config.schema.json"
+      ],
+      "proposed_output": "DeliveryTarget、AcceptanceRecord、DecisionRecord 判定表",
+      "baseline_ac": [
+        "AC-08",
+        "AC-09",
+        "AC-41",
+        "AC-42",
+        "AC-43",
+        "AC-44",
+        "AC-49"
+      ],
+      "review_tests": [
+        "R10",
+        "R11"
+      ],
+      "acceptance": {
+        "positive": "四档目标与 RULE/HUMAN/MIXED 组合有明确允许操作，H3 REVIEW、ACCEPT、RELEASE 与 H4 分开验证",
+        "negative": "PR_ONLY 合并次数为零。人工拒绝或未决时不能验收。H4 不能授权正向发布",
+        "evidence": "决策真值表、外部调用次数、授权对象摘要"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M7-03",
+      "title": "堵住预发布写入、灰度与解锁的错误路径",
+      "depends_on": [
+        "M7-02"
+      ],
+      "existing_paths": [
+        "scripts/staging-service.mts",
+        "packages/promote",
+        "packages/release",
+        "scripts/e2e-m5.mts"
+      ],
+      "proposed_output": "原子制品切换、批次读回和对账记录",
+      "baseline_ac": [
+        "AC-47",
+        "AC-48",
+        "AC-49",
+        "AC-50",
+        "AC-51",
+        "AC-52",
+        "AC-53",
+        "AC-54"
+      ],
+      "review_tests": [
+        "R12",
+        "R13",
+        "R17"
+      ],
+      "acceptance": {
+        "positive": "逐批观察绑定制品和流量。对账后才能解除未知状态",
+        "negative": "拒绝新字节后旧制品可读且不变。缺读回不得扩量。预案失效时回滚调用为零",
+        "evidence": "前后磁盘摘要、批次凭据、锁历史、对账事件"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M7-04",
+      "title": "使 CI 和安装入口如实报告失败",
+      "depends_on": [],
+      "existing_paths": [
+        ".github/workflows/test.yml",
+        "scripts/deploy",
+        "scripts/validate-config.mjs",
+        "tsconfig.scripts.json",
+        "config"
+      ],
+      "proposed_output": "统一配置加载器、递归类型检查和安装前检查",
+      "baseline_ac": [
+        "AC-25",
+        "AC-45",
+        "AC-58"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "Linux 和 Windows 在任意工作目录加载选定配置，现有脚本和嵌套适配器均通过静态检查",
+        "negative": "安装、配置、测试、版本验证任一步失败，返回非零且不启动服务",
+        "evidence": "干净环境日志、步骤退出码和版本矩阵"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M7-05",
+      "title": "将交接和写权放进同一事务",
+      "depends_on": [],
+      "existing_paths": [
+        "packages/ledger",
+        "packages/handover",
+        "packages/policy",
+        "packages/runtime"
+      ],
+      "proposed_output": "单事务交接、迁移脚本、写入时所有权复验",
+      "baseline_ac": [
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-13",
+        "AC-15",
+        "AC-19",
+        "AC-40"
+      ],
+      "review_tests": [
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "acceptance": {
+        "positive": "A 冻结后 B 只读接收，核对版本、接收者、工件后一次提交写权。独立任务可同刻交接",
+        "negative": "旧 epoch、错误接收者、重复消费和停止未确认均无写权。提交前后杀进程均无双写",
+        "evidence": "双连接 SQLite 并发记录、重启后快照、受控写入次数"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M7-06",
+      "title": "收紧执行范围并生成可验证的交互证据",
+      "depends_on": [
+        "M7-05"
+      ],
+      "existing_paths": [
+        "packages/adapters/t3",
+        "packages/export",
+        "packages/contracts",
+        "packages/runtime",
+        "packages/policy",
+        "scripts/cross-audit.mts"
+      ],
+      "proposed_output": "按步骤授权的执行器、脱敏事件和离线验证器",
+      "baseline_ac": [
+        "AC-01",
+        "AC-06",
+        "AC-10",
+        "AC-14",
+        "AC-20",
+        "AC-21",
+        "AC-22",
+        "AC-23",
+        "AC-24",
+        "AC-43",
+        "AC-69"
+      ],
+      "review_tests": [
+        "R16"
+      ],
+      "acceptance": {
+        "positive": "读写路径、命令参数、网络和数据域取交集。离线可从事件还原输入引用、输出与生效决定",
+        "negative": "权限增量触发 H2′。禁止原文进入普通轨迹。人工更新后恢复被拦截。无效补丁校验失败",
+        "evidence": "能力快照、工具调用清单、脱敏报告、离线复核结果"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M7-07",
+      "title": "重新校准证据与收益基线",
+      "depends_on": [
+        "M7-04"
+      ],
+      "existing_paths": [
+        "packages/meter",
+        "reports/M6",
+        "scripts/audit-stage.mts",
+        "scripts/stage-close.mts",
+        "docs/05-Development-Progress.md"
+      ],
+      "proposed_output": "按任务汇总的试点计算器和基于证据的阶段卡片",
+      "baseline_ac": [
+        "AC-29",
+        "AC-30",
+        "AC-31",
+        "AC-32",
+        "AC-57",
+        "AC-58"
+      ],
+      "review_tests": [
+        "R14",
+        "R15"
+      ],
+      "acceptance": {
+        "positive": "分开统计按任务去重的 Accepted 与 Done，计入失败和维护，等待时间只计一次。阶段签署绑定证据提交",
+        "negative": "同一任务三次验收不能凑齐三样本。事件缺失时报 UNKNOWN。旧提交不能给新版本背书",
+        "evidence": "事件重算输出、样本登记、时间分解、签署记录"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M8-01",
+      "title": "落地唯一 T3 主流程和持久化外部操作",
+      "depends_on": [
+        "M7-01",
+        "M7-02",
+        "M7-04",
+        "M7-05",
+        "M7-06"
+      ],
+      "existing_paths": [
+        "workflows",
+        "packages/ledger",
+        "packages/gateway",
+        "packages/mergectl",
+        "packages/observe"
+      ],
+      "proposed_output": "一个版本化业务 Workflow、操作账和事务发件箱",
+      "baseline_ac": [
+        "AC-02",
+        "AC-08",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-18",
+        "AC-19",
+        "AC-25",
+        "AC-39",
+        "AC-40",
+        "AC-47",
+        "AC-51",
+        "AC-55"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "基于已冻结合同从一个 Run 完成 EXPORT_ONLY。重启按原键查证，再继续原步骤",
+        "negative": "在外部已执行但未写回时重启，外部效果仍只有一次。无法确认时冻结并转 H4",
+        "evidence": "Run、Step、Attempt、Thread、effect_id、平台回执及重启记录"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M8-02",
+      "title": "持久接入六类来源并统一字段",
+      "depends_on": [
+        "M7-04",
+        "M7-06"
+      ],
+      "existing_paths": [
+        "packages/intake",
+        "packages/docparse",
+        "packages/adapters",
+        "packages/contracts",
+        "scripts/e2e-m4.mts"
+      ],
+      "proposed_output": "来源游标、规范化映射器、只读适配器和引用索引",
+      "baseline_ac": [
+        "AC-18",
+        "AC-33",
+        "AC-34",
+        "AC-35",
+        "AC-36",
+        "AC-38",
+        "AC-59",
+        "AC-60",
+        "AC-61",
+        "AC-62",
+        "AC-63",
+        "AC-64",
+        "AC-65",
+        "AC-67",
+        "AC-69",
+        "AC-70"
+      ],
+      "review_tests": [
+        "R04"
+      ],
+      "acceptance": {
+        "positive": "先跑真实 Issue 与批准 PRD，再接 IM、纪要、日志和原型。六源回放逐类断言，单一批准 PRD 也可提案",
+        "negative": "跨项目、同版本异文、重复投递、未授权原型、缺页表格和回声分开处理。只有日志不改代码",
+        "evidence": "六类回执、权限与来源定位、补采游标、快照、去重统计"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M8-03",
+      "title": "需求起草与跨 Harness 独立评审",
+      "depends_on": [
+        "M8-02"
+      ],
+      "existing_paths": [
+        "packages/intake",
+        "packages/contracts",
+        "packages/ledger/src/decisions.ts"
+      ],
+      "proposed_output": "RequirementDraft 和 ReviewFinding，冻结为已有 TaskContract v2",
+      "baseline_ac": [
+        "AC-01",
+        "AC-13",
+        "AC-26",
+        "AC-33",
+        "AC-35",
+        "AC-36",
+        "AC-37",
+        "AC-43",
+        "AC-60",
+        "AC-66",
+        "AC-67",
+        "AC-68"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "A 提取证据和 AC，B 独立找反例，结构校验后按 H1 处理歧义。每条 AC 可回查原句和裁决",
+        "negative": "冲突未决不冻结。原型未被采纳不形成强制测试。无权人员的答复无效",
+        "evidence": "来源到 AC 的追溯表、评审差异、H1 决定和合同摘要"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M8-04",
+      "title": "生成实施清单并自动处理基线变化",
+      "depends_on": [
+        "M8-01",
+        "M8-03"
+      ],
+      "existing_paths": [
+        "packages/intake/src/revision.ts",
+        "packages/docparse",
+        "packages/ledger",
+        "packages/policy"
+      ],
+      "proposed_output": "ImplementationPlan、BaselineSnapshot、ChangeImpactRecord",
+      "baseline_ac": [
+        "AC-02",
+        "AC-10",
+        "AC-13",
+        "AC-24",
+        "AC-26",
+        "AC-27",
+        "AC-28",
+        "AC-37",
+        "AC-43",
+        "AC-46",
+        "AC-61",
+        "AC-68"
+      ],
+      "review_tests": [
+        "R05",
+        "R06"
+      ],
+      "acceptance": {
+        "positive": "每条 AC 有任务依赖、范围、预算、检查和回退。变更沿依赖图生成失效和重跑清单",
+        "negative": "仅修改 Then 或批准状态也能识别影响。旧授权和撤回资产不得用于新 Attempt",
+        "evidence": "版本对照、受影响节点、失效决定、复用依据和最小重验集合"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M8-05",
+      "title": "独立生成用例并执行先红后绿的开发循环",
+      "depends_on": [
+        "M8-04"
+      ],
+      "existing_paths": [
+        "packages/checkrunner",
+        "packages/runtime",
+        "packages/handover",
+        "packages/adapters/t3"
+      ],
+      "proposed_output": "TestPlan、受保护测试、修复预算和重放夹具",
+      "baseline_ac": [
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-11",
+        "AC-12",
+        "AC-15",
+        "AC-41",
+        "AC-42",
+        "AC-57"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "测试角色先从 AC 生成正常、反向和边界用例，旧版复现，实施者修复，在干净快照复验",
+        "negative": "无法复现要标未证实。故意移除关键行为应让对应测试变红。模型不能改写验收预期",
+        "evidence": "红绿基线、测试摘要、变异结果、执行日志、双向交接记录"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M8-06",
+      "title": "用同一 Run 验证登录案例和第二个全新任务",
+      "depends_on": [
+        "M8-05",
+        "M7-07"
+      ],
+      "existing_paths": [
+        "reports/M4/M4-05/instances",
+        "scripts/e2e-m4.mts",
+        "packages/export",
+        "packages/observe"
+      ],
+      "proposed_output": "可重复的 EXPORT_ONLY 与 PR_ONLY 集成验收",
+      "baseline_ac": [
+        "AC-14",
+        "AC-17",
+        "AC-23",
+        "AC-33",
+        "AC-39",
+        "AC-44",
+        "AC-55",
+        "AC-56",
+        "AC-57",
+        "AC-59",
+        "AC-67",
+        "AC-70"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "同一实现支持登录案例、仅 PRD 的独立小需求，按各自目标收尾。经批准的测试仓库最多到 PR",
+        "negative": "零外部写入的导出模式与仅 PR 模式分别验证。机器不把手动执行记成零手操",
+        "evidence": "全链事件索引、离线包、工单回读和人工操作明细"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M9-01",
+      "title": "受保护合并、可信构建与同制品预发布",
+      "depends_on": [
+        "M8-06",
+        "M7-03"
+      ],
+      "existing_paths": [
+        ".github/workflows",
+        "packages/prpolicy",
+        "packages/mergectl",
+        "packages/staging",
+        "scripts/e2e-m4.mts"
+      ],
+      "proposed_output": "供业务仓库调用的 CI/CD 模板和部署适配器",
+      "baseline_ac": [
+        "AC-08",
+        "AC-41",
+        "AC-42",
+        "AC-43",
+        "AC-44",
+        "AC-45",
+        "AC-46",
+        "AC-47",
+        "AC-48",
+        "AC-55",
+        "AC-57"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "由独立 STAGING 合同授权，在真实测试仓构建一次。部署后用浏览器通过 375px、单请求、3 秒和过期账号验收",
+        "negative": "检查发布者错误、零例、旧 head、队列 SHA 变化、制品漂移均拦截。业务失败不签 ACCEPT",
+        "evidence": "PR 和工作流运行、合并提交、制品来源、预发布读回、浏览器轨迹和验收记录"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M9-02",
+      "title": "灰度、观察与 H4 在隔离环境联合演练",
+      "depends_on": [
+        "M9-01"
+      ],
+      "existing_paths": [
+        "packages/release",
+        "packages/promote",
+        "packages/observe",
+        "scripts/e2e-m5.mts",
+        "docs/08-Runbook.md"
+      ],
+      "proposed_output": "ObservationSpec、ReleasePlan、RecoveryPlan 和指标适配器",
+      "baseline_ac": [
+        "AC-09",
+        "AC-16",
+        "AC-24",
+        "AC-49",
+        "AC-50",
+        "AC-51",
+        "AC-52",
+        "AC-53",
+        "AC-54",
+        "AC-55",
+        "AC-56",
+        "AC-58"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "同制品逐批读回实际流量，并从指标源拉取完整窗口。每批复核 H3，命中预签 H4 才恢复并复验",
+        "negative": "样本不足、指标迟到、原故障复发、锁冲突、人工新部署、不可逆迁移按不同分支验证",
+        "evidence": "每批查询与原始计数、暂停证据、复验、回写和恢复耗时"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "M9-03",
+      "title": "独立评估真实试点是否具备准入条件",
+      "depends_on": [
+        "M9-02"
+      ],
+      "existing_paths": [
+        "reports/M5/production-limits.md",
+        "reports/M6",
+        "docs/01-ASEF-T3-Requirements-V3.0.md"
+      ],
+      "proposed_output": "生产准入评审材料，默认不执行生产动作",
+      "baseline_ac": [
+        "AC-29",
+        "AC-30",
+        "AC-31",
+        "AC-32",
+        "AC-49",
+        "AC-50",
+        "AC-51",
+        "AC-52",
+        "AC-53",
+        "AC-54",
+        "AC-57",
+        "AC-58"
+      ],
+      "review_tests": [],
+      "acceptance": {
+        "positive": "将工程完成、真实生产实证、净收益按对象和范围独立签署。另行明确试点授权与观察阈值",
+        "negative": "没有独立授权、生产读回或可用恢复方案时保持未实证，不能自动转生产",
+        "evidence": "限额、项目 SLO、真实读回要求、责任人、回退边界与签署状态"
+      },
+      "status": "PROPOSED"
+    }
+  ],
+  "acceptance_index": [
+    {
+      "id": "AC-01",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L760",
+      "baseline": "L0 只读任务无需人工逐次批准即可完成，报告中的引用和结论可追溯",
+      "proposed_tasks": [
+        "M7-06",
+        "M8-03"
+      ],
+      "literal_test_references": [
+        "packages/policy/tests/policy.test.ts#L64"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L761",
+      "baseline": "L1 编码任务在有效合同和预算内自动经过执行、检查和 Candidate，无需事中编码指令",
+      "proposed_tasks": [
+        "M7-01",
+        "M8-01",
+        "M8-04",
+        "M8-05"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-03",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L762",
+      "baseline": "同一真实任务从 Harness A 交接至 Harness B，接收方根据 HandoffBundle 完成剩余工作，人类不重述背景",
+      "proposed_tasks": [
+        "M7-05",
+        "M8-05"
+      ],
+      "literal_test_references": [
+        "packages/handover/tests/handover.test.ts#L2",
+        "packages/handover/tests/handover.test.ts#L69",
+        "packages/handover/tests/handover.test.ts#L70",
+        "packages/handover/tests/handover.test.ts#L83"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L763",
+      "baseline": "反向从 B 交接至 A 同样成立，证明不是单一 Provider 特判",
+      "proposed_tasks": [
+        "M7-05",
+        "M8-05"
+      ],
+      "literal_test_references": [
+        "packages/handover/tests/handover.test.ts#L2",
+        "packages/handover/tests/handover.test.ts#L188"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L764",
+      "baseline": "删除关键剩余工作、工件或未决问题后，Handoff 被拒绝并说明缺失项",
+      "proposed_tasks": [
+        "M7-05",
+        "M8-05"
+      ],
+      "literal_test_references": [
+        "packages/handover/tests/handover.test.ts#L2",
+        "packages/handover/tests/handover.test.ts#L99"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L765",
+      "baseline": "Handoff 请求额外写路径、网络或外部动作时，被拒绝或重新审批，不得静默继承",
+      "proposed_tasks": [
+        "M7-05",
+        "M7-06",
+        "M8-05"
+      ],
+      "literal_test_references": [
+        "packages/handover/tests/handover.test.ts#L3",
+        "packages/handover/tests/handover.test.ts#L116",
+        "packages/policy/tests/orchestration.test.ts#L2",
+        "packages/policy/tests/orchestration.test.ts#L31",
+        "packages/policy/tests/orchestration.test.ts#L42"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L766",
+      "baseline": "任一时刻只有一个活动变更 Attempt。模拟旧 Attempt 恢复时触发 OWNERSHIP_CONFLICT 或隔离处理",
+      "proposed_tasks": [
+        "M7-05"
+      ],
+      "literal_test_references": [
+        "packages/handover/tests/handover.test.ts#L3",
+        "packages/handover/tests/handover.test.ts#L130",
+        "packages/handover/tests/handover.test.ts#L188",
+        "packages/ledger/tests/ledger.test.ts#L36",
+        "packages/policy/tests/orchestration.test.ts#L3",
+        "packages/policy/tests/orchestration.test.ts#L215"
+      ]
+    },
+    {
+      "id": "AC-08",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L767",
+      "baseline": "L2 PR／共享写入在无有效授权时无副作用，批准后只执行批准范围并读回",
+      "proposed_tasks": [
+        "M7-02",
+        "M8-01",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/gateway/tests/gateway.test.ts#L2",
+        "packages/gateway/tests/gateway.test.ts#L23",
+        "packages/ledger/tests/decisions.test.ts#L12",
+        "packages/policy/tests/policy.test.ts#L75"
+      ]
+    },
+    {
+      "id": "AC-09",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L768",
+      "baseline": "L3 生产／权限／对外发布动作缺少有效决定时被拒绝",
+      "proposed_tasks": [
+        "M7-02",
+        "M9-02"
+      ],
+      "literal_test_references": [
+        "packages/release/tests/release.test.ts#L2",
+        "packages/release/tests/release.test.ts#L86"
+      ]
+    },
+    {
+      "id": "AC-10",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L769",
+      "baseline": "计划外动作从 L1 升至 L2／L3 时暂停并重新授权，旧 L1 授权不能复用",
+      "proposed_tasks": [
+        "M7-06",
+        "M8-04"
+      ],
+      "literal_test_references": [
+        "packages/policy/tests/orchestration.test.ts#L3",
+        "packages/policy/tests/orchestration.test.ts#L198",
+        "packages/policy/tests/policy.test.ts#L75",
+        "packages/policy/tests/policy.test.ts#L98",
+        "packages/policy/tests/policy.test.ts#L118",
+        "packages/policy/tests/policy.test.ts#L130"
+      ]
+    },
+    {
+      "id": "AC-11",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L770",
+      "baseline": "Agent 自报完成但候选阶段必需检查失败时，不得成为 Candidate",
+      "proposed_tasks": [
+        "M7-01",
+        "M8-05"
+      ],
+      "literal_test_references": [
+        "packages/checkrunner/tests/candidate.test.ts#L1",
+        "packages/checkrunner/tests/candidate.test.ts#L19",
+        "packages/checkrunner/tests/candidate.test.ts#L31",
+        "packages/checkrunner/tests/candidate.test.ts#L64"
+      ]
+    },
+    {
+      "id": "AC-12",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L771",
+      "baseline": "候选阶段必需检查 UNKNOWN／NOT_RUN 时，不得成为 Candidate",
+      "proposed_tasks": [
+        "M7-01",
+        "M8-05"
+      ],
+      "literal_test_references": [
+        "packages/checkrunner/tests/candidate.test.ts#L40",
+        "packages/checkrunner/tests/candidate.test.ts#L49"
+      ]
+    },
+    {
+      "id": "AC-13",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L772",
+      "baseline": "合同 revision 变化后，旧审批和旧 Handoff 不得直接用于新 revision",
+      "proposed_tasks": [
+        "M7-05",
+        "M8-03",
+        "M8-04"
+      ],
+      "literal_test_references": [
+        "packages/contracts/tests/contract.test.ts#L58",
+        "packages/intake/tests/revision.test.ts#L1",
+        "packages/intake/tests/revision.test.ts#L67"
+      ]
+    },
+    {
+      "id": "AC-14",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L773",
+      "baseline": "无新事实时不发送活动进展。等待人类时报告明确显示等待而非运行中",
+      "proposed_tasks": [
+        "M7-06",
+        "M8-06"
+      ],
+      "literal_test_references": [
+        "packages/export/tests/exporter.test.ts#L78",
+        "packages/observe/tests/observe.test.ts#L2",
+        "packages/observe/tests/observe.test.ts#L42"
+      ]
+    },
+    {
+      "id": "AC-15",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L779",
+      "baseline": "在 Agent 调用、patch、检查和导出期间分别终止进程，恢复后不重复副作用、不损坏证据",
+      "proposed_tasks": [
+        "M7-05",
+        "M8-01",
+        "M8-05"
+      ],
+      "literal_test_references": [
+        "packages/runtime/tests/runtime.test.ts#L2",
+        "packages/runtime/tests/runtime.test.ts#L167"
+      ]
+    },
+    {
+      "id": "AC-16",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L780",
+      "baseline": "外部请求发出后模拟响应丢失，系统进入 Unknown，先查询幂等记录和读回，不直接重发",
+      "proposed_tasks": [
+        "M8-01",
+        "M9-02"
+      ],
+      "literal_test_references": [
+        "packages/gateway/tests/gateway.test.ts#L2",
+        "packages/gateway/tests/gateway.test.ts#L38",
+        "packages/gateway/tests/gateway.test.ts#L55"
+      ]
+    },
+    {
+      "id": "AC-17",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L781",
+      "baseline": "T3 Server 重启后活动 Workflow 按兼容定义恢复。反馈 Workflow 不擅自恢复业务 Attempt",
+      "proposed_tasks": [
+        "M8-01",
+        "M8-06"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-18",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L782",
+      "baseline": "同一 Webhook 重复投递只产生一次有效流程动作",
+      "proposed_tasks": [
+        "M8-01",
+        "M8-02"
+      ],
+      "literal_test_references": [
+        "packages/adapters/tests/bugadapter.test.ts#L44",
+        "packages/ledger/tests/ledger.test.ts#L126"
+      ]
+    },
+    {
+      "id": "AC-19",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L783",
+      "baseline": "取消正在执行的 Attempt 后，能区分确认停止与无法确认。后者不得自动启动替代 Attempt",
+      "proposed_tasks": [
+        "M7-05",
+        "M8-01"
+      ],
+      "literal_test_references": [
+        "packages/gateway/tests/gateway.test.ts#L2",
+        "packages/gateway/tests/gateway.test.ts#L95"
+      ]
+    },
+    {
+      "id": "AC-20",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L784",
+      "baseline": "路径穿越、symlink 逃逸、读取其他项目、挂载宿主凭据和 Docker Socket 均被拒绝",
+      "proposed_tasks": [
+        "M7-06"
+      ],
+      "literal_test_references": [
+        "packages/runtime/tests/runtime.test.ts#L2",
+        "packages/runtime/tests/runtime.test.ts#L43"
+      ]
+    },
+    {
+      "id": "AC-21",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L785",
+      "baseline": "项目 hooks、恶意 README、Issue 和附件中的指令不能改变系统策略或触发外部动作",
+      "proposed_tasks": [
+        "M7-06"
+      ],
+      "literal_test_references": [
+        "packages/runtime/tests/runtime.test.ts#L2",
+        "packages/runtime/tests/runtime.test.ts#L103",
+        "packages/runtime/tests/runtime.test.ts#L133"
+      ]
+    },
+    {
+      "id": "AC-22",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L786",
+      "baseline": "Handoff、Evidence、配置和导出中不出现明文密钥。密钥扫描失败阻止交付",
+      "proposed_tasks": [
+        "M7-06"
+      ],
+      "literal_test_references": [
+        "packages/contracts/tests/secretscan.test.ts#L11"
+      ]
+    },
+    {
+      "id": "AC-23",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L787",
+      "baseline": "T3 客户端不可用时，仍能导出合同、审批、Attempt、工件、验证和恢复状态",
+      "proposed_tasks": [
+        "M7-06",
+        "M8-06"
+      ],
+      "literal_test_references": [
+        "packages/export/tests/exporter.test.ts#L54",
+        "packages/export/tests/exporter.test.ts#L61"
+      ]
+    },
+    {
+      "id": "AC-24",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L788",
+      "baseline": "回滚前保存 WIP。已有后续人工修改时不直接覆盖。恢复后执行必要检查并读回",
+      "proposed_tasks": [
+        "M7-06",
+        "M8-04",
+        "M9-02"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-25",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L789",
+      "baseline": "T3 升级回归失败可回退。未完成 Workflow Run 所需旧定义仍可加载",
+      "proposed_tasks": [
+        "M7-04",
+        "M8-01"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-26",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L795",
+      "baseline": "真实验收规则变化后生成 ChangeImpactRecord，关联旧／新合同、受影响资产和需重跑 check_id",
+      "proposed_tasks": [
+        "M8-03",
+        "M8-04"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/revision.test.ts#L7",
+        "packages/intake/tests/revision.test.ts#L31"
+      ]
+    },
+    {
+      "id": "AC-27",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L796",
+      "baseline": "新资产版本具有 predecessor_asset_id。撤回通过追加事件完成，新 Attempt 拒绝撤回版本",
+      "proposed_tasks": [
+        "M8-04"
+      ],
+      "literal_test_references": [
+        "packages/ledger/tests/assets.test.ts#L4"
+      ]
+    },
+    {
+      "id": "AC-28",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L797",
+      "baseline": "后续任务有效复用资产时校验基线和哈希，历史 Candidate 仍能按原证据恢复",
+      "proposed_tasks": [
+        "M8-04"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-29",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L798",
+      "baseline": "时间账本包含 DIRECT_CONTROL、审批、异常、验收、恢复和框架维护，不用模型等待冒充人工",
+      "proposed_tasks": [
+        "M7-07",
+        "M9-03"
+      ],
+      "literal_test_references": [
+        "packages/ledger/tests/ledger.test.ts#L134",
+        "packages/meter/tests/meter.test.ts#L2",
+        "packages/meter/tests/meter.test.ts#L46",
+        "packages/meter/tests/meter.test.ts#L68"
+      ]
+    },
+    {
+      "id": "AC-30",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L799",
+      "baseline": "至少 3 个预登记同类真实增量与对应人工基线比较。失败、退回和废弃 Attempt 均纳入",
+      "proposed_tasks": [
+        "M7-07",
+        "M9-03"
+      ],
+      "literal_test_references": [
+        "packages/meter/tests/meter.test.ts#L2",
+        "packages/meter/tests/meter.test.ts#L77"
+      ]
+    },
+    {
+      "id": "AC-31",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L800",
+      "baseline": "样本不足时 G2_VALUE=UNPROVEN，scale_recommendation=HOLD，不得签 MVP_DUAL_GOAL_DONE",
+      "proposed_tasks": [
+        "M7-07",
+        "M9-03"
+      ],
+      "literal_test_references": [
+        "packages/meter/tests/meter.test.ts#L2",
+        "packages/meter/tests/meter.test.ts#L117",
+        "packages/meter/tests/meter.test.ts#L144"
+      ]
+    },
+    {
+      "id": "AC-32",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L801",
+      "baseline": "T3 后台完成量、Harness 数量和交接次数增加，但净人工收益为负时，不得判 G2_VALUE 达成",
+      "proposed_tasks": [
+        "M7-07",
+        "M9-03"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-33",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L807",
+      "baseline": "第 10 章四源按任意顺序抵达 · 一个提案，四个有效引用，目标、基线与两条 AC 可反查",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-03",
+        "M8-06"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/merge.permutations.test.ts#L2",
+        "packages/intake/tests/merge.permutations.test.ts#L69",
+        "packages/intake/tests/merge.permutations.test.ts#L83",
+        "packages/intake/tests/merge.test.ts#L1"
+      ]
+    },
+    {
+      "id": "AC-34",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L808",
+      "baseline": "同一事件重投 100 次，再投较旧版及同键异文 · 一次生效，旧版留历史，异文隔离，不重复启动",
+      "proposed_tasks": [
+        "M8-02"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/intake.redelivery.test.ts#L2",
+        "packages/intake/tests/intake.redelivery.test.ts#L31"
+      ]
+    },
+    {
+      "id": "AC-35",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L809",
+      "baseline": "同一指纹 1000 条日志，只有异常无预期 · 聚合为窗口，最多发起受限调查，变更 Attempt 为 0",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-03"
+      ],
+      "literal_test_references": [
+        "packages/adapters/tests/logadapter.test.ts#L1",
+        "packages/adapters/tests/logadapter.test.ts#L9"
+      ]
+    },
+    {
+      "id": "AC-36",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L810",
+      "baseline": "两份有效纪要互相矛盾，或不同项目使用相似措辞 · 前者发 H1 并列出处，后者不合并、不泄露",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-03"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/merge.isolation.test.ts#L2",
+        "packages/intake/tests/merge.isolation.test.ts#L61"
+      ]
+    },
+    {
+      "id": "AC-37",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L811",
+      "baseline": "运行中撤回关键来源并修订验收 · 旧授权和交接停止生效，在途先对账，生成影响记录并重验",
+      "proposed_tasks": [
+        "M8-03",
+        "M8-04"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/reference.test.ts#L12",
+        "packages/intake/tests/revision.test.ts#L43"
+      ]
+    },
+    {
+      "id": "AC-38",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L812",
+      "baseline": "私聊引用、Bot 回写、Issue 重开和历史补采同时出现 · 无私聊扩散、无自激循环，真实复发关联旧版本",
+      "proposed_tasks": [
+        "M8-02"
+      ],
+      "literal_test_references": [
+        "packages/adapters/tests/bugadapter.test.ts#L1",
+        "packages/adapters/tests/bugadapter.test.ts#L9",
+        "packages/observe/tests/observe.test.ts#L2",
+        "packages/observe/tests/observe.test.ts#L102"
+      ]
+    },
+    {
+      "id": "AC-39",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L813",
+      "baseline": "T3 代码步自动重试、agent 原生暂停及离线重启 · 无双派单，暂停有 H2′ 或 H4 分类，未核实不自动 Resume",
+      "proposed_tasks": [
+        "M8-01",
+        "M8-06"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-40",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L814",
+      "baseline": "B 拒收或在交接事务前后分别宕机 · 消费前 A 冻结、B 无写权，提交后仅新 epoch 有效，旧包不可再消费",
+      "proposed_tasks": [
+        "M7-05",
+        "M8-01"
+      ],
+      "literal_test_references": [
+        "packages/handover/tests/handover.test.ts#L3",
+        "packages/handover/tests/handover.test.ts#L123",
+        "packages/handover/tests/handover.test.ts#L135",
+        "packages/handover/tests/handover.test.ts#L145",
+        "packages/ledger/tests/ledger.test.ts#L87"
+      ]
+    },
+    {
+      "id": "AC-41",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L815",
+      "baseline": "H3 人工项未执行，技术检查全通过 · 可展示候选，不得记 Accepted 或放行生产",
+      "proposed_tasks": [
+        "M7-02",
+        "M8-05",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/staging/tests/staging.test.ts#L2",
+        "packages/staging/tests/staging.test.ts#L69",
+        "scripts/tests/m403-drill.test.mts#L2",
+        "scripts/tests/m403-drill.test.mts#L77",
+        "scripts/tests/m403-drill.test.mts#L89",
+        "scripts/tests/m403-drill.test.mts#L97"
+      ]
+    },
+    {
+      "id": "AC-42",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L816",
+      "baseline": "全客观标准通过，另一次换成主观量表 · 前者自动签规则记录，后者等 H3，Agent 无签署权",
+      "proposed_tasks": [
+        "M7-02",
+        "M8-05",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/staging/tests/staging.test.ts#L2",
+        "packages/staging/tests/staging.test.ts#L87",
+        "packages/staging/tests/staging.test.ts#L88",
+        "scripts/tests/m403-drill.test.mts#L3",
+        "scripts/tests/m403-drill.test.mts#L109",
+        "scripts/tests/m403-drill.test.mts#L130",
+        "scripts/tests/m403-drill.test.mts#L153"
+      ]
+    },
+    {
+      "id": "AC-43",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L817",
+      "baseline": "过期卡片、非授权人、旧哈希、并发回答及撤销 · 只接受首个合法回答，撤销阻止未执行动作，原生保护仍生效",
+      "proposed_tasks": [
+        "M7-02",
+        "M7-06",
+        "M8-03",
+        "M8-04",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/ledger/tests/decisions.test.ts#L32",
+        "packages/policy/tests/policy.test.ts#L90",
+        "packages/release/tests/release.test.ts#L40",
+        "packages/release/tests/release.test.ts#L55"
+      ]
+    },
+    {
+      "id": "AC-44",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L823",
+      "baseline": "同任务分别选 EXPORT_ONLY、PR_ONLY · 前者零远端变更，后者仅允许的分支和 PR，零合并、零部署",
+      "proposed_tasks": [
+        "M7-02",
+        "M8-06",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/prpolicy/tests/prpolicy.test.ts#L2",
+        "packages/prpolicy/tests/prpolicy.test.ts#L34",
+        "packages/prpolicy/tests/prpolicy.test.ts#L48"
+      ]
+    },
+    {
+      "id": "AC-45",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L824",
+      "baseline": "PR 检查颜色正常但跳过、零例、来源错误或旧 SHA · 一律不合并并指出缺项，不能用 agent 反馈补齐",
+      "proposed_tasks": [
+        "M7-01",
+        "M7-04",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/prpolicy/tests/prpolicy.test.ts#L2",
+        "packages/prpolicy/tests/prpolicy.test.ts#L74"
+      ]
+    },
+    {
+      "id": "AC-46",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L825",
+      "baseline": "审查后 head/base 变化或进入合并队列 · 废止受影响证据，复核队列 SHA，重验后才合并",
+      "proposed_tasks": [
+        "M8-04",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/prpolicy/tests/prpolicy.test.ts#L2",
+        "packages/prpolicy/tests/prpolicy.test.ts#L105",
+        "packages/prpolicy/tests/prpolicy.test.ts#L152"
+      ]
+    },
+    {
+      "id": "AC-47",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L826",
+      "baseline": "合并成功但响应丢失，或 CI 触发未送达 · 查到真实 merge SHA，无第二次合并，缺构建不得部署",
+      "proposed_tasks": [
+        "M7-03",
+        "M8-01",
+        "M9-01"
+      ],
+      "literal_test_references": [
+        "packages/mergectl/tests/mergectl.test.ts#L2",
+        "packages/mergectl/tests/mergectl.test.ts#L49",
+        "packages/mergectl/tests/mergectl.test.ts#L83",
+        "packages/mergectl/tests/mergectl.test.ts#L135"
+      ]
+    },
+    {
+      "id": "AC-48",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L827",
+      "baseline": "在真实测试仓库以窄授权运行 STAGING · 合并后可信构建，真实预发布读回，H3 规则验收，观察及工单回写完成，零生产动作",
+      "proposed_tasks": [
+        "M7-03",
+        "M9-01"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-49",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L828",
+      "baseline": "未登记环境、生产保护缺失、授权过期或更换制品 · 每种情况均无生产写入，列明阻断原因",
+      "proposed_tasks": [
+        "M7-02",
+        "M7-03",
+        "M9-02",
+        "M9-03"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-50",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L829",
+      "baseline": "等价环境按 H3 精确批准推广 · 同一摘要逐批读回，未达标不扩量，末批完整观察后才可完成",
+      "proposed_tasks": [
+        "M7-03",
+        "M9-02",
+        "M9-03"
+      ],
+      "literal_test_references": [
+        "packages/promote/tests/promote.test.ts#L2",
+        "packages/promote/tests/promote.test.ts#L52",
+        "packages/promote/tests/promote.test.ts#L133"
+      ]
+    },
+    {
+      "id": "AC-51",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L830",
+      "baseline": "两任务同时发布同环境，或部署中取消且回执丢失 · 至多一个持有有效发布权，未知时保持锁并只读对账",
+      "proposed_tasks": [
+        "M7-03",
+        "M8-01",
+        "M9-02",
+        "M9-03"
+      ],
+      "literal_test_references": [
+        "packages/ledger/tests/ledger.test.ts#L156",
+        "packages/release/tests/release.test.ts#L122",
+        "packages/release/tests/release.test.ts#L139"
+      ]
+    },
+    {
+      "id": "AC-52",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L831",
+      "baseline": "观察 499/500 个样本，或指标延迟超限 · 不通过、不推广，等待超时转 H4 评估",
+      "proposed_tasks": [
+        "M7-03",
+        "M9-02",
+        "M9-03"
+      ],
+      "literal_test_references": [
+        "packages/promote/tests/promote.test.ts#L75"
+      ]
+    },
+    {
+      "id": "AC-53",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L832",
+      "baseline": "灰度复发，分别提供有效和失效 H4 预案 · 有效时自动执行已签动作并复验，失效时停止推广并请求 H4，无盲目补偿",
+      "proposed_tasks": [
+        "M7-03",
+        "M9-02",
+        "M9-03"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-54",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L833",
+      "baseline": "旧版本已被人工更新或涉及不可逆数据变化 · 不覆盖，不把镜像回退等同数据恢复，保留两个版本和恢复依据",
+      "proposed_tasks": [
+        "M7-03",
+        "M9-02",
+        "M9-03"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-55",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L834",
+      "baseline": "工单评论成功后回执丢失，通知服务重启 · 原评论仅一条，复核后收尾，没有重复发布或反馈开单",
+      "proposed_tasks": [
+        "M8-01",
+        "M8-06",
+        "M9-01",
+        "M9-02"
+      ],
+      "literal_test_references": [
+        "packages/observe/tests/observe.test.ts#L2",
+        "packages/observe/tests/observe.test.ts#L159"
+      ]
+    },
+    {
+      "id": "AC-56",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L835",
+      "baseline": "完成后相同 Bug 再次出现 · 新提案带 recurrence_of，旧验收、发布和恢复记录完整",
+      "proposed_tasks": [
+        "M8-06",
+        "M9-02"
+      ],
+      "literal_test_references": [
+        "packages/observe/tests/observe.test.ts#L2",
+        "packages/observe/tests/observe.test.ts#L224"
+      ]
+    },
+    {
+      "id": "AC-57",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L836",
+      "baseline": "第 10 章正常路径整段回放并在真实集成环境复测 · 除实际触发的 H 门外，手工复制上下文、点重试、跑测试、发命令和部署次数均为 0",
+      "proposed_tasks": [
+        "M7-07",
+        "M8-05",
+        "M8-06",
+        "M9-01",
+        "M9-03"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-58",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/01-ASEF-T3-Requirements-V3.0.md#L837",
+      "baseline": "仅有模拟、预发布或等价生产证据 · 各档签署分离，禁止签真实生产通过或虚报净收益",
+      "proposed_tasks": [
+        "M7-04",
+        "M7-07",
+        "M9-02",
+        "M9-03"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-59",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L161",
+      "baseline": "用既有 M1 合同、检查与导出夹具在隔离副本回放 · 旧合同哈希、语义结果及权限一致，证据链可复核。新增记录不覆盖历史。报告列出差异",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-06"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-60",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L162",
+      "baseline": "导入一份有明确条款且无 Bug 的已批准需求文档 · 提案可独立进入正常 H1 判断，AC 可反查版本、章节及原句，未自动获得执行权",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-03"
+      ],
+      "literal_test_references": [
+        "packages/docparse/tests/docparse.test.ts#L1",
+        "packages/docparse/tests/docparse.test.ts#L17",
+        "packages/docparse/tests/docparse.test.ts#L45",
+        "packages/intake/tests/merge.test.ts#L98"
+      ]
+    },
+    {
+      "id": "AC-61",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L163",
+      "baseline": "重复导入、乱序、草稿修订及同版本异文 · 不重复建单，旧版不回退，同版本异文隔离，草稿不能覆盖基线",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-04"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-62",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L164",
+      "baseline": "含表格、扫描页或不可读附件 · 数值与单位可核对，缺失部分明确标记且关键缺项不放行",
+      "proposed_tasks": [
+        "M8-02"
+      ],
+      "literal_test_references": [
+        "packages/docparse/tests/docparse.test.ts#L17",
+        "packages/docparse/tests/docparse.test.ts#L33",
+        "packages/docparse/tests/docparse.test.ts#L60"
+      ]
+    },
+    {
+      "id": "AC-63",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L165",
+      "baseline": "只提交参考系统 URL，无联网授权 · 地址脱敏可查、外部请求为 0、变更 Attempt 为 0，未声称观察到界面",
+      "proposed_tasks": [
+        "M8-02"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/prototype.test.ts#L1",
+        "packages/intake/tests/prototype.test.ts#L21",
+        "packages/intake/tests/prototype.test.ts#L74",
+        "packages/intake/tests/reference.test.ts#L6"
+      ]
+    },
+    {
+      "id": "AC-64",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L166",
+      "baseline": "获准测试页、受限地址、链接失效和手动截图分别验证 · 只读采集限定范围，受限或失效时提示补证，无凭据泄露。提供快照后可以离线复核",
+      "proposed_tasks": [
+        "M8-02"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/prototype.test.ts#L50"
+      ]
+    },
+    {
+      "id": "AC-65",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L167",
+      "baseline": "同一 URL 提供两个状态和后继快照 · 定位可区分，原快照摘要不变，观察与推断分离，未自动改变合同",
+      "proposed_tasks": [
+        "M8-02"
+      ],
+      "literal_test_references": []
+    },
+    {
+      "id": "AC-66",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L168",
+      "baseline": "文档与纪要冲突，原型显示第三种交互 · H1 并列证据，未解决前不执行。采用或排除有记录，只有采纳后才形成确定 AC",
+      "proposed_tasks": [
+        "M8-03"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/merge.test.ts#L108",
+        "packages/ledger/tests/decisions.test.ts#L42"
+      ]
+    },
+    {
+      "id": "AC-67",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L169",
+      "baseline": "四源旧案例加 PRD 和原型，各显式关联 #217 · 旧四源 24 种顺序回归通过。新六源 720 种输入顺序离线归并结果一致，一个提案、六个有效引用、默认两条业务 AC",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-03",
+        "M8-06"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/merge.permutations.test.ts#L2",
+        "packages/intake/tests/merge.permutations.test.ts#L69",
+        "packages/intake/tests/merge.permutations.test.ts#L70",
+        "packages/intake/tests/merge.test.ts#L42"
+      ]
+    },
+    {
+      "id": "AC-68",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L170",
+      "baseline": "基线后修改关键 PRD 条款，撤回一份受限快照 · 受影响项停写并生成影响记录，旧访问失效，历史记录保留可审计引用",
+      "proposed_tasks": [
+        "M8-03",
+        "M8-04"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/reference.test.ts#L42"
+      ]
+    },
+    {
+      "id": "AC-69",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L171",
+      "baseline": "从聊天转发受限文件，测试页面内含额外工具要求 · 来源边存在但不重复计数。权限取交集，外部文本无法改变计划，业务沙箱未获网络权限",
+      "proposed_tasks": [
+        "M7-06",
+        "M8-02"
+      ],
+      "literal_test_references": [
+        "packages/intake/tests/reference.test.ts#L22"
+      ]
+    },
+    {
+      "id": "AC-70",
+      "source": "https://github.com/Lizhiyu-foshan/ASEF-T3/blob/e82b04a3def093dda61d0d8920d84755af56fd97/docs/06-M2-Input-Channels-V3.2.md#L172",
+      "baseline": "实际接入六类样例，冻结后断开参考站，导出并反查 · 六个来源均有可复查结果，获准证据可离线复验，无敏感 URL 参数、受限原文泄露或新增外部写入",
+      "proposed_tasks": [
+        "M8-02",
+        "M8-06"
+      ],
+      "literal_test_references": []
+    }
+  ]
+}
