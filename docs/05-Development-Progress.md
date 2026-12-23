@@ -301,6 +301,8 @@
 | 2026-12-17T15:46:00Z | 探针 / 三 Harness 直拉验证＋架构分析 | 用户提出"可否 spawnSync 直拉 kimicode／弱化 T3／重新设计"的架构问题。实测 kimi-cli 一次性直拉（--print --final-message-only -y --afk -p，31 秒返回 OK）；codex exec 与 opencode -p 前已证。分析：直拉适合只读一次性无状态任务；有状态业务执行仍是 T3 不可替代面；直拉全量编排＝第二套流程引擎（红线） | kimi-cli --print 探针（沙箱外 scratch 目录）；逐个验证 | — | **结论与建议已交用户裁定**：建议不重新设计 ASEF-T3，补 ADR-DEV-03 规则 | §5 ADR-DEV-03 | 待用户裁定 |
 | 2026-12-17T15:26:27Z | 环境 / OpenCode Provider 升级故障 | 用户重启电脑后 T3 Providers 页显示 OpenCode "Not found"。诊断：OpenCode 自动升级 v2.5.1→v2.6.1（12-17T13:08Z），CLI 由 resources\ 子目录移至应用根目录，旧 binaryPath 失效；opencode 命令亦不在 PATH（T3 先查 PATH 再查 binaryPath）。处置：更新 settings.json 的 binaryPath 为 D:\OpenCode\opencode-cli.exe 并重启 T3 Server；凭据库（~\.local\share\opencode）未被升级触动，新服务密钥仍生效 | 读 settings.json/文件系统比对；探针线程 mcp:4b4a90c6（provider opencode）返回 OK | — | **已修复**：provider opencode v2.6.1 可用；B-04 的凭据修复在升级后依然有效 | settings 备份 %TEMP%\opencode\settings-backup-232445.json | M4-02 继续推进 |
 
+| DEV-023 / H2 / M8-06 E2E 外部写入预授权 | M8-06（同 Run 双案例 E2E）尾段外部写入 | E2E 含两处 DEV-019 例外动作：①经批准测试仓库 T3-ASEF 创建 PR（backlog 验收明文「最多到 PR」）；②工单回写通道选型（本地演练仓 vs GitHub Issues） | 用户（仓库所有者）/ 2026-12-23 选择「A 现在预授权（推荐）」 | **已预授权**：①T3-ASEF 创建 PR（仅开 PR——不合并、不推主仓分支）；②GitHub Issues 工单回写。范围仅限 M8-06 E2E；撤销＝用户明示。本地隔离段（T3 试验 Server 工作流、双 Harness 起草/评审腿、本地效果账）按 DEV-019 自动推进不另行报审 |
+
 建设期将对话决定记为 DEV。正式业务决定仅索引经身份核验的 DecisionRecord。不得把 DEV 记录转换成 H3 生产批准。对已撤回、已过期或被修订替代的决定追加失效说明。
 
 ## 6. 阶段签署与人工统计
