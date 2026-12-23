@@ -67,14 +67,13 @@ export function buildStagePrompt(stage: string, repoRoot: string): string {
     "",
     "1. Full test suite: npx vitest run --reporter=basic — report passed/failed/skipped and exit code.",
     "2. Version lock: read config/t3-version.lock release_version; run node \"C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs\" --version; confirm match.",
-    "3. Review gate: docs/05 §3 stage close-out row for this stage should record a review-test gate; read scripts/review/asef-review.test.mjs pass/fail state from the audit-stage report at reports/audit/ (latest for this stage).",
-    ...(stage < "M7"
-      ? [`Historical note (stage ${stage} predates the M7-introduced review suite): the stage-era review gate did not exist and cannot be retroactively created. For the review-gate check, verify instead that the CURRENT review suite (scripts/review/asef-review.test.mjs) passes at audit HEAD and record it as "PASS-AT-HEAD (historical stage had no review gate)" — do not FAIL the historical stage for the gate's absence.`]
-      : []),
+    Number(stage.slice(1)) >= 7
+      ? `3. Review gate (required from M7 onward): verify the ${stage} close-out row in docs/05 §3 records the gate. Compare it with the gate verdict for scripts/review/asef-review.test.mjs in the latest ${stage} mechanical audit report (reports/audit/${stage}-<timestamp>.md). Report missing or conflicting evidence as FAIL.`
+      : `Review gate: N/A for ${stage}. It applies from M7 onward. Do not run the review suite or require a historical gate record. Report this gate separately as N/A, exclude it from both X and Y, and disregard it when assessing ledger consistency.`,
     "",
     "## Output format",
     "",
-    "Number each check (stage-evidence checks first, then generic). For each: PASS or FAIL with specific evidence (paths, hashes, counts).",
+    "Number each applicable check (stage-evidence checks first, then generic). For each applicable check, give PASS or FAIL with specific evidence (paths, hashes, counts).",
     'End with: "AUDIT RESULT: X/Y PASS" and "Ledger-reality consistency: CONSISTENT or INCONSISTENT".',
     "Be factual. Report only what you can verify. Do not speculate. If an evidence file makes claims you cannot verify, say so explicitly rather than passing it.",
   ].join("\n");

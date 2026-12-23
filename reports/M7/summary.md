@@ -1,3 +1,6 @@
+<!-- AUD-01 更正二（2026-12-23，统筹对话）：本文件历史内容保留原样。涉及：tsconfig 计数按阶段时点更正（M7 收口=20，当前=24）；裁决计数 4→5；UTC 时戳系统性误标披露（00:xxZ 等为 UTC+8 本地误标）。
+详见 reports/M7/AUD01-addendum.md（Git 留痕）。 -->
+
 # M7 阶段汇总 — 可靠性批次（外部架构评审改进轮）
 
 **阶段**: M7（评审建议增量，backlog docs/10a-Review-Backlog-M7-M9.json）
