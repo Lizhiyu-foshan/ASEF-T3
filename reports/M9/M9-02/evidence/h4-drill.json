@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-23T15:24:34.599Z",
+  "legs": [
+    {
+      "leg": "B1-样本不足→HOLD",
+      "ok": true,
+      "detail": {
+        "code": "SAMPLE_SHORTFALL",
+        "state": "HOLD"
+      }
+    },
+    {
+      "leg": "B2-指标迟到→窗口不完整",
+      "ok": true,
+      "detail": {
+        "windowComplete": false,
+        "points": 19
+      }
+    },
+    {
+      "leg": "B3-原故障复发→STOPPED",
+      "ok": true,
+      "detail": {
+        "state": "STOPPED",
+        "stopReason": "METRIC_BREACH"
+      }
+    },
+    {
+      "leg": "B4-锁冲突→NOT_HOLDER",
+      "ok": true,
+      "detail": {
+        "rejected": true
+      }
+    },
+    {
+      "leg": "B5-预签H4命中→恢复允许",
+      "ok": true,
+      "detail": {
+        "specOk": true,
+        "verdict": "ALLOWED"
+      }
+    },
+    {
+      "leg": "B6-不可逆迁移→冻结转人工",
+      "ok": true,
+      "detail": {
+        "code": "IRREVERSIBLE_MIGRATION"
+      }
+    }
+  ],
+  "verdict": "PASS"
+}
