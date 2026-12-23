@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-23T02:36:51.859Z",
+  "results": [
+    {
+      "stage": "S1-intake",
+      "ok": true,
+      "detail": {
+        "ingested": [
+          {
+            "deliveryId": "m86-a-prd-d1",
+            "status": "ACCEPTED"
+          },
+          {
+            "deliveryId": "m86-a-min-d1",
+            "status": "ACCEPTED"
+          },
+          {
+            "deliveryId": "m86-a-bug-d1",
+            "status": "ACCEPTED"
+          },
+          {
+            "deliveryId": "m86-a-log-d1",
+            "status": "ACCEPTED"
+          },
+          {
+            "deliveryId": "m86-b-prd-d1",
+            "status": "ACCEPTED"
+          }
+        ],
+        "replayAllDuplicate": true,
+        "clauseA": "LOGIN-REQ-1",
+        "clauseB": "PWD-REQ-1",
+        "cursorGithub": "issue-2",
+        "normalizedSample": "ok"
+      }
+    }
+  ],
+  "stagesCompleted": [
+    "S1-intake"
+  ]
+}

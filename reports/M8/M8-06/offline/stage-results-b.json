@@ -1,0 +1,120 @@
+[
+  {
+    "stage": "S2-legA-kimi-draft",
+    "ok": true,
+    "detail": {
+      "replyBytes": 1045,
+      "parsed": true
+    }
+  },
+  {
+    "stage": "S2-extract",
+    "ok": true,
+    "detail": {
+      "drafts": 2
+    }
+  },
+  {
+    "stage": "S2-legB-opencode-review",
+    "ok": true,
+    "detail": {
+      "replyBytes": 2293,
+      "parsed": true
+    }
+  },
+  {
+    "stage": "S2-freeze",
+    "ok": true,
+    "detail": {
+      "frozen": 2
+    }
+  },
+  {
+    "stage": "S3-caseA-login",
+    "ok": true,
+    "detail": {
+      "planOk": true,
+      "planDigest": "sha256:968c1fc35934dcf3953ded25ea1cab087099e31f00c90fc7ee4b38b119eee12f",
+      "testCases": 3,
+      "protectedVerified": true,
+      "baselineDigest": "sha256:9ee969430f590b33fca0bcbac8f09e4476642cfd295e94a377f79c2a4b3865e8"
+    }
+  },
+  {
+    "stage": "S3-caseB-resetpwd",
+    "ok": true,
+    "detail": {
+      "planOk": true,
+      "planDigest": "sha256:4e80a61ec172f58a47f4226ad5856ee3ed923a537be39202d1994c36f4ea9015",
+      "testCases": 3,
+      "protectedVerified": true,
+      "baselineDigest": "sha256:33c7b58b1d4e93a85ca38235889c10652e649fe0fbbb455be54d823879392e53"
+    }
+  },
+  {
+    "stage": "S4-run-caseA-login",
+    "ok": true,
+    "detail": {
+      "status": "completed",
+      "steps": 5,
+      "artifactOk": true,
+      "runId": "84a83562bb32e63b512a8df3a7287caa"
+    }
+  },
+  {
+    "stage": "S4-rerun-caseA-login",
+    "ok": true,
+    "detail": {
+      "stable": true,
+      "status": "completed"
+    }
+  },
+  {
+    "stage": "S4-run-caseB-resetpwd",
+    "ok": true,
+    "detail": {
+      "status": "completed",
+      "steps": 5,
+      "artifactOk": true,
+      "runId": "a2163f3dbbacce9d9ae70363d13e53db"
+    }
+  },
+  {
+    "stage": "S4-rerun-caseB-resetpwd",
+    "ok": true,
+    "detail": {
+      "stable": true,
+      "status": "completed"
+    }
+  },
+  {
+    "stage": "S5-issue",
+    "ok": false,
+    "detail": {
+      "url": ""
+    }
+  },
+  {
+    "stage": "S5-push",
+    "ok": true,
+    "detail": {
+      "branch": "m8-06/export-case-b",
+      "pushOut": "remote: \nremote: Create a pull request for 'm8-06/export-case-b' on GitHub by visiting:        \nremote:      https://github.com/Lizhiyu-foshan/T3-ASEF"
+    }
+  },
+  {
+    "stage": "S5-pr",
+    "ok": false,
+    "detail": {
+      "url": "",
+      "branch": "m8-06/export-case-b"
+    }
+  },
+  {
+    "stage": "S6-offline",
+    "ok": true,
+    "detail": {
+      "dir": "reports/M8/M8-06/offline"
+    }
+  }
+]

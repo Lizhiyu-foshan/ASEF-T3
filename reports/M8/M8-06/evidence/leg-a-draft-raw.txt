@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "caseId": "caseA-login",
+      "claims": [
+        {
+          "claimId": "CLAIM-A-1",
+          "sourceRefs": [
+            "cases/m86-draft-request.json:caseA-login:LOGIN-REQ-1#§1"
+          ],
+          "statement": "单击登录 3 秒内成功页且仅一次请求"
+        }
+      ],
+      "acs": [
+        {
+          "acId": "AC-A-1",
+          "given": "有效账号",
+          "when": "单击登录",
+          "then": "3 秒内成功页且仅一次请求",
+          "sourceClaimIds": [
+            "CLAIM-A-1"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "caseB-resetpwd",
+      "claims": [
+        {
+          "claimId": "CLAIM-B-1",
+          "sourceRefs": [
+            "cases/m86-draft-request.json:caseB-resetpwd:PWD-REQ-1#§1"
+          ],
+          "statement": "重置链接 15 分钟内有效且仅能使用一次"
+        }
+      ],
+      "acs": [
+        {
+          "acId": "AC-B-1",
+          "given": "已登录用户",
+          "when": "申请重置链接",
+          "then": "15 分钟内有效且仅能使用一次",
+          "sourceClaimIds": [
+            "CLAIM-B-1"
+          ]
+        }
+      ]
+    }
+  ]
+}
+[exit=0]

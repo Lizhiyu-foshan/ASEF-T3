@@ -1,0 +1,41 @@
+{
+  "schema_version": "asef.task/v2",
+  "contract_id": "625211f0-f309-490d-8a80-1e0d194f8378",
+  "review_digest": "sha256:2f9b9ce7b27d136a80cf8d971edf67af2f8d104616b5615e47021a12dc51fa8a",
+  "created_utc": "2026-12-23T02:00:00Z",
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-B-1",
+      "given": "已登录用户",
+      "when": "申请重置链接",
+      "then": "15 分钟内有效且仅能使用一次",
+      "source_claims": [
+        "CLAIM-B-1"
+      ]
+    }
+  ],
+  "findings_resolved": [
+    {
+      "finding_id": "F-1",
+      "resolution": "ACCEPTED",
+      "decided_by": "user",
+      "at": "2026-12-23T02:00:00Z",
+      "note": "E2E: 反例/缺口转入计划步骤处理"
+    },
+    {
+      "finding_id": "F-2",
+      "resolution": "ACCEPTED",
+      "decided_by": "user",
+      "at": "2026-12-23T02:00:00Z",
+      "note": "E2E: 反例/缺口转入计划步骤处理"
+    },
+    {
+      "finding_id": "F-3",
+      "resolution": "ACCEPTED",
+      "decided_by": "user",
+      "at": "2026-12-23T02:00:00Z",
+      "note": "E2E: 反例/缺口转入计划步骤处理"
+    }
+  ],
+  "contract_digest": "sha256:56e27b7789e8197a04e17dc191e8e7fb5b9aaa96796b9fcdc3756e1d77dd7b90"
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "stage": "S2-legA-kimi-draft",
+    "ok": true,
+    "detail": {
+      "replyBytes": 1045,
+      "parsed": true
+    }
+  },
+  {
+    "stage": "S2-extract",
+    "ok": true,
+    "detail": {
+      "drafts": 2
+    }
+  },
+  {
+    "stage": "S2-legB-opencode-review",
+    "ok": true,
+    "detail": {
+      "replyBytes": 1176,
+      "parsed": true
+    }
+  },
+  {
+    "stage": "S2-freeze",
+    "ok": true,
+    "detail": {
+      "frozen": 2
+    }
+  },
+  {
+    "stage": "S3-caseA-login",
+    "ok": true,
+    "detail": {
+      "planOk": true,
+      "planDigest": "sha256:968c1fc35934dcf3953ded25ea1cab087099e31f00c90fc7ee4b38b119eee12f",
+      "testCases": 3,
+      "protectedVerified": true,
+      "baselineDigest": "sha256:08468fbe479f32137df3e7569ddab5cbe4dfa1c708585f5003675b7563278feb"
+    }
+  },
+  {
+    "stage": "S3-caseB-resetpwd",
+    "ok": true,
+    "detail": {
+      "planOk": true,
+      "planDigest": "sha256:4e80a61ec172f58a47f4226ad5856ee3ed923a537be39202d1994c36f4ea9015",
+      "testCases": 3,
+      "protectedVerified": true,
+      "baselineDigest": "sha256:442566c1bc2fb731c892945fe5e5381e129c05901b9a1bbcb368c58dea8b8963"
+    }
+  },
+  {
+    "stage": "S4-run-caseA-login",
+    "ok": true,
+    "detail": {
+      "status": "completed",
+      "steps": 5,
+      "artifactOk": true,
+      "runId": "84a83562bb32e63b512a8df3a7287caa"
+    }
+  },
+  {
+    "stage": "S4-rerun-caseA-login",
+    "ok": true,
+    "detail": {
+      "stable": true,
+      "status": "completed"
+    }
+  },
+  {
+    "stage": "S4-run-caseB-resetpwd",
+    "ok": true,
+    "detail": {
+      "status": "completed",
+      "steps": 5,
+      "artifactOk": true,
+      "runId": "a2163f3dbbacce9d9ae70363d13e53db"
+    }
+  },
+  {
+    "stage": "S4-rerun-caseB-resetpwd",
+    "ok": true,
+    "detail": {
+      "stable": true,
+      "status": "completed"
+    }
+  },
+  {
+    "stage": "S5-issue",
+    "ok": true,
+    "detail": {
+      "url": "https://github.com/Lizhiyu-foshan/T3-ASEF/issues/6"
+    }
+  },
+  {
+    "stage": "S5-push",
+    "ok": true,
+    "detail": {
+      "branch": "m8-06/export-case-b",
+      "pushOut": "To https://github.com/Lizhiyu-foshan/T3-ASEF.git\n   7def627..181f31d  m8-06/export-case-b -> m8-06/export-case-b\n"
+    }
+  },
+  {
+    "stage": "S5-pr",
+    "ok": true,
+    "detail": {
+      "url": "https://github.com/Lizhiyu-foshan/T3-ASEF/pull/7",
+      "branch": "m8-06/export-case-b"
+    }
+  },
+  {
+    "stage": "S6-offline",
+    "ok": true,
+    "detail": {
+      "dir": "reports/M8/M8-06/offline"
+    }
+  }
+]

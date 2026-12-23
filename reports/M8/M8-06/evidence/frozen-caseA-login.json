@@ -1,0 +1,41 @@
+{
+  "schema_version": "asef.task/v2",
+  "contract_id": "6d7c2561-df31-4f30-aac3-a97f155add49",
+  "review_digest": "sha256:cf280aed011447c1f6cc3dd3ad02f9d0dfa98076498bed4a7b57f1008db50a82",
+  "created_utc": "2026-12-23T02:00:00Z",
+  "acceptance_criteria": [
+    {
+      "ac_id": "AC-A-1",
+      "given": "有效账号",
+      "when": "单击登录",
+      "then": "3 秒内成功页且仅一次请求",
+      "source_claims": [
+        "CLAIM-A-1"
+      ]
+    }
+  ],
+  "findings_resolved": [
+    {
+      "finding_id": "F-1",
+      "resolution": "ACCEPTED",
+      "decided_by": "user",
+      "at": "2026-12-23T02:00:00Z",
+      "note": "E2E: 反例/缺口转入计划步骤处理"
+    },
+    {
+      "finding_id": "F-2",
+      "resolution": "ACCEPTED",
+      "decided_by": "user",
+      "at": "2026-12-23T02:00:00Z",
+      "note": "E2E: 反例/缺口转入计划步骤处理"
+    },
+    {
+      "finding_id": "F-3",
+      "resolution": "ACCEPTED",
+      "decided_by": "user",
+      "at": "2026-12-23T02:00:00Z",
+      "note": "E2E: 反例/缺口转入计划步骤处理"
+    }
+  ],
+  "contract_digest": "sha256:06070664149f40dbde720d0153010e2e07144b7676949fc2ec1acef69eb72a1a"
+}

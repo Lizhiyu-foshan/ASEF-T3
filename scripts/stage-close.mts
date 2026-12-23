@@ -10,7 +10,7 @@ import path from "node:path";
 
 const argv = process.argv.slice(2);
 const stage = (argv.find((a) => !a.startsWith("--")) ?? "M2").toUpperCase();
-if (!/^M[0-7]$/.test(stage) || process.env.CODEX_EXE) {
+if (!/^M[0-8]$/.test(stage) || process.env.CODEX_EXE) {
   throw new Error("Stage closure requires a real auditor and a valid milestone");
 }
 const fullAccess = argv.includes("--allow-full-access"); // DEV-011a: user-authorized only
