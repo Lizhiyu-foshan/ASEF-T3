@@ -23,6 +23,60 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { computeVerdict } from "./lib/verdict.mts";
+import { findDoneRows } from "./lib/ledger.mts";
+import { readFileSync } from "node:fs";
+
+/**
+ * AUD-01 修复（2026-12-23）：审计提示词按阶段动态构建。
+ * 事故：静态提示词（codex-audit-prompt.txt，2026-12-16 M2 时代）被原样用于 M4–M9 六阶段，
+ * 阶段名称与阶段特定交付从未注入——Codex 腿范围严重失准（用户发现）。
+ * 修复：从账本提取本阶段 DONE 行与证据路径，注入阶段任务清单＋逐证据核对指令。
+ */
+export function buildStagePrompt(stage: string, repoRoot: string): string {
+  const doc05 = readFileSync(path.join(repoRoot, "docs", "05-Development-Progress.md"), "utf8");
+  const rows = findDoneRows(doc05, stage);
+  if (rows.length === 0) {
+    throw new Error(`No DONE rows found for stage ${stage} in docs/05 - audit target must exist`);
+  }
+  const taskList = rows
+    .map((r) => `- ${stage}-${r.num}: evidence file ${r.report} (verify exists, non-empty, and its content supports the DONE claim)`)
+    .join("\n");
+  const summaryPath = `reports/${stage}/summary.md`;
+  return [
+    `You are performing a formal cross-harness acceptance audit of ASEF × T3 Code stage ${stage}.`,
+    "",
+    "## Context",
+    `This is a TypeScript npm-workspaces monorepo (25+ packages under packages/). The development ledger is docs/05-Development-Progress.md. Stages up to and including ${stage} are recorded; the USER has accepted each prior stage. This is a read-only review: do not edit files, change Git state, start workflows, invoke another audit, or perform external writes. Run only the specified tests and read-only checks.`,
+    "",
+    "## Stage-specific audit (the core of this audit)",
+    "",
+    `Stage ${stage} declares these DONE tasks and their evidence files:`,
+    taskList,
+    "",
+    `Stage summary: ${summaryPath} (read it fully).`,
+    "",
+    "For EACH evidence file above:",
+    "1. Confirm it exists and is non-empty.",
+    "2. Read it fully. Extract every git commit hash it references; for each, run git log / git show to confirm the commit exists and its subject matches the report's description.",
+    "3. Extract every package or file path it references; confirm the paths exist.",
+    "4. Extract any test-count claims (e.g. '30/30', '49 passed'); compare with npx vitest run --reporter=basic output for the referenced packages (you may run vitest scoped to the referenced package directories).",
+    "5. Confirm the report describes work that plausibly corresponds to the task title in the ledger row (e.g. a task about 'effects ledger' should show effects-related code/tests, not unrelated content).",
+    "",
+    "Also verify the stage deliverables really exist in the repository (not only in reports): list the source directories/packages the stage summary claims were delivered and confirm each contains source files and tests.",
+    "",
+    "## Generic checks (also run)",
+    "",
+    "1. Full test suite: npx vitest run --reporter=basic — report passed/failed/skipped and exit code.",
+    "2. Version lock: read config/t3-version.lock release_version; run node \"C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs\" --version; confirm match.",
+    "3. Review gate: docs/05 §3 stage close-out row for this stage should record a review-test gate; read scripts/review/asef-review.test.mjs pass/fail state from the audit-stage report at reports/audit/ (latest for this stage).",
+    "",
+    "## Output format",
+    "",
+    "Number each check (stage-evidence checks first, then generic). For each: PASS or FAIL with specific evidence (paths, hashes, counts).",
+    'End with: "AUDIT RESULT: X/Y PASS" and "Ledger-reality consistency: CONSISTENT or INCONSISTENT".',
+    "Be factual. Report only what you can verify. Do not speculate. If an evidence file makes claims you cannot verify, say so explicitly rather than passing it.",
+  ].join("\n");
+}
 
 /** 从 t3 thread start --json 的输出提取审计全文，并复用统一判定门。 */
 export function parseThreadAudit(jsonRaw: string) {
@@ -82,8 +136,8 @@ function main(): void {
     console.log(`[1/5] mode: ${fullAccess ? "FULL-ACCESS (explicitly authorized)" : "read-only (default; exec-mode commands likely BLOCKED)"}`);
   }
 
-  const prompt = readFileSync(promptFile, "utf8");
-  console.log(`[2/5] Audit prompt loaded (${prompt.length} chars)`);
+  const prompt = buildStagePrompt(stage, repoRoot);
+  console.log(`[2/5] Stage-specific audit prompt built (${prompt.length} chars; AUD-01 remediation: static M2-era prompt retired)`);
 
   const args = viaT3
     ? [t3Mjs, "thread", "start", auditProjectPath, "-", "--provider", "codex", "--model", t3Model, "--wait", "--json"]
