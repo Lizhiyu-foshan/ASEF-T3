@@ -1,6 +1,6 @@
 # M8-06 执行报告 — 同一 Run 验证登录案例＋仅 PRD 全新任务（阶段 E2E）
 
-**任务**: M8-06（backlog docs/10a #M8-06）；**E2E RESULT: PASS（14 阶段全 OK）**
+**任务**: M8-06（backlog docs/10a #M8-06）；**E2E RESULT: PASS（15 阶段全 OK——S1 1＋S2–S6 14；AUD-01 更正 2026-12-23）**
 **执行**: 2026-12-23T02:3xZ ～ 02:4xZ（UTC）
 **编排**: 统筹对话（M4-05/M6-02 先例）；驱动 `scripts/e2e-m8.mts`（S1）＋`scripts/e2e-m8b.mts`（S2–S6）
 **授权**: 本地隔离段按 DEV-019 自动推进；外部写入（T3-ASEF 仅开 PR＋GitHub Issues 回写）经 **DEV-023** 预授权
@@ -10,7 +10,7 @@
 | 案例 | 来源 | 冻结契约 | 流水线 | 外部通道 |
 |---|---|---|---|---|
 | caseA-login（登录案例，六源形态） | PRD(已批准)＋纪要＋BUG＋LOG → 4 信封 | LOGIN-REQ-1 → TaskContract v2（contract_digest sha256） | T3 工作流 asef-export v1，5 步，completed | GitHub Issues 工单回写（**Issue #6**） |
-| caseB-resetpwd（仅 PRD 全新任务） | 单源 PRD → 1 信封 | PWD-REQ-1 → TaskContract v2 | 同一工作流定义，completed | 分支推送＋**仅开 PR（PR #7，OPEN 未合并）** |
+| caseB-resetpwd（仅 PRD 全新任务） | 单源 PRD → 1 信封 | PWD-REQ-1 → TaskContract v2 | 同一工作流定义（同效果键新宿主 Run——Run ID 见 evidence/run-ids.json），completed | 分支推送＋**仅开 PR（PR #7，OPEN 未合并）** |
 
 ## 2. 全链阶段（14 项全 OK）
 

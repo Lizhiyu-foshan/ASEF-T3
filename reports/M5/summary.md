@@ -23,7 +23,7 @@
 - **R8**：合并回执丢失→UNKNOWN→真实 SHA（23ee37fc）对账 MERGED；构建绑定真实 merge SHA（AC-47）；漂移摘要注入 → ARTIFACT_DRIFT 零写入
 - **R9**：真实部署＋独立读回精确匹配；H3 授权链获权；两任务争用 → ENV_MUTEX_HELD；回执丢失 UNKNOWN 保持锁→对账 COMPLETED
 - **R10**：样本 499<500 → HOLD 不扩量→补录达标推进；指标越限 → STOPPED 转 H4；**有效 H4 预案自动执行真实字节回滚并复验**；失效预案（撤销）拒绝且无盲目补偿；AC-54 人工已更新→先读回拒绝覆盖；AC-55 引用 M4-05 真实腿
-- 演练注入顺序错误 2 处被模块以 UNKNOWN_ARTIFACT／ENV_MUTEX_HELD 正确拦截（模块行为正确负证），已修构造；3 轮运行证据全留 git
+- 演练注入顺序错误 2 处被模块以 UNKNOWN_ARTIFACT／ENV_MUTEX_HELD 正确拦截（模块行为正确负证），已修构造；**第三轮（成功轮）证据全留 git——前两轮失败轮证据未留存（AUD-01 披露，AUD01-addendum §A2；历史无法补录）**
 
 ## 3. 事故与防复发（如实记录）
 

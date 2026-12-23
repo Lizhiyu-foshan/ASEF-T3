@@ -18,7 +18,7 @@ m704-contract.test.mts 本身。Git 为准，报告计数更正为 10。
 
 1. tsconfig 计数：M7 收口时点实际为 **20**（18 既有＋effects＋drafting）；「24」为统筹将
    后续阶段（planning/testgen/delivery/observation）的计数误提前引用——第三次同源计数错误
-   （前两次：19 包清单误作 tsconfig 数、18/19）。按阶段时点更正：M7 收口＝20，当前 HEAD＝24。
+   （前两次：19 包清单误作 tsconfig 数、18/19）。二次更正（Codex 口径核对）：M7 收口时点＝**18 包级＋2 根＝20 总**（「19 包清单」系 package.json 清单数，非 tsconfig 数）；当前 HEAD＝24 包级。
 2. **UTC 时戳系统性误标披露**：M7/M8/M9 账本行与报告中「00:xxZ／01:xxZ／02:xxZ／03:xxZ」
    实为本地时间（UTC+8）误标 Z——真实 UTC 为该值减 8 小时（如 00:45Z 实为前日 16:45Z，
    与 Git 提交时刻一致）。账本已有「一律取 UTC」规则，M7–M9 行违反；自本补记起新行一律
