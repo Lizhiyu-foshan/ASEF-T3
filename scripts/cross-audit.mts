@@ -24,7 +24,6 @@ import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { computeVerdict } from "./lib/verdict.mts";
 import { findDoneRows } from "./lib/ledger.mts";
-import { readFileSync } from "node:fs";
 
 /**
  * AUD-01 修复（2026-12-23）：审计提示词按阶段动态构建。
