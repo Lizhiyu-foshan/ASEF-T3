@@ -1,6 +1,6 @@
 {
   "stage": "M5-03-drills",
-  "at": "2026-12-18T16:33:36.475Z",
+  "at": "2026-12-23T17:05:04.548Z",
   "chainContinuity": {
     "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
     "digestD": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
@@ -59,6 +59,12 @@
     },
     {
       "drill": "R10",
+      "check": "M7-03 门：批次读回凭据（同制品逐批读回——AUD-01 修复对齐）",
+      "pass": true,
+      "detail": "readback=idx=0"
+    },
+    {
+      "drill": "R10",
       "check": "注入：样本不足 → HOLD 不扩量（AC-52）",
       "pass": true,
       "detail": "code=SAMPLE_SHORTFALL state=HOLD"
@@ -95,9 +101,9 @@
     },
     {
       "drill": "R10",
-      "check": "AC-55 引用：工单回执丢失恰一条（M4-05 真实腿在票留痕）",
+      "check": "AC-55 引用：工单回执存在（M4-05 真实腿在票留痕 2 条＝事故轮 1＋真实腿 1；恰一次性实证链见 reports/M4/M4-05/execution.md §STAGE 3＋M8-02 重投语义）",
       "pass": true,
-      "detail": "Issue #2 同键评论 2 条（含事故轮 1 条，事故已记录）；完整实证见 reports/M4/M4-05/execution.md §STAGE 3"
+      "detail": "Issue #2 同键评论 2 条（事故轮 1＋真实腿 1；AUD-01 更正后不再宣称超出断言能力的恰一条）"
     }
   ],
   "ac55Reference": "reports/M4/M4-05/execution.md §STAGE 3（真实 gh 评论回执丢失＋重启等价＝恰一条）"

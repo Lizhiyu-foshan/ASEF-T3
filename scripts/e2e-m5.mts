@@ -103,6 +103,9 @@ async function drills(): Promise<boolean> {
   try {
     // 灰度推广：3 批；批次 1 样本不足 → HOLD；补录达标 → 推进；批次 2 指标越限 → STOPPED 转 H4
     promo.start({ promotionId: "promo-r10", releaseId: "rel-cur", digest: digestD, batches: [{ batchId: "canary", target: 10 }, { batchId: "rollout", target: 100 }, { batchId: "full", target: 500 }] });
+    // M7-03 门（AUD-01 修复对齐）：advance 前必须逐批读回（READBACK_REQUIRED 语义）
+    const rbGate = promo.readback("promo-r10", digestD);
+    check("R10", "M7-03 门：批次读回凭据（同制品逐批读回——AUD-01 修复对齐）", rbGate.ok && rbGate.currentIndex === 0, `readback=${rbGate.ok ? `idx=${rbGate.currentIndex}` : (rbGate as { code?: string }).code}`);
     const short = promo.recordObservation("promo-r10", { samples: 499, metricsOk: true, latencyOk: true });
     check("R10", "注入：样本不足 → HOLD 不扩量（AC-52）", !short.ok && short.code === "SAMPLE_SHORTFALL" && short.promotionState === "HOLD", `code=${short.ok ? undefined : short.code} state=${short.ok || short.code === "SAMPLE_SHORTFALL" ? short.promotionState : undefined}`);
     const ok1 = promo.recordObservation("promo-r10", { samples: 600, metricsOk: true, latencyOk: true });

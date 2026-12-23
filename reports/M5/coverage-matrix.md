@@ -15,8 +15,8 @@
 | AC-43 | 过期卡片/非授权/旧哈希/并发/撤销 | DECISION_EXPIRED/REVOKED、ARTIFACT_DRIFT、DUPLICATE_DECISION、revokeDecision（测试 C6-C9/D11/D13） | **PASS** |
 | AC-47 | 构建/发布绑定真实制品（升级回退基线） | recordBuild 绑定真实 merge SHA（M4-05 真实链＋演练 R8） | **PASS** |
 | AC-49 | 未登记环境/保护缺失/授权过期/换制品→零生产写入＋阻断原因 | UNREGISTERED_ENV/PROTECTION_MISSING/DECISION_EXPIRED/ARTIFACT_DRIFT 拒绝码逐一实测（测试 D10/D11/D13） | **PASS** |
-| AC-50 | 等价环境按 H3 精确批准推广，同摘要逐批读回，未达标不扩量，末批完整观察完成 | @asef/promote start/readback/advance（测试 A/D16/D17；演练 R10） | **PASS** |
-| AC-51 | 两任务同环境发布互斥；取消且回执丢失保持锁只读对账 | ENV_MUTEX_HELD＋markUnknown＋reconcileRelease（测试 D14/E16-E18；演练 R9/R10） | **PASS** |
+| AC-50（M7-03 增补逐批读回门——AUD-01 历史注记 2026-12-23：M5 时点实现无此门，缺口已于 M7-03 闭合） | 等价环境按 H3 精确批准推广，同摘要逐批读回，未达标不扩量，末批完整观察完成 | @asef/promote start/readback/advance（测试 A/D16/D17；演练 R10） | **PASS** |
+| AC-51（同上：M7-03 增补 READBACK_REQUIRED＋批次凭据） | 两任务同环境发布互斥；取消且回执丢失保持锁只读对账 | ENV_MUTEX_HELD＋markUnknown＋reconcileRelease（测试 D14/E16-E18；演练 R9/R10） | **PASS** |
 | AC-52 | 样本不足/指标越限→不推广；超时转 H4 | SAMPLE_SHORTFALL HOLD、METRIC_BREACH/LATENCY_BREACH STOPPED（测试 C8/C10/C11；演练 R10） | **PASS** |
 | AC-53 | 灰度复发：有效 H4 预案自动执行已签动作并复验；失效预案停止＋请求 H4，无盲目补偿 | 演练 R10：有效预案真实字节回滚＋读回复验；撤销预案拒绝且环境不变 | **PASS** |
 | AC-54 | 旧版本被人工更新/不可逆数据→不覆盖，两版本记录保留 | 演练 R10：带外人工部署后过时预案被拒（先读回再动作） | **PASS** |
@@ -27,6 +27,8 @@
 | NFR-17 | R1–R10 截断点恢复后重复共享写入 0／未决自动重放 0 | R1–R7：M3；R8–R10：M5-03 演练（docs/08 §6 时限矩阵） | **PASS**（R8–R10） |
 
 ## 工程回归结论
+
+> AUD-01 注记（2026-12-23）：AC-50/51 行按 M7-03 增补的逐批读回门口径标注历史缺口闭合；AC-55 行口径限定为「存在＋零新增」（恰一次性实证链＝M4-05 修正＋M8-02 重投精确断言）。矩阵历史计数不变。
 
 - 全量套件 429/3 全绿；tsc（17 包配置＋scripts）0 错——M0–M5 全部既有能力无回归
 - 分层完成定义推进：CORE_DONE ✅ → STAGING_DONE ✅ → **MVP_ENGINEERING_DONE 达成条件齐备**（生产限制清单已出，PROD_VERIFIED=false）
