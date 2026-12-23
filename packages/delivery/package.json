@@ -1,0 +1,12 @@
+{
+  "name": "@asef/delivery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M9-01: pre-delivery gates + same-artifact staging deploy adapter + browser acceptance spec",
+  "main": "src/delivery.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
