@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { normalizeEnvelopeForIntake } from "./normalize";
 import { validateSignalAuto } from "./validate";
 
 export type IngestStatus = "ACCEPTED" | "DUPLICATE" | "QUARANTINED";
@@ -32,6 +33,7 @@ export interface EnvelopeRecord {
     title?: string;
     status?: string;
     clause_id?: string;
+    clauseId?: string;
     locator?: string;
     excerpt?: string;
     [key: string]: unknown;
@@ -180,7 +182,8 @@ export function createIntake(nowUtc: () => string = () => new Date().toISOString
   }
 
   function ingest(envelope: object): IngestReceipt {
-    const validation = validateSignalAuto(envelope);
+    const { transport, stored } = normalizeEnvelopeForIntake(envelope);
+    const validation = validateSignalAuto(transport);
     const receivedAt = nowUtc();
 
     if (!validation.ok) {
@@ -191,10 +194,10 @@ export function createIntake(nowUtc: () => string = () => new Date().toISOString
       );
     }
 
-    const record = envelope as EnvelopeRecord;
+    const record = stored as EnvelopeRecord;
     const dKey = deliveryKey(record.source_instance, record.delivery_id);
-    const contentHash = computeContentHash(record);
-    const fingerprint = canonicalJson(record);
+    const contentHash = computeContentHash(transport);
+    const fingerprint = canonicalJson(transport);
     const existingDelivery = deliveries.get(dKey);
 
     if (existingDelivery) {
@@ -319,7 +322,7 @@ export function createIntake(nowUtc: () => string = () => new Date().toISOString
           {
             kind: "REQUIREMENT",
             text,
-            clauseId: asString(doc?.clause_id),
+            clauseId: asString(doc?.clauseId) ?? asString(doc?.clause_id),
             locator: asString(env.locator) ?? asString(doc?.locator),
             sourceRef,
           },
