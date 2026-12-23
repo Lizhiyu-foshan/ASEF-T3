@@ -1,0 +1,12 @@
+{
+  "name": "@asef/testgen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M8-05: deterministic test generation from frozen contracts + protected expectations + bounded dev loop",
+  "main": "src/testgen.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
