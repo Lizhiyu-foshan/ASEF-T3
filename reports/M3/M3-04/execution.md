@@ -47,3 +47,19 @@ Codex 重测（cross-audit-M3-20261223T154843.md）确认：m0-counter.ts v1 现
 验证），两份重启快照文件不足以完整重建该时点状态；后续阶段（T3 0.1.17 升级、M8-06
 asef-export 工作流部署）使 workflows/ 目录现状态偏离 M3 时点摘要——属证据的时点性局限，
 非交付缺失。本补记不改动上文历史内容。
+
+---
+
+## 回溯性验证补记（AUD-01 二测触发，2026-12-23，统筹对话）
+
+Codex 二测（cross-audit-M3-20261223T155335.md）确认其余各项通过，唯一未过项为「33 个 Run
+全终态」缺独立原始记录。现以 T3 Server 现存记录补验（只读查询
+apps-home/.t3/userdata/statev2.sqlite workflow_runs 表）：
+
+- Run ff1421765c7b7c3698dbd36e81d4cc66（idempotency_key＝m3-04-drill-b，即本演练第 33 个 Run）：
+  **status＝completed**，started 2026-12-16T14:56:42Z，ended 2026-12-16T14:59:02Z，
+  result {\"bumped\":1}——与本报告 AC-25 演练声明一致。
+- 全库 Run 状态分布（2026-12-23 查询）：completed 46／stopped 3／cancelled 3＝**零非终态**；
+  快照仅含 32 行系快照时点早于第 33 Run 结束。
+
+复验命令（审计方可重放）：node scripts/probe-m3-run33.cjs（只读查询）。本补记不改动上文历史内容。
