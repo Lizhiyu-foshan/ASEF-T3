@@ -12,7 +12,7 @@
 | 已完成 | M0×6；M1×6；M2（部分签署）；M3×4；M4×5；M5×4；M6×3；ENV-01——全部 USER 签署；**M7×7（用户验收＋推送）**；**M8-01～05 DONE＋M8-06 E2E PASS（收口审计进行中）**。分层终态：CORE_DONE ✅／STAGING_DONE ✅／MVP_ENGINEERING_DONE ✅／MVP_DUAL_GOAL_DONE ✅（FROZEN 初步）/PROD_VERIFIED=false。主仓 **616 passed＋3 skip 零回归**；评审用例 **23/23 全绿**；新包五只（effects/drafting/planning/testgen＋intake 扩展）；24 包配置＋scripts tsc 0 错 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话（单写入者）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
-| 工作目录 / 分支 / HEAD / WIP | D:\\ASEF-T3 / main / 322754a（M8 六项全 DONE078f741（M8 六项全 DONE＋E2E PASS＋收口材料；其后提交仅账本与审计报告）/ 无未登记变更 |
+| 工作目录 / 分支 / HEAD / WIP | D:\\ASEF-T3 / main / 82f55c3（M8 六项全 DONE078f741（M8 六项全 DONE＋E2E PASS＋收口材料；其后提交仅账本与审计报告）/ 无未登记变更 |
 | T3 环境 / 主 Run / epoch | v0.1.17（版本锁 config/t3-version.lock），试验 Server 127.0.0.1:3773 本轮在线（WMI 脱钩 t3-serve6.cmd 重启），未接管正式业务 Run。 |
 | 最后安全点 / 在途外部动作 | **路线图 M0–M6 全部完成＋ENV-01 完成**；**M7 评审改进轮启动**（2026-12-22）：外部评审三件入库（docs/10、docs/10a、scripts/review/asef-review.test.mjs），红灯基线 **6/23 通过（17 红＝评审预期）** 已录；批次 1（M7-01/02/04/05）委派进行中 / 无在途外部动作 |
 | 当前阻塞 / 最小人工输入 | B-04 已解除（opencode.db credential 表已更新，OpenCode 通道恢复，X1/X2 跨 Harness 腿双向通过）。其余无待决；M3 验收待用户决定 |
