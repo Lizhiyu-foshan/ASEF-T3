@@ -1,3 +1,7 @@
+<!-- AUD-01 更正（2026-12-23，统筹对话）：本文件历史内容保留原样；其中涉及的下述声明已经
+统筹回溯更正——详见 reports/M6/AUD01-addendum.md（原始声明与更正对照均在案，Git 留痕）。
+涉及：mvpDualGoalEligible=true 归因：M6 时点为推算（留存证据无该字段）；现经 computePilot 同输入回放实测验证为 true（probe-m6-pilot-eligibility.mts 在案） -->
+
 # M6-03 执行记录：分层评审——工程／生产实证／双目标（AC-31/32/58）
 
 - 任务：M6-03（前置 M6-02 DONE＋M5-04 DONE）；统筹对话评审（签署决定权在 USER）
