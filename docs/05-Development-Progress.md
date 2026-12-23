@@ -73,6 +73,12 @@
 | M7-05 | 将交接和写权放进同一事务（评审 R07–R09：旧 epoch 拒绝、同刻并发消费、接收者身份绑定；迁移脚本＋写入时所有权复验） | DONE（模块级，2026-12-23T00:0xZ；集成提交 8a8f795，两轮） | **实现: KimiCode（T3 ACP，thread mcp:2834184e，两轮——主轮＋close() 追加轮）**；SPEC＋契约＋裁决: OpenCode（12 例先红，沙箱 m705 基线 9 红/42 绿）；审查＋集成: OpenCode（独立复跑 51/51＋tsc 0） | startAttempt 复验 epoch/revision；consumed_utc 全局唯一索引幂等迁移＋条件更新消费一次；WRONG_RECEIVER 绑定；commitHandoffTransfer 单事务（BEGIN IMMEDIATE＋全回滚＋账本计算新 epoch＋双证据事件）；close() 资源 API；**Kimi 抓到统筹测试缺陷第 4 例**（Windows EPERM rmSync，未改测试按红线上报→裁决 close()＋测试修订留痕）；全量 493/3；评审用例 14/23；reports/M7/M7-05/execution.md |
 | M7-06 | 收紧执行范围并生成可验证的交互证据（评审 R16：受限原文不进普通轨迹；按步骤授权、脱敏事件、离线验证器） | DONE（模块级·R16 数据保留行为，2026-12-23T00:4xZ；集成提交 a3c25ac） | **实现: KimiCode（T3 ACP，thread mcp:2f605db8）**；SPEC＋契约: OpenCode（5 例，沙箱 m706 基线 4 红/1 绿）；审查＋集成: OpenCode（裁决第 6 例统筹测试缺陷后独立复跑 14/14＋tsc 0） | signal 载荷轨迹脱敏＝确定性受控引用 `redacted-payload:sha256:<16hex>`（受限原文零保留，CLI 实参不变，其余命令不脱敏）；按步骤授权/离线验证器为 M8-01/05 链路范围（SPEC 明示）；同上 #M7-06；reports/M7/M7-03-06-07/execution.md |
 | M7-07 | 重新校准证据与收益基线（评审 R14/R15：按任务去重的 Accepted/Done、模型等待单列不计人工；基于证据的阶段卡片） | DONE（模块级·R14/R15 计量语义，2026-12-23T00:4xZ；集成提交 a3c25ac） | **实现: KimiCode（T3 ACP，thread mcp:52ba8859）**；SPEC＋契约＋裁决: OpenCode（7 例契约＋meter D17/D18/D19 预先裁决改写，沙箱 m707 基线 10 红/17 绿）；审查＋集成: OpenCode（独立复跑 27/27＋tsc 0） | modelWaitMinutes 双入口入账单列（不进人工分钟/收益分母）；任务级样本＝任务贡献 1（单任务 3 次 ACCEPTED → UNPROVEN）；新增 computePilot()（去重 accepted/done 任务＋试点判定链，FROZEN AC-30/31 对齐）；历史账本（M6 报告目录）按评审明示保持原样；阶段卡片随收口评估；reports/M7/M7-03-06-07/execution.md |
+| M8-01 | 落地唯一 T3 主流程和持久化外部操作（正式 Workflow＋操作账＋事务发件箱；重启按原键查证；外部已执行未写回时效果仍一次；无法确认冻结转 H4） | **ACTIVE（2026-12-23T01:0xZ 登记；依赖 M7-01/02/04/05/06 全 ✅）** | SPEC＋契约: OpenCode；实现: KimiCode 委派 | docs/10a #M8-01；AC-02/08/15-19/25/39/40/47/51/55；reports/M8/ |
+| M8-02 | 持久接入六类来源并统一字段（来源游标、NormalizedClaim 规范化映射器、只读适配器、引用索引；关 R04） | **ACTIVE（2026-12-23T01:0xZ 登记；依赖 M7-04/06 全 ✅）** | SPEC＋契约: OpenCode；实现: KimiCode 委派 | 同上 #M8-02；R04＋AC-18/33-38/59-65/67/69/70；reports/M8/ |
+| M8-03 | 需求起草与跨 Harness 独立评审（RequirementDraft/ReviewFinding，冻结为 TaskContract v2） | TODO（依赖 M8-02） | 待批次 2 | 同上 #M8-03 |
+| M8-04 | 生成实施清单并自动处理基线变化（ImplementationPlan/BaselineSnapshot/ChangeImpactRecord；关 R05/R06） | TODO（依赖 M8-01＋M8-03） | 待批次 2 | 同上 #M8-04 |
+| M8-05 | 独立生成用例并执行先红后绿的开发循环（TestPlan/受保护测试/修复预算/重放夹具） | TODO（依赖 M8-04） | 待批次 3 | 同上 #M8-05 |
+| M8-06 | 用同一 Run 验证登录案例和第二个全新任务（可重复 EXPORT_ONLY 与 PR_ONLY 集成验收） | TODO（依赖 M8-05＋M7-07 ✅） | 待批次 3 | 同上 #M8-06 |
 
 ## 3. 执行与测试日志
 
