@@ -18,7 +18,7 @@ M7-07 起 meter 提供 `computePilot()`（试点级聚合判定，含 mvpDualGoa
 { "ok": true, "acceptedTasks": 3, "g2Value": "ACHIEVED", "scaleRecommendation": "PROCEED", "mvpDualGoalEligible": true, "totalEngineerMinutes": 21, "modelWaitMinutes": 7 }
 ```
 
-M6-03 报告声称的集合级布尔**现时可验证且为真**；21 人工分钟与 modelWait 7（4+1+2）与
+M6-03 报告声称的集合级布尔**现时可验证且为真**；21 人工分钟为账本实记；modelWait 7（4+1+2）为**现行 meter 回放实测**（留存 pilot-ledger.json 三任务 modelWait 均记 0——R15 缺陷时代 recordAttempt 未累加等待；两数值分属缺陷前/后实现，均为真实测量。统筹原表述「与账本一致」不准确，特此更正——Codex 二测发现）。
 账本一致。复验命令：npx tsx reports/M6/M6-02/evidence/probe-m6-pilot-eligibility.mts。
 
 ## A3. 结论

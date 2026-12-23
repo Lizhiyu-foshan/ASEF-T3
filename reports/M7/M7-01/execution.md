@@ -40,7 +40,7 @@
   `kimi-code/k3.1-pro,thinking`（fallbackModelSelection 原文）；且主仓内路径解析进主项目
   （该项目 kimi 禁用）——沙箱须先 `t3 project add` 注册。第 3 次成功。教训入 05 §3。
 - KimiCode 交付自述与统筹逐行审查一致：candidate.ts 全尝试分组＋全称判定；checkrunner.ts
-  no-fallback＋subjectSha 全路径落章；旧 18 条用例零修改。
+  no-fallback＋subjectSha 全路径落章；旧用例零静默删除（其中两条 real-spawn 用例经统筹裁决改用真实 cwd——R03 缺陷依赖解除；见 §3 裁决留痕与 Git diff 两处 ctx 替换——AUD-01 更正 2026-12-23）。
 
 ## 5. 范围与边界
 
