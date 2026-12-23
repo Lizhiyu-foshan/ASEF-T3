@@ -68,6 +68,9 @@ export function buildStagePrompt(stage: string, repoRoot: string): string {
     "1. Full test suite: npx vitest run --reporter=basic — report passed/failed/skipped and exit code.",
     "2. Version lock: read config/t3-version.lock release_version; run node \"C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs\" --version; confirm match.",
     "3. Review gate: docs/05 §3 stage close-out row for this stage should record a review-test gate; read scripts/review/asef-review.test.mjs pass/fail state from the audit-stage report at reports/audit/ (latest for this stage).",
+    ...(stage < "M7"
+      ? [`Historical note (stage ${stage} predates the M7-introduced review suite): the stage-era review gate did not exist and cannot be retroactively created. For the review-gate check, verify instead that the CURRENT review suite (scripts/review/asef-review.test.mjs) passes at audit HEAD and record it as "PASS-AT-HEAD (historical stage had no review gate)" — do not FAIL the historical stage for the gate's absence.`]
+      : []),
     "",
     "## Output format",
     "",
