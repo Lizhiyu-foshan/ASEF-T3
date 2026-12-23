@@ -19,7 +19,7 @@
 | M4-02 受控合并事务 | DONE（模块层） | `@asef/mergectl`（`packages/mergectl`） | 16 例 | AC-45/46/47 |
 | M4-03 预发布登记簿 | DONE（模块层＋实际环境演练） | `@asef/staging`＋`scripts/staging-service.mts`（DEV-021-A 本机 staging，:4773） | 13＋12 例 | AC-41/42（AC-48 随 M4-05） |
 | M4-04 观察与工单 | DONE（模块级） | `@asef/observe` | 20 例 | AC-14/38/55/56 |
-| M4-05 ch.10 真实 STAGING 全链 | DONE | `scripts/e2e-m4.mts`（三段驱动）＋真实仓库交付（PR #4／Issue #2） | STAGE 1：9/9；STAGE 2：10 PASS；STAGE 3：10/10 | AC-48/55/57 |
+| M4-05 ch.10 真实 STAGING 全链 | DONE | `scripts/e2e-m4.mts`（三段驱动）＋真实仓库交付（PR #4／Issue #2） | STAGE 1：9/9；STAGE 2：10 执行／7 留证（3 项未录——AUD-01 更正 2026-12-23，原声明按当时全绿口径，证据 JSON 仅含 7 项）；STAGE 3：10/10 | AC-48/55/57 |
 | ENV-01（DEV-022 新增，M4 后） | TODO | 一键部署环境配置＋部署指引（含云端迁移要点） | — | 用户加项，非 docs/03 基线 |
 
 集成卫生：prpolicy/mergectl 补齐 package.json＋tsconfig.json（494eecb）；全部 15 包 tsconfig＋scripts typecheck 0 错。
@@ -51,6 +51,6 @@
 ## 5. 证据索引
 
 - 任务记录：`reports/M4/M4-01..M4-05/execution.md`
-- 链证据：`reports/M4/M4-05/evidence/stage1-intake.json`／`stage2-delivery.json`／`stage3-acceptance.json`／`ticket-store.json`／`staging-data/`
+- 链证据：`reports/M4/M4-05/evidence/stage1-intake.json`／`stage2-delivery.json`／`stage3-acceptance.json`／`ticket-store.json`／`M4-05/staging-data/`（含 PR #4 制品，SHA-256 与部署摘要一致——Codex 复核；116b64a 入库跟踪，非未跟踪——AUD-01 更正 2026-12-23）
 - 真实仓库：PR #3/#4、Issue #2（github.com/Lizhiyu-foshan/T3-ASEF）
 - 账本：docs/05 §3（M4 各行）＋§5.2（DEV-020/021/022）

@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | M5-01 生产授权/制品绑定/窗口/互斥 | DONE（模块级） | `@asef/release`（`createProductionGate`：固定短路拒绝链＋UNKNOWN 只读对账＋发布权互斥） | 20 例 | AC-09/43/49/51 |
 | M5-02 同制品分批推广 | DONE（模块级） | `@asef/promote`（逐批同摘要读回＋观察门 HOLD/STOPPED＋末批完整观察完成） | 18 例 | AC-50/52 |
-| M5-03 R8–R10 演练 | DONE（统筹执行） | `scripts/e2e-m5.mts`＋真实链字节演练 | **15/15 PASS** | AC-47/51/52/53/54/55 |
+| M5-03 R8–R10 演练 | DONE（统筹执行；15/15 PASS——AC-55 口径经 AUD-01 更正限定「存在＋零新增」；三轮仅一轮留证系保留缺口已披露——AUD01-addendum §A2） | `scripts/e2e-m5.mts`＋真实仓库字节链 | **15/15 PASS** | AC-47/51/52/53/54/55 |
 | M5-04 工程回归/运行手册/限制/签署 | DONE | `docs/08-Runbook.md`＋`reports/M5/coverage-matrix.md`（13/13）＋`reports/M5/production-limits.md` | 回归 429/3 | AC-25/50/53/57/58 |
 
 集成卫生：新包均带 package.json＋tsconfig（17 包 tsc＋scripts 0 错）。

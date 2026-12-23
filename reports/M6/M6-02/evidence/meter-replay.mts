@@ -29,7 +29,10 @@ g.recordManual({ taskId: "pilot-1-cross-audit-t3", category: "CODE_TEST", person
 g.recordManual({ taskId: "pilot-1-cross-audit-t3", category: "ACCEPTANCE", person: "coordinator", minutes: 1, at: "2026-12-20T13:35:28Z", evidence: "真实 --via-t3 审计 CONSISTENT 7/7 复验" });
 g.recordManual({ taskId: "pilot-1-cross-audit-t3", category: "OTHER", person: "coordinator", minutes: 1, at: "2026-12-20T13:36:30Z", evidence: "提交与记账" });
 // Attempt 1：派发参数引号事故 → FAILED（统筹消息编码缺陷，非实现方）；Attempt 2：ACCEPTED
-g.recordAttempt({ taskId: "pilot-1-cross-audit-t3", outcome: "FAILED", noTouch: true, offGateManualMinutes: 0, modelWaitMinutes: 0, at: "2026-12-18T13:26:11Z" });
+// AUD-01 注记（2026-12-23）：此 FAILED 尝试时点早于冻结边界（FROZEN 2026-12-19T13:17:51Z）——
+  // 属 pilot-1 生命周期（冻结前委派、冻结后验收）；AC-30 失败纳入且零分钟（manual 0/wait 0），
+  // 计入与否不改变任何算术与判定（总人工分钟全部来自冻结后 recordManual 条目）。
+  g.recordAttempt({ taskId: "pilot-1-cross-audit-t3", outcome: "FAILED", noTouch: true, offGateManualMinutes: 0, modelWaitMinutes: 0, at: "2026-12-18T13:26:11Z" });
 g.recordAttempt({ taskId: "pilot-1-cross-audit-t3", outcome: "ACCEPTED", noTouch: true, offGateManualMinutes: 0, modelWaitMinutes: 4, at: "2026-12-20T13:28:00Z" });
 
 // ── 试点任务②：账本乱码自检工具 ──

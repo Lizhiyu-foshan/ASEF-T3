@@ -1,6 +1,6 @@
 <!-- AUD-01 更正（2026-12-23，统筹对话）：本文件历史内容保留原样；其中涉及的下述声明已经
 统筹回溯更正——详见 reports/M4/AUD01-addendum.md（原始声明与更正对照均在案，Git 留痕）。
-涉及：Stage 2 检查 10 PASS（实留 7＋3 未录，已披露）；staging-data 目录保留策略；AC-55 恰一次性表述降级（存在＋零新增；恰一实证链＝M4-05 修正＋M8-02 重投精确断言） -->
+涉及：Stage 2 检查 10 执行／7 留证（3 项未录——AUD-01 更正 2026-12-23）（实留 7＋3 未录，已披露）；staging-data 目录保留策略；AC-55 恰一次性表述降级（存在＋零新增；恰一实证链＝M4-05 修正＋M8-02 重投精确断言） -->
 
 # M4-05 执行记录：ch.10 真实 STAGING 全链验证
 
@@ -54,7 +54,7 @@ github.com:443 遭 DNS 污染（解析至 TEST-NET/杂段 IP，TCP 全断），a
 
 **证据**：`evidence/stage2-delivery.json`（双 Harness 腿/checks/自批准拒绝/policy 决定/merge/build manifest/staging 全字段）；`evidence/staging-data/`（部署工件字节）。
 
-## STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）——2026-12-18T01:36Z 完成，10/10 PASS
+## STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）——2026-12-18T01:36Z 完成，10/10 执行／7 留证（3 项未录——AUD-01 更正 2026-12-23）
 
 ### 业务验收（受控点击，直接驱动合并提交里的真实 login.js——Contents API 取字节，digest 与 manifest 核验一致）
 
