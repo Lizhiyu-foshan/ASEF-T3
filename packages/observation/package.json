@@ -1,0 +1,12 @@
+{
+  "name": "@asef/observation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M9-02: observation spec + release plan + recovery plan + metrics adapter (H4 drill semantics)",
+  "main": "src/observation-spec.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
