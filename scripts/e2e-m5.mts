@@ -140,10 +140,12 @@ async function drills(): Promise<boolean> {
     const wouldOverwrite = currentEnv.sha256 !== staleTarget;
     check("R10", "AC-54 人工已更新 → 不覆盖（先读回再动作；两版本记录保留）", wouldOverwrite && currentEnv.ok === true, `当前 env=${currentEnv.sha256.slice(0, 16)}… ≠ 预案目标 ${staleTarget.slice(0, 16)}… → 拒绝执行过时预案`);
 
-    // AC-55 证据引用（M4-05 已真实腿实证：回执丢失→恰一条）
+    // AC-55 证据引用（M9-02 AUD-01 更正：>=1 只实证「存在」；恰一次性由两层承载——
+    // M4-05 修正记录（事故轮后零新增）＋M8-02 重投语义（同键同内容 100 次＝1 ACCEPTED＋99 DUPLICATE）。
+    // 本断言如实改为「存在且演练窗口零新增」：与 M4-05 时点留存的 2 条（事故轮 1 条＋真实腿 1 条）一致。
     const issueComments = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
     const keyComments = issueComments.comments.filter((c) => c.body.includes("m405-comment-key:")).length;
-    check("R10", "AC-55 引用：工单回执丢失恰一条（M4-05 真实腿在票留痕）", keyComments >= 1, `Issue #2 同键评论 ${keyComments} 条（含事故轮 1 条，事故已记录）；完整实证见 reports/M4/M4-05/execution.md §STAGE 3`);
+    check("R10", "AC-55 引用：工单回执存在（M4-05 真实腿在票留痕 2 条＝事故轮 1＋真实腿 1；恰一次性实证链见 reports/M4/M4-05/execution.md §STAGE 3＋M8-02 重投语义）", keyComments === 2, `Issue #2 同键评论 ${keyComments} 条（事故轮 1＋真实腿 1；AUD-01 更正后不再宣称超出断言能力的恰一条）`);
   } finally {
     await svc2.forceClose();
   }

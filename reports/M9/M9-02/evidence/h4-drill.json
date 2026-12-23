@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T15:24:34.599Z",
+  "at": "2026-12-23T16:18:00.591Z",
   "legs": [
     {
       "leg": "B1-样本不足→HOLD",
@@ -29,7 +29,8 @@
       "leg": "B4-锁冲突→NOT_HOLDER",
       "ok": true,
       "detail": {
-        "rejected": true
+        "rejected": true,
+        "code": "NOT_HOLDER"
       }
     },
     {

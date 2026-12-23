@@ -1,0 +1,13 @@
+{
+  "note": "M8-06 workflow Run IDs (queried from T3 server workflow_runs, all completed) - AUD-01 A2.2 补录",
+  "queriedAt": "2026-12-23T15:40:00Z",
+  "runs": [
+    { "runId": "c387cf3f3c88d862c0a2c32a7a05c204", "title": "asef-export m86-probe-1", "status": "completed" },
+    { "runId": "1c5aea0bab8f76afc87137f989453e8e", "title": "asef-export m86-probe-2", "status": "completed" },
+    { "runId": "84a83562bb32e63b512a8df3a7287caa", "title": "asef-export m86-caseA-login-1", "status": "completed" },
+    { "runId": "d81fe234cfd0deed4f7f1cc4c6c96fb7", "title": "asef-export m86-caseA-login-2", "status": "completed" },
+    { "runId": "a2163f3dbbacce9d9ae70363d13e53db", "title": "asef-export m86-caseB-resetpwd-1", "status": "completed" },
+    { "runId": "f1d0e00f5d5bb7d878814e88f1cae9fe", "title": "asef-export m86-caseB-resetpwd-2", "status": "completed" }
+  ],
+  "semantics": "重跑＝同效果键（opKey）下的新宿主 Run，按原键查证效果账（EXECUTED→跳过导出）——backlog「重启按原键查证」语义；非同一宿主 Run（表述更正见 reports/M8/AUD01-addendum.md A2.1）"
+}

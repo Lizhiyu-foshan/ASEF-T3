@@ -52,8 +52,9 @@ const legs: Array<{ leg: string; ok: boolean; detail: Record<string, unknown> }>
   g.grantDecision({ decisionId: "d4", kind: "H3", envId: "stg", digest, grantedTo: "qa", at: AT, expiresAt: "2026-12-24T00:00:00Z" });
   g.requestRelease("r4", "stg", digest, AT);
   const foreign = g.releaseMutex("stg", "other-release", AT);
-  const leg = foreign.ok === false;
-  legs.push({ leg: "B4-锁冲突→NOT_HOLDER", ok: leg, detail: { rejected: !foreign.ok } });
+  const foreignCode = (foreign as { code?: string }).code;
+  const leg = foreign.ok === false && foreignCode === "NOT_HOLDER";
+  legs.push({ leg: "B4-锁冲突→NOT_HOLDER", ok: leg, detail: { rejected: !foreign.ok, code: foreignCode } });
 }
 
 // 分支 5：预签 H4 命中 REGRESSION_DETECTED → 恢复允许（M9-02 四件套）

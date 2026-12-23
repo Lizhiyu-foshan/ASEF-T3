@@ -1,0 +1,44 @@
+# 业务仓库 CI/CD 模板（ASEF M9-01 交付：供被开发业务仓库复制使用）
+# 口径对齐 docs/01 §7 与评审 §7.2：两个 job（unit/integration）；
+# Node 22；npm ci → tsc → vitest；制品摘要上传（可信构建源）。
+# 使用：复制到业务仓库 .github/workflows/ci.yml；按业务仓调整测试目录与制品路径。
+name: business-ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc -p tsconfig.json --noEmit
+      - name: Unit tests
+        run: npx vitest run --reporter=basic
+      - name: Record build digest (trusted-build source)
+        run: |
+          echo "merge_head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "artifact_digest=sha256:$(git archive HEAD | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+  integration:
+    runs-on: ubuntu-latest
+    needs: unit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Integration tests
+        run: npx vitest run tests/integration --reporter=basic
