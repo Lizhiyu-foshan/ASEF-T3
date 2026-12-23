@@ -22,7 +22,7 @@ import {
 } from "./lib/ledger.mts";
 
 const stage = (process.argv[2] ?? "M1").toUpperCase();
-if (!/^M[0-8]$/.test(stage)) throw new Error("Invalid milestone");
+if (!/^M[0-9]$/.test(stage)) throw new Error("Invalid milestone");
 const items: Array<{ id: string; name: string; pass: boolean; detail: string; cmd: string }> = [];
 function check(id: string, name: string, ok: boolean, detail: string, cmd: string): void {
   items.push({ id, name, pass: !!ok, detail, cmd });

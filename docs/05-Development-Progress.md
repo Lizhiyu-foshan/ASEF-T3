@@ -9,7 +9,7 @@
 | 字段 | 2026-12-22 更新（M7 评审改进轮启动：外部架构评审入库＋红灯基线） |
 |---|---|
 | 阶段 / 下一项 | **M7 已用户验收（2026-12-23T00:5xZ："验收M7，推送Github"）＋推送 GitHub 执行中**。下一合法动作：按 DEV-019 自动推进 **M8 业务自动化**（M8-01 正式 Workflow→M8-02 六源→M8-03 评审→M8-04 清单→M8-05 测试生成→M8-06 双案例，含 R04–R06 关闭）；高风险操作仍逐项报审 |
-| 已完成 | M0×6；M1×6；M2（部分签署）；M3×4；M4×5；M5×4；M6×3；ENV-01——全部 USER 签署；**M7×7（用户验收＋推送）**；**M8-01～05 DONE＋M8-06 E2E PASS（收口审计进行中）**。分层终态：CORE_DONE ✅／STAGING_DONE ✅／MVP_ENGINEERING_DONE ✅／MVP_DUAL_GOAL_DONE ✅（FROZEN 初步）/PROD_VERIFIED=false。主仓 **592 passed＋3 skip 零回归**；评审用例 **23/23 全绿**；新包五只（effects/drafting/planning/testgen＋intake 扩展）；24 包配置＋scripts tsc 0 错 |
+| 已完成 | M0×6；M1×6；M2（部分签署）；M3×4；M4×5；M5×4；M6×3；ENV-01——全部 USER 签署；**M7×7（用户验收＋推送）**；**M8-01～05 DONE＋M8-06 E2E PASS（收口审计进行中）**。分层终态：CORE_DONE ✅／STAGING_DONE ✅／MVP_ENGINEERING_DONE ✅／MVP_DUAL_GOAL_DONE ✅（FROZEN 初步）/PROD_VERIFIED=false。主仓 **616 passed＋3 skip 零回归**；评审用例 **23/23 全绿**；新包五只（effects/drafting/planning/testgen＋intake 扩展）；24 包配置＋scripts tsc 0 错 |
 | 当前统筹对话 / 写入者 | OpenCode（GLM-5.3-Flash）主对话（单写入者）。实现委派 KimiCode（DEV-010；M2-07 例外已追认，DEV-013） |
 | 授权范围 / 到期 | DEV-004：M1 本地隔离＋EXPORT_ONLY；DEV-009：M2 同范围；DEV-010：实现/修复委派 KimiCode；DEV-011a：仅 scripts/cross-audit.mts 可经 --allow-full-access 运行（用户可撤销）；DEV-012：M3 已验收；**DEV-019：M4 起自动推进**（例外＝重要决策 H1/H2/H3 与高风险操作——推送、合并、部署、外部写入仍逐项提交审核）；DEV-020：真实仓库 T3-ASEF（PR_ONLY）；DEV-021：M4-03 staging＝本机隔离（方案 A） |
 | 工作目录 / 分支 / HEAD / WIP | D:\\ASEF-T3 / main / 322754a（M8 六项全 DONE078f741（M8 六项全 DONE＋E2E PASS＋收口材料；其后提交仅账本与审计报告）/ 无未登记变更 |
