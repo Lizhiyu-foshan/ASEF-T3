@@ -199,12 +199,40 @@ export function compareDocVersions(
     const prev = oldById.get(next.clauseId);
     if (!prev) {
       added.push(next);
-    } else if (prev.excerpt !== next.excerpt) {
-      changed.push({
-        clauseId: next.clauseId,
-        before: prev.excerpt,
-        after: next.excerpt,
-      });
+    } else {
+      const differences: Array<{ field: string; before: string; after: string }> = [];
+      const compareField = (field: string, before: unknown, after: unknown): void => {
+        if (before !== after) {
+          differences.push({ field, before: String(before), after: String(after) });
+        }
+      };
+
+      compareField("excerpt", prev.excerpt, next.excerpt);
+      compareField("status", prev.status, next.status);
+      compareField("kind", prev.kind, next.kind);
+      compareField(
+        "acceptanceGivenWhenThen.given",
+        prev.acceptanceGivenWhenThen?.given,
+        next.acceptanceGivenWhenThen?.given,
+      );
+      compareField(
+        "acceptanceGivenWhenThen.when",
+        prev.acceptanceGivenWhenThen?.when,
+        next.acceptanceGivenWhenThen?.when,
+      );
+      compareField(
+        "acceptanceGivenWhenThen.then",
+        prev.acceptanceGivenWhenThen?.then,
+        next.acceptanceGivenWhenThen?.then,
+      );
+
+      if (differences.length > 0) {
+        changed.push({
+          clauseId: next.clauseId,
+          before: differences.map((diff) => `${diff.field}: ${diff.before}`).join("; "),
+          after: differences.map((diff) => `${diff.field}: ${diff.after}`).join("; "),
+        });
+      }
     }
   }
 

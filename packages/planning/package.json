@@ -1,0 +1,11 @@
+{
+  "name": "@asef/planning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASEF M8-04: implementation plan + baseline snapshots + change impact records",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

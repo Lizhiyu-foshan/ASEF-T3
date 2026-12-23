@@ -1,9 +1,10 @@
 export interface DocClause {
   clauseId: string;
   sectionPath: string;
-  status: "APPROVED" | "DRAFT";
+  status: "APPROVED" | "DRAFT" | "RESCINDED";
   excerpt: string;
   kind: "FUNCTIONAL" | "NON_FUNCTIONAL";
+  acceptanceGivenWhenThen?: { given: string; when: string; then: string };
 }
 
 export interface RevisionImpact {
@@ -33,7 +34,13 @@ export function computeImpact(
     const oldClause = oldById.get(clauseId);
     if (oldClause === undefined) {
       addedClauses.push(clauseId);
-    } else if (oldClause.excerpt !== newClause.excerpt) {
+    } else if (
+      oldClause.excerpt !== newClause.excerpt ||
+      oldClause.status !== newClause.status ||
+      oldClause.acceptanceGivenWhenThen?.given !== newClause.acceptanceGivenWhenThen?.given ||
+      oldClause.acceptanceGivenWhenThen?.when !== newClause.acceptanceGivenWhenThen?.when ||
+      oldClause.acceptanceGivenWhenThen?.then !== newClause.acceptanceGivenWhenThen?.then
+    ) {
       changedClauses.push(clauseId);
     }
   }
