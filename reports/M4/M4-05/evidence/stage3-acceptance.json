@@ -1,6 +1,6 @@
 {
   "stage": "stage3",
-  "at": "2026-12-18T01:36:37.273Z",
+  "at": "2026-12-24T13:46:48.937Z",
   "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
   "digestD": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
   "artifactId": "synthetic-login-2-23ee37fc71d6",
@@ -11,14 +11,14 @@
     "acceptanceState": {
       "ok": true,
       "staged": true,
-      "stagedAt": "2026-12-18T01:36:30.459Z",
+      "stagedAt": "2026-12-24T13:46:37.511Z",
       "sha256": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
       "acceptances": [
         {
           "mode": "RULE",
           "signatory": "rule:asef-policy-v1",
           "decision": "ACCEPTED",
-          "at": "2026-12-18T01:36:30.467Z"
+          "at": "2026-12-24T13:46:37.550Z"
         }
       ],
       "accepted": true,
@@ -84,13 +84,13 @@
       "leg": "TICKET",
       "check": "AC-55：重启等价禁重发（重复评论 0 新增）＋读回复核收尾＋原评论在票",
       "pass": true,
-      "detail": "dup=RECONCILE_REQUIRED（事故轮曾 REPOSTED——store 竞态已修，见 execution.md）reconcile=SETTLED 同键评论=2→2（零新增）"
+      "detail": "dup=ALREADY_SETTLED（事故轮曾 REPOSTED——store 竞态已修，见 execution.md）reconcile=SETTLED 同键评论=2→2（零新增）"
     },
     {
       "leg": "TICKET",
       "check": "复核后收尾＋反馈开单 0（工单总数不变）",
       "pass": true,
-      "detail": "close=ok issues=1→1"
+      "detail": "close=ok issues=2→2"
     },
     {
       "leg": "PROD",

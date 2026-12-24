@@ -1,6 +1,6 @@
 {
   "stage": "M5-03-drills",
-  "at": "2026-12-23T17:05:04.548Z",
+  "at": "2026-12-24T13:45:05.181Z",
   "chainContinuity": {
     "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
     "digestD": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
@@ -101,10 +101,16 @@
     },
     {
       "drill": "R10",
+      "check": "AC-55 演练窗口零新增（起点 vs 末尾：keyCommentsAtStart=keyComments）",
+      "pass": true,
+      "detail": "start=2 end=2（起止采样均留存于本 JSON——AUD-01 修复：原驱动单次末尾采样无前后对比）"
+    },
+    {
+      "drill": "R10",
       "check": "AC-55 引用：工单回执存在（M4-05 真实腿在票留痕 2 条＝事故轮 1＋真实腿 1；恰一次性实证链见 reports/M4/M4-05/execution.md §STAGE 3＋M8-02 重投语义）",
       "pass": true,
       "detail": "Issue #2 同键评论 2 条（事故轮 1＋真实腿 1；AUD-01 更正后不再宣称超出断言能力的恰一条）"
     }
   ],
-  "ac55Reference": "reports/M4/M4-05/execution.md §STAGE 3（真实 gh 评论回执丢失＋重启等价＝恰一条）"
+  "ac55Reference": "reports/M4/M4-05/execution.md §STAGE 3（两条历史回执，演练窗口起止计数相同）"
 }
