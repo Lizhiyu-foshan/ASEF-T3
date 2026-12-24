@@ -1,0 +1,111 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 26
++ Set-Location D:\ASEF-T3; npx.cmd vitest run 2>&1 | Out-File temp_test ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ 鉁?packages/release/tests/release.test.ts (20 tests) 28ms
+ 鉁?packages/observe/tests/observe.test.ts (20 tests) 32ms
+ 鉁?packages/meter/tests/meter.test.ts (20 tests) 29ms
+ 鉁?packages/handover/tests/handover.test.ts (22 tests) 36ms
+ 鉁?packages/policy/tests/orchestration.test.ts (26 tests) 28ms
+ 鉁?packages/drafting/tests/m803-contract.test.ts (14 tests) 26ms
+ 鉁?packages/policy/tests/policy.test.ts (26 tests) 40ms
+ 鉁?packages/planning/tests/m804-contract.test.ts (15 tests) 37ms
+ 鉁?packages/effects/tests/m801-contract.test.ts (10 tests) 774ms
+ 鉁?packages/promote/tests/promote.test.ts (18 tests) 24ms
+ 鉁?packages/intake/tests/merge.isolation.test.ts (7 tests) 245ms
+ 鉁?packages/observation/tests/m902-contract.test.ts (10 tests) 23ms
+ 鉁?packages/intake/tests/merge.test.ts (10 tests) 48ms
+ 鉁?packages/prpolicy/tests/prpolicy.test.ts (18 tests) 25ms
+ 鉁?packages/intake/tests/m802-contract.test.ts (7 tests) 89ms
+ 鉁?scripts/tests/ledger.test.mts (19 tests) 27ms
+ 鉁?scripts/tests/m403-drill.test.mts (12 tests) 843ms
+ 鉁?packages/ledger/tests/m705-contract.test.ts (10 tests) 288ms
+ 鉁?packages/effects/tests/effects-unit.test.ts (6 tests) 763ms
+ 鉁?packages/mergectl/tests/mergectl.test.ts (16 tests) 22ms
+ 鉁?packages/adapters/t3/tests/t3adapter.test.ts (9 tests) 25ms
+ 鉁?packages/gateway/tests/gateway.test.ts (17 tests) 23ms
+ 鉁?packages/ledger/tests/ledger.test.ts (17 tests) 134ms
+ 鉁?packages/delivery/tests/m901-contract.test.ts (14 tests) 25ms
+ 鉁?packages/checkrunner/tests/candidate.test.ts (17 tests) 23ms
+ 鉁?packages/intake/tests/merge.permutations.test.ts (3 tests) 481ms
+   鉁?褰掑苟椤哄簭鏃犲叧鈥斺€旂┓涓鹃獙鏀讹紙AC-33 / AC-67锛?> 澶氬疄渚嬶細涓や釜绾锛嬩袱涓棩蹇楃獥鍙ｏ紝5040 绉嶈緭鍏ラ『搴忓師濮嬭緭鍑哄彧鏈変竴绉?389ms
+ 鉁?packages/staging/tests/staging.test.ts (13 tests) 22ms
+ 鉁?packages/meter/tests/m707-contract.test.ts (7 tests) 20ms
+ 鉁?packages/intake/tests/intake.test.ts (11 tests) 31ms
+ 鉁?packages/effects/tests/pipeline-unit.test.ts (4 tests) 534ms
+ 鉁?packages/contracts/tests/signal-v2.test.ts (10 tests) 18ms
+ 鉁?packages/checkrunner/tests/checkrunner.test.ts (12 tests) 723ms
+ 鉁?packages/testgen/tests/m805-contract.test.ts (6 tests) 24ms
+ 鉂?packages/intake/tests/m802r-contract.test.ts (7 tests | 1 failed) 2128ms
+   鉁?GitHub Issues 鐪熷疄閫傞厤鍣紙gh CLI锛?> gh issue list 鈫?淇″皝鏁扮粍锛堢湡瀹?API鈥斺€旈渶 gh 璁よ瘉锛嬬綉缁滐級 2061ms
+   脳 鍏簮鍥炴斁锛堝叚閫傞厤鍣ㄢ啋intake鈫抦ergeSignals锛?> 鍏簮鍚勪骇淇″皝 鈫?ingest 鍏?ACCEPTED 鈫?mergeSignals 褰掑苟 14ms
+     鈫?ENOENT: no such file or directory, open 'D:\ASEF-T3\test-prd.md'
+ 鉁?scripts/tests/verdict.test.mts (15 tests) 17ms
+ 鉁?packages/docparse/tests/docparse.test.ts (9 tests) 23ms
+ 鉁?packages/ledger/tests/decisions.test.ts (3 tests) 48ms
+ 鉁?scripts/tests/m703-contract.test.mts (2 tests) 1160ms
+   鉁?R17 鎷掔粷涓嶅尮閰嶅埗鍝佸悗纾佺洏璇诲洖蹇呴』涓嶅彉 > 鎷掔粷璺緞锛氱鐩樸€佽鍥炪€佺櫥璁扮姸鎬佸潎涓嶅彉锛堝師瀛愬垏鎹級 678ms
+   鉁?R17 鎷掔粷涓嶅尮閰嶅埗鍝佸悗纾佺洏璇诲洖蹇呴』涓嶅彉 > 鍚屽瓧鑺傞噸閮ㄧ讲骞傜瓑锛堢幇琛岃涔変笉鍥炲綊锛?479ms
+ 鉁?packages/intake/tests/revision.test.ts (9 tests) 54ms
+ 鉁?packages/adapters/t3/tests/m706-contract.test.ts (5 tests) 16ms
+ 鉁?packages/adapters/tests/bugadapter.test.ts (8 tests) 22ms
+ 鉁?packages/staging/tests/m702-contract.test.ts (5 tests) 11ms
+ 鉁?packages/intake/tests/prototype.test.ts (7 tests) 15ms
+ 鉁?packages/runtime/tests/runtime.test.ts (22 tests) 7723ms
+   鉁?worktree lifecycle > created worktree exists with valid HEAD 323ms
+   鉁?worktree lifecycle > removeWorktree removes it (verified on a throwaway second worktree) 1221ms
+   鉁?tool gate (AC-21 鍐呭鎸夋暟鎹鐞? > runLocal times out -> TOOL_TIMEOUT 1538ms
+   鉁?checkpointing (AC-15) > save creates snapshot + manifest with per-file hashes 377ms
+   鉁?checkpointing (AC-15) > list returns checkpoints ordered by creation 416ms
+ 鉁?packages/promote/tests/m703-contract.test.ts (5 tests) 13ms
+ 鉁?packages/prpolicy/tests/m702-contract.test.ts (6 tests) 16ms
+ 鉁?packages/export/tests/exporter.test.ts (6 tests) 102ms
+ 鉁?packages/intake/tests/reference.test.ts (4 tests) 21ms
+ 鉁?packages/intake/tests/intake.redelivery.test.ts (2 tests) 41ms
+ 鉁?packages/adapters/tests/logadapter.test.ts (6 tests) 22ms
+ 鉁?packages/release/tests/m703-contract.test.ts (4 tests) 15ms
+ 鉁?packages/contracts/tests/contract.test.ts (9 tests) 27ms
+ 鉁?packages/planning/tests/m904-contract.test.ts (4 tests) 14ms
+ 鉁?packages/contracts/tests/digest.test.ts (9 tests) 19ms
+ 鉁?scripts/tests/scan-c.test.mts (3 tests) 83ms
+ 鉁?packages/ledger/tests/assets.test.ts (1 test) 21ms
+ 鉁?packages/handover/tests/m705-contract.test.ts (2 tests) 11ms
+ 鉁?scripts/tests/closure.test.mts (3 tests) 9ms
+ 鉁?packages/contracts/tests/secretscan.test.ts (5 tests) 13ms
+ 鉁?scripts/tests/cross-audit-t3.test.mts (3 tests) 11ms
+ 鈫?packages/adapters/t3/tests/t3adapter.live.test.ts (3 tests | 3 skipped)
+ 鉁?scripts/tests/cross-audit-prompt.test.mts (10 tests) 39ms
+ 鉁?scripts/tests/check-ledger-encoding.test.mts (3 tests) 9ms
+(node:25844) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security 
+vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ 鉁?scripts/tests/m704-contract.test.mts (14 tests) 11379ms
+   鉁?M7-04 validate-config 璺緞鏃犲叧锛嬪畬鏁磋涔?> 瑙掕壊缂?model 鈫?闈為浂閫€鍑哄苟鎸囨槑瀛楁 348ms
+   鉁?M7-04 CI 涓庤剼鏈被鍨嬫鏌ュ叏閲忚鐩?> 鏋氫妇閫昏緫瀹為檯鎵惧埌宓屽閫傞厤鍣ㄩ厤缃紙鈮?9 涓寘娓呭崟鍙ｅ緞锛?303ms
+   鉁?M7-04 CI 涓庤剼鏈被鍨嬫鏌ュ叏閲忚鐩?> 鎵╁睍鍚庣殑鑴氭湰绫诲瀷妫€鏌?0 閿欒锛堣瘎瀹?11 鏉¤瘖鏂竻闆讹級 9597ms
+
+鈳幆鈳幆鈳幆鈳?Failed Tests 1 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/intake/tests/m802r-contract.test.ts > 鍏簮鍥炴斁锛堝叚閫傞厤鍣ㄢ啋intake鈫抦ergeSignals锛?> 鍏簮鍚勪骇淇″皝 鈫?ingest 鍏?ACCEPT
+ED 鈫?mergeSignals 褰掑苟
+Error: ENOENT: no such file or directory, open 'D:\ASEF-T3\test-prd.md'
+ 鉂?Module.createPrdAdapter packages/intake/src/adapters.ts:169:20
+    167| /** Convert each level-two Markdown section into an independent requir鈥?    168| export function createPrdAdap
+ter(filePath: string, meta: PrdAdapterMet鈥?    169|   const markdown = readFileSync(filePath, "utf8");
+       |                    ^
+    170|   const headings = [...markdown.matchAll(/^##[ \t]+([^\r\n]+)/gm)];
+    171|   const occurredAt = fileTime(filePath);
+ 鉂?packages/intake/tests/m802r-contract.test.ts:108:12
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/1]鈳?
+ Test Files  1 failed | 62 passed | 1 skipped (64)
+      Tests  1 failed | 636 passed | 3 skipped (640)
+   Start at  22:57:17
+   Duration  14.50s (transform 4.02s, setup 0ms, collect 12.77s, tests 28.59s, environment 33ms, prepare 16.05s)
+
