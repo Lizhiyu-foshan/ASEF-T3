@@ -1,4 +1,4 @@
-M8-06 执行记录 —— 同一效果键双案例验证（登录案例＋仅 PRD 全新任务；阶段级 E2E；宿主 Run ID 见 evidence/run-ids.json——AUD-01 更正 2026-12-23：原「同一 Run」表述不准确）
+M8-06 执行记录 —— 同一效果键双案例验证（重跑＝同键新宿主 Run——AUD-01 更正措辞）（登录案例＋仅 PRD 全新任务；阶段级 E2E；宿主 Run ID 见 evidence/run-ids.json——AUD-01 更正 2026-12-23：原「同一 Run」表述不准确）
 
 **任务**: M8-06（backlog docs/10a #M8-06）；**E2E RESULT: PASS（15 阶段全 OK——S1 1＋S2–S6 14；AUD-01 更正 2026-12-23）**
 **执行**: 2026-12-23T02:3xZ ～ 02:4xZ（UTC）

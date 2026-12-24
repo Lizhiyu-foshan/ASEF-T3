@@ -151,7 +151,7 @@ async function drills(): Promise<boolean> {
     // 窗口零新增对比：起点采样（R8 前）vs 末尾采样——覆盖整个演练窗口。
     const issueComments = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
     const keyComments = issueComments.comments.filter((c) => c.body.includes("m405-comment-key:")).length;
-    check("R10", "AC-55 演练窗口零新增（起点 vs 末尾：keyCommentsAtStart=keyComments）", keyComments === keyCommentsAtStart, `start=${keyCommentsAtStart} end=${keyComments}`);
+    check("R10", "AC-55 演练窗口零新增（起点 vs 末尾：keyCommentsAtStart=keyComments）", keyComments === keyCommentsAtStart, `start=${keyCommentsAtStart} end=${keyComments}（起止采样均留存于本 JSON——AUD-01 修复：原驱动单次末尾采样无前后对比）`);
     check("R10", "AC-55 引用：工单回执存在（M4-05 真实腿在票留痕 2 条＝事故轮 1＋真实腿 1；恰一次性实证链见 reports/M4/M4-05/execution.md §STAGE 3＋M8-02 重投语义）", keyComments === 2, `Issue #2 同键评论 ${keyComments} 条（事故轮 1＋真实腿 1；AUD-01 更正后不再宣称超出断言能力的恰一条）`);
   } finally {
     await svc2.forceClose();
