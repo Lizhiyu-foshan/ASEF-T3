@@ -1,4 +1,4 @@
-# M8-06 执行报告 — 同一 Run 验证登录案例＋仅 PRD 全新任务（阶段 E2E）
+M8-06 执行记录 —— 同一效果键双案例验证（登录案例＋仅 PRD 全新任务；阶段级 E2E；宿主 Run ID 见 evidence/run-ids.json——AUD-01 更正 2026-12-23：原「同一 Run」表述不准确）
 
 **任务**: M8-06（backlog docs/10a #M8-06）；**E2E RESULT: PASS（15 阶段全 OK——S1 1＋S2–S6 14；AUD-01 更正 2026-12-23）**
 **执行**: 2026-12-23T02:3xZ ～ 02:4xZ（UTC）
@@ -22,7 +22,7 @@
 | S2-legB-opencode-review | 真实 OpenCode 腿：独立反例/缺口（opencode/glm-5.3-flash） |
 | S2-freeze | 冻结门全过：评审摘要绑定＋签署授权（两案例 TaskContract v2 落盘） |
 | S3-caseA/caseB | 实施计划（无环/写域门）＋受保护测试生成（verifyProtection）＋基线快照 |
-| S4-run ×2 | **T3 工作流 asef-export v1 同 Run 实跑**：completed＋5 步＋制品落盘（两案例） |
+| S4-run ×2 | **T3 工作流 asef-export v1 同键新宿主 Run 实跑**：completed＋5 步＋制品落盘（重跑经效果账原键查证恰一次）——AUD-01 更正措辞 |
 | S4-rerun ×2 | 同键重跑：效果账 EXECUTED→导出文件不变（**外部效果恰一次**） |
 | S5-issue / S5-push / S5-pr | Issue #6 回写 ✓；分支推送 ✓；PR #7 仅开 ✓ |
 | S6-offline | 事件索引＋离线包（reports/M8/M8-06/offline/） |
