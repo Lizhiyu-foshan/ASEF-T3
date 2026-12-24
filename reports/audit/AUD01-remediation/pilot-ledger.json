@@ -1,0 +1,93 @@
+{
+  "frozenAt": "2026-12-19T13:17:51Z",
+  "baseline": {
+    "perAccepted": 480,
+    "perDone": 480,
+    "source": "USER 批准冻结（pre-registration-draft.md FROZEN v1.0）"
+  },
+  "verdicts": {
+    "pilot-1-cross-audit-t3": {
+      "ok": true,
+      "taskId": "pilot-1-cross-audit-t3",
+      "attempts": {
+        "accepted": 1,
+        "done": 0,
+        "failed": 1,
+        "returned": 0,
+        "abandoned": 0
+      },
+      "totalEngineerMinutes": 10,
+      "modelWaitMinutes": 4,
+      "minutesPerAccepted": 10,
+      "minutesPerDone": null,
+      "netSavedPerAccepted": 470,
+      "netSavedPerDone": null,
+      "noTouchAcceptedTask": 1,
+      "offGateManualActions": 0,
+      "qualityBreach": false,
+      "g2Value": "UNPROVEN",
+      "scaleRecommendation": "HOLD",
+      "mvpDualGoalEligible": false
+    },
+    "pilot-2-mojibake-check": {
+      "ok": true,
+      "taskId": "pilot-2-mojibake-check",
+      "attempts": {
+        "accepted": 1,
+        "done": 0,
+        "failed": 0,
+        "returned": 0,
+        "abandoned": 0
+      },
+      "totalEngineerMinutes": 5,
+      "modelWaitMinutes": 1,
+      "minutesPerAccepted": 5,
+      "minutesPerDone": null,
+      "netSavedPerAccepted": 475,
+      "netSavedPerDone": null,
+      "noTouchAcceptedTask": 1,
+      "offGateManualActions": 0,
+      "qualityBreach": false,
+      "g2Value": "UNPROVEN",
+      "scaleRecommendation": "HOLD",
+      "mvpDualGoalEligible": false
+    },
+    "pilot-3-scan-enhance": {
+      "ok": true,
+      "taskId": "pilot-3-scan-enhance",
+      "attempts": {
+        "accepted": 1,
+        "done": 0,
+        "failed": 0,
+        "returned": 0,
+        "abandoned": 0
+      },
+      "totalEngineerMinutes": 6,
+      "modelWaitMinutes": 2,
+      "minutesPerAccepted": 6,
+      "minutesPerDone": null,
+      "netSavedPerAccepted": 474,
+      "netSavedPerDone": null,
+      "noTouchAcceptedTask": 1,
+      "offGateManualActions": 0,
+      "qualityBreach": false,
+      "g2Value": "UNPROVEN",
+      "scaleRecommendation": "HOLD",
+      "mvpDualGoalEligible": false
+    }
+  },
+  "setLevel": {
+    "samples": 3,
+    "threshold": "≥3（AC-30/31，FROZEN）",
+    "totalEngineerMinutes": 21,
+    "baselineMinutes": 1440,
+    "netSavedSet": 1419,
+    "noTouchAcceptedTask": 3,
+    "offGateManualActions": 0,
+    "qualityBreach": false,
+    "g2Value": "ACHIEVED",
+    "scaleRecommendation": "PROCEED",
+    "scope": "初步比较（ch.14：3 个同类增量仅构成初步比较；生产实证单列未执行）"
+  },
+  "note": "MODEL_WAIT 单列不计人工（AC-29）；失败 Attempt 纳入（AC-30）；OffGateManualActions=0（无门外干预）；逐任务 UNPROVEN 为任务级阈值语义，集合级判定见 setLevel（AC-30 样本口径）"
+}

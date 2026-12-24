@@ -344,3 +344,5 @@
 
 ### AUD-01 / 2026-12-24 00:44:45 UTC / Codex CLI 接管 a6a080c
 M4–M8 指定 16 项核对与更正。基线 M4 第三阶段标题误标、M8 仍有旧计数及 Run 措辞。检查 gh、M5 演练、Vitest、tsc 与只读交叉审计，证据见 reports/audit/AUD01-remediation/。保留原有五份未跟踪审计报告。
+
+2026-12-24T00:50:46Z 安全点 527fdeb。626 通过、3 跳过，tsc 0，M5 17/17。M4–M8 只读审计均因审批拒绝 UNDETERMINED，阶段验收 BLOCKED。见 reports/audit/AUD01-remediation/result.md。原五份未跟踪报告保留，待统筹经 T3 人工发起复审。
