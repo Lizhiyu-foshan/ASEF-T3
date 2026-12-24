@@ -54,7 +54,7 @@ github.com:443 遭 DNS 污染（解析至 TEST-NET/杂段 IP，TCP 全断），a
 
 **证据**：`evidence/stage2-delivery.json`（双 Harness 腿/checks/自批准拒绝/policy 决定/merge/build manifest/staging 全字段）；`M4-05/staging-data/`（部署工件字节；116b64a 入库跟踪——AUD-01 更正 2026-12-23：原路径 evidence/staging-data/ 引用有误）。
 
-## STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）——2026-12-18T01:36Z 完成，10/10 执行／7 留证（3 项未录——AUD-01 更正 2026-12-23）
+## STAGE 3：验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）——2026-12-18T01:36Z 完成，10/10 留证（AUD-01 更正 2026-12-24）
 
 ### 业务验收（受控点击，直接驱动合并提交里的真实 login.js——Contents API 取字节，digest 与 manifest 核验一致）
 

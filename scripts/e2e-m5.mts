@@ -1,7 +1,7 @@
 // M5-03 R8–R10 故障注入演练（等价环境：DEV-021-A 本机 staging + 真实仓库链续用）。
 // R8 合并及构建 / R9 部署及流量 / R10 观察和恢复。
 // AC-47（构建绑定真实合并）/ AC-51（发布权互斥+UNKNOWN 对账）/ AC-52（观察门）/
-// AC-53（有效/失效 H4 预案分流，无盲目补偿）/ AC-54（人工更新不覆盖）/ AC-55（回执丢失恰一条，M4-05 已真实腿实证，本演练引用）。
+// AC-53（有效/失效 H4 预案分流，无盲目补偿）/ AC-54（人工更新不覆盖）/ AC-55（核对两条历史回执与窗口起止计数）。
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -146,7 +146,7 @@ async function drills(): Promise<boolean> {
     const wouldOverwrite = currentEnv.sha256 !== staleTarget;
     check("R10", "AC-54 人工已更新 → 不覆盖（先读回再动作；两版本记录保留）", wouldOverwrite && currentEnv.ok === true, `当前 env=${currentEnv.sha256.slice(0, 16)}… ≠ 预案目标 ${staleTarget.slice(0, 16)}… → 拒绝执行过时预案`);
 
-    // AC-55 证据引用（M9-02 AUD-01 更正：>=1 只实证「存在」；恰一次性由两层承载——
+    // AC-55 证据引用（M9-02 AUD-01 更正：历史 >=1 只实证「存在」；恰一次性由两层承载——
     // M4-05 修正记录（事故轮后零新增）＋M8-02 重投语义（同键同内容 100 次＝1 ACCEPTED＋99 DUPLICATE）。
     // 窗口零新增对比：起点采样（R8 前）vs 末尾采样——覆盖整个演练窗口。
     const issueComments = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
@@ -162,7 +162,7 @@ async function drills(): Promise<boolean> {
     at: new Date().toISOString(),
     chainContinuity: { mergeSha, digestD, curArtifactId, oldArtifactId, digestOld },
     drills: results,
-    ac55Reference: "reports/M4/M4-05/execution.md §STAGE 3（真实 gh 评论回执丢失＋重启等价＝恰一条）",
+    ac55Reference: "reports/M4/M4-05/execution.md §STAGE 3（两条历史回执，演练窗口起止计数相同）",
   };
   const evidencePath = path.join(EVDIR, "r8-r10-drills.json");
   writeFileSync(evidencePath, JSON.stringify(evidence, null, 2), "utf8");
