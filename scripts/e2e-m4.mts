@@ -2,7 +2,7 @@
 // AC-57 口径：本驱动即链本身——除实际触发的 H 门外手工动作 0；每腿输出可核证据。
 // stage1 = 六渠道真实接入＋归并（M2-08 顺延件＋ch.10 步骤 1）：
 //   IM＝本机真实 HTTP 实例（重投三次）；MINUTES＝真实文件（重导入）；LOG＝真实日志文件滑窗聚合；
-//   BUG＝T3-ASEF 真实 GitHub Issue；REQUIREMENT_DOC＝真实文档解析导入；REFERENCE_PROTOTYPE＝真实本机 URL。
+//   BUG＝T3-Test 真实 GitHub Issue；REQUIREMENT_DOC＝真实文档解析导入；REFERENCE_PROTOTYPE＝真实本机 URL。
 //   ingest 信封严格 v2 schema（additionalProperties:false）；bugRef/logWindow/clauseId 为 merge 侧富化字段，不进 ingest。
 // stage2（后续）＝双 Harness 变更腿＋真实 PR/合并/构建/预发布（ch.10 步骤 3）。
 // stage3（后续）＝验收签署＋观察回写＋AC-55 真实腿＋零手操对账（ch.10 步骤 4）。
@@ -26,10 +26,10 @@ import { createTicketBridge, createObservationLedger, type TicketStore, type Tic
 import { createRequire } from "node:module";
 
 const ROOT = "D:/ASEF-T3";
-const REPO = `${ROOT}/m4-repo/T3-ASEF`;
+const REPO = `${ROOT}/m4-repo/T3-Test`;
 const INST = `${ROOT}/reports/M4/M4-05/instances`;
 const EVDIR = `${ROOT}/reports/M4/M4-05/evidence`;
-const ISSUE_REPO = "Lizhiyu-foshan/T3-ASEF";
+const ISSUE_REPO = "Lizhiyu-foshan/T3-Test";
 const INSTANCE_PORT = 4901;
 const ISSUE_TITLE = "登录页 375px 单击无响应（ch.10 #217 等价件，M4-05 全链）";
 const OCCURRED_AT = "2026-12-17T09:00:00Z";
@@ -150,7 +150,7 @@ async function stage1(): Promise<boolean> {
       issueNumber = Number(m[1]);
       console.log(`  [INFO] 创建真实 issue #${issueNumber}`);
     }
-    const link = `github:T3-ASEF#${issueNumber}`;
+    const link = `github:T3-Test#${issueNumber}`;
     const issueJson = gh(["issue", "view", String(issueNumber), "-R", ISSUE_REPO, "--json", "number,state,title,body"]);
     const bugLifecycleResult = bugLifecycle([
       { bugId: link, deliveryId: `bugdev-${issueNumber}`, source: "user", action: "opened", occurredAt: OCCURRED_AT },
@@ -511,7 +511,7 @@ async function stage2(): Promise<boolean> {
     ? prView.baseRefOid // 历史门：合并时基点（续跑语义）
     : (JSON.parse(gh(["api", `repos/${ISSUE_REPO}/git/ref/heads/main`])) as { object: { sha: string } }).object.sha;
   const snapshot: PullRequestSnapshot = {
-    prId: `T3-ASEF#${prNumber}`,
+    prId: `T3-Test#${prNumber}`,
     headBranch: prView.headRefName,
     headSha: prView.headRefOid,
     baseBranch: prView.baseRefName,
@@ -533,7 +533,7 @@ async function stage2(): Promise<boolean> {
 
   // ── 6) mergectl 受控合并（门禁强制：BLOCKED 不合并；回执丢失→UNKNOWN→读回对账）──
   const controller = createMergeController();
-  const key = mergeKey(`T3-ASEF#${prNumber}`, snapshot.headSha);
+  const key = mergeKey(`T3-Test#${prNumber}`, snapshot.headSha);
   const prState = prState0;
   let merged = false;
   let mergeCommitOid = "";
@@ -597,7 +597,7 @@ async function stage2(): Promise<boolean> {
   const manifest: Record<string, unknown> = {
     scenario: "synthetic_login@2",
     mergeSha,
-    pr: `T3-ASEF#${prNumber}`,
+    pr: `T3-Test#${prNumber}`,
     files: fileDigests,
   };
   const buildBytes = Buffer.from(JSON.stringify(manifest, null, 2), "utf8");
@@ -644,7 +644,7 @@ async function stage2(): Promise<boolean> {
       at: new Date().toISOString(),
       harnessA: { provider: "kimicode", thread: "mcp:229a1ed3", commit: "f92b184" },
       harnessB: { provider: "opencode/glm-5.3-flash", thread: "mcp:91f9e172", commit: "0c1a852" },
-      branch, pr: `T3-ASEF#${prNumber}`, headSha,
+      branch, pr: `T3-Test#${prNumber}`, headSha,
       checks,
       selfApprovalAttempt: selfApproval,
       policyDecision: decision,
@@ -777,15 +777,15 @@ async function stage3(): Promise<boolean> {
     const j = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
     return j.comments.map((c) => c.body);
   };
-  const markerFor = (d: string) => `m405-comment-key: T3-ASEF#2:${d}`;
+  const markerFor = (d: string) => `m405-comment-key: T3-Test#2:${d}`;
   const realPublish = (d: string): string =>
     gh(["issue", "comment", "2", "-R", ISSUE_REPO, "--body", ["预发布已验证", "", `- 工件: ${artifactId}（D=${digestD}）`, `- 来源: PR #4（merge ${mergeSha.slice(0, 12)}；REQ-AC1/AC2 回归 4/4 绿）`, "- 链证据: reports/M4/M4-05/evidence/（stage1-intake / stage2-delivery / stage3-acceptance.json）", "", markerFor(d)].join("\n")]);
   const realReadback = (): string[] => {
     const j = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
     return j.comments
       .map((c) => c.body)
-      .filter((b) => b.includes("m405-comment-key: T3-ASEF#2:"))
-      .map((b) => /m405-comment-key: T3-ASEF#2:(sha256:[0-9a-f]{64})/.exec(b)?.[1] ?? "");
+      .filter((b) => b.includes("m405-comment-key: T3-Test#2:"))
+      .map((b) => /m405-comment-key: T3-Test#2:(sha256:[0-9a-f]{64})/.exec(b)?.[1] ?? "");
   };
   const diskStoreFile = path.join(EVDIR, "ticket-store.json");
   const fsSync = require("node:fs") as { readFileSync: (p: string, e: string) => string; writeFileSync: (p: string, d: string) => void; existsSync: (p: string) => boolean };
@@ -803,7 +803,7 @@ async function stage3(): Promise<boolean> {
       readback: realReadback,
     };
     const bridge1 = createTicketBridge(lossy, { store: diskStore });
-    const r1 = bridge1.comment("T3-ASEF#2", digestD);
+    const r1 = bridge1.comment("T3-Test#2", digestD);
     check(
       "TICKET",
       "AC-55：真实评论已发出但回执丢失 → UNKNOWN（先落键，禁盲发）",
@@ -817,8 +817,8 @@ async function stage3(): Promise<boolean> {
   // 重启等价：新实例（同磁盘 store）→ 不得重发（RECONCILE_REQUIRED / ALREADY_SETTLED）→ 读回复核收尾
   const markCountBefore = realReadback().filter((d) => d === digestD).length;
   const bridge2 = createTicketBridge({ publish: (t, d) => ({ receipt: realPublish(d) }), readback: realReadback }, { store: diskStore });
-  const dup = bridge2.comment("T3-ASEF#2", digestD);
-  const rec = bridge2.reconcile("T3-ASEF#2", digestD);
+  const dup = bridge2.comment("T3-Test#2", digestD);
+  const rec = bridge2.reconcile("T3-Test#2", digestD);
   const markCountAfter = realReadback().filter((d) => d === digestD).length;
   const dupBlocked = dup.ok === false && (dup.code === "RECONCILE_REQUIRED" || dup.code === "ALREADY_SETTLED");
   check(
@@ -827,7 +827,7 @@ async function stage3(): Promise<boolean> {
     dupBlocked && rec.ok === true && (rec.ok ? rec.comment.state === "SETTLED" : false) && markCountAfter === markCountBefore && markCountAfter >= 1,
     `dup=${dup.ok ? "REPOSTED!" : dup.code}（事故轮曾 REPOSTED——store 竞态已修，见 execution.md）reconcile=${rec.ok ? rec.comment.state : rec.code} 同键评论=${markCountBefore}→${markCountAfter}（零新增）`,
   );
-  const closeRes = bridge2.close("T3-ASEF#2");
+  const closeRes = bridge2.close("T3-Test#2");
   const issueIssuesAfter = (JSON.parse(gh(["issue", "list", "-R", ISSUE_REPO, "--state", "all", "--json", "number"])) as unknown[]).length;
   check(
     "TICKET",
@@ -862,7 +862,7 @@ async function stage3(): Promise<boolean> {
     artifactId,
     acceptance: { forwardClicks: 120, reverseExpired: 20, ruleSignatory: "rule:asef-policy-v1", acceptanceState },
     observe: "见 checks（AC-14/38 链上抑制）",
-    ticket: { issue: "T3-ASEF#2", commentDigest: digestD, storeFile: diskStoreFile },
+    ticket: { issue: "T3-Test#2", commentDigest: digestD, storeFile: diskStoreFile },
     zeroProduction: { deployments: 0, releases: 0 },
     ac57: { gates, manualActions: 0 },
     checks: results,

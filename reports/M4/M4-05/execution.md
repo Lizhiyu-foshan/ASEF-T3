@@ -4,7 +4,7 @@
 
 # M4-05 执行记录：ch.10 真实 STAGING 全链验证
 
-- 任务：M4-05（前置 M4-04 DONE）；DEV-022 口径＝本机真实环境跑通全链（真实仓库 T3-ASEF＋本机真实实例）
+- 任务：M4-05（前置 M4-04 DONE）；DEV-022 口径＝本机真实环境跑通全链（真实仓库 T3-Test＋本机真实实例）
 - 完成条件：以真实仓库、四源、双 Harness 和独立读回证明门外零手操
 - AC：AC-48（真实测试仓库窄授权运行 STAGING）、AC-55（评论回执丢失＋通知重启→恰一条）、AC-57（ch.10 正常路径整段回放，H 门外手工动作 0）
 - 范围合成：M2-08 顺延的六渠道真实接入证据（DEV-011b；解除条件"用户提供六源实例"由 DEV-022 本机口径提供）
@@ -17,7 +17,7 @@
 | IM | 本机真实 HTTP 服务（127.0.0.1:4901，真实网络 I/O） | 重投三次 ACCEPTED→DUPLICATE→DUPLICATE；有效版本保留 rev2 |
 | MINUTES | 真实受控文档（instances/minutes/minutes-09.v3.md） | 重导入 ACCEPTED→DUPLICATE；决议入 excerpt（v2 规则：document 仅允许 REQUIREMENT_DOC） |
 | LOG | 真实日志文件（782 行） | 滑窗聚合 60s：clicks=400/submits=382/**missing=18（4.5% 症状基线，未证明根因）**；信封 ACCEPTED |
-| BUG | **真实 GitHub Issue T3-ASEF#2**（gh CLI） | lifecycle=open；信封 ACCEPTED；幂等复用（重跑不重开） |
+| BUG | **真实 GitHub Issue T3-Test#2**（gh CLI） | lifecycle=open；信封 ACCEPTED；幂等复用（重跑不重开） |
 | REQUIREMENT_DOC | 真实需求文档解析（docparse） | 4 条款全 accepted/unparsed=0；AC1 指标 3 秒（带指标须 GWT 验收结构）；两条业务 AC 信封 ACCEPTED |
 | REFERENCE_PROTOTYPE | 真实本机 URL（可达性 HTTP=200 实证） | 登记＋脱敏（query/fragment 剥离）；模块结构性零外访 externalRequestCount=0 |
 
@@ -27,7 +27,7 @@
 
 ## STAGE 2：双 Harness 变更腿＋真实 PR/合并/构建/预发布（ch.10 步骤 3）——2026-12-18T01:24Z 完成
 
-### 双 Harness 真实线程腿（T3 驱动，工作目录＝真实克隆 m4-repo/T3-ASEF）
+### 双 Harness 真实线程腿（T3 驱动，工作目录＝真实克隆 m4-repo/T3-Test）
 
 | Harness | 线程 | 提交 | 内容 |
 |---|---|---|---|
@@ -36,7 +36,7 @@
 
 ### 真实 PR/门/合并/构建/预发布
 
-- 真实 PR #4（T3-ASEF）：CI **4/4 绿**（unit×2＋integration×2，含 Harness B 接入的回归腿在 ubuntu runner 真跑）
+- 真实 PR #4（T3-Test）：CI **4/4 绿**（unit×2＋integration×2，含 Harness B 接入的回归腿在 ubuntu runner 真跑）
 - 平台自批准两次被拒（"Can not approve your own pull request"）——M4-01 同款真实平台行为，负向证据留档
 - prpolicy：PR_ONLY 授权语义（push 拒/open 允/merge 需评估）→ 真实快照评估 **MERGE_ALLOWED**（检查全绿＋跨 Harness 评审 SHA 对齐）→ **门禁强制生效才合并**
 - mergectl：受控合并 `mergeSha=23ee37fc`（续跑如实记录既成合并，不重复合并；回执丢失→UNKNOWN→读回对账路径在模块层已证）
@@ -67,7 +67,7 @@ github.com:443 遭 DNS 污染（解析至 TEST-NET/杂段 IP，TCP 全断），a
 
 ### 工单回写（AC-55 真实腿：真实 gh 评论 + 回执丢失 + 重启等价）
 
-- 真实评论发布于 **T3-ASEF Issue #2**：「预发布已验证」＋证据链接＋注释键（`m405-comment-key: T3-ASEF#2:<D>`）
+- 真实评论发布于 **T3-Test Issue #2**：「预发布已验证」＋证据链接＋注释键（`m405-comment-key: T3-Test#2:<D>`）
 - 首轮：真实评论已发出但回执“丢失”→ UNKNOWN（先落键，禁盲发）
 - 重启等价（新桥实例＋磁盘 store）：同键 → **RECONCILE_REQUIRED 不重发** → readback 找到 → **SETTLED 复核收尾**；同键评论 **0 新增**；close=ok
 - **事故（如实记录）**：中间一轮 store 竞态（磁盘 store 异步写未等待）致重复评论一次（Issue #2 同键评论 2 条留存，不删）——根因是演练仓实现违背模块同步 store 契约，非模块缺陷；修复＝同步写 store，重跑零新增。回执丢失→UNKNOWN 演示的完整 PASS 记录见首跑（本仓 git 历史与 Issue #2 评论时间线）。

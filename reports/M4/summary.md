@@ -24,7 +24,7 @@
 
 集成卫生：prpolicy/mergectl 补齐 package.json＋tsconfig.json（494eecb）；全部 15 包 tsconfig＋scripts typecheck 0 错。
 
-## 2. 真实环境证据（DEV-022 本机口径；真实仓库 Lizhiyu-foshan/T3-ASEF）
+## 2. 真实环境证据（DEV-022 本机口径；真实仓库 Lizhiyu-foshan/T3-Test）
 
 - **PR_ONLY**：真实 PR #3/#4 全流程；平台自批准两次真实被拒（负向证据）；PR_ONLY 下直接 push 被策略拒绝
 - **受控合并**：PR #4 门禁强制（MERGE_ALLOWED 才合并）→ merge `23ee37fc`
@@ -52,5 +52,5 @@
 
 - 任务记录：`reports/M4/M4-01..M4-05/execution.md`
 - 链证据：`reports/M4/M4-05/evidence/stage1-intake.json`／`stage2-delivery.json`／`stage3-acceptance.json`／`ticket-store.json`／`M4-05/staging-data/`（含 PR #4 制品，SHA-256 与部署摘要一致——Codex 复核；116b64a 入库跟踪，非未跟踪——AUD-01 更正 2026-12-23）
-- 真实仓库：PR #3/#4、Issue #2（github.com/Lizhiyu-foshan/T3-ASEF）
+- 真实仓库：PR #3/#4、Issue #2（github.com/Lizhiyu-foshan/T3-Test）
 - 账本：docs/05 §3（M4 各行）＋§5.2（DEV-020/021/022）

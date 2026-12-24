@@ -14,7 +14,7 @@ import { startStagingService } from "./staging-service.mts";
 const ROOT = "D:/ASEF-T3";
 const EVDIR = `${ROOT}/reports/M5/M5-03/evidence`;
 const STAGING_DATA = `${ROOT}/reports/M5/staging-data`;
-const ISSUE_REPO = "Lizhiyu-foshan/T3-ASEF";
+const ISSUE_REPO = "Lizhiyu-foshan/T3-Test";
 const sha = (data: string | Buffer) => `sha256:${createHash("sha256").update(data).digest("hex")}`;
 const gh = (args: string[]): string => execFileSync("gh", args, { encoding: "utf8" }).trim();
 
@@ -50,7 +50,7 @@ async function drills(): Promise<boolean> {
   console.log("\n== R8 合并及构建 ==");
   // 真实合并对账（续用真实 merge SHA）：lost receipt → UNKNOWN → 读回对账（真实 mergeCommit 已在平台）
   const controller = createMergeController();
-  const r8key = mergeKey(`T3-ASEF#4`, mergeSha);
+  const r8key = mergeKey(`T3-Test#4`, mergeSha);
   controller.dispatch(r8key, { kind: "RESPONSE_LOST" } as MergeOutcome);
   const probe: MergeProbe = { kind: "MERGE_SHA", mergeSha };
   const rec = controller.reconcile(r8key, probe);

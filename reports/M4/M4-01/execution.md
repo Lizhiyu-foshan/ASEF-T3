@@ -9,8 +9,8 @@ $acc += @'
 
 ### 6.1 仓库与通道
 
-- 仓库：`github.com/Lizhiyu-foshan/T3-ASEF`（PRIVATE，gh repo create，账号 Lizhiyu-foshan）
-- 本地工作副本：`D:\ASEF-T3\m4-repo\T3-ASEF`（主仓 gitignore 内）
+- 仓库：`github.com/Lizhiyu-foshan/T3-Test`（PRIVATE，gh repo create，账号 Lizhiyu-foshan）
+- 本地工作副本：`D:\ASEF-T3\m4-repo\T3-Test`（主仓 gitignore 内）
 - 凭据：gh keyring（设备码授权补 `workflow` scope——首次推送曾因缺该 scope 被拒，用户浏览器授权后恢复）；key 未经过对话
 - CI：GitHub Actions `ci.yml`——`unit`＋`integration` 两检查；首跑即绿（run 50081886387，9s）
 

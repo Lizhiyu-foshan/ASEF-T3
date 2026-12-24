@@ -87,7 +87,7 @@ describe("六文件适配器（真实文件→v2 信封）", () => {
 
 describe("GitHub Issues 真实适配器（gh CLI）", () => {
   it("gh issue list → 信封数组（真实 API——需 gh 认证＋网络）", () => {
-    const adapter = createGitHubIssuesAdapter("Lizhiyu-foshan/T3-ASEF");
+    const adapter = createGitHubIssuesAdapter("Lizhiyu-foshan/T3-Test");
     const signals = adapter.fetch(5);
     expect(Array.isArray(signals)).toBe(true);
     if (signals.length > 0) {
@@ -110,7 +110,7 @@ describe("六源回放（六适配器→intake→mergeSignals）", () => {
       log: createLogAdapter("test.log", "fp"),
       bug: createBugAdapter("test-bugs.json"),
       prototype: createPrototypeAdapter("test-proto.json"),
-      issues: createGitHubIssuesAdapter("Lizhiyu-foshan/T3-ASEF"),
+      issues: createGitHubIssuesAdapter("Lizhiyu-foshan/T3-Test"),
     };
     const result = replaySixSources(adapters, intake);
     expect(result.accepted).toBeGreaterThanOrEqual(6);

@@ -18,9 +18,9 @@ const AT = "2026-12-23T02:00:00Z";
 const digestOf = (s: string) => "sha256:" + createHash("sha256").update(s, "utf8").digest("hex");
 
 const REPO = process.cwd();
-const CLONE = "D:/ASEF-T3/m4-repo/T3-ASEF";
+const CLONE = "D:/ASEF-T3/m4-repo/T3-Test";
 const EV = "reports/M8/M8-06/evidence";
-const T3ASEF = "Lizhiyu-foshan/T3-ASEF";
+const T3ASEF = "Lizhiyu-foshan/T3-Test";
 const authorizedRoles = ["drafter", "reviewer", "signer"];
 const results: Array<{ stage: string; ok: boolean; detail: Record<string, unknown> }> = [];
 let frozenCache: Array<{ caseId: string; digest: string }> = [];
@@ -241,7 +241,7 @@ function stage4(): boolean {
   return allOk;
 }
 
-// ───────────────── S5：外部写入（DEV-023：GitHub Issues 回写＋T3-ASEF 仅开 PR） ─────────────────
+// ───────────────── S5：外部写入（DEV-023：GitHub Issues 回写＋T3-Test 仅开 PR） ─────────────────
 function stage5(): boolean {
   const issue = gh(["issue", "create", "-R", T3ASEF, "--title", "[M8-06 E2E] login case review findings write-back", "--body", [
     "M8-06 ticket write-back (E2E, DEV-023 authorized).",

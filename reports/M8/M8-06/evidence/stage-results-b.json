@@ -91,7 +91,7 @@
     "stage": "S5-issue",
     "ok": true,
     "detail": {
-      "url": "https://github.com/Lizhiyu-foshan/T3-ASEF/issues/6"
+      "url": "https://github.com/Lizhiyu-foshan/T3-Test/issues/6"
     }
   },
   {
@@ -99,14 +99,14 @@
     "ok": true,
     "detail": {
       "branch": "m8-06/export-case-b",
-      "pushOut": "To https://github.com/Lizhiyu-foshan/T3-ASEF.git\n   7def627..181f31d  m8-06/export-case-b -> m8-06/export-case-b\n"
+      "pushOut": "To https://github.com/Lizhiyu-foshan/T3-Test.git\n   7def627..181f31d  m8-06/export-case-b -> m8-06/export-case-b\n"
     }
   },
   {
     "stage": "S5-pr",
     "ok": true,
     "detail": {
-      "url": "https://github.com/Lizhiyu-foshan/T3-ASEF/pull/7",
+      "url": "https://github.com/Lizhiyu-foshan/T3-Test/pull/7",
       "branch": "m8-06/export-case-b"
     }
   },

@@ -112,11 +112,11 @@ describe("来源游标（持久化、只前进）", () => {
     const dir = mkdtempSync(tmpdir() + "/m802-");
     try {
       const s1 = openCursorStore(dir + "/cursor.db");
-      expect(s1.advance("github", "T3-ASEF", "issue-42", at).ok).toBe(true);
+      expect(s1.advance("github", "T3-Test", "issue-42", at).ok).toBe(true);
       s1.close();
       const s2 = openCursorStore(dir + "/cursor.db");
-      expect(s2.get("github", "T3-ASEF")).toBe("issue-42");
-      expect(s2.all()).toEqual([{ source: "github", instance: "T3-ASEF", cursor: "issue-42", at }]);
+      expect(s2.get("github", "T3-Test")).toBe("issue-42");
+      expect(s2.all()).toEqual([{ source: "github", instance: "T3-Test", cursor: "issue-42", at }]);
       s2.close();
     } finally {
       rmSync(dir, { recursive: true, force: true });

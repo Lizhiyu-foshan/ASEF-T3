@@ -3,7 +3,7 @@ M8-06 执行记录 —— 同一效果键双案例验证（重跑＝同键新宿
 **任务**: M8-06（backlog docs/10a #M8-06）；**E2E RESULT: PASS（15 阶段全 OK——S1 1＋S2–S6 14；AUD-01 更正 2026-12-23）**
 **执行**: 2026-12-23T02:3xZ ～ 02:4xZ（UTC）
 **编排**: 统筹对话（M4-05/M6-02 先例）；驱动 `scripts/e2e-m8.mts`（S1）＋`scripts/e2e-m8b.mts`（S2–S6）
-**授权**: 本地隔离段按 DEV-019 自动推进；外部写入（T3-ASEF 仅开 PR＋GitHub Issues 回写）经 **DEV-023** 预授权
+**授权**: 本地隔离段按 DEV-019 自动推进；外部写入（T3-Test 仅开 PR＋GitHub Issues 回写）经 **DEV-023** 预授权
 
 ## 1. 双案例
 
@@ -42,7 +42,7 @@ M8-06 执行记录 —— 同一效果键双案例验证（重跑＝同键新宿
   leg-a-draft-raw.txt／leg-b-review-raw.txt（真实腿原始答复）、frozen-caseA-login.json／
   frozen-caseB-resetpwd.json（TaskContract v2）、external-writes.json（DEV-023＋URL）、
   event-index.json（全链索引）、m86-effects.db（效果账：wf_effects/wf_outbox 表）
-- 远端：T3-ASEF **PR #7**（OPEN）＋**Issue #6**（OPEN）；分支 m8-06/export-case-b
+- 远端：T3-Test **PR #7**（OPEN）＋**Issue #6**（OPEN）；分支 m8-06/export-case-b
 - 离线包：reports/M8/M8-06/offline/
 
 ## 5. 边界

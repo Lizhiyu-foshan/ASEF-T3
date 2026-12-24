@@ -1,8 +1,8 @@
 // M8-06 E2E：同一 Run 双案例验证（登录案例＋仅 PRD 全新任务）。
-// 统筹对话编排（M4-05/M6-02 先例）；DEV-023 预授权：T3-ASEF 仅开 PR＋GitHub Issues 工单回写。
+// 统筹对话编排（M4-05/M6-02 先例）；DEV-023 预授权：T3-Test 仅开 PR＋GitHub Issues 工单回写。
 // 阶段：S1 双案例接入（M8-02 规范化＋游标＋重投幂等）→ S2 起草＋跨 Harness 冻结（真实双腿）
 // → S3 计划＋测试生成（M8-04/M8-05）→ S4 同 Run 流水线＋崩溃续跑（M8-01，T3 工作流）
-// → S5 外部写入（DEV-023：GitHub Issues 回写＋T3-ASEF 仅开 PR）→ S6 全链事件索引＋离线包。
+// → S5 外部写入（DEV-023：GitHub Issues 回写＋T3-Test 仅开 PR）→ S6 全链事件索引＋离线包。
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -50,7 +50,7 @@ function loginEnvelopes(): Record<string, unknown>[] {
     {
       ...base, signal_id: "m86-a-prd", source: "REQUIREMENT_DOC", source_object_id: "login-req",
       source_revision: "2", delivery_id: "m86-a-prd-d1", content_hash: digestOf("login-prd-v2"),
-      links: ["github:T3-ASEF#2"],
+      links: ["github:T3-Test#2"],
       document: { title: "登录", status: "APPROVED", approval_ref: "approval-2", snapshot_ref: "snap-2",
         snapshot_sha256: digestOf("login-prd-v2"), locator: "§1", clause_id: "LOGIN-REQ-1",
         excerpt: "单击登录 3 秒内成功页且仅一次请求" },
@@ -115,7 +115,7 @@ async function stage1(): Promise<boolean> {
 
   // 游标推进（六源游标形态演示：github/docs/svc/tracker/meeting）
   cursor.advance("docs", "docs", "rev-2", AT);
-  cursor.advance("github", "T3-ASEF", "issue-2", AT);
+  cursor.advance("github", "T3-Test", "issue-2", AT);
 
   const currentA = intake.getCurrent("t3-asef-m86", "docs", "login-req");
   const currentB = intake.getCurrent("t3-asef-m86", "docs", "reset-pwd-req");
@@ -129,7 +129,7 @@ async function stage1(): Promise<boolean> {
     replayAllDuplicate &&
     clauseA === "LOGIN-REQ-1" &&
     clauseB === "PWD-REQ-1" &&
-    cursor.get("github", "T3-ASEF") === "issue-2";
+    cursor.get("github", "T3-Test") === "issue-2";
 
   results.push({
     stage: "S1-intake",
@@ -139,7 +139,7 @@ async function stage1(): Promise<boolean> {
       replayAllDuplicate,
       clauseA,
       clauseB,
-      cursorGithub: cursor.get("github", "T3-ASEF"),
+      cursorGithub: cursor.get("github", "T3-Test"),
       normalizedSample: normalizeSignal(all[0]!).ok ? "ok" : "invalid",
     },
   });

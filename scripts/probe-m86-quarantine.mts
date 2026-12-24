@@ -10,7 +10,7 @@ const base = {
 const r = intake.ingest({
   ...base, signal_id: "m86-a-prd", source: "REQUIREMENT_DOC", source_object_id: "login-req",
   source_revision: "2", delivery_id: "probe-1", content_hash: "sha256:" + digestOf("login-prd-v2"),
-  links: ["github:T3-ASEF#2"],
+  links: ["github:T3-Test#2"],
   document: { title: "登录", status: "APPROVED", approval_ref: "approval-2", snapshot_ref: "snap-2",
     snapshot_sha256: "sha256:" + digestOf("login-prd-v2"), locator: "§1", clause_id: "LOGIN-REQ-1",
     excerpt: "单击登录 3 秒内成功页且仅一次请求" },
