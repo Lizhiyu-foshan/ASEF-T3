@@ -18,6 +18,7 @@
     "scripts/h4-drill.mts",
     "scripts/asefd.mts",
     "scripts/d01-t3-probe.mts",
+    "scripts/e2e-a1-chain.mts",
     "scripts/tests/**/*.test.mts"
   ]
 }
