@@ -1,0 +1,40 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 116
++ ... ull; $out = npx.cmd vitest run scripts/tests/m8-gap-intake-contract.t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ 鉂?scripts/tests/m8-gap-propagation-contract.test.mts (0 test)
+ 鉂?scripts/tests/m8-gap-freeze-v2-contract.test.mts (0 test)
+ 鉂?scripts/tests/m8-gap-intake-contract.test.mts (0 test)
+
+鈳幆鈳幆鈳幆 Failed Suites 3 鈳幆鈳幆鈳幆鈳?
+ FAIL  scripts/tests/m8-gap-freeze-v2-contract.test.mts [ scripts/tests/m8-gap-freeze-v2-contract.test.mts ]
+Error: Failed to load url ../../packages/drafting/src/freeze-v2 (resolved id: ../../packages/drafting/src/freeze-v2) in
+ D:/ASEF-T3/scripts/tests/m8-gap-freeze-v2-contract.test.mts. Does the file exist?
+ 鉂?loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/3]鈳?
+ FAIL  scripts/tests/m8-gap-intake-contract.test.mts [ scripts/tests/m8-gap-intake-contract.test.mts ]
+Error: Failed to load url ../../packages/intake/src/im-channel (resolved id: ../../packages/intake/src/im-channel) in D
+:/ASEF-T3/scripts/tests/m8-gap-intake-contract.test.mts. Does the file exist?
+ 鉂?loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[2/3]鈳?
+ FAIL  scripts/tests/m8-gap-propagation-contract.test.mts [ scripts/tests/m8-gap-propagation-contract.test.mts ]
+Error: Failed to load url ../../packages/planning/src/propagation (resolved id: ../../packages/planning/src/propagation
+) in D:/ASEF-T3/scripts/tests/m8-gap-propagation-contract.test.mts. Does the file exist?
+ 鉂?loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[3/3]鈳?
+ Test Files  3 failed (3)
+      Tests  no tests
+   Start at  23:52:40
+   Duration  1.57s (transform 555ms, setup 0ms, collect 0ms, tests 0ms, environment 1ms, prepare 1.00s)
+
+
