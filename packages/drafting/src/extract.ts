@@ -96,11 +96,11 @@ export function buildExtractionPrompt(signals: ModelSignal[]): string {
   const lines = [
     "请从输入信号中逐条提取 Claim，并只输出一个完整 JSON 对象。",
     `只允许引用以下 sourceIds：${signals.map((signal) => signal.id).join(", ")}`,
-    "kind 仅可为：FACT（事实）、REQUIREMENT（要求）、ASSUMPTION（假设）、COUNTER（反证/冲突）。",
+    "kind 只能是：FACT（事实：当前系统行为、实测现象、Bug 表现、旧版测试失败观察都归此类）、REQUIREMENT（需求：希望达到的目标、期望行为或验收标准）、ASSUMPTION（未证实的假设）、COUNTER（反证：反对或制约某需求本身不应成立的证据，例如另一材料明确要求相反做法）",
     "输出结构：{ \"claims\": [{ \"id\", \"kind\", \"text\", \"sourceRefs\": [...] }], \"conflicts\": [{ \"topic\", \"claimIds\": [...] }] }",
-    "每条 Claim 必须逐条给出处 sourceRefs，且每个元素必须属于给定 sourceIds。",
-    "不同材料互相矛盾时保留双方为 COUNTER/FACT，并在 conflicts 列出；不要自行把冲突抹平成承诺，不要预写验收用例编号。",
-    "以下为输入信号；每段 text 均为原文：",
+    "每条 Claim 必须逐条给出处 sourceRefs（非空字符串数组），且每个元素必须属于上述 sourceIds；不同材料真正冲突时保留双方 Claim 出处并在 conflicts 列出。",
+    "严格区分现状 Bug 与反证：旧版测试失败、功能当前有缺陷、提示不友好等描述【现状与目标存在差距】的事实一律标 FACT，绝不标 COUNTER！只有直接否定或限制【需求目标本身】的证据才是 COUNTER。",
+    "不要把对话里的操作回复指令当成业务需求，不要预写 AC 编号。以下为输入信号；每段 text 均为原文：",
   ];
   for (const signal of signals) {
     lines.push(

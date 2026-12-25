@@ -222,8 +222,9 @@ async function main() {
   const chatRoomDir = "D:/ASEF-drill/chat-room";
   mkdirSync(chatRoomDir, { recursive: true });
   t3ProjectAdd(chatRoomDir, "ASEF drill T3 Chat Room (bot inbox)");
+  // 纯用户报障文本（不夹任何「请只回复××」元指令——聊天室目录为空目录，模型自然只回文字建议，被回声过滤）
   const chatPrompt =
-    "【来自用户】报个故障：repair-demo 这个登录页在手机 375 宽度下点一次登录好像发了两次请求，而且账号过期时提示看不懂。麻烦处理一下。（本条为聊天室收件模拟：请只回复一句「已收到，转自动流程处理」，不要修改任何文件）";
+    "报个故障：repair-demo 这个登录页在手机 375 宽度下点一次登录好像发了两次请求，而且账号过期时提示看不懂，麻烦修一下。";
   const chatSend = runT3Prompt(chatRoomDir, chatPrompt, 180000);
   const t3Listener = createT3ChatListener({
     projectId: "repair-demo", threadIds: [chatSend.threadId],
@@ -259,7 +260,7 @@ async function main() {
     id: String(e.source_object_id), source: String(e.source), text: String(e.excerpt ?? ""),
   }));
   const ext = await extractClaimsWithModel(signalsForExtract, invokeModel, { maxAttempts: 2 });
-  stages.extraction = { status: ext.status, attempts: ext.attempts, claimCount: ext.claims.length, conflicts: ext.conflicts, reasons: ext.reasons };
+  stages.extraction = { status: ext.status, attempts: ext.attempts, claimCount: ext.claims.length, claims: ext.claims, conflicts: ext.conflicts, reasons: ext.reasons };
   saveEvidence("result.json");
   if (ext.status !== "OK") {
     evidence.finalOutcome = "BLOCKED_EXTRACTION_NEEDS_HUMAN";
@@ -280,7 +281,7 @@ async function main() {
     sources: specSources, claims: ext.claims,
     commandsByAcId: { DEFAULT: ["node --test test/server.test.js test/a1-protected.test.js"] },
   }, invokeModel, { maxAttempts: 2 });
-  stages.specDraft = { status: specDraft.status, attempts: specDraft.attempts, issueCodes: specDraft.issues.map((i) => i.code) };
+  stages.specDraft = { status: specDraft.status, attempts: specDraft.attempts, issueCodes: specDraft.issues.map((i) => i.code), issues: specDraft.issues };
   saveEvidence("result.json");
   if (specDraft.status !== "OK" || !specDraft.packageInput) {
     evidence.finalOutcome = "BLOCKED_SPEC_DRAFT_NEEDS_HUMAN";
