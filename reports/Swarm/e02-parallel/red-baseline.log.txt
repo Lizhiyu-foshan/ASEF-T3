@@ -1,0 +1,26 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 100
++ ... -T3; $out = npx.cmd vitest run scripts/tests/e02-parallel-contract.te ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ 鉂?scripts/tests/e02-parallel-contract.test.mts (0 test)
+
+鈳幆鈳幆鈳幆 Failed Suites 1 鈳幆鈳幆鈳幆鈳?
+ FAIL  scripts/tests/e02-parallel-contract.test.mts [ scripts/tests/e02-parallel-contract.test.mts ]
+Error: Failed to load url ../../packages/runtime/src/parallel (resolved id: ../../packages/runtime/src/parallel) in D:/
+ASEF-T3/scripts/tests/e02-parallel-contract.test.mts. Does the file exist?
+ 鉂?loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/1]鈳?
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:15:58
+   Duration  1.23s (transform 127ms, setup 0ms, collect 0ms, tests 0ms, environment 1ms, prepare 335ms)
+
+
