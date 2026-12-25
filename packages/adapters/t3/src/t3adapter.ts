@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { performance } from "node:perf_hooks";
 
@@ -42,9 +42,13 @@ export interface T3Adapter {
   workflowShow(runId: string): { run: any; steps: any[] };
   workflowStart(name: string, key: string, input?: unknown): { runId: string };
   workflowCancel(runId: string, reason?: string): void;
-  workflowSignal(runId: string, waitName: string, value: unknown): "delivered" | "buffered";
+  workflowSignal(runId: string, waitName: string, value: unknown, signalId?: string): "delivered" | "buffered";
   workflowWithdraw(runId: string, waitName: string): void;
   workflowQuestions(): Array<{ runId: string; waitName: string; question: any }>;
+  /** JSON-native questions listing (avoids legacy 3-line text pairing). */
+  workflowQuestionsJson(): Array<{ runId: string; waitName: string; question: any }>;
+  /** Re-run a paused run's failed step via `t3 workflow resume`. */
+  workflowResume(runId: string): void;
   getAuditTrail(): T3CallRecord[];
 }
 
@@ -53,6 +57,57 @@ export interface T3AdapterOptions {
   nodePath?: string;
   runner?: T3Runner;
   nowUtc?: () => string;
+  /** Timeout for the built-in spawnSync fallback (default 30000ms). Custom runner is caller-owned. */
+  timeoutMs?: number;
+}
+
+/**
+ * Non-blocking async runner for long-lived processes (Daemon). Executes `t3 workflow <args>`
+ * via child_process.spawn without blocking the event loop; kills and rejects with T3_TIMEOUT
+ * on timeout.
+ */
+export function createAsyncT3Runner(options: {
+  launcherPath: string;
+  nodePath?: string;
+  timeoutMs?: number;
+}): (args: string[]) => Promise<T3RunnerResult> {
+  const { launcherPath, nodePath, timeoutMs = 30000 } = options;
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    throw new RangeError("timeoutMs must be a positive finite number");
+  }
+  return (args: string[]) =>
+    new Promise<T3RunnerResult>((resolve, reject) => {
+      const child = spawn(nodePath ?? process.execPath, [launcherPath, "workflow", ...args], {
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      let stdout = "";
+      let stderr = "";
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        child.kill("SIGKILL");
+        const err = new Error(`t3 workflow timed out after ${timeoutMs}ms`);
+        (err as NodeJS.ErrnoException).code = "T3_TIMEOUT";
+        reject(err);
+      }, timeoutMs);
+      child.stdout?.setEncoding("utf8");
+      child.stderr?.setEncoding("utf8");
+      child.stdout?.on("data", (chunk: string) => { stdout += chunk; });
+      child.stderr?.on("data", (chunk: string) => { stderr += chunk; });
+      child.on("error", (err) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(err);
+      });
+      child.on("close", (code) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve({ stdout, stderr, exitCode: code });
+      });
+    });
 }
 
 class T3AdapterError extends Error {
@@ -110,7 +165,7 @@ function parseQuestions(stdout: string): Array<{ runId: string; waitName: string
 }
 
 export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
-  const { launcherPath, nodePath, runner, nowUtc = () => new Date().toISOString() } = options;
+  const { launcherPath, nodePath, runner, nowUtc = () => new Date().toISOString(), timeoutMs = 30000 } = options;
   const trail: T3CallRecord[] = [];
 
   const runCommand = (args: string[], trailArgs: string[] = args): T3RunnerResult => {
@@ -126,7 +181,15 @@ export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
         : (() => {
             const spawned = spawnSync(nodePath ?? process.execPath, [launcherPath, ...fullArgs], {
               encoding: "utf8",
+              timeout: timeoutMs,
             });
+            const errCode = (spawned.error as NodeJS.ErrnoException | undefined)?.code;
+            if (errCode === "ETIMEDOUT" || (spawned.error && spawned.signal)) {
+              throw new T3AdapterError("T3_TIMEOUT", `t3 ${args[0] ?? ""} timed out after ${timeoutMs}ms`);
+            }
+            if (spawned.error) {
+              throw spawned.error;
+            }
             return {
               stdout: spawned.stdout ?? "",
               stderr: spawned.stderr ?? "",
@@ -190,9 +253,12 @@ export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
       runChecked(args);
     },
 
-    workflowSignal(runId: string, waitName: string, value: unknown): "delivered" | "buffered" {
+    workflowSignal(runId: string, waitName: string, value: unknown, signalId?: string): "delivered" | "buffered" {
       const payload = JSON.stringify(value);
       const args = ["signal", payload, "--run", runId, "--wait", waitName];
+      if (signalId !== undefined) {
+        args.push("--id", signalId);
+      }
       const trailArgs = [...args];
       trailArgs[1] = redactSignalPayload(payload);
       const { stdout } = runChecked(args, trailArgs);
@@ -215,6 +281,28 @@ export function createT3Adapter(options: T3AdapterOptions): T3Adapter {
     workflowQuestions(): Array<{ runId: string; waitName: string; question: any }> {
       const { stdout } = runChecked(["questions"]);
       return parseQuestions(stdout);
+    },
+
+    workflowQuestionsJson(): Array<{ runId: string; waitName: string; question: any }> {
+      const { stdout } = runChecked(["questions", "--json"]);
+      const raw = parseJson<unknown>(stdout);
+      if (!Array.isArray(raw)) {
+        throw new T3AdapterError("T3_PARSE_ERROR", "Expected array from questions --json");
+      }
+      return raw.map((item) => {
+        const rec = item as Record<string, unknown>;
+        const runId = String(rec.runId ?? rec.run_id ?? rec.run ?? "");
+        const waitName = String(rec.waitName ?? rec.wait ?? rec.name ?? "");
+        if (!runId || !waitName) {
+          throw new T3AdapterError("T3_PARSE_ERROR", `Missing runId/wait in question item: ${JSON.stringify(item).slice(0, 120)}`);
+        }
+        const question = rec.question ?? rec.request ?? rec.body ?? rec;
+        return { runId, waitName, question };
+      });
+    },
+
+    workflowResume(runId: string): void {
+      runChecked(["resume", runId, "--json"]);
     },
 
     getAuditTrail(): T3CallRecord[] {

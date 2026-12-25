@@ -1,0 +1,81 @@
+﻿{
+  "P1": {
+    "key": "d01-probe-idem-1798168974533",
+    "runId1": "2b4685b71451a6fe76c5656056c8508f",
+    "runId2": "2b4685b71451a6fe76c5656056c8508f",
+    "sameRunId": true,
+    "countInListForRunId": 1,
+    "differentInputSameKey": {
+      "runId": "2b4685b71451a6fe76c5656056c8508f",
+      "sameAsFirst": true
+    }
+  },
+  "P2_summary": {
+    "legacyQ": 1,
+    "jsonQ": 1,
+    "firstSig": "delivered",
+    "afterAnswer": {
+      "matched": true,
+      "status": "completed",
+      "result": {
+        "bumped": 1
+      },
+      "detail": null
+    },
+    "late": {
+      "signalExit": 0,
+      "signalStdout": "Kept until a run waits for it.",
+      "statusUnchanged": true,
+      "status": "completed",
+      "resultUnchanged": true
+    }
+  },
+  "P3": {
+    "statusAfterCancel": "cancelled",
+    "endedAtSet": true,
+    "signalAfterCancel": {
+      "exitCode": 0,
+      "stdout": "Kept until a run waits for it.",
+      "stderr": ""
+    },
+    "statusStillUnchanged": true,
+    "endedAtUnchanged": true
+  },
+  "P4": {
+    "withdrawStatus": "stopped",
+    "resumeNonPaused": {
+      "ok": true
+    }
+  },
+  "P5": {
+    "harnessProbes": [
+      {
+        "id": "opencode",
+        "executable": "D:\\OpenCode\\resources\\opencode-cli.exe",
+        "exists": false,
+        "versionProbe": "",
+        "lockModelSlug": "zai-coding-plan/glm-5.3"
+      },
+      {
+        "id": "acpRegistry_kimicode",
+        "executable": "D:\\kimi-code\\Scripts\\kimi-cli.exe",
+        "exists": true,
+        "versionProbe": "kimi, version 1.49.0",
+        "lockModelSlug": "kimi-code/kimi-for-coding"
+      }
+    ],
+    "configuredProviderInstances": [
+      "opencode (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "acpRegistry_kimicode (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "codex (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "claudeAgent (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "opencode (@C:/Users/home/.t3/userdata/settings.json)",
+      "acpRegistry_kimicode (@C:/Users/home/.t3/userdata/settings.json)",
+      "codex (@C:/Users/home/.t3/userdata/settings.json)",
+      "claudeAgent (@C:/Users/home/.t3/userdata/settings.json)"
+    ],
+    "codexProbeNote": "Codex 鍛ㄩ搴﹀彈闄愶細鎸夌敤鎴锋寚绀轰笉鍙戣捣 Codex 妯″瀷璋冪敤锛涗粎鏍告煡閿佸唴 opencode 涓?acpRegistry_kimicode 鍙墽琛屼欢鍙?T3 閰嶇疆"
+  },
+  "leftoverOpenQuestions": 0
+}
+

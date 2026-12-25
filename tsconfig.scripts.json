@@ -16,6 +16,8 @@
     "scripts/e2e-m8.mts",
     "scripts/e2e-m8b.mts",
     "scripts/h4-drill.mts",
+    "scripts/asefd.mts",
+    "scripts/d01-t3-probe.mts",
     "scripts/tests/**/*.test.mts"
   ]
 }

@@ -1,0 +1,46 @@
+﻿{
+  "ok": false,
+  "checks": [
+    {
+      "name": "daemon_config_schema",
+      "status": "PASS",
+      "detail": "PASS: daemon config conforms to schema and policy constraints"
+    },
+    {
+      "name": "automation_config_schema",
+      "status": "PASS",
+      "detail": "PASS: automation config conforms to schema and policy constraints"
+    },
+    {
+      "name": "delivery_cap_boundary",
+      "status": "PASS",
+      "detail": "daemon delivery_cap=EXPORT_ONLY, project target=EXPORT_ONLY锛堣繎鏈熶笂闄?EXPORT_ONLY锛?
+    },
+    {
+      "name": "parallel_mode_boundary",
+      "status": "PASS",
+      "detail": "parallel_mode=serial锛堟湭缁?H1 鍩虹嚎淇鎵瑰噯蹇呴』 serial锛?
+    },
+    {
+      "name": "t3_version_lock_match",
+      "status": "PASS",
+      "detail": "cli=0.1.17 lock=0.1.17"
+    },
+    {
+      "name": "t3_server_reachable",
+      "status": "PASS",
+      "detail": "exit=0, runs_visible=60"
+    },
+    {
+      "name": "gh_auth",
+      "status": "PASS",
+      "detail": "gh authenticated (account hidden from summary)"
+    },
+    {
+      "name": "dual_harness_effective_binaries",
+      "status": "FAIL",
+      "detail": "D:\\OpenCode\\resources\\opencode-cli.exe: MISSING 2.5.1 | D:\\kimi-code\\Scripts\\kimi-cli.exe: MISSING 1.49.0"
+    }
+  ]
+}
+

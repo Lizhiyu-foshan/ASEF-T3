@@ -58,3 +58,8 @@ jobs:
 
       - name: Validate example project config
         run: node scripts/validate-config.mjs
+
+      - name: Validate automation and daemon example configs
+        run: |
+          node scripts/validate-daemon-config.mjs --config config/automation.config.example.json
+          node scripts/validate-daemon-config.mjs --config config/daemon.config.example.json

@@ -1,0 +1,187 @@
+{
+  "startedAt": "2026-12-25T03:27:04.132Z",
+  "launcher": "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs",
+  "host": "win32 x64",
+  "P1_key_idempotency": {
+    "key": "d01-probe-idem-1798169224132",
+    "runId1": "c3d3d8afe05a685e11125c9fcc44c985",
+    "runId2": "c3d3d8afe05a685e11125c9fcc44c985",
+    "sameRunId": true,
+    "countInListForRunId": 1,
+    "differentInputSameKey": {
+      "runId": "c3d3d8afe05a685e11125c9fcc44c985",
+      "sameAsFirst": true
+    }
+  },
+  "P1_waiting_state": {
+    "matched": true,
+    "status": "waiting",
+    "stepsCount": 2
+  },
+  "P2_question_and_signal": {
+    "legacyQuestionsFound": 1,
+    "jsonQuestionsFound": 1,
+    "jsonQuestionShape": {
+      "title": "M0 probe (bump=1). Continue?",
+      "choices": [
+        "Continue",
+        "Hold"
+      ]
+    },
+    "rawQuestionsJsonSample": [
+      {
+        "runId": "c3d3d8afe05a685e11125c9fcc44c985",
+        "name": "probe_gate",
+        "request": {
+          "title": "M0 probe (bump=1). Continue?",
+          "choices": [
+            "Continue",
+            "Hold"
+          ]
+        },
+        "askedAt": "2026-12-25T03:27:05.056Z",
+        "thread": null
+      }
+    ],
+    "firstSignalResult": "delivered",
+    "duplicateSignalSameValue": {
+      "exitCode": 0,
+      "stdout": "Already delivered.",
+      "stderr": ""
+    },
+    "duplicateSignalDiffValue": {
+      "exitCode": 0,
+      "stdout": "Already delivered.",
+      "stderr": ""
+    },
+    "afterAnswer": {
+      "matched": true,
+      "status": "completed",
+      "result": {
+        "bumped": 1
+      },
+      "detail": null
+    },
+    "stepsSnapshot": [
+      {
+        "name": "bump_counter",
+        "kind": "step",
+        "status": "completed",
+        "attempts": 1,
+        "detail": null,
+        "threadId": null,
+        "environmentId": null,
+        "result": 1,
+        "said": null,
+        "startedAt": "2026-12-25T03:27:05.045Z",
+        "endedAt": "2026-12-25T03:27:05.046Z"
+      },
+      {
+        "name": "probe_gate",
+        "kind": "ask",
+        "status": "completed",
+        "attempts": 1,
+        "detail": null,
+        "threadId": null,
+        "environmentId": null,
+        "result": {
+          "choice": "Continue",
+          "answeredBy": "t3 workflow signal",
+          "answeredAt": "2026-12-25T03:27:13.022Z"
+        },
+        "said": null,
+        "startedAt": "2026-12-25T03:27:05.054Z",
+        "endedAt": "2026-12-25T03:27:13.065Z"
+      }
+    ]
+  },
+  "P2_late_signal_on_completed": {
+    "signalExit": 0,
+    "signalStdout": "Kept until a run waits for it.",
+    "statusUnchanged": true,
+    "status": "completed",
+    "resultUnchanged": true
+  },
+  "P3_cancel_and_post_cancel_signal": {
+    "statusAfterCancel": "cancelled",
+    "endedAtSet": true,
+    "signalAfterCancel": {
+      "exitCode": 0,
+      "stdout": "Kept until a run waits for it.",
+      "stderr": ""
+    },
+    "statusStillUnchanged": true,
+    "endedAtUnchanged": true
+  },
+  "P4_withdraw_and_recovery": {
+    "withdrawStatus": "stopped",
+    "withdrawDetail": "held back by probe gate",
+    "crossInstanceReadbackB": {
+      "c3d3d8afe05a685e11125c9fcc44c985": {
+        "status": "completed",
+        "result": {
+          "bumped": 1
+        },
+        "endedAt": "2026-12-25T03:27:13.071Z"
+      },
+      "b44c349c68cc87b7aa188affa85a02b9": {
+        "status": "cancelled",
+        "result": null,
+        "endedAt": "2026-12-25T03:27:21.514Z"
+      },
+      "0ba2204d9b3c2c168d0bfa10ef43b5d7": {
+        "status": "stopped",
+        "result": null,
+        "endedAt": "2026-12-25T03:27:28.182Z"
+      }
+    },
+    "resumeOnNonPausedCancelledRun": {
+      "ok": true
+    }
+  },
+  "P5_dual_harness": {
+    "harnessProbes": [
+      {
+        "id": "opencode",
+        "executable": "D:\\OpenCode\\resources\\opencode-cli.exe",
+        "exists": false,
+        "versionProbe": "",
+        "lockModelSlug": "zai-coding-plan/glm-5.3"
+      },
+      {
+        "id": "acpRegistry_kimicode",
+        "executable": "D:\\kimi-code\\Scripts\\kimi-cli.exe",
+        "exists": true,
+        "versionProbe": "kimi, version 1.49.0",
+        "lockModelSlug": "kimi-code/kimi-for-coding"
+      }
+    ],
+    "configuredProviderInstances": [
+      "opencode (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "acpRegistry_kimicode (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "codex (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "claudeAgent (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "opencode (@C:/Users/home/.t3/userdata/settings.json)",
+      "acpRegistry_kimicode (@C:/Users/home/.t3/userdata/settings.json)",
+      "codex (@C:/Users/home/.t3/userdata/settings.json)",
+      "claudeAgent (@C:/Users/home/.t3/userdata/settings.json)"
+    ],
+    "codexProbeNote": "Codex 周额度受限：按用户指示不发起 Codex 模型调用；仅核查锁内 opencode 与 acpRegistry_kimicode 可执行件及 T3 配置"
+  },
+  "cleanup": [
+    {
+      "runId": "c3d3d8afe05a685e11125c9fcc44c985",
+      "afterCleanupStatus": "completed"
+    },
+    {
+      "runId": "b44c349c68cc87b7aa188affa85a02b9",
+      "afterCleanupStatus": "cancelled"
+    },
+    {
+      "runId": "0ba2204d9b3c2c168d0bfa10ef43b5d7",
+      "afterCleanupStatus": "stopped"
+    }
+  ],
+  "finishedAt": "2026-12-25T03:27:36.708Z",
+  "leftoverOpenQuestionsOnProbeRuns": 0
+}

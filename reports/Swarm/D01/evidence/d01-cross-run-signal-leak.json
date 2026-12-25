@@ -1,0 +1,19 @@
+{
+  "key": "d01-leak-probe-1798169061018",
+  "runId": "6e7f462bbdaec9fc643b54dc8f41af72",
+  "statusAt2_5s": "waiting",
+  "resultAt2_5s": null,
+  "steps": [
+    {
+      "name": "bump_counter",
+      "status": "completed",
+      "result": 1
+    },
+    {
+      "name": "probe_gate",
+      "status": "running",
+      "result": null
+    }
+  ],
+  "cleanupStatus": "cancelled"
+}

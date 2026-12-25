@@ -1,0 +1,5 @@
+=== config validation ===
+errors: 0
+PASS: config conforms to schema structure and delivery constraints
+
+[stderr]

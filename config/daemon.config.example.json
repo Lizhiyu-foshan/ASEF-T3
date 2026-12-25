@@ -1,0 +1,23 @@
+{
+  "schema_version": "asef.daemon/v1",
+  "instance_id": "local-primary",
+  "data_dir": "D:/ASEF-T3/sandboxes/swarm-daemon-data",
+  "host": "127.0.0.1",
+  "port": 4877,
+  "project_config_path": "config/project.example.json",
+  "automation_config_path": "config/automation.config.example.json",
+  "t3": {
+    "server_port": 3773,
+    "intake_workflow": "asef_export",
+    "version_lock_path": "config/t3-version.lock",
+    "launcher_path": "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs"
+  },
+  "poll_defaults": {
+    "directory_stability_ms": 2000,
+    "directory_rescan_ms": 300000,
+    "github_poll_ms": 60000,
+    "bot_poll_ms": 5000
+  },
+  "delivery_cap": "EXPORT_ONLY",
+  "parallel_mode": "serial"
+}

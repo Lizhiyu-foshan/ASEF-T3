@@ -1,0 +1,82 @@
+{
+  "P1": {
+    "key": "d01-probe-idem-1798169224132",
+    "runId1": "c3d3d8afe05a685e11125c9fcc44c985",
+    "runId2": "c3d3d8afe05a685e11125c9fcc44c985",
+    "sameRunId": true,
+    "countInListForRunId": 1,
+    "differentInputSameKey": {
+      "runId": "c3d3d8afe05a685e11125c9fcc44c985",
+      "sameAsFirst": true
+    }
+  },
+  "P2_summary": {
+    "legacyQ": 1,
+    "jsonQ": 1,
+    "firstSig": "delivered",
+    "afterAnswer": {
+      "matched": true,
+      "status": "completed",
+      "result": {
+        "bumped": 1
+      },
+      "detail": null
+    },
+    "late": {
+      "signalExit": 0,
+      "signalStdout": "Kept until a run waits for it.",
+      "statusUnchanged": true,
+      "status": "completed",
+      "resultUnchanged": true
+    }
+  },
+  "P3": {
+    "statusAfterCancel": "cancelled",
+    "endedAtSet": true,
+    "signalAfterCancel": {
+      "exitCode": 0,
+      "stdout": "Kept until a run waits for it.",
+      "stderr": ""
+    },
+    "statusStillUnchanged": true,
+    "endedAtUnchanged": true
+  },
+  "P4": {
+    "withdrawStatus": "stopped",
+    "resumeNonPaused": {
+      "ok": true
+    }
+  },
+  "P5": {
+    "harnessProbes": [
+      {
+        "id": "opencode",
+        "executable": "D:\\OpenCode\\resources\\opencode-cli.exe",
+        "exists": false,
+        "versionProbe": "",
+        "lockModelSlug": "zai-coding-plan/glm-5.3"
+      },
+      {
+        "id": "acpRegistry_kimicode",
+        "executable": "D:\\kimi-code\\Scripts\\kimi-cli.exe",
+        "exists": true,
+        "versionProbe": "kimi, version 1.49.0",
+        "lockModelSlug": "kimi-code/kimi-for-coding"
+      }
+    ],
+    "configuredProviderInstances": [
+      "opencode (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "acpRegistry_kimicode (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "codex (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "claudeAgent (@D:\\ASEF-T3\\apps-home\\.t3\\userdata\\settings.json)",
+      "opencode (@C:/Users/home/.t3/userdata/settings.json)",
+      "acpRegistry_kimicode (@C:/Users/home/.t3/userdata/settings.json)",
+      "codex (@C:/Users/home/.t3/userdata/settings.json)",
+      "claudeAgent (@C:/Users/home/.t3/userdata/settings.json)"
+    ],
+    "codexProbeNote": "Codex 周额度受限：按用户指示不发起 Codex 模型调用；仅核查锁内 opencode 与 acpRegistry_kimicode 可执行件及 T3 配置"
+  },
+  "leftoverOpenQuestions": 0
+}
+
+[stderr]

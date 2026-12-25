@@ -1,0 +1,22 @@
+{
+  "schema_version": "asef.automation/v1",
+  "project_id": "repair-demo",
+  "project_config_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "sources": [
+    { "id": "chat-1", "kind": "bot", "connection_ref": "bot-pilot", "allow_threads": ["demo-requests"] },
+    { "id": "docs-1", "kind": "directory", "root_ref": "approved-inbox", "include": ["**/*.md", "**/*.json", "**/*.log"] },
+    { "id": "repo-1", "kind": "github", "repository_ref": "pilot-repo", "branch": "main", "intake_label": "asef-intake" }
+  ],
+  "route_by_step": {
+    "draft": "coordinator",
+    "spec_review": "reviewer",
+    "api": "implementer",
+    "ui": "ui_impl",
+    "verification": "auditor"
+  },
+  "extra_profiles": {
+    "ui_impl": { "provider": "opencode", "model": "project-approved-model" }
+  },
+  "parallel": { "mode": "serial", "max_isolated_writers": 1 },
+  "delivery_cap": "EXPORT_ONLY"
+}

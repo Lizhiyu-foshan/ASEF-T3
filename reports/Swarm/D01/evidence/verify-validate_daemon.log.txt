@@ -1,0 +1,3 @@
+PASS: daemon config conforms to schema and policy constraints
+
+[stderr]

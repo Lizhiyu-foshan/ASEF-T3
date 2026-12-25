@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "daemon_config_schema",
+      "status": "PASS",
+      "detail": "PASS: daemon config conforms to schema and policy constraints"
+    },
+    {
+      "name": "automation_config_schema",
+      "status": "PASS",
+      "detail": "PASS: automation config conforms to schema and policy constraints"
+    },
+    {
+      "name": "delivery_cap_boundary",
+      "status": "PASS",
+      "detail": "daemon delivery_cap=EXPORT_ONLY, project target=EXPORT_ONLY（近期上限 EXPORT_ONLY）"
+    },
+    {
+      "name": "parallel_mode_boundary",
+      "status": "PASS",
+      "detail": "parallel_mode=serial（未经 H1 基线修订批准必须 serial）"
+    },
+    {
+      "name": "t3_version_lock_match",
+      "status": "PASS",
+      "detail": "cli=0.1.17 lock=0.1.17"
+    },
+    {
+      "name": "t3_server_reachable",
+      "status": "PASS",
+      "detail": "exit=0, runs_visible=63"
+    },
+    {
+      "name": "gh_auth",
+      "status": "PASS",
+      "detail": "gh authenticated (account hidden from summary)"
+    },
+    {
+      "name": "dual_harness_effective_binaries",
+      "status": "PASS",
+      "detail": "opencode: ok 'opencode v2.6.7' at D:\\OpenCode\\opencode-cli.exe (effective differs from lock), lock_version=2.5.1 | acpRegistry_kimicode: ok 'kimi, version 1.49.0' at D:\\kimi-code\\Scripts\\kimi-cli.exe, lock_version=1.49.0"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://asef.local/schemas/daemon.config.schema.json",
+  "title": "ASEF Local Daemon Config (asef.daemon/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "instance_id", "data_dir", "host", "port", "project_config_path", "automation_config_path", "t3", "poll_defaults", "delivery_cap", "parallel_mode"],
+  "properties": {
+    "schema_version": { "const": "asef.daemon/v1" },
+    "instance_id": { "type": "string", "minLength": 1 },
+    "data_dir": { "type": "string", "minLength": 1 },
+    "host": { "type": "string", "const": "127.0.0.1" },
+    "port": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+    "project_config_path": { "type": "string", "minLength": 1 },
+    "automation_config_path": { "type": "string", "minLength": 1 },
+    "t3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["server_port", "intake_workflow", "version_lock_path"],
+      "properties": {
+        "server_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "intake_workflow": { "type": "string", "minLength": 1 },
+        "version_lock_path": { "type": "string", "minLength": 1 },
+        "launcher_path": { "type": "string", "minLength": 1 }
+      }
+    },
+    "poll_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["directory_stability_ms", "directory_rescan_ms", "github_poll_ms", "bot_poll_ms"],
+      "properties": {
+        "directory_stability_ms": { "type": "integer", "minimum": 200 },
+        "directory_rescan_ms": { "type": "integer", "minimum": 5000 },
+        "github_poll_ms": { "type": "integer", "minimum": 5000 },
+        "bot_poll_ms": { "type": "integer", "minimum": 1000 }
+      }
+    },
+    "delivery_cap": { "type": "string", "enum": ["EXPORT_ONLY", "PR_ONLY", "STAGING", "PRODUCTION"] },
+    "parallel_mode": { "type": "string", "enum": ["serial", "isolated"] }
+  }
+}
