@@ -1,0 +1,131 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 142
++ ... "; Push-Location "sandboxes\$s"; $o = npx.cmd vitest run 2>&1 | Out-S ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3/sandboxes/swarm-f03
+
+ 鉂?packages/policy/tests/f03-policy-contract.test.ts (11 tests | 6 failed) 19ms
+   脳 F03-A policy 瀵煎嚭涓婇檺 > EXPORT_ONLY 涓?push/merge/deploy_production/create_pr 鍏ㄩ儴 DENY锛堝嵆渚挎巿鏉冧笌 riskCeiling 瓒冲锛?9ms
+     鈫?expected 'ALLOW' to be 'DENY' // Object.is equality
+   脳 F03-A policy 瀵煎嚭涓婇檺 > PR_ONLY 涓?push/create_pr 鍏佽浣?merge 鎷掔粷 1ms
+     鈫?expected 'ALLOW' to be 'DENY' // Object.is equality
+   脳 F03-B release H4/鏈潵绛剧讲/闈炴硶鏃堕棿 > H4 鍐冲畾涓嶅緱姝ｅ悜鍙戝竷 RELEASE 2ms
+     鈫?expected true to be false // Object.is equality
+   脳 F03-B release H4/鏈潵绛剧讲/闈炴硶鏃堕棿 > 鏈潵绛剧讲锛坉ecision.at > 璇锋眰鏃堕棿锛変笉寰楃敓鏁?1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F03-B release H4/鏈潵绛剧讲/闈炴硶鏃堕棿 > 闈?ISO_Z 鏃堕棿鏍煎紡绛剧讲鎷掔粷 1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F03-C gateway 绾垫繁瀵煎嚭涓婇檺 > EXPORT_ONLY 缃戝叧鍗充究鏀跺埌 ALLOW verdict 涔熸嫤鎴?merge/push/deploy锛屼絾鏀捐鏈湴 export 1ms
+     鈫?expected true to be false // Object.is equality
+
+鈳幆鈳幆鈳幆鈳?Failed Tests 6 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/policy/tests/f03-policy-contract.test.ts > F03-A policy 瀵煎嚭涓婇檺 > EXPORT_ONLY 涓?push/merge/deploy_produc
+tion/create_pr 鍏ㄩ儴 DENY锛堝嵆渚挎巿鏉冧笌 riskCeiling 瓒冲锛?AssertionError: expected 'ALLOW' to be 'DENY' // Object.is equality
+
+Expected: "DENY"
+Received: "ALLOW"
+
+ 鉂?packages/policy/tests/f03-policy-contract.test.ts:27:52
+     25|   it("EXPORT_ONLY 涓?push/merge/deploy_production/create_pr 鍏ㄩ儴 DENY鈥?     26|     for (const a of ["push", "me
+rge", "deploy_production", "create_pr"鈥?     27|       expect(policyReq(a, "EXPORT_ONLY").decision).toBe("DENY");
+       |                                                    ^
+     28|     }
+     29|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/6]鈳?
+ FAIL  packages/policy/tests/f03-policy-contract.test.ts > F03-A policy 瀵煎嚭涓婇檺 > PR_ONLY 涓?push/create_pr 鍏佽浣?merge 鎷掔
+粷
+AssertionError: expected 'ALLOW' to be 'DENY' // Object.is equality
+
+Expected: "DENY"
+Received: "ALLOW"
+
+ 鉂?packages/policy/tests/f03-policy-contract.test.ts:38:52
+     36|     expect(policyReq("push", "PR_ONLY").decision).toBe("ALLOW");
+     37|     expect(policyReq("create_pr", "PR_ONLY").decision).toBe("ALLOW");
+     38|     expect(policyReq("merge", "PR_ONLY").decision).toBe("DENY");
+       |                                                    ^
+     39|   });
+     40| });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[2/6]鈳?
+ FAIL  packages/policy/tests/f03-policy-contract.test.ts > F03-B release H4/鏈潵绛剧讲/闈炴硶鏃堕棿 > H4 鍐冲畾涓嶅緱姝ｅ悜鍙戝竷 RELEASE
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/policy/tests/f03-policy-contract.test.ts:58:18
+     56|   it("H4 鍐冲畾涓嶅緱姝ｅ悜鍙戝竷 RELEASE", () => {
+     57|     const { r } = setupRelease("H4", "2026-12-25T01:00:00Z", "2026-12-鈥?     58|     expect(r.ok).toBe(false);
+       |                  ^
+     59|   });
+     60|   it("鏈潵绛剧讲锛坉ecision.at > 璇锋眰鏃堕棿锛変笉寰楃敓鏁?, () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[3/6]鈳?
+ Test Files  1 failed (1)
+ FAIL  packages/policy/tests/f03-policy-contract.test.ts > F03-B release H4/鏈潵绛剧讲/闈炴硶鏃堕棿 > 鏈潵绛剧讲锛坉ecision.at > 璇锋眰鏃堕棿
+锛変笉寰楃敓鏁?AssertionError: expected true to be false // Object.is equality
+      Tests  6 failed | 5 passed (11)
+   Start at  11:07:08
+   Duration  1.22s (transform 126ms, setup 0ms, collect 196ms, tests 19ms, environment 0ms, prepare 508ms)
+
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/policy/tests/f03-policy-contract.test.ts:62:18
+     60|   it("鏈潵绛剧讲锛坉ecision.at > 璇锋眰鏃堕棿锛変笉寰楃敓鏁?, () => {
+     61|     const { r } = setupRelease("H3", "2026-12-25T05:00:00Z", "2026-12-鈥?     62|     expect(r.ok).toBe(false);
+       |                  ^
+     63|   });
+     64|   it("闈?ISO_Z 鏃堕棿鏍煎紡绛剧讲鎷掔粷", () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[4/6]鈳?
+ FAIL  packages/policy/tests/f03-policy-contract.test.ts > F03-B release H4/鏈潵绛剧讲/闈炴硶鏃堕棿 > 闈?ISO_Z 鏃堕棿鏍煎紡绛剧讲鎷掔粷
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/policy/tests/f03-policy-contract.test.ts:68:19
+     66|     g.registerEnvironment("e1", "PROD");
+     67|     const gd = g.grantDecision({ decisionId: "bad", kind: "H3", envId:鈥?     68|     expect(gd.ok).toBe(false)
+;
+       |                   ^
+     69|   });
+     70|   it("瀹為檯鍒跺搧鎽樿婕傜Щ鎷掔粷锛圓RTIFACT_DRIFT 淇濇寔锛?, () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[5/6]鈳?
+ FAIL  packages/policy/tests/f03-policy-contract.test.ts > F03-C gateway 绾垫繁瀵煎嚭涓婇檺 > EXPORT_ONLY 缃戝叧鍗充究鏀跺埌 ALLOW verdic
+t 涔熸嫤鎴?merge/push/deploy锛屼絾鏀捐鏈湴 export
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/policy/tests/f03-policy-contract.test.ts:82:106
+     80|   it("EXPORT_ONLY 缃戝叧鍗充究鏀跺埌 ALLOW verdict 涔熸嫤鎴?merge/push/deploy鈥?     81|     const gw = createGateway({ deli
+veryCap: "EXPORT_ONLY" } as never) 鈥?     82|     expect(gw.dispatch({ action: "merge", target: "x", paramsJson: "{}鈥? 
+      |                                                                                                          ^
+     83|     expect(gw.dispatch({ action: "push", target: "x", paramsJson: "{}"鈥?     84|     expect(gw.dispatch({ acti
+on: "deploy_production", target: "x", par鈥?
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[6/6]鈳?
+

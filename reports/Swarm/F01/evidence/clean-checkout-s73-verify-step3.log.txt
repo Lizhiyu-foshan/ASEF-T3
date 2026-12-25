@@ -1,0 +1,4 @@
+
+> asef-t3@0.1.0-m0 typecheck
+> tsc -p packages/contracts/tsconfig.json --noEmit
+

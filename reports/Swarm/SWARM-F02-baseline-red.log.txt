@@ -1,0 +1,199 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 142
++ ... "; Push-Location "sandboxes\$s"; $o = npx.cmd vitest run 2>&1 | Out-S ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3/sandboxes/swarm-f02
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts (12 tests | 9 failed) 23ms
+   脳 F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 绌哄繀闇€娓呭崟蹇呴』鎷掔粷 9ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 缂?headSha / 绌哄瓧绗︿覆涓嶅緱鏀捐 1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 鏈拤浣?expectedArtifactDigest锛堢渷鐣ワ級涓嶅緱鏀捐 1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 鐢ㄤ緥鏁颁负璐熸暟鎴?NaN 鎷掔粷 1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-B determineCandidate 缂鸿瘉鎷掔粷 > 缂?input.subjectSha 涓嶅緱鎴愪负鍊欓€?1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-B determineCandidate 缂鸿瘉鎷掔粷 > 缂?testCounts锛堟墽琛屾暟鏈姤鍛婏級涓嶅緱鎴愪负鍊欓€?1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-B determineCandidate 缂鸿瘉鎷掔粷 > 缁撴灉缂?subjectSha 鑰?input 鏈?subjectSha 涓嶅緱鎴愪负鍊欓€?1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-C testgen 淇濇姢鏂█涓庣┖鐢ㄤ緥鎷掔粷 > 绌?acceptance_criteria 鍚堝悓蹇呴』 INVALID_CONTRACT 1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F02-C testgen 淇濇姢鏂█涓庣┖鐢ㄤ緥鎷掔粷 > 绌虹敤渚嬭鍒掞紙娓呯┖鍙椾繚鎶ょ敤渚嬶級runDevLoop 涓嶅緱 accepted 1ms
+     鈫?expected true to be false // Object.is equality
+
+鈳幆鈳幆鈳幆鈳?Failed Tests 9 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 绌哄繀闇€娓呭崟蹇呴』鎷掔粷
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:44:18
+     42|   it("绌哄繀闇€娓呭崟蹇呴』鎷掔粷", () => {
+     43|     const r = preDeliveryGate({ ...goodDeliveryInput(), requiredChecks鈥?     44|     expect(r.ok).toBe(false);
+       |                  ^
+     45|   });
+     46|   it("缂?headSha / 绌哄瓧绗︿覆涓嶅緱鏀捐", () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 缂?headSha / 绌哄瓧绗︿覆涓
+嶅緱鏀捐
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:48:18
+     46|   it("缂?headSha / 绌哄瓧绗︿覆涓嶅緱鏀捐", () => {
+     47|     const r = preDeliveryGate({ ...goodDeliveryInput(), headSha: "", r鈥?     48|     expect(r.ok).toBe(false);
+       |                  ^
+     49|   });
+     50|   it("鏈拤浣?expectedArtifactDigest锛堢渷鐣ワ級涓嶅緱鏀捐", () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[2/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 鏈拤浣?expectedArtifa
+ctDigest锛堢渷鐣ワ級涓嶅緱鏀捐
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:53:48
+     51|     const input = goodDeliveryInput() as Record<string, unknown>;
+     52|     delete input.expectedArtifactDigest;
+     53|     expect(preDeliveryGate(input as never).ok).toBe(false);
+       |                                                ^
+     54|   });
+     55|   it("鐢ㄤ緥鏁颁负璐熸暟鎴?NaN 鎷掔粷", () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[3/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-A preDeliveryGate 缂鸿瘉涓庣┖闆嗘嫆缁?> 鐢ㄤ緥鏁颁负璐熸暟鎴?NaN 鎷掔粷
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:56:115
+     54|   });
+     55|   it("鐢ㄤ緥鏁颁负璐熸暟鎴?NaN 鎷掔粷", () => {
+     56|     expect(preDeliveryGate({ ...goodDeliveryInput(), requiredChecks: [鈥?       |                              
+                                                                                     ^
+     57|     expect(preDeliveryGate({ ...goodDeliveryInput(), requiredChecks: [鈥?     58|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[4/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-B determineCandidate 缂鸿瘉鎷掔粷 > 缂?input.subjectSha 涓
+嶅緱鎴愪负鍊欓€?AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:68:25
+     66|   it("缂?input.subjectSha 涓嶅緱鎴愪负鍊欓€?, () => {
+     67|     const d = determineCandidate({ results: [passResult("unit") as nev鈥?     68|     expect(d.candidate).toBe(
+false);
+       |                         ^
+     69|   });
+     70|   it("缂?testCounts锛堟墽琛屾暟鏈姤鍛婏級涓嶅緱鎴愪负鍊欓€?, () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[5/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-B determineCandidate 缂鸿瘉鎷掔粷 > 缂?testCounts锛堟墽琛屾暟鏈
+姤鍛婏級涓嶅緱鎴愪负鍊欓€?AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:74:25
+     72|     delete r.testCounts;
+     73|     const d = determineCandidate({ results: [r as never], requiredChec鈥?     74|     expect(d.candidate).toBe(
+false);
+       |                         ^
+     75|   });
+     76|   it("缁撴灉缂?subjectSha 鑰?input 鏈?subjectSha 涓嶅緱鎴愪负鍊欓€?, () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[6/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-B determineCandidate 缂鸿瘉鎷掔粷 > 缁撴灉缂?subjectSha 鑰?in
+put 鏈?subjectSha 涓嶅緱鎴愪负鍊欓€?AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:80:25
+     78|     delete r.subjectSha;
+     79|     const d = determineCandidate({ results: [r as never], requiredChec鈥?     80|     expect(d.candidate).toBe(
+false);
+       |                         ^
+     81|   });
+     82| });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[7/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-C testgen 淇濇姢鏂█涓庣┖鐢ㄤ緥鎷掔粷 > 绌?acceptance_criteria 
+鍚堝悓蹇呴』 INVALID_CONTRACT
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:99:18
+     97|   it("绌?acceptance_criteria 鍚堝悓蹇呴』 INVALID_CONTRACT", () => {
+     98|     const b = buildTestPlan({ contract: { ...contract, acceptance_crit鈥?     99|     expect(b.ok).toBe(false);
+       |                  ^
+    100|   });
+    101|   it("绌虹敤渚嬭鍒掞紙娓呯┖鍙椾繚鎶ょ敤渚嬶級runDevLoop 涓嶅緱 accepted", () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[8/9]鈳?
+ FAIL  packages/checkrunner/tests/f02-quality-contract.test.ts > F02-C testgen 淇濇姢鏂█涓庣┖鐢ㄤ緥鎷掔粷 > 绌虹敤渚嬭鍒掞紙娓呯┖鍙椾繚鎶ょ敤渚嬶級r
+unDevLoop 涓嶅緱 accepted
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/checkrunner/tests/f02-quality-contract.test.ts:106:24
+    104|     const emptied: TestPlan = { ...b.plan, cases: [] };
+    105|     const d = runDevLoop({ plan: emptied, maxAttempts: 2, run: () => (鈥?    106|     expect(d.accepted).toBe(f
+alse);
+       |                        ^
+    107|     expect(verifyProtection(emptied, b.plan.protectedDigest)).toBe(fal鈥?    108|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[9/9]鈳?
+ Test Files  1 failed (1)
+      Tests  9 failed | 3 passed (12)
+   Start at  11:07:02
+   Duration  1.57s (transform 86ms, setup 0ms, collect 166ms, tests 23ms, environment 0ms, prepare 704ms)
+
+

@@ -1,0 +1,181 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 142
++ ... "; Push-Location "sandboxes\$s"; $o = npx.cmd vitest run 2>&1 | Out-S ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3/sandboxes/swarm-f04
+
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts (12 tests | 10 failed) 240ms
+   脳 F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> 鏈潵浠ｆ receiverEpoch > currentEpoch 鎷掔粷 10ms
+     鈫?expected true to be false // Object.is equality
+   脳 F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> 璺ㄤ慨璁?璁″垝鍙樻洿鐨勪氦鎺ュ寘鎸?expectedPlanHash 鎷掔粷 1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> commit 鍐欏叆浠ｆ涓庢帴鏀剁櫥璁颁唬娆′笉绗︽嫆缁?1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> 鏂颁氦鎺ユ彁浜ゅ悗鏃у寘鍐欐潈澶辨晥锛堝崟浠诲姟鏈夋晥鍐欒€?鈮?锛?1ms
+     鈫?expected true to be false // Object.is equality
+   脳 F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > writeGuard 鎷掔粷鏃?edit 鎶涢敊涓斾笉鍐欐枃浠?9ms
+     鈫?expected [Function] to throw an error
+   脳 F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > 鍙栨秷浣嶄腑閫旂疆浣嶏細姣忔鍐欏叆閲嶆煡锛堢1娆℃垚鍔熴€佺2娆℃嫆缁濓級 7ms
+     鈫?expected [Function] to throw an error
+   脳 F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > writeScope 鐩綍杈圭晫锛氬厑璁?src/*锛屾嫆缁?other/*銆乻rc-evil/* 涓?.. 閫冮€?9ms
+     鈫?expected [Function] to throw an error
+   脳 F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > writeGuard 鍚屾椂绾︽潫 runLocal 102ms
+     鈫?expected [Function] to throw an error
+   脳 F04-C ledger 鍐欐潈鍓嶇疆 > 鏃?ownership 涓嶅緱 startAttempt 29ms
+     鈫?expected [Function] to throw an error
+   脳 F04-C ledger 鍐欐潈鍓嶇疆 > 鍚?runId 鍚?epoch 闈欓粯淇敼/鍥為€€ revision 鎷掔粷 31ms
+     鈫?expected [Function] to throw an error
+
+鈳幆鈳幆鈳幆 Failed Tests 10 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> 鏈潵浠ｆ receiverEpoch > 
+currentEpoch 鎷掔粷
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:47:18
+     45|     const l = createHandoverLedger();
+     46|     const r = l.receive(makePkg("pkg-fut"), { ...recvInput(2), current鈥?     47|     expect(r.ok).toBe(false);
+       |                  ^
+     48|   });
+     49|   it("璺ㄤ慨璁?璁″垝鍙樻洿鐨勪氦鎺ュ寘鎸?expectedPlanHash 鎷掔粷", () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆1/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> 璺ㄤ慨璁?璁″垝鍙樻洿鐨勪氦鎺ュ寘鎸?expe
+ctedPlanHash 鎷掔粷
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:52:18
+     50|     const l = createHandoverLedger();
+     51|     const r = l.receive(makePkg("pkg-old", "plan-old"), { ...recvInput鈥?     52|     expect(r.ok).toBe(false);
+       |                  ^
+     53|   });
+     54|   it("commit 鍐欏叆浠ｆ涓庢帴鏀剁櫥璁颁唬娆′笉绗︽嫆缁?, () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆2/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> commit 鍐欏叆浠ｆ涓庢帴鏀剁櫥璁颁唬娆
+′笉绗︽嫆缁?AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:59:18
+     57|     l.receive(p, recvInput(1));
+     58|     const c = l.commit("pkg-ep", "B", 99);
+     59|     expect(c.ok).toBe(false);
+       |                  ^
+     60|     expect(l.hasWriteAuthority("pkg-ep")).toBe(false);
+     61|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆3/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-A handover 浠ｆ銆佽法淇涓庡敮涓€鍐欒€?> 鏂颁氦鎺ユ彁浜ゅ悗鏃у寘鍐欐潈澶辨晥锛堝崟浠诲
+姟鏈夋晥鍐欒€?鈮?锛?AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:69:42
+     67|     l.receive(makePkg("pkg-2"), recvInput(2));
+     68|     expect(l.commit("pkg-2", "B", 2).ok).toBe(true);
+     69|     expect(l.hasWriteAuthority("pkg-1")).toBe(false);
+       |                                          ^
+     70|     expect(l.hasWriteAuthority("pkg-2")).toBe(true);
+     71|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆4/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > writeGuard 鎷掔粷鏃?ed
+it 鎶涢敊涓斾笉鍐欐枃浠?AssertionError: expected [Function] to throw an error
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:82:41
+     80|     const wt = mkDir();
+     81|     const tg = createToolGate({ worktree: wt, tools: ["edit"], writeGu鈥?     82|     expect(() => tg.edit("a.t
+xt", "x")).toThrow();
+       |                                         ^
+     83|     expect(existsSync(join(wt, "a.txt"))).toBe(false);
+     84|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆5/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > 鍙栨秷浣嶄腑閫旂疆浣嶏細姣忔鍐欏叆
+閲嶆煡锛堢1娆℃垚鍔熴€佺2娆℃嫆缁濓級
+AssertionError: expected [Function] to throw an error
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:94:47
+     92|     tg.edit("first.txt", "ok");
+     93|     expect(existsSync(join(wt, "first.txt"))).toBe(true);
+     94|     expect(() => tg.edit("second.txt", "no")).toThrow();
+       |                                               ^
+     95|     expect(existsSync(join(wt, "second.txt"))).toBe(false);
+     96|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆6/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > writeScope 鐩綍杈圭晫锛
+氬厑璁?src/*锛屾嫆缁?other/*銆乻rc-evil/* 涓?.. 閫冮€?AssertionError: expected [Function] to throw an error
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:103:39
+    101|     expect(existsSync(join(wt, "src/ok.ts"))).toBe(true);
+    102|     for (const bad of ["other/out.ts", "src-evil/x.ts", "src/../escape鈥?    103|       expect(() => tg.edit(ba
+d, "x")).toThrow();
+       |                                       ^
+    104|     }
+    105|     expect(existsSync(join(wt, "escape.ts"))).toBe(false);
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆7/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-B toolgate 鍐欐椂閲嶆煡鍐欐潈/鍙栨秷浣嶏紜鍐欏煙杈圭晫 > writeGuard 鍚屾椂绾︽潫 
+runLocal
+AssertionError: expected [Function] to throw an error
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:115:38
+    113|       writeGuard: () => ({ ok: false, code: "WRITE_REVOKED" }),
+    114|     } as never);
+    115|     expect(() => tg.runLocal("say")).toThrow();
+       |                                      ^
+    116|   });
+    117| });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆8/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-C ledger 鍐欐潈鍓嶇疆 > 鏃?ownership 涓嶅緱 startAttempt
+AssertionError: expected [Function] to throw an error
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:138:87
+    136|   it("鏃?ownership 涓嶅緱 startAttempt", () => {
+    137|     const db = openDb();
+    138|     expect(() => db.startAttempt("att-no", "t-orphan", 1, 1, "2026-12-鈥?       |                              
+                                                         ^
+    139|   });
+    140|   it("鍚?runId 鍚?epoch 闈欓粯淇敼/鍥為€€ revision 鎷掔粷", () => {
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆9/10]鈳?
+ FAIL  packages/handover/tests/f04-writer-contract.test.ts > F04-C ledger 鍐欐潈鍓嶇疆 > 鍚?runId 鍚?epoch 闈欓粯淇敼/鍥為€€ revision
+ 鎷掔粷
+AssertionError: expected [Function] to throw an error
+ 鉂?packages/handover/tests/f04-writer-contract.test.ts:143:84
+    141|     const db = openDb();
+    142|     db.acquireOwnership("t2", 2, "run-1", 1, "2026-12-25T00:00:00Z");
+    143|     expect(() => db.acquireOwnership("t2", 1, "run-1", 1, "2026-12-25T鈥?       |                              
+                                                      ^
+    144|     expect(() => db.acquireOwnership("t2", 3, "run-1", 1, "2026-12-25T鈥?    145|     expect(db.getOwnership("t
+2")?.revision).toBe(2);
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[10/10]鈳?
+ Test Files  1 failed (1)
+      Tests  10 failed | 2 passed (12)
+   Start at  11:07:14
+   Duration  1.42s (transform 133ms, setup 0ms, collect 224ms, tests 240ms, environment 0ms, prepare 459ms)
+
+
