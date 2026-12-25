@@ -1,0 +1,148 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 33
++ ... n D:\ASEF-T3; $out = npx.cmd vitest run --reporter=basic 2>&1 | Out-S ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ 鉁?packages/meter/tests/meter.test.ts (20 tests) 28ms
+ 鉁?packages/release/tests/release.test.ts (20 tests) 34ms
+ 鉁?packages/observe/tests/observe.test.ts (20 tests) 32ms
+ 鉁?packages/handover/tests/handover.test.ts (22 tests) 39ms
+ 鉁?packages/policy/tests/orchestration.test.ts (26 tests) 30ms
+ 鉁?packages/drafting/tests/m803-contract.test.ts (14 tests) 26ms
+ 鉁?packages/intake/tests/i01-listeners-contract.test.ts (13 tests) 152ms
+ 鉁?packages/policy/tests/signing-engine-contract.test.ts (8 tests) 38ms
+ 鉁?packages/policy/tests/signing-option-parity-contract.test.ts (6 tests) 33ms
+ 鉁?packages/effects/tests/m801-contract.test.ts (10 tests) 817ms
+ 鉁?packages/planning/tests/m804-contract.test.ts (15 tests) 26ms
+ 鉁?packages/policy/tests/policy.test.ts (26 tests) 29ms
+ 鉁?packages/contracts/tests/i02-compile-contract.test.ts (11 tests) 39ms
+ 鉁?packages/drafting/tests/s01-spec-package-contract.test.ts (13 tests) 370ms
+ 鉁?packages/testgen/tests/s02-semantic-contract.test.ts (12 tests) 32ms
+ 鉁?packages/intake/tests/merge.isolation.test.ts (7 tests) 351ms
+   鉁?璺ㄩ」鐩壒娆＄殑椤哄簭鏃犲叧 > 涓や釜椤圭洰鍚勪笁婧愶細720 绉嶈緭鍏ラ『搴忎笅濮嬬粓鎭板ソ涓や釜鎻愭锛屼笖姣忎釜鎻愭涓庤椤圭洰鍗曠嫭褰掑苟鐨勭粨鏋滈€愬瓧鑺備竴鑷?320ms
+ 鉁?packages/promote/tests/promote.test.ts (18 tests) 23ms
+ 鉁?packages/observation/tests/m902-contract.test.ts (10 tests) 23ms
+ 鉁?packages/intake/tests/merge.test.ts (10 tests) 74ms
+ 鉁?scripts/tests/asefd-process-contract.test.mts (2 tests | 1 skipped) 5083ms
+   鉁?D02 杩涚▼绾х鍒扮锛氱绾挎敹浠躲€佷簰鏂ャ€佸仠姝㈣鍥?> T3 涓嶅彲杈炬椂 asefd 瀛愯繘绋嬩粛鏀朵欢鍏ュ簱锛坥utbox 淇濇寔 PENDING锛夛紝鍗曞疄渚嬩簰鏂ワ紝stop 鐪熷疄璇诲洖 5074ms
+ 鉁?packages/prpolicy/tests/prpolicy.test.ts (18 tests) 28ms
+ 鉁?packages/intake/tests/m802-contract.test.ts (7 tests) 93ms
+ 鉁?scripts/tests/ledger.test.mts (19 tests) 28ms
+ 鉁?scripts/tests/m403-drill.test.mts (12 tests) 1290ms
+ 鉁?packages/effects/tests/effects-unit.test.ts (6 tests) 702ms
+ 鉁?packages/runtime/tests/d02-daemon-contract.test.ts (8 tests) 341ms
+ 鉁?packages/ledger/tests/m705-contract.test.ts (10 tests) 241ms
+ 鉁?packages/adapters/t3/tests/t3adapter.test.ts (9 tests) 26ms
+ 鉁?packages/gateway/tests/u01-console-contract.test.ts (10 tests) 629ms
+   鉁?U01-D 鏆傚仠/鍙栨秷涓嶈皫鎶ュ凡鍋滄锛婬TTP 鍥炵幆缁戝畾 > HTTP 鏈嶅姟鍙粦 127.0.0.1锛岀湡瀹?fetch 鎼哄甫浼氳瘽鍙闂€佹湭甯?token 401 606ms
+ 鉁?scripts/tests/m5-recovery-strict-contract.test.mts (7 tests) 7864ms
+   鉁?AC-53/54 涓ユ牸鎭㈠锛氭湇鍔＄璁稿彲锛嬪師瀛?CAS锛嬬湡瀹炵鐩樿鍥?> 1. 姝ｅ悜瀵圭収锛氭湁鏁?H4 鎭㈠棰勬缁?executeRecovery 鐪熷疄钀界洏銆佹Ы浣嶈鍥炰竴鑷淬€侀噴鏀句簰鏂ラ攣 978ms
+   鉁?AC-53/54 涓ユ牸鎭㈠锛氭湇鍔＄璁稿彲锛嬪師瀛?CAS锛嬬湡瀹炵鐩樿鍥?> 2. 鏈嶅姟绔‖鎷︽埅锛氱粫杩囨墽琛屽櫒鐩存帴 rawHttpDeploy锛堟棤璁稿彲/浼€犺鍙級鈫?403锛岀鐩橀浂鏂板鏂囦欢銆佺幆澧冨瓧鑺備笉鍙?854ms
+   鉁?AC-53/54 涓ユ牸鎭㈠锛氭湇鍔＄璁稿彲锛嬪師瀛?CAS锛嬬湡瀹炵鐩樿鍥?> 3. AC-53 澶辨晥棰勬锛氭挙閿€/杩囨湡/鎽樿涓嶇鍏ㄩ儴鍦ㄦ巿鏉冨眰鎷掔粷锛岀幆澧冨瓧鑺備笉鍙樸€侀浂鏂版枃浠?835ms
+   鉁?AC-53/54 涓ユ牸鎭㈠锛氭湇鍔＄璁稿彲锛嬪師瀛?CAS锛嬬湡瀹炵鐩樿鍥?> 4. 浠ょ墝鍗曟娑堣垂闃查噸鏀撅細宸叉牳閿€ permit 鍐嶆 rawHttpDeploy 杩斿洖 403 1029ms
+   鉁?AC-53/54 涓ユ牸鎭㈠锛氭湇鍔＄璁稿彲锛嬪師瀛?CAS锛嬬湡瀹炵鐩樿鍥?> 5. AC-54 浜哄伐甯﹀鏇存柊锛歨umanUnguardedDeploy 鏀逛簡鐜鍚庯紝甯︽棫 expectedCurrentSha256 鐨勬墽琛岃鍒掓嫆缁濊鐩栦笖淇濈暀浜哄伐鐗堟湰涓庢棫鐗堟湰 1309ms
+   鉁?AC-53/54 涓ユ牸鎭㈠锛氭湇鍔＄璁稿彲锛嬪師瀛?CAS锛嬬湡瀹炵鐩樿鍥?> 6. TOCTOU 绔炴€侀槻绾匡細宸茬鍙?permit 鍚庝汉宸ュ甫澶栨敼鐜锛屽啀鎷?permit 鐩存墦 HTTP 鈫?鏈嶅姟绔師瀛?CAS 鎷掔粷锛圗NV_CHANGED_EXTERNALLY锛?1286ms
+   鉁?AC-53/54 涓ユ牸鎭㈠锛氭湇鍔＄璁稿彲锛嬪師瀛?CAS锛嬬湡瀹炵鐩樿鍥?> 7. 骞跺彂涓や釜涓嶅悓鎭㈠浠诲姟浜夊悓涓€鐜锛氭伆濂?1 涓垚鍔燂紝鍙︿竴涓?ENV_MUTEX_HELD锛涢殢鍚庡崟鐙墽琛屽繀鎴愬姛 1551ms
+ 鉁?packages/mergectl/tests/mergectl.test.ts (16 tests) 23ms
+ 鉁?packages/gateway/tests/gateway.test.ts (17 tests) 26ms
+ 鉁?packages/ledger/tests/ledger.test.ts (17 tests) 138ms
+ 鉁?packages/handover/tests/f04-writer-contract.test.ts (12 tests) 267ms
+ 鉁?packages/intake/tests/merge.permutations.test.ts (3 tests) 543ms
+   鉁?褰掑苟椤哄簭鏃犲叧鈥斺€旂┓涓鹃獙鏀讹紙AC-33 / AC-67锛?> 澶氬疄渚嬶細涓や釜绾锛嬩袱涓棩蹇楃獥鍙ｏ紝5040 绉嶈緭鍏ラ『搴忓師濮嬭緭鍑哄彧鏈変竴绉?410ms
+ 鉁?packages/intake/tests/m802r-contract.test.ts (9 tests | 1 skipped) 244ms
+ 鉁?packages/checkrunner/tests/candidate.test.ts (17 tests) 23ms
+ 鉁?packages/delivery/tests/m901-contract.test.ts (14 tests) 23ms
+ 鉁?packages/planning/tests/i03-impact-contract.test.ts (11 tests) 21ms
+ 鉁?packages/drafting/tests/s01-extract-contract.test.ts (7 tests) 25ms
+ 鉁?packages/staging/tests/staging.test.ts (13 tests) 23ms
+ 鉁?packages/policy/tests/signing-adapters-contract.test.ts (2 tests) 31ms
+ 鉁?packages/policy/tests/dual-sign-contract.test.ts (6 tests) 364ms
+ 鉁?packages/checkrunner/tests/f02-quality-contract.test.ts (13 tests) 21ms
+ 鉁?packages/meter/tests/m707-contract.test.ts (7 tests) 23ms
+ 鉁?packages/intake/tests/intake.test.ts (11 tests) 26ms
+ 鉁?packages/effects/tests/pipeline-unit.test.ts (4 tests) 599ms
+ 鉁?packages/contracts/tests/signal-v2.test.ts (10 tests) 18ms
+ 鉁?packages/testgen/tests/m805-contract.test.ts (6 tests) 41ms
+ 鉁?packages/policy/tests/f03-policy-contract.test.ts (11 tests) 16ms
+ 鉁?packages/checkrunner/tests/checkrunner.test.ts (12 tests) 930ms
+   鉁?runChecks status semantics > real spawn: node exit 3 fails 303ms
+   鉁?runChecks M7-01 (R03) > existing workspace still runs the real command (no false UNKNOWN) 332ms
+ 鉁?packages/runtime/tests/runtime.test.ts (22 tests) 10039ms
+   鉁?worktree lifecycle > created worktree exists with valid HEAD 389ms
+   鉁?worktree lifecycle > removeWorktree removes it (verified on a throwaway second worktree) 2008ms
+   鉁?tool gate (AC-21 鍐呭鎸夋暟鎹鐞? > runLocal times out -> TOOL_TIMEOUT 1538ms
+   鉁?checkpointing (AC-15) > save creates snapshot + manifest with per-file hashes 621ms
+   鉁?checkpointing (AC-15) > list returns checkpoints ordered by creation 625ms
+ 鉁?packages/runtime/tests/d02-runner-contract.test.ts (3 tests) 553ms
+   鉁?D02 甯搁┗寰幆 runDaemonLoop > 鍚?dataDir 骞跺彂绗簩瀹炰緥鎷掔粷 INSTANCE_ALREADY_RUNNING锛涘彈鎺у仠姝㈢湡瀹炶鍥?300ms
+ 鉁?packages/checkrunner/tests/i04-pipeline-contract.test.ts (7 tests) 19ms
+ 鉁?scripts/tests/verdict.test.mts (15 tests) 17ms
+ 鉁?packages/release/tests/recovery-h4-contract.test.ts (6 tests) 16ms
+ 鉁?scripts/tests/m703-contract.test.mts (2 tests) 1328ms
+   鉁?R17 鎷掔粷涓嶅尮閰嶅埗鍝佸悗纾佺洏璇诲洖蹇呴』涓嶅彉 > 鎷掔粷璺緞锛氱鐩樸€佽鍥炪€佺櫥璁扮姸鎬佸潎涓嶅彉锛堝師瀛愬垏鎹級 665ms
+   鉁?R17 鎷掔粷涓嶅尮閰嶅埗鍝佸悗纾佺洏璇诲洖蹇呴』涓嶅彉 > 鍚屽瓧鑺傞噸閮ㄧ讲骞傜瓑锛堢幇琛岃涔変笉鍥炲綊锛?660ms
+ 鉁?packages/docparse/tests/docparse.test.ts (9 tests) 23ms
+ 鉁?packages/intake/tests/revision.test.ts (9 tests) 15ms
+ 鉁?packages/ledger/tests/decisions.test.ts (3 tests) 51ms
+ 鉁?packages/adapters/t3/tests/m706-contract.test.ts (5 tests) 18ms
+ 鉁?packages/adapters/t3/tests/d01-adapter-contract.test.ts (6 tests) 1363ms
+   鉁?D01-B 瓒呮椂淇濇姢涓庨潪闃诲寮傛 runner锛圖aemon 闇€瑕侊級 > 鍐呯疆鍚屾鍒嗘敮瓒呮椂鎶?T3_TIMEOUT锛堜笉鏃犻檺闃诲锛?382ms
+   鉁?D01-B 瓒呮椂淇濇姢涓庨潪闃诲寮傛 runner锛圖aemon 闇€瑕侊級 > createAsyncT3Runner 涓嶉樆濉炰簨浠跺惊鐜笖鑳芥嬁鍒版甯歌緭鍑?652ms
+   鉁?D01-B 瓒呮椂淇濇姢涓庨潪闃诲寮傛 runner锛圖aemon 闇€瑕侊級 > createAsyncT3Runner 瓒呮椂 kill 骞舵姏 T3_TIMEOUT 311ms
+ 鉁?packages/staging/tests/m702-contract.test.ts (5 tests) 16ms
+ 鉁?packages/adapters/tests/bugadapter.test.ts (8 tests) 18ms
+ 鉁?packages/intake/tests/prototype.test.ts (7 tests) 16ms
+ 鉁?packages/promote/tests/m703-contract.test.ts (5 tests) 14ms
+ 鉁?packages/export/tests/exporter.test.ts (6 tests) 164ms
+ 鉁?packages/prpolicy/tests/m702-contract.test.ts (6 tests) 18ms
+ 鉁?packages/intake/tests/reference.test.ts (4 tests) 23ms
+ 鉁?packages/intake/tests/intake.redelivery.test.ts (2 tests) 40ms
+ 鉁?packages/contracts/tests/contract.test.ts (9 tests) 28ms
+ 鉁?packages/adapters/tests/logadapter.test.ts (6 tests) 22ms
+ 鉁?packages/contracts/tests/digest.test.ts (9 tests) 21ms
+ 鉁?packages/release/tests/m703-contract.test.ts (4 tests) 19ms
+ 鉁?packages/planning/tests/m904-contract.test.ts (4 tests) 15ms
+ 鉁?scripts/tests/scan-c.test.mts (3 tests) 90ms
+ 鉁?scripts/tests/inbox-resolve.test.mts (4 tests) 20ms
+ 鉁?packages/ledger/tests/assets.test.ts (1 test) 22ms
+ 鉁?packages/contracts/tests/secretscan.test.ts (5 tests) 15ms
+ 鉁?packages/handover/tests/m705-contract.test.ts (2 tests) 13ms
+ 鉁?scripts/tests/test-integrity.test.mts (4 tests) 3199ms
+   鉁?娴嬭瘯涓嶅彲鍙樺畧鍗?> 蹇収鍚庢湭鏀瑰姩 鈫?verify 閫氳繃 672ms
+   鉁?娴嬭瘯涓嶅彲鍙樺畧鍗?> 鍒犻櫎鍙椾繚鎶ゆ祴璇?鈫?verify 鎷掔粷锛圡ISSING锛?705ms
+   鉁?娴嬭瘯涓嶅彲鍙樺畧鍗?> 绡℃敼娴嬭瘯鍐呭 鈫?verify 鎷掔粷锛圡ODIFIED锛?751ms
+   鉁?娴嬭瘯涓嶅彲鍙樺畧鍗?> 鍋峰姞娴嬭瘯鏂囦欢鏈０鏄?鈫?鎷掔粷锛涘０鏄?allow-new 鍚庨€氳繃 1067ms
+ 鉁?scripts/tests/signing-config.test.mts (1 test) 1318ms
+   鉁?automation.config signing 鍧?Schema > 甯?signing 閫氶亾澹版槑鐨勯厤缃€氳繃鏍￠獙锛屾湭鐭ヨ鑹叉嫆缁?1315ms
+ 鉁?scripts/tests/closure.test.mts (3 tests) 9ms
+ 鉁?scripts/tests/m704-contract.test.mts (14 tests) 17932ms
+   鉁?M7-04 validate-config 璺緞鏃犲叧锛嬪畬鏁磋涔?> 浠庝换鎰忓伐浣滅洰褰曡繍琛屼粛鑳藉姞杞斤紙鏄惧紡鍙傛暟锛汱inux ENOENT 缂洪櫡淇锛?349ms
+   鉁?M7-04 validate-config 璺緞鏃犲叧锛嬪畬鏁磋涔?> 瑙掕壊缂?model 鈫?闈為浂閫€鍑哄苟鎸囨槑瀛楁 387ms
+   鉁?M7-04 validate-config 璺緞鏃犲叧锛嬪畬鏁磋涔?> target 涓嶅湪 allowed_targets 鍐?鈫?闈為浂閫€鍑猴紙璺ㄥ瓧娈佃涔夋鏌ワ級 441ms
+   鉁?M7-04 validate-config 璺緞鏃犲叧锛嬪畬鏁磋涔?> 涓嶅瓨鍦ㄧ殑閰嶇疆鏂囦欢 鈫?闈為浂閫€鍑猴紙涓嶅啀纭紪鐮?D 鐩樼粷瀵硅矾寰勶級 336ms
+   鉁?M7-04 CI 涓庤剼鏈被鍨嬫鏌ュ叏閲忚鐩?> 鏋氫妇閫昏緫瀹為檯鎵惧埌宓屽閫傞厤鍣ㄩ厤缃紙鈮?9 涓寘娓呭崟鍙ｅ緞锛?423ms
+   鉁?M7-04 CI 涓庤剼鏈被鍨嬫鏌ュ叏閲忚鐩?> 鎵╁睍鍚庣殑鑴氭湰绫诲瀷妫€鏌?0 閿欒锛堣瘎瀹?11 鏉¤瘖鏂竻闆讹級 15678ms
+ 鉁?scripts/tests/cross-audit-t3.test.mts (3 tests) 11ms
+ 鈫?packages/adapters/t3/tests/t3adapter.live.test.ts (3 tests | 3 skipped)
+ 鉁?scripts/tests/check-ledger-encoding.test.mts (3 tests) 10ms
+ 鉁?scripts/tests/cross-audit-prompt.test.mts (10 tests) 44ms
+ 鉁?packages/drafting/tests/s01-prompt-semantics.test.ts (1 test) 7ms
+ 鉁?scripts/tests/d01-config.test.mts (5 tests) 5745ms
+   鉁?D01 閰嶇疆 Schema 涓庣瓥鐣ユ牎楠?> 绀轰緥 automation.config 涓?daemon.config 鍧囬€氳繃 1535ms
+   鉁?D01 閰嶇疆 Schema 涓庣瓥鐣ユ牎楠?> 鏈煡瀛楁/闈炴硶 delivery_cap 鎷掔粷 660ms
+   鉁?D01 閰嶇疆 Schema 涓庣瓥鐣ユ牎楠?> isolated 骞惰鏃?H1 鎵瑰噯寮曠敤鎷掔粷锛涙湁寮曠敤涓?max>=2 鎵嶉€氳繃 2069ms
+   鉁?D01 閰嶇疆 Schema 涓庣瓥鐣ユ牎楠?> daemon host 蹇呴』鍥炵幆锛?.0.0.0 鎷掔粷锛?614ms
+   鉁?D01 閰嶇疆 Schema 涓庣瓥鐣ユ牎楠?> 鏈０鏄庤鑹茶矾鐢变笌閲嶅 source id 鎷掔粷 864ms
+
+ Test Files  89 passed | 1 skipped (90)
+      Tests  826 passed | 5 skipped (831)
+   Start at  23:34:35
+   Duration  25.99s (transform 9.96s, setup 0ms, collect 22.48s, tests 64.24s, environment 45ms, prepare 26.00s)
+
+

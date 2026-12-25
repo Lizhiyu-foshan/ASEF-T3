@@ -1,0 +1,9 @@
+[
+  {
+    "id": "dir:reset-rule.md",
+    "sourceType": "REQUIREMENT_DOC",
+    "objectRef": "inbox/reset-rule.md",
+    "revision": "2",
+    "excerpt": "【变更修订】重置密码链接有效期由 15 分钟改为 10 分钟（10 分钟），恰到期即失效，仍然仅可使用一次。\n"
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "ac_id": "AC-RESET-TTL-VALUE",
+    "requirement_ids": [
+      "REQ-RESET-TTL"
+    ],
+    "source_refs": [
+      "dir:reset-rule.md"
+    ],
+    "work_items": [
+      "WI-RESET-TTL"
+    ],
+    "checks": [
+      "node --test test/reset-a2-protected.test.js"
+    ],
+    "stage": "test",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-RESET-TTL-BOUNDARY",
+    "requirement_ids": [
+      "REQ-RESET-TTL"
+    ],
+    "source_refs": [
+      "dir:reset-rule.md"
+    ],
+    "work_items": [
+      "WI-RESET-TTL"
+    ],
+    "checks": [
+      "node --test test/reset-a2-protected.test.js"
+    ],
+    "stage": "test",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-RESET-ONCE-REDEEM",
+    "requirement_ids": [
+      "REQ-RESET-ONCE"
+    ],
+    "source_refs": [
+      "dir:reset-rule.md"
+    ],
+    "work_items": [
+      "WI-RESET-REDEMPTION-REGRESSION"
+    ],
+    "checks": [
+      "node --test test/reset-a2-protected.test.js"
+    ],
+    "stage": "test",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-RESET-CONCURRENT-REDEEM",
+    "requirement_ids": [
+      "REQ-RESET-CONCURRENCY"
+    ],
+    "source_refs": [
+      "dir:reset-rule.md"
+    ],
+    "work_items": [
+      "WI-RESET-REDEMPTION-REGRESSION"
+    ],
+    "checks": [
+      "node --test test/reset-a2-protected.test.js"
+    ],
+    "stage": "test",
+    "judge": "RULE"
+  }
+]

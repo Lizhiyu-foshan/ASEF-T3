@@ -1,0 +1,28 @@
+{
+  "packageId": "ho-B-to-A",
+  "planHash": "plan-A2-handover-v1",
+  "fromHarness": "opencode",
+  "toHarness": "kimi-code",
+  "contextSummary": "第二位 Harness（OpenCode）已在前人基础上补全了 sub(a,b)，当前 add 与 sub 可用，仍需 mul(a,b)。",
+  "remainingWork": [
+    "在 src/mathx.js 中新增 mul(a, b) 乘法函数",
+    "保留 add 和 sub 并确保 module.exports 同时导出 add, sub, mul 三个函数"
+  ],
+  "artifacts": [
+    {
+      "name": "src/mathx.js",
+      "sha256": "sha256:e869253b7e45f0229df8bc391f33626e86bdf1f16bacfecd1a435d7a5dd471ab"
+    }
+  ],
+  "unknowns": [],
+  "requested": {
+    "actions": [
+      "edit"
+    ],
+    "dataDomains": [
+      "src"
+    ],
+    "network": false
+  },
+  "digest": "265810128c295bc044a0349a571dfa770bdd9e4a631e8adc73d0e31df3a4de54"
+}

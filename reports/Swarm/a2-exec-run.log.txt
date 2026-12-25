@@ -1,0 +1,62 @@
+{
+  "pipeline": {
+    "outcome": "CANDIDATE",
+    "attemptsUsed": 1,
+    "failures": 0,
+    "attempts": [
+      {
+        "attemptNo": 1,
+        "threadId": "mcp:0a90ab94-72a0-4a8f-a33d-a2dadc6fec51",
+        "changed": [
+          "src/server.js"
+        ],
+        "reply": "已完成，仅修改了 [src/server.js:5](D:/ASEF-T3/reports/Swarm/A2-run/work/src/server.js:5)：\n\n- 将 `RESET_TOKEN_TTL_MS` 从 `15 * 60 * 1000` 改为 **`600000`**（10 分钟）。\n- 保留现有 `elapsedMs >= RESET_TOKEN_TTL_MS` 到期判断。\n- "
+      }
+    ]
+  },
+  "exportAndVerification": {
+    "patchPath": "D:\\ASEF-T3\\reports\\Swarm\\A2-run\\delivery\\repair-demo-a2.patch",
+    "patchDigest": "sha256:c75b78ec8328a6363111da5e7008450e5298a31624c389539415ed4b6bfd57f7",
+    "patchBytes": 444,
+    "gateOk": true,
+    "exportReadbackA2": {
+      "exit": 0,
+      "pass": 5,
+      "fail": 0,
+      "passed": true
+    },
+    "mutantOld15Min": {
+      "exit": 1,
+      "caught": true,
+      "pass": 3,
+      "fail": 2
+    },
+    "mutantRepeatRedeem": {
+      "exit": 1,
+      "caught": true,
+      "pass": 3,
+      "fail": 2
+    },
+    "a1LoginRegressionRerunOnA2Candidate": {
+      "executed": true,
+      "codexConsumed": 0,
+      "modelTokensConsumed": 0,
+      "protectedA1": {
+        "exit": 0,
+        "pass": 2,
+        "fail": 0
+      },
+      "serverApiLoginSubset": {
+        "filter": "有效账号|过期账号",
+        "exit": 0,
+        "pass": 2,
+        "fail": 0,
+        "note": "排除旧 15 分钟 TTL 那条（那是 A2 改的对象），只重跑 A1 登录回归两条 API 断言"
+      },
+      "passed": true,
+      "note": "A1 的 Codex 交叉审计仍按用户原指令/额度状态单列（本次 M8 试跑成功 INCONSISTENT 6/11 另报）"
+    }
+  }
+}
+
+--- stderr ---

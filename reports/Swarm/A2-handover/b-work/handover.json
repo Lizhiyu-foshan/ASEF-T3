@@ -1,0 +1,28 @@
+{
+  "packageId": "ho-A-to-B",
+  "planHash": "plan-A2-handover-v1",
+  "fromHarness": "kimi-code",
+  "toHarness": "opencode",
+  "contextSummary": "上一个 Harness（KimiCode）已完成的工作：src/mathx.js 中 add(a,b) 已实现。背景摘要：add(a,b) 已实现并通过基线检查，尚未实现 sub(a,b)。",
+  "remainingWork": [
+    "在 src/mathx.js 中补充实现 sub(a, b) 减法函数",
+    "保留原有 add 函数并确保 module.exports 同时导出 add 和 sub"
+  ],
+  "artifacts": [
+    {
+      "name": "src/mathx.js",
+      "sha256": "sha256:aaf7cf274e800934790bcb31029964753f0387d37054151574526ef230be0d74"
+    }
+  ],
+  "unknowns": [],
+  "requested": {
+    "actions": [
+      "edit"
+    ],
+    "dataDomains": [
+      "src"
+    ],
+    "network": false
+  },
+  "digest": "9dbe904dafeceb2e3b2534ac8754c3d6dfd17b35718eaaa4315e49fa156b2655"
+}

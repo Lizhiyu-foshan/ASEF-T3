@@ -1,0 +1,24 @@
+﻿  [PASS] CHAIN/鐪熷疄閾剧画鐢細D 涓庢棫鐗堝瓧鑺傛憳瑕佹牳楠?鈥?D=sha256:674f469a1鈥?old=sha256:5ce495361鈥?
+== R8 鍚堝苟鍙婃瀯寤?==
+  [PASS] R8/鍚堝苟鍥炴墽涓㈠け 鈫?UNKNOWN 鈫?鐪熷疄 SHA 璇诲洖瀵硅处 鈥?state=MERGED sha=23ee37fc71d6
+  [PASS] R8/鏋勫缓缁戝畾鐪熷疄鍚堝苟 SHA锛圓C-47锛?鈥?buildId=build-m503
+  [PASS] R8/娉ㄥ叆锛氭紓绉绘憳瑕?鈫?ARTIFACT_DRIFT 鎷掔粷锛堥浂鍐欏叆锛?鈥?code=ARTIFACT_DRIFT
+
+== R9 閮ㄧ讲鍙婃祦閲?==
+  [PASS] R9/鐪熷疄閮ㄧ讲 + 鐙珛璇诲洖绮剧‘鍖归厤 鈥?D=sha256:674f469a1鈥?  [PASS] R9/鎺堟潈閾撅細H3 鍐崇瓥 鈫?鍙戝竷鑾锋潈 鈥?decisionId=dec-cur
+  [PASS] R9/娉ㄥ叆锛氫袱浠诲姟浜夌敤 鈫?ENV_MUTEX_HELD锛堣嚦澶氫竴涓彂甯冩潈锛?鈥?code=ENV_MUTEX_HELD
+  [PASS] R9/娉ㄥ叆锛氬洖鎵т涪澶?UNKNOWN 淇濇寔閿?鈫?璇诲洖瀵硅处 COMPLETED 瑙ｉ攣 鈥?held=true reconcile=COMPLETED
+
+== R10 瑙傚療鍜屾仮澶?==
+  [PASS] R10/M7-03 闂細鎵规璇诲洖鍑嵁锛堝悓鍒跺搧閫愭壒璇诲洖锛?鈥?readback=idx=0
+  [PASS] R10/娉ㄥ叆锛氭牱鏈笉瓒?鈫?HOLD 涓嶆墿閲忥紙AC-52锛?鈥?code=SAMPLE_SHORTFALL
+  [PASS] R10/琛ュ綍杈炬爣 鈫?OBSERVED 鈫?鎺ㄨ繘 rollout 鎵?鈥?advance=RUNNING
+  [PASS] R10/娉ㄥ叆锛氭寚鏍囪秺闄?鈫?STOPPED 杞?H4锛圓C-52锛?鈥?stopReason=METRIC_BREACH
+  [PASS] R10/AC-53 鏈夋晥 H4 棰勬锛歳equestRecovery 鑾锋潈锛嬫湇鍔＄璁稿彲钀界洏锛嬭鍥炲楠?鈥?code=null slot=sha256:5ce495361鈥?  [PASS] R10/AC-53 绾垫繁闃插尽锛氱粫杩囬棬绂佺洿鎵?/deploy 鈫?鏈嶅姟绔?403 涓旈浂钀界洏 鈥?http=403 code=PERMIT_REQUIRED
+  [PASS] R10/AC-53 澶辨晥棰勬锛堟挙閿€锛夆啋 DECISION_REVOKED 鎷掔粷涓旀棤鐩茬洰琛ュ伩锛堢幆澧冨瓧鑺備笉鍙橈級 鈥?code=DECISION_REVOKED slot=sha256:5ce495361鈥?  [PASS] R10/AC-53 杩囨湡棰勬 鈫?DECISION_EXPIRED 鎷掔粷涓嶆墽琛?鈥?code=DECISION_EXPIRED
+  [PASS] R10/AC-54 浜哄伐宸叉洿鏂?鈫?鐪熷疄鎵ц璁″垝鎷掔粷瑕嗙洊锛圗NV_CHANGED_EXTERNALLY锛夛紝浜哄伐鐗?鏃х増/鐜妲藉潎淇濈暀 鈥?浜哄伐妲?sha256:82466bc19鈥?code=ENV_CHANGED_EXTERNALLY
+  [PASS] R10/AC-55 婕旂粌绐楀彛闆舵柊澧烇紙璧风偣 vs 鏈熬锛?鈥?start=2 end=2
+  [PASS] R10/AC-55 寮曠敤锛氬伐鍗曞巻鍙插洖鎵у湪绁紙闄愬畾銆屽瓨鍦ㄣ€嶉潪鎭颁竴鏉★級 鈥?Issue #2 鍚岄敭璇勮 2 鏉?
+== R8鈥揜10 璇佹嵁 鈫?D:\ASEF-T3\reports\M5\M5-03\evidence\r8-r10-drills.json
+== M5-03 婕旂粌瀹屾垚锛?9/19 PASS
+

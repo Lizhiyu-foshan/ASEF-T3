@@ -15,7 +15,7 @@
 
 | 任务 | 状态 | 交付物 | 测试 | AC |
 |---|---|---|---|---|
-| M4-01 PR_ONLY 交付策略 | DONE（模块层＋真实仓库接入） | `@asef/prpolicy`（`packages/prpolicy`） | 18 例 | AC-27/66/69 |
+| M4-01 PR_ONLY 交付策略 | DONE（模块层＋真实仓库接入） | `@asef/prpolicy`（`packages/prpolicy`） | 18 例 | AC-44/45/46（2026-12-25 更正：原误写 AC-27/66/69，据提交 `0ccc4eb` 标题及 `M4-01/execution.md` §4 核准，与 05 账本一致） |
 | M4-02 受控合并事务 | DONE（模块层） | `@asef/mergectl`（`packages/mergectl`） | 16 例 | AC-45/46/47 |
 | M4-03 预发布登记簿 | DONE（模块层＋实际环境演练） | `@asef/staging`＋`scripts/staging-service.mts`（DEV-021-A 本机 staging，:4773） | 13＋12 例 | AC-41/42（AC-48 随 M4-05） |
 | M4-04 观察与工单 | DONE（模块级） | `@asef/observe` | 20 例 | AC-14/38/55/56 |

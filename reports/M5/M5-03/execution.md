@@ -45,3 +45,20 @@
 
 - H4 预案的"真实生产执行"随真实生产试点（需用户单独授权）；本演练在等价环境以真实字节/真实模块完成。
 - 运行手册与覆盖矩阵＝M5-04。
+
+---
+
+## 补记（2026-12-25 UTC 2026-12-25T15:37:11.631Z）：Codex M5 交叉审计后真实根因修复与全新目录重跑
+
+1. **Codex 审计结论保留**：`reports/audit/cross-audit-M5-20261225T151814.md`（INCONSISTENT 5/7）指出 AC-53/54 证据不足。统筹深挖确认其判断正确，且发现比原报告更严重的**两处回归＋一处陈旧文件假阳性**：
+   - **F03（`844e239`）回归**：F03 将 `ProductionGate.requestRelease` 收窄为只接受 `kind==="H3"`（契约测试 F03-B 要求「H4 决定不得正向发布 RELEASE」），未同步 H4 恢复路径，导致 H4 回滚预案调用 `requestRelease` 返回 `NO_VALID_DECISION`。
+   - **R17（`a3c25ac`）后驱动未适配**：`staging-service.mts` 的 `/deploy` 走 `registry.stage` 必须先 `/candidates` 注册；旧 `e2e-m5.mts` R10 的 `rel-rollback`/`manual-latest` 未注册直接 POST，得到 `409 UNKNOWN_ARTIFACT`。
+   - **陈旧磁盘文件假阳性**：旧驱动复用固定 `reports/M5/staging-data` 且对 `fetch('/deploy')` 只 `.text()` 不检查 HTTP 状态码——2026-12-24 13:45Z 那份 17/17 JSON 实际读到了早先在磁盘上残留的同路径旧文件。统筹在**全新空临时目录**实测 HEAD 上的旧驱动：**R10 在 AC-53 处因 `rbAfterValid.sha256` 为 undefined 抛 TypeError 崩溃退出（exit=1）**，完整日志见 `reports/Swarm/codex-remediation/m5-e2e-at-head-clean-dir.log.txt`。
+2. **真实机制修复（不修改 F03 契约测试、不降低 AC-53/54 标准）**：
+   - `packages/release/src/release.ts` 新增 `requestRecovery`（仅受理 `kind==="H4"`、校验绑定摘要/窗口/未撤销/未过期/非未来签署/互斥幂等）；`requestRelease` 保持 H3 专属（正向发布），双向防权限混用。
+   - `scripts/staging-service.mts` 增加可选 `deployGuard` 与 `slotArtifactId`（默认不传＝旧行为逐字节不变，R17 测试全绿）：配置后部署在**零 await 同步临界区**内执行一次性许可核验、环境槽磁盘 sha256 CAS、候选登记、临时文件读回与 `renameSync` 原子切换，拒绝路径零落盘零 registry 写入。
+   - 新增 `scripts/lib/strict-recovery.mts`（`startStrictRecoveryEnvironment`）：封装 `executeRecovery`（预读→`requestRecovery`→许可→HTTP 状态与 body.ok 强校验→artifact 与槽双读回复验→释放锁）、`issueRecoveryPermit`、`rawHttpDeploy`、以及同 `dataDir` 无守卫的 `humanUnguardedDeploy` 带外模拟端。
+3. **新增测试与重跑证据**：
+   - `packages/release/tests/recovery-h4-contract.test.ts` 6/6；`scripts/tests/m5-recovery-strict-contract.test.mts` 7/7（含 TOCTOU 窗口改环境被服务端 CAS 拦截、令牌单次消费防重放、并发恰好 1 胜且正常单发必成功）。修复前红基线见 `reports/Swarm/codex-remediation/strict-recovery-red-baseline.txt`（协调者夹具初版将两条不同处置决定绑同一摘要致 gate 正确选中有效项，已修正为独立摘要并留注）。
+   - 官方驱动 `scripts/e2e-m5.mts` 已改为每次全新 `mkdtemp` 临时 `dataDir`（不触碰历史 `reports/M5/staging-data`）、AC-53/54 全部走真实严格恢复执行器并断言 HTTP 状态：**实跑 19/19 PASS，EXIT=0**，日志 `reports/Swarm/codex-remediation/m5-e2e-rerun-fixed.log.txt`，证据 JSON 已刷新（旧 JSON 在 git 历史 `527fdeb`/`5fa639e` 永久保留）。
+4. **边界**：本次仍为 `EXPORT_ONLY` 本机等价环境演练（AC-53/54 的 STAGING 等价证明），不签发 `PROD_VERIFIED`，也不改写 M5 在 2026-12-18 的历史用户签署记录。今日 Codex 报告的 `INCONSISTENT` 判定保持原样入账。

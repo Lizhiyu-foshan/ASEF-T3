@@ -40,9 +40,9 @@ releaseMutex(envId, releaseId, at)                        # 完成后释放发�
 | 场景 | 规程 |
 |---|---|
 | 灰度指标越限 | promote 自动 STOPPED（转 H4 评估）——不盲目补偿 |
-| 有效 H4 预案（已签、绑定回滚摘要、未撤销未过期） | `requestRelease(rollback-release)` 获权 → 部署回滚字节 → **readback 复验**（演练实测：立即完成）→ `releaseMutex` |
-| 失效 H4 预案（撤销/过期/未签） | 请求被拒（DECISION_REVOKED/EXPIRED）→ **保持现状，请求 H4 决策**——无盲目补偿（演练实测：环境字节不变） |
-| 人工已更新目标版本 | **先 readback 再动作**：当前摘要 ≠ 预案目标 → 拒绝执行过时预案（不覆盖），两版本记录＋依据保留（AC-54，演练实测） |
+| 有效 H4 预案（已签、绑定回滚摘要、未撤销未过期） | **`requestRecovery(rollback-release)`**（H4 恢复专用接口；F03 起 H3 正向发布专用 `requestRelease` 不受理 H4）获权 → 携带服务端一次性 permit 部署回滚字节 → **独立磁盘 readback 复验**（2026-12-25 全新临时 dataDir 重跑实测：立即完成）→ `releaseMutex` |
+| 失效 H4 预案（撤销/过期/未签） | `requestRecovery` 被拒（DECISION_REVOKED / DECISION_EXPIRED / NO_VALID_DECISION），且绕过执行器直打 HTTP 也被服务端 `deployGuard` 403 拒绝（`PERMIT_REQUIRED`）→ **保持现状，请求 H4 决策**——无盲目补偿（2026-12-25 实测：环境槽字节不变、零落盘） |
+| 人工已更新目标版本 | **客户端预读＋服务端原子槽位 CAS 双重防线**：当前环境槽摘要 ≠ `expectedCurrentSha256` → 返回 `ENV_CHANGED_EXTERNALLY` 拒绝执行过时预案（零写入，TOCTOU 窗口内被改也由服务端同步临界区拦截），人工版与旧版文件双版本保留（AC-54，2026-12-25 实测） |
 
 ## 5. 工单回写（AC-55，@asef/observe TicketBridge）
 

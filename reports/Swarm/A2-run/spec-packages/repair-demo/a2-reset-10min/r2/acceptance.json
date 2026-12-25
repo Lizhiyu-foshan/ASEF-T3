@@ -1,0 +1,58 @@
+[
+  {
+    "id": "AC-RESET-TTL-VALUE",
+    "requirementIds": [
+      "REQ-RESET-TTL"
+    ],
+    "given": "当前实现中重置令牌有效期常量原为 RESET_TOKEN_TTL_MS = 15 * 60 * 1000。",
+    "when": "检查变更后的重置令牌有效期配置。",
+    "then": "RESET_TOKEN_TTL_MS 的值恰为 600000，不再使用原来的 900000 毫秒作为有效期。",
+    "stage": "test",
+    "judge": "RULE",
+    "command": "node --test test/reset-a2-protected.test.js",
+    "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mandatory": true
+  },
+  {
+    "id": "AC-RESET-TTL-BOUNDARY",
+    "requirementIds": [
+      "REQ-RESET-TTL"
+    ],
+    "given": "一个重置密码令牌在 t0 签发且尚未兑换。",
+    "when": "分别在 t0 + 599999 毫秒、t0 + 600000 毫秒以及更晚时间检查该令牌的有效期。",
+    "then": "在 t0 + 599999 毫秒时令牌尚未因有效期而失效；在恰经过 600000 毫秒及之后时令牌已失效，到期判断使用 elapsedMs >= RESET_TOKEN_TTL_MS。",
+    "stage": "test",
+    "judge": "RULE",
+    "command": "node --test test/reset-a2-protected.test.js",
+    "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mandatory": true
+  },
+  {
+    "id": "AC-RESET-ONCE-REDEEM",
+    "requirementIds": [
+      "REQ-RESET-ONCE"
+    ],
+    "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+    "when": "该令牌首次成功兑换后，再次使用同一令牌发起兑换。",
+    "then": "首次兑换成功，后续兑换被拒绝，同一令牌不得产生第二次成功兑换。",
+    "stage": "test",
+    "judge": "RULE",
+    "command": "node --test test/reset-a2-protected.test.js",
+    "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mandatory": true
+  },
+  {
+    "id": "AC-RESET-CONCURRENT-REDEEM",
+    "requirementIds": [
+      "REQ-RESET-CONCURRENCY"
+    ],
+    "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+    "when": "两个或多个请求使用该令牌并发发起兑换。",
+    "then": "兑换保持并发互斥，成功兑换次数不超过一次，其余请求不得造成重复兑换。",
+    "stage": "test",
+    "judge": "RULE",
+    "command": "node --test test/reset-a2-protected.test.js",
+    "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mandatory": true
+  }
+]

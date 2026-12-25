@@ -1,0 +1,30 @@
+  [PASS] CHAIN/真实链续用：D 与旧版字节摘要核验 — D=sha256:674f469a1… old=sha256:5ce495361…
+
+== R8 合并及构建 ==
+  [PASS] R8/合并回执丢失 → UNKNOWN → 真实 SHA 读回对账 — state=MERGED sha=23ee37fc71d6
+  [PASS] R8/构建绑定真实合并 SHA（AC-47） — buildId=build-m503
+  [PASS] R8/注入：漂移摘要 → ARTIFACT_DRIFT 拒绝（零写入） — code=ARTIFACT_DRIFT
+
+== R9 部署及流量 ==
+  [PASS] R9/真实部署 + 独立读回精确匹配 — D=sha256:674f469a1…
+  [PASS] R9/授权链：H3 决策 → 发布获权 — decisionId=dec-cur
+  [PASS] R9/注入：两任务争用 → ENV_MUTEX_HELD（至多一个发布权） — code=ENV_MUTEX_HELD
+  [PASS] R9/注入：回执丢失 UNKNOWN 保持锁 → 读回对账 COMPLETED 解锁 — held=true reconcile=COMPLETED
+
+== R10 观察和恢复 ==
+  [PASS] R10/M7-03 门：批次读回凭据（同制品逐批读回——AUD-01 修复对齐） — readback=idx=0
+  [PASS] R10/注入：样本不足 → HOLD 不扩量（AC-52） — code=SAMPLE_SHORTFALL state=HOLD
+  [PASS] R10/补录达标 → OBSERVED → 推进 rollout 批 — advance=RUNNING
+  [PASS] R10/注入：指标越限 → STOPPED 转 H4（AC-52） — stopReason=METRIC_BREACH
+
+--- stderr ---
+D:\ASEF-T3\scripts\.tmp-m5-clean-proof.mts:129
+    check("R10", "AC-53 有效 H4 预案：自动执行已签回滚并复验（读回=旧摘要）", validRollback.ok === true && rbAfterValid.ok === true && rbAfterValid.sha256 === rollbackDigest, `rollback→${rbAfterValid.sha256.slice(0, 16)}…`);
+                                                                                                                                                                                                               ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at drills (D:\ASEF-T3\scripts\.tmp-m5-clean-proof.mts:129:185)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (D:\ASEF-T3\scripts\.tmp-m5-clean-proof.mts:177:14)
+
+Node.js v24.15.0

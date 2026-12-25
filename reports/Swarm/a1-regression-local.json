@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-25T14:58:21.429Z",
+  "item": "A1 登录回归（A2 要求重跑的 A1 项之本地功能回归部分）",
+  "baseRepoHead": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "a1PatchSha256": "sha256:068cd00d18795db8c89e47d552798971f6f4074b7af237e241f5e9f304a10693",
+  "codexConsumed": 0,
+  "modelTokensConsumed": 0,
+  "testsRun": [
+    "test/server.test.js",
+    "test/a1-protected.test.js"
+  ],
+  "pass": 5,
+  "fail": 0,
+  "exitCode": 0,
+  "result": "PASS",
+  "note": "纯本地功能回归实测；Codex 交叉审计部分按用户指令另试一次，超额即挂起"
+}

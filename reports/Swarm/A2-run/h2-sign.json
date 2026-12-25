@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "record": {
+    "decisionId": "A2-FORMAL-H2-20261225",
+    "kind": "H2",
+    "bindingDigest": "sha256:b60381170a064b20e3b741e4a05f44950fbb39a09855f2b7437fdbb87425a69f",
+    "choice": "APPROVE",
+    "signer": "USER",
+    "originChannel": "opencode-cli",
+    "answeredByRaw": "opencode-cli:user (mirrored by bridge)",
+    "answerQuote": "APPROVE（批准 A2 H2，本端签并同步）",
+    "signedAtUtc": "2026-12-25T15:05:32.368Z",
+    "t3RunId": "c6ca3c52043d2b249a5fbdf542a7f4f5",
+    "syncStatus": "SYNCED_BOTH",
+    "recordDigest": "sha256:d11da678091a87833a2690945d0e94a40b0e9bbec6a12ecb987915a10af75f2c"
+  },
+  "status": {
+    "localStatus": "SIGNED",
+    "record": {
+      "decisionId": "A2-FORMAL-H2-20261225",
+      "kind": "H2",
+      "bindingDigest": "sha256:b60381170a064b20e3b741e4a05f44950fbb39a09855f2b7437fdbb87425a69f",
+      "choice": "APPROVE",
+      "signer": "USER",
+      "originChannel": "opencode-cli",
+      "answeredByRaw": "opencode-cli:user (mirrored by bridge)",
+      "answerQuote": "APPROVE（批准 A2 H2，本端签并同步）",
+      "signedAtUtc": "2026-12-25T15:05:32.368Z",
+      "t3RunId": "c6ca3c52043d2b249a5fbdf542a7f4f5",
+      "syncStatus": "SYNCED_BOTH",
+      "recordDigest": "sha256:d11da678091a87833a2690945d0e94a40b0e9bbec6a12ecb987915a10af75f2c"
+    },
+    "t3Choice": "APPROVE",
+    "t3RunStatus": "completed",
+    "syncedBoth": true
+  }
+}

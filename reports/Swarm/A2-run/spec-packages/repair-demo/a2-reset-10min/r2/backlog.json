@@ -1,0 +1,34 @@
+[
+  {
+    "id": "WI-RESET-TTL",
+    "title": "调整重置令牌有效期及到期边界",
+    "dependsOn": [],
+    "readScope": [
+      "重置令牌有效期常量及到期判断实现",
+      "test/reset-a2-protected.test.js"
+    ],
+    "writeScope": [
+      "重置令牌有效期常量及到期判断实现"
+    ],
+    "acIds": [
+      "AC-RESET-TTL-VALUE",
+      "AC-RESET-TTL-BOUNDARY"
+    ]
+  },
+  {
+    "id": "WI-RESET-REDEMPTION-REGRESSION",
+    "title": "验证一次性兑换与并发互斥保持不变",
+    "dependsOn": [
+      "WI-RESET-TTL"
+    ],
+    "readScope": [
+      "重置令牌一次性兑换与并发互斥实现",
+      "test/reset-a2-protected.test.js"
+    ],
+    "writeScope": [],
+    "acIds": [
+      "AC-RESET-ONCE-REDEEM",
+      "AC-RESET-CONCURRENT-REDEEM"
+    ]
+  }
+]

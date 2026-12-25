@@ -1,0 +1,179 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 33
++ ... -T3; $out = npx.cmd vitest run packages/policy/tests/signing-option-p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ 鉂?packages/policy/tests/signing-option-parity-contract.test.ts (6 tests | 6 failed) 45ms
+   脳 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 1. 鍗曢€夐」鍗?['APPROVE']銆佺┖鍗°€侀噸澶嶉」銆佺┖鐧介」鍦ㄥ憟鐜颁换浣曢€氶亾涔嬪墠鐩存帴鎶?INVALID_OPTIONS锛堜袱绔?_presented 鍧囦负 0锛?24ms
+     鈫?promise resolved "{ decisionId: 'bad', kind: 'H3', 鈥?15) }" instead of rejecting
+   脳 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 2. 閫氶亾璇诲洖瀹為檯閫夐」涓嶄竴鑷达紙濡傛煇绔彧鍛堢幇 ['APPROVE']锛夆啋 璇ョ鍗＄墖绔嬪嵆琚?invalidate 浣滃簾骞惰涪鍑?channelRefs锛宔xecutionHold 淇濇寔 true锛岀粷涓嶉潤榛樻斁琛?4ms
+     鈫?expected +0 to be 1 // Object.is equality
+   脳 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 3. 瓒呴泦鍒嗗弶涔熸嫤鎴細T3 瀹為檯鍙覆鏌撳啓姝荤殑 2 椤癸紝鑰岃鑼冭姹?3 椤癸紙APPROVE/REJECT/HOLD锛夆啋 鍒や笉涓€鑷村苟浣滃簾 5ms
+     鈫?expected undefined to deeply equal [ 'APPROVE', 'REJECT', 'HOLD' ]
+   脳 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 4. strictOptionParity=true 鏃讹細鏈洖鎶?presentedOptions 鐨勯€氶亾涔熷垽鏈牳楠屾嫆鏀讹紱鍏ㄩ儴濡傚疄鍥炴姤涓斾竴鑷存椂姝ｅ父 PENDING 涓?assertOptionParity 閫氳繃 5ms
+     鈫?expected 'PENDING' to be 'PARTIAL_PRESENTATION' // Object.is equality
+   脳 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 5. 鍐茬獊浠茶鍗″悓鏍锋墽琛岄€夐」涓€鑷存€ф牳楠岋紝涓旀湭浼?options 鏃堕粯璁ゆ部鐢ㄥ師瑙勮寖閫夐」 5ms
+     鈫?expected 0 to be greater than 0
+   脳 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 6. buildHostQuestionFromRequest + resolveHostChoice锛氫粠鍚屼竴 req.options 鐢熸垚涓绘帶鎻愰棶锛屾爣绛惧彲鏈湴鍖栦絾 canonical 鍊间竴涓€瀵瑰簲锛屾潨缁濇墜鎵撴暟缁?1ms
+     鈫?buildHostQuestionFromRequest is not a function
+
+鈳幆鈳幆鈳幆鈳?Failed Tests 6 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/policy/tests/signing-option-parity-contract.test.ts > 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 1. 鍗曢€夐
+」鍗?['APPROVE']銆佺┖鍗°€侀噸澶嶉」銆佺┖鐧介」鍦ㄥ憟鐜颁换浣曢€氶亾涔嬪墠鐩存帴鎶?INVALID_OPTIONS锛堜袱绔?_presented 鍧囦负 0锛?AssertionError: promise resolve
+d "{ decisionId: 'bad', kind: 'H3', 鈥?15) }" instead of rejecting
+
+- Expected
++ Received
+
+- [Error: rejected promise]
++ Object {
++   "arbitrationHistory": Array [],
++   "bindingDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++   "channelConverged": Object {},
++   "channelRefs": Array [
++     Object {
++       "channelId": "bot",
++       "externalRef": "bot-1",
++       "presentedAtUtc": "2026-12-25T00:00:00Z",
++       "presentedOptions": Array [
++         "APPROVE",
++       ],
++       "role": "bot-ingress",
++     },
++     Object {
++       "channelId": "ctrl",
++       "externalRef": "ctrl-1",
++       "presentedAtUtc": "2026-12-25T00:00:00Z",
++       "presentedOptions": Array [
++         "APPROVE",
++       ],
++       "role": "control-harness",
++     },
++   ],
++   "conflicts": Array [],
++   "decisionId": "bad",
++   "events": Array [
++     Object {
++       "atUtc": "2026-12-25T15:19:55.728Z",
++       "detail": Object {
++         "bindingDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++         "channels": Array [
++           "bot",
++           "ctrl",
++         ],
++         "failedChannels": Array [],
++       },
++       "seq": 1,
++       "type": "GATE_OPENED",
++     },
++   ],
++   "executionHold": true,
++   "expiresAtMs": 1798212595724,
++   "finalChoice": null,
++   "kind": "H3",
++   "options": Array [
++     "APPROVE",
++   ],
++   "status": "PENDING",
++   "syncWindowMs": 15000,
++   "timeoutMs": 600000,
++   "version": 1,
++   "votes": Array [],
++ }
+
+ 鉂?packages/policy/tests/signing-option-parity-contract.test.ts:41:84
+     39|     for (const bad of [["APPROVE"], ["APPROVE", "APPROVE"], ["APPROVE"鈥?     40|       const coord = createMul
+tiChannelSigner({ store: createMemoryStat鈥?     41|       await expect(coord.open({ decisionId: "bad", ...base, options
+: b鈥?       |                                                                                    ^
+     42|     }
+     43|     expect(b._presented.length).toBe(0);
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/6]鈳?
+ FAIL  packages/policy/tests/signing-option-parity-contract.test.ts > 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 2. 閫氶亾璇
+诲洖瀹為檯閫夐」涓嶄竴鑷达紙濡傛煇绔彧鍛堢幇 ['APPROVE']锛夆啋 璇ョ鍗＄墖绔嬪嵆琚?invalidate 浣滃簾骞惰涪鍑?channelRefs锛宔xecutionHold 淇濇寔 true锛岀粷涓嶉潤榛樻斁琛?Asser
+tionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ 鉂?packages/policy/tests/signing-option-parity-contract.test.ts:54:41
+     52| 
+     53|     expect(good._presented.length).toBe(1);
+     54|     expect(badHost._invalidated.length).toBe(1); // 鍧忓崱琚綔搴燂紝鐢ㄦ埛涓嶁€?       |                                  
+       ^
+     55|     expect(s.channelRefs.map((r) => r.channelId)).toEqual(["bot"]); //鈥?     56|     expect(s.status).toBe("PA
+RTIAL_PRESENTATION");
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[2/6]鈳?
+ FAIL  packages/policy/tests/signing-option-parity-contract.test.ts > 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 3. 瓒呴泦鍒
+嗗弶涔熸嫤鎴細T3 瀹為檯鍙覆鏌撳啓姝荤殑 2 椤癸紝鑰岃鑼冭姹?3 椤癸紙APPROVE/REJECT/HOLD锛夆啋 鍒や笉涓€鑷村苟浣滃簾
+AssertionError: expected undefined to deeply equal [ 'APPROVE', 'REJECT', 'HOLD' ]
+
+- Expected: 
+Array [
+  "APPROVE",
+  "REJECT",
+  "HOLD",
+]
+
++ Received: 
+undefined
+
+ 鉂?packages/policy/tests/signing-option-parity-contract.test.ts:85:24
+     83|     const s = await coord.open({ decisionId: "parity-3", ...base, opti鈥?     84| 
+     85|     expect(gotOptions).toEqual(["APPROVE", "REJECT", "HOLD"]); // 寮曟搸鈥?       |                        ^
+     86|     expect(runs.get("run-legacy")!.status).toBe("cancelled"); // 鏃х増 鈥?     87|     expect(s.channelRefs.map((
+r) => r.channelId)).toEqual(["ctrl"]);
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[3/6]鈳?
+ FAIL  packages/policy/tests/signing-option-parity-contract.test.ts > 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 4. stri
+ctOptionParity=true 鏃讹細鏈洖鎶?presentedOptions 鐨勯€氶亾涔熷垽鏈牳楠屾嫆鏀讹紱鍏ㄩ儴濡傚疄鍥炴姤涓斾竴鑷存椂姝ｅ父 PENDING 涓?assertOptionParity 閫氳繃
+AssertionError: expected 'PENDING' to be 'PARTIAL_PRESENTATION' // Object.is equality
+
+Expected: "PARTIAL_PRESENTATION"
+Received: "PENDING"
+
+ 鉂?packages/policy/tests/signing-option-parity-contract.test.ts:97:23
+     95|     const strictCoord = createMultiChannelSigner({ store: createMemory鈥?     96|     const s1 = await strictCo
+ord.open({ decisionId: "strict-1", ...bas鈥?     97|     expect(s1.status).toBe("PARTIAL_PRESENTATION");
+       |                       ^
+     98|     expect(s1.channelRefs.map((r) => r.channelId)).toEqual(["c2"]);
+     99|     expect(c1._invalidated.length).toBe(1);
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[4/6]鈳?
+ FAIL  packages/policy/tests/signing-option-parity-contract.test.ts > 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 5. 鍐茬獊浠
+茶鍗″悓鏍锋墽琛岄€夐」涓€鑷存€ф牳楠岋紝涓旀湭浼?options 鏃堕粯璁ゆ部鐢ㄥ師瑙勮寖閫夐」
+AssertionError: expected 0 to be greater than 0
+ 鉂?packages/policy/tests/signing-option-parity-contract.test.ts:122:84
+    120|     const s = coord.get()!;
+    121|     expect(s.channelRefs).toHaveLength(2);
+    122|     expect(s.events.filter((e) => e.type === "ARBITRATION_CARD_PRESENT鈥?       |                              
+                                                      ^
+    123|     expect(okOptionsOfPresentations(ctrl)).toEqual(["APPROVE", "REJECT鈥?    124|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[5/6]鈳?
+ FAIL  packages/policy/tests/signing-option-parity-contract.test.ts > 閫夐」涓€鑷存€х‖绾︽潫锛堥槻銆庡彧鑳介€夋帴鍙椼€忎笌涓ょ閫夐」鍒嗗弶锛?> 6. buil
+dHostQuestionFromRequest + resolveHostChoice锛氫粠鍚屼竴 req.options 鐢熸垚涓绘帶鎻愰棶锛屾爣绛惧彲鏈湴鍖栦絾 canonical 鍊间竴涓€瀵瑰簲锛屾潨缁濇墜鎵撴暟缁?TypeE
+rror: buildHostQuestionFromRequest is not a function
+ 鉂?packages/policy/tests/signing-option-parity-contract.test.ts:131:15
+    129|       bindingDigest: base.bindingDigest, expiresAtUtc: "2026-12-25T16:鈥?    130|     };
+    131|     const q = buildHostQuestionFromRequest(req, {
+       |               ^
+    132|       header: "A2 H3 楠屾敹",
+    133|       labels: { APPROVE: "鎺ュ彈 A2锛圓PPROVE锛?, REJECT: "閫€鍥?A2锛圧EJEC鈥?
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[6/6]鈳?
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  23:19:54
+   Duration  1.25s (transform 199ms, setup 0ms, collect 338ms, tests 45ms, environment 0ms, prepare 269ms)
+
+

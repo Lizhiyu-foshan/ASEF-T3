@@ -1,0 +1,13 @@
+diff --git a/src/server.js b/src/server.js
+index 2376125..1fc72c6 100644
+--- a/src/server.js
++++ b/src/server.js
+@@ -2,7 +2,7 @@ const http = require("node:http");
+ const fs = require("node:fs");
+ const path = require("node:path");
+ 
+-const RESET_TOKEN_TTL_MS = 15 * 60 * 1000; // 15 分钟现行规则
++const RESET_TOKEN_TTL_MS = 600000; // 10 分钟
+ 
+ function createApp(options = {}) {
+   const nowMs = options.nowMs || (() => Date.now());

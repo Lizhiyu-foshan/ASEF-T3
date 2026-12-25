@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: PROTECTED-A1-1: 375px 单击一次只发送 1 次登录请求且进入成功状态
+ok 1 - PROTECTED-A1-1: 375px 单击一次只发送 1 次登录请求且进入成功状态
+  ---
+  duration_ms: 790.2115
+  type: 'test'
+  ...
+# Subtest: PROTECTED-A1-2: 过期账号留在登录页并显示明确失效提示
+ok 2 - PROTECTED-A1-2: 过期账号留在登录页并显示明确失效提示
+  ---
+  duration_ms: 764.9188
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1764.0324

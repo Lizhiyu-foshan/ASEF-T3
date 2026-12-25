@@ -1,0 +1,106 @@
+{
+  "schema_version": "asef.task/v2",
+  "project_id": "repair-demo",
+  "task_id": "task-A2-reset-10min",
+  "revision": 2,
+  "proposal_ref": "a2-reset-10min@2",
+  "owner_ref": "t3:user-signed-a2",
+  "objective": "将重置密码链接有效期改为 10 分钟（600000ms 到期即失效）且一次性/并发安全，A1 登录复验按指令挂起",
+  "non_goals": [
+    "不改动登录逻辑",
+    "不引入新依赖"
+  ],
+  "repository": {
+    "id": "local:a2-integration-baseline",
+    "base_ref": "main",
+    "base_sha": "f000647a630041c87fe4f0f93c5bca9b8ddc2e9b"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-RESET-TTL-VALUE",
+      "given": "当前实现中重置令牌有效期常量原为 RESET_TOKEN_TTL_MS = 15 * 60 * 1000。",
+      "when": "检查变更后的重置令牌有效期配置。",
+      "then": "RESET_TOKEN_TTL_MS 的值恰为 600000，不再使用原来的 900000 毫秒作为有效期。",
+      "checks": [
+        "a2-protected"
+      ],
+      "stage": "CANDIDATE",
+      "judge": "RULE"
+    },
+    {
+      "id": "AC-RESET-TTL-BOUNDARY",
+      "given": "一个重置密码令牌在 t0 签发且尚未兑换。",
+      "when": "分别在 t0 + 599999 毫秒、t0 + 600000 毫秒以及更晚时间检查该令牌的有效期。",
+      "then": "在 t0 + 599999 毫秒时令牌尚未因有效期而失效；在恰经过 600000 毫秒及之后时令牌已失效，到期判断使用 elapsedMs >= RESET_TOKEN_TTL_MS。",
+      "checks": [
+        "a2-protected"
+      ],
+      "stage": "CANDIDATE",
+      "judge": "RULE"
+    },
+    {
+      "id": "AC-RESET-ONCE-REDEEM",
+      "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+      "when": "该令牌首次成功兑换后，再次使用同一令牌发起兑换。",
+      "then": "首次兑换成功，后续兑换被拒绝，同一令牌不得产生第二次成功兑换。",
+      "checks": [
+        "a2-protected"
+      ],
+      "stage": "CANDIDATE",
+      "judge": "RULE"
+    },
+    {
+      "id": "AC-RESET-CONCURRENT-REDEEM",
+      "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+      "when": "两个或多个请求使用该令牌并发发起兑换。",
+      "then": "兑换保持并发互斥，成功兑换次数不超过一次，其余请求不得造成重复兑换。",
+      "checks": [
+        "a2-protected"
+      ],
+      "stage": "CANDIDATE",
+      "judge": "RULE"
+    }
+  ],
+  "scope": {
+    "read_paths": [
+      "src/**",
+      "test/**"
+    ],
+    "write_paths": [
+      "src/server.js"
+    ],
+    "network": "none",
+    "tools": [
+      "edit",
+      "runLocal"
+    ],
+    "data_class": "internal"
+  },
+  "routing": {
+    "allowed_harnesses": [
+      "acpRegistry_kimicode"
+    ]
+  },
+  "risk": {
+    "ceiling": "L1",
+    "policy_ref": "rule:asef-policy-v1"
+  },
+  "budget": {
+    "attempts": 3,
+    "handoffs": 2,
+    "fixes": 2,
+    "active_minutes": 45,
+    "cost_usd_cents": 500
+  },
+  "acceptance_mode": "RULE",
+  "delivery": {
+    "target": "EXPORT_ONLY",
+    "gateway_actions": [
+      "export"
+    ]
+  },
+  "source_refs": [
+    "dir:reset-rule.md"
+  ],
+  "contract_hash": "sha256:3e88e1a588207ade11edb2a29b357a4de90bfbb713eb4d6ff855e70fced59a05"
+}

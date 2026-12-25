@@ -1,6 +1,6 @@
 {
   "stage": "M5-03-drills",
-  "at": "2026-12-24T13:45:05.181Z",
+  "at": "2026-12-25T15:34:15.058Z",
   "chainContinuity": {
     "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
     "digestD": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
@@ -8,6 +8,9 @@
     "oldArtifactId": "synthetic-login-2-3bf5d7597cac",
     "digestOld": "sha256:5ce495361462bf6f4dc15e4d002b62785de22d1e2236c85f84ef98f6b6c523db"
   },
+  "stagingDataIsolation": "fresh-mkdtemp-per-run (no stale files from reports/M5/staging-data)",
+  "legacyStagingDataDirNotUsedForReadback": "D:/ASEF-T3/reports/M5/staging-data",
+  "h4RecoveryApi": "requestRecovery (H3 requestRelease unchanged per F03)",
   "drills": [
     {
       "drill": "CHAIN",
@@ -59,7 +62,7 @@
     },
     {
       "drill": "R10",
-      "check": "M7-03 门：批次读回凭据（同制品逐批读回——AUD-01 修复对齐）",
+      "check": "M7-03 门：批次读回凭据（同制品逐批读回）",
       "pass": true,
       "detail": "readback=idx=0"
     },
@@ -67,7 +70,7 @@
       "drill": "R10",
       "check": "注入：样本不足 → HOLD 不扩量（AC-52）",
       "pass": true,
-      "detail": "code=SAMPLE_SHORTFALL state=HOLD"
+      "detail": "code=SAMPLE_SHORTFALL"
     },
     {
       "drill": "R10",
@@ -83,33 +86,45 @@
     },
     {
       "drill": "R10",
-      "check": "AC-53 有效 H4 预案：自动执行已签回滚并复验（读回=旧摘要）",
+      "check": "AC-53 有效 H4 预案：requestRecovery 获权＋服务端许可落盘＋读回复验",
       "pass": true,
-      "detail": "rollback→sha256:5ce495361…"
+      "detail": "code=null slot=sha256:5ce495361…"
     },
     {
       "drill": "R10",
-      "check": "AC-53 失效预案：撤销 → 拒绝＋无盲目补偿（环境状态不变）",
+      "check": "AC-53 纵深防御：绕过门禁直打 /deploy → 服务端 403 且零落盘",
       "pass": true,
-      "detail": "code=DECISION_REVOKED env 仍=sha256:5ce495361…"
+      "detail": "http=403 code=PERMIT_REQUIRED"
     },
     {
       "drill": "R10",
-      "check": "AC-54 人工已更新 → 不覆盖（先读回再动作；两版本记录保留）",
+      "check": "AC-53 失效预案（撤销）→ DECISION_REVOKED 拒绝且无盲目补偿（环境字节不变）",
       "pass": true,
-      "detail": "当前 env=sha256:f535d9705… ≠ 预案目标 sha256:5ce495361… → 拒绝执行过时预案"
+      "detail": "code=DECISION_REVOKED slot=sha256:5ce495361…"
     },
     {
       "drill": "R10",
-      "check": "AC-55 演练窗口零新增（起点 vs 末尾：keyCommentsAtStart=keyComments）",
+      "check": "AC-53 过期预案 → DECISION_EXPIRED 拒绝不执行",
       "pass": true,
-      "detail": "start=2 end=2（起止采样均留存于本 JSON——AUD-01 修复：原驱动单次末尾采样无前后对比）"
+      "detail": "code=DECISION_EXPIRED"
     },
     {
       "drill": "R10",
-      "check": "AC-55 引用：工单回执存在（M4-05 真实腿在票留痕 2 条＝事故轮 1＋真实腿 1；恰一次性实证链见 reports/M4/M4-05/execution.md §STAGE 3＋M8-02 重投语义）",
+      "check": "AC-54 人工已更新 → 真实执行计划拒绝覆盖（ENV_CHANGED_EXTERNALLY），人工版/旧版/环境槽均保留",
       "pass": true,
-      "detail": "Issue #2 同键评论 2 条（事故轮 1＋真实腿 1；AUD-01 更正后不再宣称超出断言能力的恰一条）"
+      "detail": "人工槽=sha256:82466bc19… code=ENV_CHANGED_EXTERNALLY"
+    },
+    {
+      "drill": "R10",
+      "check": "AC-55 演练窗口零新增（起点 vs 末尾）",
+      "pass": true,
+      "detail": "start=2 end=2"
+    },
+    {
+      "drill": "R10",
+      "check": "AC-55 引用：工单历史回执在票（限定「存在」非恰一条）",
+      "pass": true,
+      "detail": "Issue #2 同键评论 2 条"
     }
   ],
   "ac55Reference": "reports/M4/M4-05/execution.md §STAGE 3（两条历史回执，演练窗口起止计数相同）"

@@ -1,0 +1,12 @@
+[1/5] T3 CLI found: C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs
+[1/5] mode: T3 thread (provider=codex, model=gpt-6.3-astra, project=D:\ASEF-T3)
+[2/5] Stage-specific audit prompt built (3371 chars; AUD-01 remediation: static M2-era prompt retired)
+[3/5] spawnSync args: 11 elements (no shell)
+[4/5] Running Codex audit via T3 thread...
+[4/5] t3 exit=0 signal=null
+[5/5] verdict: INCONSISTENT (Codex 6/11 PASS)
+
+CROSS-AUDIT REPORT: D:\ASEF-T3\reports\audit\cross-audit-M8-20261225T150205.md
+CROSS-AUDIT RESULT: INCONSISTENT
+
+--- stderr ---

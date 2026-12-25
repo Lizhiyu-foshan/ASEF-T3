@@ -1,0 +1,51 @@
+﻿{
+  "localIntegrationSha": "f000647a630041c87fe4f0f93c5bca9b8ddc2e9b",
+  "a2BaselineRed": {
+    "pass": 3,
+    "fail": 2,
+    "exit": 1,
+    "note": "15 鍒嗛挓鏃ц鍒欎笅 A2 鐨?10 鍒嗛挓杈圭晫鐢ㄤ緥濡傛湡澶辫触锛圧ED锛夛紝璇佹槑娴嬭瘯鍖哄垎 15/10 鍒嗛挓"
+  },
+  "midFlightBlocking": {
+    "preAllowed": true,
+    "postAllowed": false,
+    "postCode": "GRANT_REVOKED",
+    "revoked": [
+      "GRANT-WRITE-15MIN-PREP",
+      "GRANT-H2-15MIN-PREP",
+      "GRANT-HANDOVER-15MIN-PREP"
+    ],
+    "diffKind": "BUSINESS"
+  },
+  "extractionClaims": 5,
+  "specDraftStatus": "OK",
+  "modelAcs": [
+    {
+      "id": "AC-RESET-TTL-VALUE",
+      "given": "褰撳墠瀹炵幇涓噸缃护鐗屾湁鏁堟湡甯搁噺鍘熶负 RESET_TOKEN_TTL_MS = 15 * 60 * 1000銆?,
+      "when": "妫€鏌ュ彉鏇村悗鐨勯噸缃护鐗屾湁鏁堟湡閰嶇疆銆?,
+      "then": "RESET_TOKEN_TTL_MS 鐨勫€兼伆涓?600000锛屼笉鍐嶄娇鐢ㄥ師鏉ョ殑 900000 姣浣滀负鏈夋晥鏈熴€?
+    },
+    {
+      "id": "AC-RESET-TTL-BOUNDARY",
+      "given": "涓€涓噸缃瘑鐮佷护鐗屽湪 t0 绛惧彂涓斿皻鏈厬鎹€?,
+      "when": "鍒嗗埆鍦?t0 + 599999 姣銆乼0 + 600000 姣浠ュ強鏇存櫄鏃堕棿妫€鏌ヨ浠ょ墝鐨勬湁鏁堟湡銆?,
+      "then": "鍦?t0 + 599999 姣鏃朵护鐗屽皻鏈洜鏈夋晥鏈熻€屽け鏁堬紱鍦ㄦ伆缁忚繃 600000 姣鍙婁箣鍚庢椂浠ょ墝宸插け鏁堬紝鍒版湡鍒ゆ柇浣跨敤 elapsedMs >= RESET_TOKEN_TTL_MS銆?
+    },
+    {
+      "id": "AC-RESET-ONCE-REDEEM",
+      "given": "涓€涓皻鏈娇鐢ㄤ笖澶勪簬鏈夋晥鏈熷唴鐨勯噸缃瘑鐮佷护鐗屻€?,
+      "when": "璇ヤ护鐗岄娆℃垚鍔熷厬鎹㈠悗锛屽啀娆′娇鐢ㄥ悓涓€浠ょ墝鍙戣捣鍏戞崲銆?,
+      "then": "棣栨鍏戞崲鎴愬姛锛屽悗缁厬鎹㈣鎷掔粷锛屽悓涓€浠ょ墝涓嶅緱浜х敓绗簩娆℃垚鍔熷厬鎹€?
+    },
+    {
+      "id": "AC-RESET-CONCURRENT-REDEEM",
+      "given": "涓€涓皻鏈娇鐢ㄤ笖澶勪簬鏈夋晥鏈熷唴鐨勯噸缃瘑鐮佷护鐗屻€?,
+      "when": "涓や釜鎴栧涓姹備娇鐢ㄨ浠ょ墝骞跺彂鍙戣捣鍏戞崲銆?,
+      "then": "鍏戞崲淇濇寔骞跺彂浜掓枼锛屾垚鍔熷厬鎹㈡鏁颁笉瓒呰繃涓€娆★紝鍏朵綑璇锋眰涓嶅緱閫犳垚閲嶅鍏戞崲銆?
+    }
+  ],
+  "h1Digest": "sha256:5d9b0fc48c3e80adad19cd93058cb6dafcd0ca2492ae6f37444fe1db371442e2",
+  "h2Digest": "sha256:b60381170a064b20e3b741e4a05f44950fbb39a09855f2b7437fdbb87425a69f"
+}
+

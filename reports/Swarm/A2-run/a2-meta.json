@@ -1,0 +1,135 @@
+{
+  "projectDir": "D:\\ASEF-T3\\reports\\Swarm\\A2-run",
+  "localIntegrationSha": "f000647a630041c87fe4f0f93c5bca9b8ddc2e9b",
+  "specDir": "D:\\ASEF-T3\\reports\\Swarm\\A2-run\\spec-packages\\repair-demo\\a2-reset-10min\\r2",
+  "packageHash": "sha256:2cdeb535011dcdbcb57ce4f87d0eda4c044a8252ab9dfec94175e0247b066831",
+  "contractHash": "sha256:3e88e1a588207ade11edb2a29b357a4de90bfbb713eb4d6ff855e70fced59a05",
+  "protectedTestDigest": "sha256:d3f5029a38474898dc26c1c09e6f9b798be7f6b0dae78cc3a183deacd4a4a4b7",
+  "h1DecisionId": "A2-FORMAL-H1-20261225",
+  "h2DecisionId": "A2-FORMAL-H2-20261225",
+  "h1Digest": "sha256:5d9b0fc48c3e80adad19cd93058cb6dafcd0ca2492ae6f37444fe1db371442e2",
+  "h2Digest": "sha256:b60381170a064b20e3b741e4a05f44950fbb39a09855f2b7437fdbb87425a69f",
+  "contract": {
+    "schema_version": "asef.task/v2",
+    "project_id": "repair-demo",
+    "task_id": "task-A2-reset-10min",
+    "revision": 2,
+    "proposal_ref": "a2-reset-10min@2",
+    "owner_ref": "t3:user-signed-a2",
+    "objective": "将重置密码链接有效期改为 10 分钟（600000ms 到期即失效）且一次性/并发安全，A1 登录复验按指令挂起",
+    "non_goals": [
+      "不改动登录逻辑",
+      "不引入新依赖"
+    ],
+    "repository": {
+      "id": "local:a2-integration-baseline",
+      "base_ref": "main",
+      "base_sha": "f000647a630041c87fe4f0f93c5bca9b8ddc2e9b"
+    },
+    "acceptance_criteria": [
+      {
+        "id": "AC-RESET-TTL-VALUE",
+        "given": "当前实现中重置令牌有效期常量原为 RESET_TOKEN_TTL_MS = 15 * 60 * 1000。",
+        "when": "检查变更后的重置令牌有效期配置。",
+        "then": "RESET_TOKEN_TTL_MS 的值恰为 600000，不再使用原来的 900000 毫秒作为有效期。",
+        "checks": [
+          "a2-protected"
+        ],
+        "stage": "CANDIDATE",
+        "judge": "RULE"
+      },
+      {
+        "id": "AC-RESET-TTL-BOUNDARY",
+        "given": "一个重置密码令牌在 t0 签发且尚未兑换。",
+        "when": "分别在 t0 + 599999 毫秒、t0 + 600000 毫秒以及更晚时间检查该令牌的有效期。",
+        "then": "在 t0 + 599999 毫秒时令牌尚未因有效期而失效；在恰经过 600000 毫秒及之后时令牌已失效，到期判断使用 elapsedMs >= RESET_TOKEN_TTL_MS。",
+        "checks": [
+          "a2-protected"
+        ],
+        "stage": "CANDIDATE",
+        "judge": "RULE"
+      },
+      {
+        "id": "AC-RESET-ONCE-REDEEM",
+        "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+        "when": "该令牌首次成功兑换后，再次使用同一令牌发起兑换。",
+        "then": "首次兑换成功，后续兑换被拒绝，同一令牌不得产生第二次成功兑换。",
+        "checks": [
+          "a2-protected"
+        ],
+        "stage": "CANDIDATE",
+        "judge": "RULE"
+      },
+      {
+        "id": "AC-RESET-CONCURRENT-REDEEM",
+        "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+        "when": "两个或多个请求使用该令牌并发发起兑换。",
+        "then": "兑换保持并发互斥，成功兑换次数不超过一次，其余请求不得造成重复兑换。",
+        "checks": [
+          "a2-protected"
+        ],
+        "stage": "CANDIDATE",
+        "judge": "RULE"
+      }
+    ],
+    "scope": {
+      "read_paths": [
+        "src/**",
+        "test/**"
+      ],
+      "write_paths": [
+        "src/server.js"
+      ],
+      "network": "none",
+      "tools": [
+        "edit",
+        "runLocal"
+      ],
+      "data_class": "internal"
+    },
+    "routing": {
+      "allowed_harnesses": [
+        "acpRegistry_kimicode"
+      ]
+    },
+    "risk": {
+      "ceiling": "L1",
+      "policy_ref": "rule:asef-policy-v1"
+    },
+    "budget": {
+      "attempts": 3,
+      "handoffs": 2,
+      "fixes": 2,
+      "active_minutes": 45,
+      "cost_usd_cents": 500
+    },
+    "acceptance_mode": "RULE",
+    "delivery": {
+      "target": "EXPORT_ONLY",
+      "gateway_actions": [
+        "export"
+      ]
+    },
+    "source_refs": [
+      "dir:reset-rule.md"
+    ],
+    "contract_hash": "sha256:3e88e1a588207ade11edb2a29b357a4de90bfbb713eb4d6ff855e70fced59a05"
+  },
+  "h3DecisionId": "A2-FORMAL-H3-20261225-01",
+  "h3Digest": "sha256:cced9ba316d2e7920fe0e0e6407e40a826ed1dd9abe76a10a304cc2517ad0465",
+  "h3Payload": {
+    "kind": "H3",
+    "patchDigest": "sha256:c75b78ec8328a6363111da5e7008450e5298a31624c389539415ed4b6bfd57f7",
+    "baseSha": "f000647a630041c87fe4f0f93c5bca9b8ddc2e9b",
+    "h1Digest": "sha256:a3042be354f68785fac4df14e4b8eed9bf69c926ba8f700a5933954ed199c124",
+    "h2Digest": "sha256:d11da678091a87833a2690945d0e94a40b0e9bbec6a12ecb987915a10af75f2c",
+    "a1RegressionLocalPassed": true,
+    "handoverAllPass": true,
+    "codexBatchStatus": "IN_PROGRESS_RUNNING_UNTIL_QUOTA"
+  },
+  "supersededH3": {
+    "decisionId": "A2-FORMAL-H3-20261225",
+    "runId": "5c50865eb86280e111bb2bf0a77fea55",
+    "reason": "误手填占位摘要 open，未签即取消，改用脚本直读 h3Digest"
+  }
+}

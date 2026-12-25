@@ -1,0 +1,97 @@
+{
+  "gates": {
+    "A2-FORMAL-H1-20261225": {
+      "spec": {
+        "decisionId": "A2-FORMAL-H1-20261225",
+        "kind": "H1",
+        "summary": "A2范围确认(10分钟版)：重置链接15改10分钟、到期即失效、一次性与并发≤1次（非目标：不改登录逻辑不加依赖；A1回归本地测挂Codex待恢复项分开记）",
+        "bindingDigest": "sha256:5d9b0fc48c3e80adad19cd93058cb6dafcd0ca2492ae6f37444fe1db371442e2",
+        "timeoutMs": 1800000
+      },
+      "t3RunId": "7cf805b74701b003409d741a5aba21e8",
+      "openedAtMs": 1798210853943,
+      "status": "SIGNED",
+      "record": {
+        "decisionId": "A2-FORMAL-H1-20261225",
+        "kind": "H1",
+        "bindingDigest": "sha256:5d9b0fc48c3e80adad19cd93058cb6dafcd0ca2492ae6f37444fe1db371442e2",
+        "choice": "APPROVE",
+        "signer": "USER",
+        "originChannel": "opencode-cli",
+        "answeredByRaw": "opencode-cli:user (mirrored by bridge)",
+        "answerQuote": "APPROVE（批准 A2 H1，本端签并同步 T3）",
+        "signedAtUtc": "2026-12-25T15:02:58.567Z",
+        "t3RunId": "7cf805b74701b003409d741a5aba21e8",
+        "syncStatus": "SYNCED_BOTH",
+        "recordDigest": "sha256:a3042be354f68785fac4df14e4b8eed9bf69c926ba8f700a5933954ed199c124"
+      },
+      "signalOrigin": "opencode-cli"
+    },
+    "A2-FORMAL-H2-20261225": {
+      "spec": {
+        "decisionId": "A2-FORMAL-H2-20261225",
+        "kind": "H2",
+        "summary": "A2计划权限：仅写src/server.js（禁改test/和登录逻辑）、Kimi改码＋A2独立时钟测试5类＋两退化注入、预算3次、仅本地导出",
+        "bindingDigest": "sha256:b60381170a064b20e3b741e4a05f44950fbb39a09855f2b7437fdbb87425a69f",
+        "timeoutMs": 1800000
+      },
+      "t3RunId": "c6ca3c52043d2b249a5fbdf542a7f4f5",
+      "openedAtMs": 1798211035757,
+      "status": "SIGNED",
+      "record": {
+        "decisionId": "A2-FORMAL-H2-20261225",
+        "kind": "H2",
+        "bindingDigest": "sha256:b60381170a064b20e3b741e4a05f44950fbb39a09855f2b7437fdbb87425a69f",
+        "choice": "APPROVE",
+        "signer": "USER",
+        "originChannel": "opencode-cli",
+        "answeredByRaw": "opencode-cli:user (mirrored by bridge)",
+        "answerQuote": "APPROVE（批准 A2 H2，本端签并同步）",
+        "signedAtUtc": "2026-12-25T15:05:32.368Z",
+        "t3RunId": "c6ca3c52043d2b249a5fbdf542a7f4f5",
+        "syncStatus": "SYNCED_BOTH",
+        "recordDigest": "sha256:d11da678091a87833a2690945d0e94a40b0e9bbec6a12ecb987915a10af75f2c"
+      },
+      "signalOrigin": "opencode-cli"
+    },
+    "A2-FORMAL-H3-20261225": {
+      "spec": {
+        "decisionId": "A2-FORMAL-H3-20261225",
+        "kind": "H3",
+        "summary": "A2验收(10分钟版)：独立测试5/5、两退化全抓、A1本地登录回归4/4、交接演练全过；接受=点APPROVE退回=REJECT",
+        "bindingDigest": "sha256:7bf78610668fd5c27e58cb62df2682d61e4a316e074bb8b2f34bd71e3de0b668",
+        "timeoutMs": 1800000
+      },
+      "t3RunId": "5c50865eb86280e111bb2bf0a77fea55",
+      "openedAtMs": 1798211574128,
+      "status": "PENDING"
+    },
+    "A2-FORMAL-H3-20261225-01": {
+      "spec": {
+        "decisionId": "A2-FORMAL-H3-20261225-01",
+        "kind": "H3",
+        "summary": "A2验收(10分钟版)：测试5/5、两退化抓出、A1本地回归4/4、交接全过（接受点APPROVE/退回REJECT）",
+        "bindingDigest": "sha256:cced9ba316d2e7920fe0e0e6407e40a826ed1dd9abe76a10a304cc2517ad0465",
+        "timeoutMs": 1800000
+      },
+      "t3RunId": "bc76c1ab9bd0e5a6c3c5b93f93636b55",
+      "openedAtMs": 1798211615877,
+      "status": "SIGNED",
+      "record": {
+        "decisionId": "A2-FORMAL-H3-20261225-01",
+        "kind": "H3",
+        "bindingDigest": "sha256:cced9ba316d2e7920fe0e0e6407e40a826ed1dd9abe76a10a304cc2517ad0465",
+        "choice": "APPROVE",
+        "signer": "USER",
+        "originChannel": "opencode-cli",
+        "answeredByRaw": "opencode-cli:user (mirrored by bridge)",
+        "answerQuote": "接受 A2（ACCEPT / APPROVE，本端签并同步 T3）",
+        "signedAtUtc": "2026-12-25T15:17:05.603Z",
+        "t3RunId": "bc76c1ab9bd0e5a6c3c5b93f93636b55",
+        "syncStatus": "SYNCED_BOTH",
+        "recordDigest": "sha256:b070bf5302c96b687cacbe497c562853eb64165bce6901d6b7f834338967bd4b"
+      },
+      "signalOrigin": "opencode-cli"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+TAP version 13
+# Subtest: A2-1 期限内 599999ms 正常首次兑换必须成功
+ok 1 - A2-1 期限内 599999ms 正常首次兑换必须成功
+  ---
+  duration_ms: 346.2746
+  type: 'test'
+  ...
+# Subtest: A2-2 恰 10 分钟 600000ms 到期即失效（必须拒绝）
+ok 2 - A2-2 恰 10 分钟 600000ms 到期即失效（必须拒绝）
+  ---
+  duration_ms: 343.2805
+  type: 'test'
+  ...
+# Subtest: A2-3 超时后 600001ms 必须失效
+ok 3 - A2-3 超时后 600001ms 必须失效
+  ---
+  duration_ms: 332.5972
+  type: 'test'
+  ...
+# Subtest: A2-4 只能兑换一次：期限内首次成功后第二次拒绝
+not ok 4 - A2-4 只能兑换一次：期限内首次成功后第二次拒绝
+  ---
+  duration_ms: 330.4805
+  type: 'test'
+  location: 'D:\\ASEF-T3\\reports\\Swarm\\A2-run\\mutant-repeat-redeem\\test\\reset-a2-protected.test.js:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    重复兑换必须拒绝
+    
+    200 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\ASEF-T3\reports\Swarm\A2-run\mutant-repeat-redeem\test\reset-a2-protected.test.js:74:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: A2-5 两个并发兑换至多一次成功（且对照正常首次必成功）
+not ok 5 - A2-5 两个并发兑换至多一次成功（且对照正常首次必成功）
+  ---
+  duration_ms: 332.6693
+  type: 'test'
+  location: 'D:\\ASEF-T3\\reports\\Swarm\\A2-run\\mutant-repeat-redeem\\test\\reset-a2-protected.test.js:79:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    并发两个请求恰好 1 个成功，实得成功数 2（200,200）
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\ASEF-T3\reports\Swarm\A2-run\mutant-repeat-redeem\test\reset-a2-protected.test.js:86:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1889.3427

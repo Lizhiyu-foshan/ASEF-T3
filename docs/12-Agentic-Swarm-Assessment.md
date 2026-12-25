@@ -129,3 +129,16 @@
 | 交接账本 | `createHandoverLedger()` → `receive(pkg, { ..., expectedPlanHash })`、`hasWriteAuthority(id, epoch)` | receive 已全局拒绝未来代次与 expectedPlanHash 不符；最新 commit 自动使旧包 `hasWriteAuthority` 失效；可按 epoch 精确核对 | M7-05 R09 commit epoch 语义保持 |
 | 工具写门 | `createToolGate({ ..., writeGuard, writeScope })` | 每次 edit/runLocal 前重查 writeGuard；写域按目录边界（防 `src-evil` 与 `..` 逃逸）拒绝 WRITE_SCOPE_DENIED；read 不受 writeGuard 影响 | 未传则不限制 |
 | SQLite 账本 | `openLedger(path, { strictOwnership: true })` | startAttempt 无 ownership 抛 OWNERSHIP_REQUIRED；另 `acquireOwnership` 已全局拒绝同 runId 静默改 revision（REVISION_MISMATCH） | 默认无 ownership 仍可 startAttempt（M7-05 R07） |
+
+---
+
+## 7. 场景交付与复审进展（2026-12-25 更新）
+
+| 项 | 状态 | 可核实证据 | 边界 |
+|---|---|---|---|
+| **A1（存量登录 bug 修复）** | **DONE（USER 双通道 H1/H2/H3 签署）** | `reports/Swarm/A1-formal/ACCEPTANCE.md`、`acceptance-record.json`（补丁 `sha256:068cd00d…`，Edge 375px 实测，OpenCode 独立复验） | EXPORT_ONLY 本地验收；M3–M9 Codex 今日重审与 A1 本身无冲突声明 |
+| **A2（迭代中途改 15→10 分钟）** | **DONE（USER 双通道 H1/H2/H3 签署）** | `reports/Swarm/A2-run/ACCEPTANCE.md`、`acceptance-record.json`（补丁 `sha256:c75b78ec…`；I03 改单撤销旧许可 `GRANT_REVOKED`；两退化抓出；A2 候选上 A1 本地登录回归 4/4；跨 Harness 双向交接演练 PASS） | EXPORT_ONLY 本地验收；不含生产与 MVP 总目标签署 |
+| **B（一句话到可运行 MVP）** | **未开工 / 下一候选主场景** | 提案 §1.1 / S01 四缺口追问、U01、I04 模块已就绪 | 需真模型生成完整原型＋独立测试与真人门签署后方可申请 |
+| **多通道签署框架** | 引擎＋注册表＋适配器＋选项一致性已落码 | `packages/policy/src/signing/`（`createMultiChannelSigner`、CAS 与同步窗异票冲突冻结/仲裁、主控 Harness 自动匹配、bot adapter 可换、选项 parity 硬约束）；契约测试 8＋2＋6 全绿 | A1/A2 实操所用双端桥为 `dual-sign.ts`；后续统一迁移 `createMultiChannelSigner`＋`buildHostQuestionFromRequest` |
+| **Codex 交叉审计** | **配额挂起清零；M3–M9 今日实审全部为 INCONSISTENT** | 用户改令「跑到额度耗尽」后 M3–M9 全部完成，额度未耗尽（`codex-audit-batch-summary.json`）：M3 7/8、M4 7/11、M5 5/7、M6 10/12、M7 11/12、M8 6/11、M9 5/7 | 已修证据卫生与 F03→H4 恢复回归（826 全绿）；历史计数不可回溯项与 M8 backlog 范围缺口保持 INCONSISTENT，按纪律提交用户裁定，不标 CONSISTENT |
+

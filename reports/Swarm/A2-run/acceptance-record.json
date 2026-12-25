@@ -1,0 +1,312 @@
+{
+  "scenario": "A2",
+  "title": "A2：执行中途需求变更（重置链接有效期 15 分钟 → 10 分钟）正式本地验收记录",
+  "acceptedAtUtc": "2026-12-25T15:17:05.603Z",
+  "scopeBoundary": {
+    "deliveryTarget": "EXPORT_ONLY",
+    "deliveredPatchPath": "reports/Swarm/A2-run/delivery/repair-demo-a2.patch",
+    "deliveredPatchSha256": "sha256:c75b78ec8328a6363111da5e7008450e5298a31624c389539415ed4b6bfd57f7",
+    "deliveredPatchBytes": 444,
+    "baseIntegrationSha": "f000647a630041c87fe4f0f93c5bca9b8ddc2e9b",
+    "baseIntegrationNote": "本地隔离集成起点 = 演练仓基线 10bb2cf + 用户 H3 已验收的 A1 补丁（sha256:068cd00d…）；原演练仓 D:/ASEF-drill/repair-demo 全程未改",
+    "filesChangedByImplementer": [
+      "src/server.js"
+    ],
+    "noPushNoMergeNoDeploy": true,
+    "prodVerified": false,
+    "mvpEngineeringDoneClaimed": false,
+    "mvpDualGoalDoneClaimed": false
+  },
+  "dualChannelUserSignatures": {
+    "H1": {
+      "decisionId": "A2-FORMAL-H1-20261225",
+      "choice": "APPROVE",
+      "originChannel": "opencode-cli",
+      "t3RunId": "7cf805b74701b003409d741a5aba21e8",
+      "syncStatus": "SYNCED_BOTH",
+      "bindingDigest": "sha256:5d9b0fc48c3e80adad19cd93058cb6dafcd0ca2492ae6f37444fe1db371442e2",
+      "recordDigest": "sha256:a3042be354f68785fac4df14e4b8eed9bf69c926ba8f700a5933954ed199c124",
+      "signedAtUtc": "2026-12-25T15:02:58.567Z"
+    },
+    "H2": {
+      "decisionId": "A2-FORMAL-H2-20261225",
+      "choice": "APPROVE",
+      "originChannel": "opencode-cli",
+      "t3RunId": "c6ca3c52043d2b249a5fbdf542a7f4f5",
+      "syncStatus": "SYNCED_BOTH",
+      "bindingDigest": "sha256:b60381170a064b20e3b741e4a05f44950fbb39a09855f2b7437fdbb87425a69f",
+      "recordDigest": "sha256:d11da678091a87833a2690945d0e94a40b0e9bbec6a12ecb987915a10af75f2c",
+      "signedAtUtc": "2026-12-25T15:05:32.368Z"
+    },
+    "H3": {
+      "decisionId": "A2-FORMAL-H3-20261225-01",
+      "choice": "APPROVE",
+      "choiceSemantic": "ACCEPT",
+      "originChannel": "opencode-cli",
+      "t3RunId": "bc76c1ab9bd0e5a6c3c5b93f93636b55",
+      "syncStatus": "SYNCED_BOTH",
+      "bindingDigest": "sha256:cced9ba316d2e7920fe0e0e6407e40a826ed1dd9abe76a10a304cc2517ad0465",
+      "recordDigest": "sha256:b070bf5302c96b687cacbe497c562853eb64165bce6901d6b7f834338967bd4b",
+      "signedAtUtc": "2026-12-25T15:17:05.603Z",
+      "supersededUnsignedGate": {
+        "decisionId": "A2-FORMAL-H3-20261225",
+        "reason": "首次 OpenCode question 漏传 REJECT 选项（只 1 项）且 T3 侧旧占位摘要卡已作废取消；重开完整选项并经用户确认选项差异根因后签署"
+      }
+    }
+  },
+  "midFlightChangeAndRevocation": {
+    "dirFirstEmitted": 1,
+    "dirSecondAfterEditEmitted": 1,
+    "revisionBefore": "1",
+    "revisionAfter": "2",
+    "intakeCurrentRevision": "2",
+    "intakeCurrentHas10Min": true,
+    "preChangeOldWriteAllowed": true,
+    "diffKind": "BUSINESS",
+    "diffChangedSources": [
+      "reset-rule.md"
+    ],
+    "diffChangedAcIds": [
+      "AC-TTL"
+    ],
+    "revokedGrantIds": [
+      "GRANT-WRITE-15MIN-PREP",
+      "GRANT-H2-15MIN-PREP",
+      "GRANT-HANDOVER-15MIN-PREP"
+    ],
+    "stillValidGrantIds": [],
+    "postChangeOldWriteBlocked": true,
+    "postChangeBlockCode": "GRANT_REVOKED",
+    "invalidationAndReuseList": {
+      "invalidatedItems": [
+        "AC-TTL 有效期规则（15→10）",
+        "reset-ttl-tests 边界预期（需按 10 分钟重验，600000ms 由有效变失效）",
+        "旧授权 GRANT-WRITE-15MIN-PREP",
+        "旧授权 GRANT-H2-15MIN-PREP",
+        "旧授权 GRANT-HANDOVER-15MIN-PREP"
+      ],
+      "reuseList": [
+        {
+          "asset": "login-api-contract-doc",
+          "reusable": true,
+          "reason": "输入/依赖/规则三元组均未变（注意：仅证明契约资产可复用，A1 登录回归重跑仍按用户指令挂起）"
+        },
+        {
+          "asset": "reset-ttl-tests",
+          "reusable": false,
+          "reason": "输入 TTL 值变化，不可复用需重验"
+        }
+      ]
+    }
+  },
+  "a2ProtectedBaselineRedOn15Min": {
+    "pass": 3,
+    "fail": 2,
+    "exit": 1,
+    "note": "15 分钟旧规则下 A2 的 10 分钟边界用例如期失败（RED），证明测试区分 15/10 分钟"
+  },
+  "modelSpecDraft": {
+    "extractionClaimsCount": 5,
+    "specDraftStatus": "OK",
+    "acs": [
+      {
+        "id": "AC-RESET-TTL-VALUE",
+        "requirementIds": [
+          "REQ-RESET-TTL"
+        ],
+        "given": "当前实现中重置令牌有效期常量原为 RESET_TOKEN_TTL_MS = 15 * 60 * 1000。",
+        "when": "检查变更后的重置令牌有效期配置。",
+        "then": "RESET_TOKEN_TTL_MS 的值恰为 600000，不再使用原来的 900000 毫秒作为有效期。",
+        "stage": "test",
+        "judge": "RULE",
+        "command": "node --test test/reset-a2-protected.test.js",
+        "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mandatory": true
+      },
+      {
+        "id": "AC-RESET-TTL-BOUNDARY",
+        "requirementIds": [
+          "REQ-RESET-TTL"
+        ],
+        "given": "一个重置密码令牌在 t0 签发且尚未兑换。",
+        "when": "分别在 t0 + 599999 毫秒、t0 + 600000 毫秒以及更晚时间检查该令牌的有效期。",
+        "then": "在 t0 + 599999 毫秒时令牌尚未因有效期而失效；在恰经过 600000 毫秒及之后时令牌已失效，到期判断使用 elapsedMs >= RESET_TOKEN_TTL_MS。",
+        "stage": "test",
+        "judge": "RULE",
+        "command": "node --test test/reset-a2-protected.test.js",
+        "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mandatory": true
+      },
+      {
+        "id": "AC-RESET-ONCE-REDEEM",
+        "requirementIds": [
+          "REQ-RESET-ONCE"
+        ],
+        "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+        "when": "该令牌首次成功兑换后，再次使用同一令牌发起兑换。",
+        "then": "首次兑换成功，后续兑换被拒绝，同一令牌不得产生第二次成功兑换。",
+        "stage": "test",
+        "judge": "RULE",
+        "command": "node --test test/reset-a2-protected.test.js",
+        "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mandatory": true
+      },
+      {
+        "id": "AC-RESET-CONCURRENT-REDEEM",
+        "requirementIds": [
+          "REQ-RESET-CONCURRENCY"
+        ],
+        "given": "一个尚未使用且处于有效期内的重置密码令牌。",
+        "when": "两个或多个请求使用该令牌并发发起兑换。",
+        "then": "兑换保持并发互斥，成功兑换次数不超过一次，其余请求不得造成重复兑换。",
+        "stage": "test",
+        "judge": "RULE",
+        "command": "node --test test/reset-a2-protected.test.js",
+        "protectedDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mandatory": true
+      }
+    ]
+  },
+  "executionAndIndependentVerification": {
+    "patchPath": "D:\\ASEF-T3\\reports\\Swarm\\A2-run\\delivery\\repair-demo-a2.patch",
+    "patchDigest": "sha256:c75b78ec8328a6363111da5e7008450e5298a31624c389539415ed4b6bfd57f7",
+    "patchBytes": 444,
+    "gateOk": true,
+    "exportReadbackA2": {
+      "exit": 0,
+      "pass": 5,
+      "fail": 0,
+      "passed": true
+    },
+    "mutantOld15Min": {
+      "exit": 1,
+      "caught": true,
+      "pass": 3,
+      "fail": 2
+    },
+    "mutantRepeatRedeem": {
+      "exit": 1,
+      "caught": true,
+      "pass": 3,
+      "fail": 2
+    },
+    "a1LoginRegressionRerunOnA2Candidate": {
+      "executed": true,
+      "codexConsumed": 0,
+      "modelTokensConsumed": 0,
+      "protectedA1": {
+        "exit": 0,
+        "pass": 2,
+        "fail": 0
+      },
+      "serverApiLoginSubset": {
+        "filter": "有效账号|过期账号",
+        "exit": 0,
+        "pass": 2,
+        "fail": 0,
+        "note": "排除旧 15 分钟 TTL 那条（那是 A2 改的对象），只重跑 A1 登录回归两条 API 断言"
+      },
+      "passed": true,
+      "note": "A1 的 Codex 交叉审计仍按用户原指令/额度状态单列（本次 M8 试跑成功 INCONSISTENT 6/11 另报）"
+    }
+  },
+  "crossHarnessHandoverDrill": {
+    "allPass": true,
+    "kimiToOpenCodeNoRestatement": true,
+    "openCodeToKimiNoRestatement": true,
+    "oldWriterWriteRevokedAndToolgateBlocked": true,
+    "prevBWriterRevokedAfterBA": true
+  },
+  "a2LocalDeliveryAccepted": true,
+  "optionParityIncidentAndFrameworkFix": {
+    "reportedByUserAt": "A2 H3 首次 OpenCode 弹窗",
+    "userObservation": "OpenCode的终端只有一个选项，只能选接受，但T3的终端可以有两个选项，怎么回事？",
+    "rootCause": "① OpenCode question 的 options 由主控手工传入，首次 H3 漏传 REJECT 只传 1 项且曾混入非投票项；② workflows/asef-decision-gate.ts 把 choices 写死为 ['APPROVE','REJECT']，payload 无 options 字段；③ 引擎缺源头 ≥2 选项硬校验与呈现后选项读回核验。",
+    "frameworkFix": {
+      "engineHardRule": "validateCanonicalOptions 强制 >=2 个不重复非空选项，在任何通道呈现前抛 INVALID_OPTIONS；单选项橡皮图章卡禁止产生",
+      "parityEnforcement": "任何通道读回 presentedOptions 与规范不一致（或 strictOptionParity=true 下未回报）→ 立即 invalidate 作废卡片、踢出 channelRefs、PARTIAL_PRESENTATION 且 executionHold=true（冲突仲裁卡同规则）",
+      "hostHelper": "buildHostQuestionFromRequest + resolveHostChoice 从同一 req.options 生成主控提问并按下标还原 canonical 值，杜绝手打数组与把『同步读回/暂挂』混进投票按钮",
+      "t3Workflow": "workflows/asef-decision-gate.ts 改为 Schema.optional(Schema.Array(Schema.String)) 动态 choices（未传回落 APPROVE/REJECT）并同步运行时热加载目录",
+      "liveProof": {
+        "at": "2026-12-25T15:21:57.718Z",
+        "custom3Opt": {
+          "runId": "976755163c36364d370faa0c1e885cc8",
+          "reportedChoices": [
+            "APPROVE",
+            "REJECT",
+            "HOLD"
+          ],
+          "signalHoldOk": true,
+          "resultChoice": "HOLD",
+          "runStatus": "completed"
+        },
+        "default2Opt": {
+          "runId": "5f84c79a721fc33c8e95fc173e3fdb20",
+          "signalBogusRejected": true,
+          "bogusErrorTail": "The value does not fit what gate waits for. The result does not match the schema.\nExpected \"APPROVE\" | \"REJECT\"\n  at [\"choice\"]\n",
+          "stillWaitingAfterBogus": "waiting",
+          "signalApproveOk": true,
+          "resultChoice": "APPROVE"
+        },
+        "legacyNoOptionsPayload": {
+          "runId": "638fc8ab9eadc535e367650b5ba72a3f",
+          "signalHoldRejectedOnDefault": true,
+          "signalApproveOk": true,
+          "resultChoice": "APPROVE"
+        },
+        "livePass": true
+      },
+      "testEvidence": "packages/policy/tests/signing-option-parity-contract.test.ts 6/6 通过（红基线 6/6 失败已存 parity-test-red-baseline.txt）；全量 vitest 813 passed / 5 skipped EXIT=0；policy tsc EXIT=0"
+    }
+  },
+  "codexCrossAuditStatus": {
+    "policy": "按用户指令『Codex还有额度，可以继续试进行审计验证，直至run out额度；失败报超额了就挂起，并标注』执行",
+    "previouslyCompletedM8": {
+      "at": "2026-12-25T15:02:05Z",
+      "stage": "M8",
+      "verdict": "INCONSISTENT",
+      "ratio": "6/11",
+      "report": "reports/audit/cross-audit-M8-20261225T150205.md"
+    },
+    "batchResultsSoFar": [
+      {
+        "stage": "M9",
+        "verdict": "INCONSISTENT",
+        "ratio": "5/7",
+        "reportPath": "D:\\ASEF-T3\\reports\\audit\\cross-audit-M9-20261225T151013.md",
+        "quotaDetected": false
+      },
+      {
+        "stage": "M7",
+        "verdict": "INCONSISTENT",
+        "ratio": "11/12",
+        "reportPath": "D:\\ASEF-T3\\reports\\audit\\cross-audit-M7-20261225T151338.md",
+        "quotaDetected": false
+      },
+      {
+        "stage": "M6",
+        "verdict": "INCONSISTENT",
+        "ratio": "10/12",
+        "reportPath": "D:\\ASEF-T3\\reports\\audit\\cross-audit-M6-20261225T151541.md",
+        "quotaDetected": false
+      },
+      {
+        "stage": "M5",
+        "verdict": "INCONSISTENT",
+        "ratio": "5/7",
+        "reportPath": "D:\\ASEF-T3\\reports\\audit\\cross-audit-M5-20261225T151814.md",
+        "quotaDetected": false
+      },
+      {
+        "stage": "M4",
+        "verdict": "INCONSISTENT",
+        "ratio": "7/11",
+        "reportPath": "D:\\ASEF-T3\\reports\\audit\\cross-audit-M4-20261225T152112.md",
+        "quotaDetected": false
+      }
+    ],
+    "batchStoppedReasonAtA2RecordWrite": null,
+    "remainingStagesAtRecordWrite": [],
+    "note": "本轮实跑的 Codex 交叉审计结论均为 INCONSISTENT（未标 CONSISTENT/PASS），逐项差异分诊另附 Codex 审计汇总；配额未报超额前不标 PENDING_CODEX_QUOTA"
+  }
+}

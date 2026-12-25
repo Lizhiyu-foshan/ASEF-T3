@@ -1,0 +1,69 @@
+﻿TAP version 13
+# Subtest: A2-1 鏈熼檺鍐?599999ms 姝ｅ父棣栨鍏戞崲蹇呴』鎴愬姛
+ok 1 - A2-1 鏈熼檺鍐?599999ms 姝ｅ父棣栨鍏戞崲蹇呴』鎴愬姛
+  ---
+  duration_ms: 303.9116
+  type: 'test'
+  ...
+# Subtest: A2-2 鎭?10 鍒嗛挓 600000ms 鍒版湡鍗冲け鏁堬紙蹇呴』鎷掔粷锛?not ok 2 - A2-2 鎭?10 鍒嗛挓 600000ms 鍒版湡鍗冲け鏁堬紙蹇呴』鎷掔粷锛?  ---
+  duration_ms: 285.5808
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\a2-baseline-check\\test\\reset-a2-protected.test.js:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    600000ms 鎭板埌鏈熷簲鎷掔粷锛屽疄寰?200
+    
+    200 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\home\AppData\Local\Temp\opencode\a2-baseline-check\test\reset-a2-protected.test.js:50:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: A2-3 瓒呮椂鍚?600001ms 蹇呴』澶辨晥
+not ok 3 - A2-3 瓒呮椂鍚?600001ms 蹇呴』澶辨晥
+  ---
+  duration_ms: 270.1435
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\a2-baseline-check\\test\\reset-a2-protected.test.js:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    600001ms 搴旀嫆缁濓紝瀹炲緱 200
+    
+    200 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\home\AppData\Local\Temp\opencode\a2-baseline-check\test\reset-a2-protected.test.js:61:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: A2-4 鍙兘鍏戞崲涓€娆★細鏈熼檺鍐呴娆℃垚鍔熷悗绗簩娆℃嫆缁?ok 4 - A2-4 鍙兘鍏戞崲涓€娆★細鏈熼檺鍐呴娆℃垚鍔熷悗绗簩娆℃嫆缁?  ---
+  duration_ms: 279.7653
+  type: 'test'
+  ...
+# Subtest: A2-5 涓や釜骞跺彂鍏戞崲鑷冲涓€娆℃垚鍔燂紙涓斿鐓ф甯搁娆″繀鎴愬姛锛?ok 5 - A2-5 涓や釜骞跺彂鍏戞崲鑷冲涓€娆℃垚鍔燂紙涓斿鐓ф甯搁娆″繀鎴愬姛锛?  ---
+  duration_ms: 303.7929
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1644.6183
+

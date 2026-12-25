@@ -18,8 +18,8 @@
 | AC-50（M7-03 增补逐批读回门——AUD-01 历史注记 2026-12-23：M5 时点实现无此门，缺口已于 M7-03 闭合） | 等价环境按 H3 精确批准推广，同摘要逐批读回，未达标不扩量，末批完整观察完成 | @asef/promote start/readback/advance（测试 A/D16/D17；演练 R10） | **PASS** |
 | AC-51（同上：M7-03 增补 READBACK_REQUIRED＋批次凭据） | 两任务同环境发布互斥；取消且回执丢失保持锁只读对账 | ENV_MUTEX_HELD＋markUnknown＋reconcileRelease（测试 D14/E16-E18；演练 R9/R10） | **PASS** |
 | AC-52 | 样本不足/指标越限→不推广；超时转 H4 | SAMPLE_SHORTFALL HOLD、METRIC_BREACH/LATENCY_BREACH STOPPED（测试 C8/C10/C11；演练 R10） | **PASS** |
-| AC-53 | 灰度复发：有效 H4 预案自动执行已签动作并复验；失效预案停止＋请求 H4，无盲目补偿 | 演练 R10：有效预案真实字节回滚＋读回复验；撤销预案拒绝且环境不变 | **PASS** |
-| AC-54 | 旧版本被人工更新/不可逆数据→不覆盖，两版本记录保留 | 演练 R10：带外人工部署后过时预案被拒（先读回再动作） | **PASS** |
+| AC-53 | 灰度复发：有效 H4 预案自动执行已签动作并复验；失效预案停止＋请求 H4，无盲目补偿 | 2026-12-25 修复后全新临时 dataDir 实跑 19/19：`requestRecovery`（H4 恢复专用，F03 后 H3 `requestRelease` 不受理 H4）获权＋服务端一次性许可真实落盘＋独立磁盘读回；撤销 `DECISION_REVOKED`、过期 `DECISION_EXPIRED` 拒绝且环境槽字节不变；绕过门禁直打 `/deploy` 被服务端 403 拦截零落盘（旧 17/17 为 F03 前＋陈旧文件残留条件下的历史跑法，2026-12-25 Codex 审计判 INCONSISTENT 的报告保留在案） | **PASS（据 2026-12-25 修复后重跑）** |
+| AC-54 | 旧版本被人工更新/不可逆数据→不覆盖，两版本记录保留 | 2026-12-25 真实执行计划＋服务端原子槽位 CAS：`humanUnguardedDeploy` 带外部署 `rel-manual-human-v2` 改变环境槽后，带旧 `expectedCurrentSha256` 的计划以 `ENV_CHANGED_EXTERNALLY` 拒绝覆盖且未落盘；环境槽保持人工版，人工版与旧版文件双留（另有 TOCTOU 竞态、令牌防重放、并发互斥 7 例契约测试覆盖） | **PASS（据 2026-12-25 修复后重跑）** |
 | AC-55 | 工单回执存在＋演练窗口零新增（恰一次性实证链＝M4-05 修正＋M8-02 重投精确断言——AUD-01 更正 2026-12-23） | M4-05 在 STAGE 3 真实 gh 实证；M5-03 演练引用 | **PASS**（限定口径） |
 | AC-57 | ch.10 正常路径整段回放，H 门外手工 0 | M4-05 三段全链＋M5-03 演练全程驱动自动化 | **PASS** |
 | AC-58 | 各档签署分离，禁止以模拟/等价证据签真实生产 | 生产限制清单（production-limits.md）PROD_VERIFIED=false | **PASS**（纪律执行） |

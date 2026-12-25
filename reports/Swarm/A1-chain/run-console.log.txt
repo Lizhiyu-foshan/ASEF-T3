@@ -1,0 +1,39 @@
+{
+  "outcome": "PIPELINE_BUDGET_EXHAUSTED",
+  "execution": {
+    "outcome": "BUDGET_EXHAUSTED",
+    "gate": "H2'",
+    "attemptsUsed": 3,
+    "fixCyclesUsed": 2,
+    "failuresCount": 3,
+    "attemptNotes": [
+      {
+        "attemptNo": 1,
+        "threadId": "mcp:1d55b686-5101-40a2-9981-82ab183c251a",
+        "diffStat": "web/app.js | 23 ++++++++++-------------\n 1 file changed, 10 insertions(+), 13 deletions(-)",
+        "changedFiles": [
+          "eb/app.js"
+        ]
+      },
+      {
+        "attemptNo": 2,
+        "threadId": "mcp:d7fb4bfc-3547-4905-a707-466f31b65134",
+        "diffStat": "web/app.js | 23 ++++++++++-------------\n 1 file changed, 10 insertions(+), 13 deletions(-)",
+        "changedFiles": [
+          "eb/app.js"
+        ]
+      },
+      {
+        "attemptNo": 3,
+        "threadId": "mcp:b18c3972-708a-4225-a3a3-2522b5f6158b",
+        "diffStat": "web/app.js | 23 ++++++++++-------------\n 1 file changed, 10 insertions(+), 13 deletions(-)",
+        "changedFiles": [
+          "eb/app.js"
+        ]
+      }
+    ],
+    "lastFailureDetail": "WRITE SCOPE VIOLATION: modified files outside web/: eb/app.js"
+  }
+}
+
+--- stderr ---
