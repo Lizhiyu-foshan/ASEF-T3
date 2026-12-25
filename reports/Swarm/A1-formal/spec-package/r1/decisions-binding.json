@@ -1,0 +1,25 @@
+{
+  "mode": "POLICY_SELFTEST_EXPORT_ONLY",
+  "humanSigned": false,
+  "h1": {
+    "kind": "H1",
+    "proposal_ref": "a1-login-fix@1",
+    "contract_hashes": [
+      "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821"
+    ],
+    "binding_digest": "sha256:5e565a9de959892634c00b56183b4b8a307ab48d29a3570b0d5f014e06a27b31"
+  },
+  "h2": {
+    "kind": "H2",
+    "proposal_ref": "a1-login-fix@1",
+    "package_hash": "sha256:c55466421a310ded8e4757a87a254347b4af1206e808280c19b216baf6d1c4a7",
+    "contract_hashes": [
+      "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821"
+    ],
+    "plan_hash": "sha256:52517dfb2e8f4255164007f3b9d2a5df3c61645321d68eb25ce13983b5f6878e",
+    "test_digest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+    "config_digest": "sha256:be881d31b2cf74d122449f5a8d114b7265d450c5f5296cb32c42c805dc8b62fa",
+    "binding_digest": "sha256:1f3a0987ad5055df9fabd372ec5e7707e9b995077d27806e9c6499b7cb755eb4"
+  },
+  "note": "本批次为链机械自测，用规则自签模拟门流程以验证链路闭环，未冒充用户人工签署。"
+}

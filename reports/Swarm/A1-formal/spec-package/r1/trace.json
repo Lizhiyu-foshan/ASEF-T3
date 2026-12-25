@@ -1,0 +1,38 @@
+[
+  {
+    "ac_id": "ac-mobile-login-single-request",
+    "requirement_ids": [
+      "req-mobile-login-single-request"
+    ],
+    "source_refs": [
+      "dir:repro-observed.md",
+      "t3chat:mcp:df7c8220-09cb-471b-bf70-40f208ccc7b4:run-ab91c94010e45c32"
+    ],
+    "work_items": [
+      "wi-fix-mobile-login-submission"
+    ],
+    "checks": [
+      "node --test test/server.test.js test/a1-protected.test.js"
+    ],
+    "stage": "受保护验收测试",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "ac-expired-account-feedback",
+    "requirement_ids": [
+      "req-expired-account-feedback"
+    ],
+    "source_refs": [
+      "dir:repro-observed.md",
+      "t3chat:mcp:df7c8220-09cb-471b-bf70-40f208ccc7b4:run-ab91c94010e45c32"
+    ],
+    "work_items": [
+      "wi-fix-expired-account-feedback"
+    ],
+    "checks": [
+      "node --test test/server.test.js test/a1-protected.test.js"
+    ],
+    "stage": "受保护验收测试",
+    "judge": "RULE"
+  }
+]

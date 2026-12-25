@@ -1,0 +1,66 @@
+{
+  "createdAt": "2026-12-25T13:47:48.621Z",
+  "drillRepo": "D:/ASEF-drill/repair-demo",
+  "baseSha": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "packageHash": "sha256:c55466421a310ded8e4757a87a254347b4af1206e808280c19b216baf6d1c4a7",
+  "contractHash": "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821",
+  "protectedTestSha256": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+  "h1DecisionId": "A1-FORMAL-H1-20261225",
+  "h2DecisionId": "A1-FORMAL-H2-20261225-01",
+  "h3DecisionId": "A1-FORMAL-H3-20261225",
+  "h1Binding": {
+    "kind": "H1",
+    "proposal_ref": "a1-login-fix@1",
+    "contract_hashes": [
+      "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821"
+    ],
+    "binding_digest": "sha256:5e565a9de959892634c00b56183b4b8a307ab48d29a3570b0d5f014e06a27b31"
+  },
+  "h2Binding": {
+    "kind": "H2",
+    "proposal_ref": "a1-login-fix@1",
+    "package_hash": "sha256:c55466421a310ded8e4757a87a254347b4af1206e808280c19b216baf6d1c4a7",
+    "contract_hashes": [
+      "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821"
+    ],
+    "plan_hash": "sha256:52517dfb2e8f4255164007f3b9d2a5df3c61645321d68eb25ce13983b5f6878e",
+    "test_digest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+    "config_digest": "sha256:be881d31b2cf74d122449f5a8d114b7265d450c5f5296cb32c42c805dc8b62fa",
+    "binding_digest": "sha256:1f3a0987ad5055df9fabd372ec5e7707e9b995077d27806e9c6499b7cb755eb4"
+  },
+  "goal": "修复 repair-demo 登录页缺陷：手机 375px 下单击一次登录只发一次请求并正常进入成功状态；过期账号留在登录页并显示明确的账号失效提示",
+  "nonGoals": [
+    "不修改后端 API 业务规则",
+    "不做账号体系或 UI 框架重构",
+    "不引入新第三方依赖"
+  ],
+  "acs": [
+    {
+      "id": "ac-mobile-login-single-request",
+      "given": "repair-demo 登录页已加载，视口宽度为 375px，且登录操作可正常成功",
+      "when": "用户单击一次登录",
+      "then": "只发送 1 次登录请求，并进入成功状态",
+      "checks": [
+        "unit-a1"
+      ],
+      "stage": "CANDIDATE",
+      "judge": "RULE"
+    },
+    {
+      "id": "ac-expired-account-feedback",
+      "given": "repair-demo 登录页已加载，且用于登录的账号已过期",
+      "when": "用户提交登录",
+      "then": "用户留在登录页，并看到包含“失效”或“过期”的明确账号失效提示",
+      "checks": [
+        "unit-a1"
+      ],
+      "stage": "CANDIDATE",
+      "judge": "RULE"
+    }
+  ],
+  "supersededDraftH2": {
+    "decisionId": "A1-FORMAL-H2-20261225",
+    "runId": "8228c18101064f3c5ec5017c6bc1e251",
+    "reason": "摘要标题混入草稿字符，未签，已取消留痕后重开干净卡片"
+  }
+}

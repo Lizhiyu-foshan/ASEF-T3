@@ -22,6 +22,7 @@
     "scripts/d01-t3-probe.mts",
     "scripts/e2e-a1-chain.mts",
     "scripts/tests/**/*.test.mts",
-    "scripts/dual-sign-cli.mts"
+    "scripts/dual-sign-cli.mts",
+    "scripts/a1-formal-execute.mts"
   ]
 }

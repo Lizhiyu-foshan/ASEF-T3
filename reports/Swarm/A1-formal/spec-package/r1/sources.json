@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dir:repro-observed.md",
+    "sourceType": "REQUIREMENT_DOC",
+    "objectRef": "D:\\ASEF-T3\\reports\\Swarm\\A1-chain\\inbox\\repro-observed.md",
+    "revision": "1",
+    "excerpt": "# 真实基线复现记录（由受保护测试自动运行生成）\n\n时间：2026-12-25T11:32:54.614Z\n基线提交：10bb2cf31c92b3002dbe85895f84346419ddae06\n\n受保护验收测试在原版代码上运行结果：pass=3, fail=2（未通过）。\n失败断言摘要：\n```\nnot ok 1 - PROTECTED-A1-1: 375px 单击一次只发送 1 次登录请求且进入成功状态\nerror: |-\nnot ok 2 - PROTECTED-A1-2: 过期账号留在登录页并显示明确失效提示\nerror: 'expected clear expired-account message (含失效/过期), got: \"操作失败，请稍后重试\"'\n```\n"
+  },
+  {
+    "id": "t3chat:mcp:df7c8220-09cb-471b-bf70-40f208ccc7b4:run-ab91c94010e45c32",
+    "sourceType": "IM",
+    "objectRef": "t3chat:mcp:df7c8220-09cb-471b-bf70-40f208ccc7b4:run-ab91c94010e45c32",
+    "revision": "1",
+    "excerpt": "报个故障：repair-demo 这个登录页在手机 375 宽度下点一次登录好像发了两次请求，而且账号过期时提示看不懂，麻烦修一下。"
+  }
+]
