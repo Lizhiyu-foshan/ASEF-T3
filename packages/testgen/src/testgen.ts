@@ -59,7 +59,7 @@ export type DevLoopResult =
   | { accepted: true; attemptsUsed: number }
   | {
       accepted: false;
-      code: "BUDGET_EXHAUSTED";
+      code: "BUDGET_EXHAUSTED" | "EMPTY_PLAN";
       attemptsUsed: number;
     };
 
@@ -89,6 +89,10 @@ function validateContract(contract: FrozenContract): string[] {
   const errors: string[] = [];
   if (!contract || typeof contract !== "object" || !Array.isArray(contract.acceptance_criteria)) {
     return ["acceptance_criteria must be an array"];
+  }
+
+  if (contract.acceptance_criteria.length === 0) {
+    errors.push("acceptance_criteria must not be empty");
   }
 
   const acIds = new Set<string>();
@@ -242,11 +246,15 @@ export function runDevLoop({
   maxAttempts: number;
   run: (attemptNo: number) => CaseExecutor;
 }): DevLoopResult {
+  if (plan.cases.length === 0) {
+    return { accepted: false, code: "EMPTY_PLAN", attemptsUsed: 0 };
+  }
+
   const budget = Number.isFinite(maxAttempts) ? Math.max(0, Math.floor(maxAttempts)) : 0;
 
   for (let attemptNo = 1; attemptNo <= budget; attemptNo += 1) {
     const results = runCases(plan, run(attemptNo));
-    if (results.every((result) => result.status === "PASS")) {
+    if (results.length > 0 && results.every((result) => result.status === "PASS")) {
       return { accepted: true, attemptsUsed: attemptNo };
     }
   }

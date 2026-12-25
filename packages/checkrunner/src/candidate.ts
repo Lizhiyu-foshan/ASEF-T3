@@ -6,6 +6,7 @@ export interface CandidateInput {
   results: CheckResult[];
   requiredChecks: string[];
   subjectSha?: string;
+  strict?: boolean;
   selfReport?: { success: boolean; claims?: string };
 }
 
@@ -18,7 +19,8 @@ export interface CandidateDecision {
 
 export function determineCandidate(input: CandidateInput): CandidateDecision {
   // selfReport is intentionally ignored: only CheckRunner results decide candidacy.
-  const { results, requiredChecks } = input;
+  const { results, requiredChecks, subjectSha } = input;
+  const strict = input.strict === true;
 
   if (requiredChecks.length === 0) {
     return {
@@ -26,6 +28,15 @@ export function determineCandidate(input: CandidateInput): CandidateDecision {
       missing: [],
       failed: [],
       reason: "empty required check set",
+    };
+  }
+
+  if (strict && (typeof subjectSha !== "string" || subjectSha.trim().length === 0)) {
+    return {
+      candidate: false,
+      missing: [],
+      failed: [],
+      reason: "missing subject sha",
     };
   }
 
@@ -56,16 +67,37 @@ export function determineCandidate(input: CandidateInput): CandidateDecision {
       reasons.push(`conflict: ${Array.from(statuses).join("/")}`);
     } else if (attempts[0]?.status !== "PASS") {
       reasons.push(`status: ${attempts[0]?.status ?? "UNKNOWN"}`);
-    } else if (attempts.some((result) => result.testCounts?.executed === 0)) {
-      reasons.push("zero tests executed");
+    } else {
+      if (attempts.some((result) => result.testCounts?.executed === 0)) {
+        reasons.push("zero tests executed");
+      }
+      if (
+        strict &&
+        attempts.some((result) => {
+          const executed = result.testCounts?.executed;
+          return (
+            executed !== 0 &&
+            (typeof executed !== "number" || !Number.isInteger(executed) || executed < 0)
+          );
+        })
+      ) {
+        reasons.push("missing or invalid test counts");
+      }
     }
 
     if (
-      input.subjectSha !== undefined &&
-      attempts.some(
-        (result) =>
-          result.subjectSha !== undefined && result.subjectSha !== input.subjectSha,
-      )
+      attempts.some((result) => {
+        if (strict) {
+          return (
+            typeof result.subjectSha !== "string" ||
+            result.subjectSha.trim().length === 0 ||
+            result.subjectSha !== subjectSha
+          );
+        }
+        return Boolean(
+          subjectSha && result.subjectSha && result.subjectSha !== subjectSha,
+        );
+      })
     ) {
       reasons.push("subject sha mismatch");
     }

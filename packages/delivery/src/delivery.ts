@@ -22,8 +22,11 @@ export type PreDeliveryGateResult = { ok: true } | { ok: false; reasons: string[
 export function preDeliveryGate(
   input: PreDeliveryGateInput,
   authorizedPublishers: readonly string[] = ["github-actions"],
+  options?: { strictPin?: boolean },
 ): PreDeliveryGateResult {
   const reasons: string[] = [];
+
+  if (input.requiredChecks.length === 0) reasons.push("REQUIRED_CHECKS_EMPTY");
 
   for (const check of input.requiredChecks) {
     if (check.status !== "pass") reasons.push(`CHECK_FAILED:${check.name}`);
@@ -32,12 +35,45 @@ export function preDeliveryGate(
     if (!authorizedPublishers.includes(check.publisher)) reasons.push("CHECK_PUBLISHER");
   }
   for (const check of input.requiredChecks) {
-    if (check.cases === 0) reasons.push("ZERO_CASES");
+    if (check.cases === 0) {
+      reasons.push("ZERO_CASES");
+    } else if (
+      !Number.isFinite(check.cases) ||
+      !Number.isInteger(check.cases) ||
+      check.cases < 0
+    ) {
+      reasons.push(`CASES_INVALID:${check.name}`);
+    }
+  }
+
+  const shaFields = {
+    headSha: input.headSha,
+    baseSha: input.baseSha,
+    queueTargetSha: input.queueTargetSha,
+    reviewedHeadSha: input.reviewedHeadSha,
+  };
+  for (const [field, sha] of Object.entries(shaFields)) {
+    if (typeof sha !== "string" || sha.trim().length === 0) {
+      reasons.push(`SHA_MISSING:${field}`);
+    }
   }
 
   if (input.reviewedHeadSha !== input.headSha) reasons.push("STALE_HEAD");
   if (input.queueTargetSha !== input.baseSha) reasons.push("QUEUE_TARGET_MOVED");
-  if (
+  const hasArtifactDigest =
+    typeof input.artifactDigest === "string" && input.artifactDigest.trim().length > 0;
+  const hasExpectedArtifactDigest =
+    typeof input.expectedArtifactDigest === "string" &&
+    input.expectedArtifactDigest.trim().length > 0;
+
+  if (!hasArtifactDigest) reasons.push("ARTIFACT_DIGEST_REQUIRED");
+  if (options?.strictPin === true) {
+    if (!hasExpectedArtifactDigest) {
+      reasons.push("EXPECTED_DIGEST_REQUIRED");
+    } else if (hasArtifactDigest && input.expectedArtifactDigest !== input.artifactDigest) {
+      reasons.push("ARTIFACT_DRIFT");
+    }
+  } else if (
     input.expectedArtifactDigest !== undefined &&
     input.expectedArtifactDigest !== input.artifactDigest
   ) {

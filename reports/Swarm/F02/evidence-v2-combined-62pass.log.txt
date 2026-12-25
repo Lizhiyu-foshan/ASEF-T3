@@ -1,0 +1,23 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 253
++ ... h-Location sandboxes\swarm-f02; $so = npx.cmd vitest run 2>&1 | Out-S ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3/sandboxes/swarm-f02
+
+ 鉁?packages/checkrunner/tests/candidate.test.ts (17 tests) 22ms
+ 鉁?packages/checkrunner/tests/f02-quality-contract.test.ts (13 tests) 18ms
+ 鉁?packages/testgen/tests/m805-contract.test.ts (6 tests) 21ms
+ 鉁?packages/delivery/tests/m901-contract.test.ts (14 tests) 21ms
+ 鉁?packages/checkrunner/tests/checkrunner.test.ts (12 tests) 413ms
+
+ Test Files  5 passed (5)
+      Tests  62 passed (62)
+   Start at  11:15:44
+   Duration  1.42s (transform 326ms, setup 0ms, collect 810ms, tests 495ms, environment 2ms, prepare 1.21s)
+
+
