@@ -51,6 +51,11 @@ export interface ProductionGate {
     | { ok: true; decisionId: string }
     | { ok: false; code: ReleaseRejectCode };
 
+  /** H4 预案恢复专用授权（回滚/补偿；与 H3 正向发布 requestRelease 严格分离，互不冒用） */
+  requestRecovery(releaseId: string, envId: string, digest: string, at: string):
+    | { ok: true; decisionId: string }
+    | { ok: false; code: ReleaseRejectCode };
+
   markUnknown(envId: string):
     { ok: true; state: "UNKNOWN" } | { ok: false; code: "NO_ACTIVE_RELEASE" | "UNKNOWN_ENV" };
 
@@ -253,6 +258,52 @@ export function createProductionGate(): ProductionGate {
         decisionId: selected.decisionId,
         at,
       };
+      return { ok: true, decisionId: selected.decisionId };
+    },
+
+    requestRecovery(releaseId, envId, digest, at) {
+      if (!releaseId || !envId || !digest || !isValidIsoZ(at)) {
+        return { ok: false, code: "INVALID_INPUT" };
+      }
+      const env = environments.get(envId);
+      if (env === undefined) return { ok: false, code: "UNREGISTERED_ENV" };
+      if (env.protection === "NONE") return { ok: false, code: "PROTECTION_MISSING" };
+
+      const artifact = artifacts.get(releaseId);
+      if (artifact === undefined) return { ok: false, code: "UNKNOWN_ARTIFACT" };
+      if (artifact.digest !== digest) return { ok: false, code: "ARTIFACT_DRIFT" };
+      if (env.window !== undefined && (at < env.window.openAt || at > env.window.closeAt)) {
+        return { ok: false, code: "WINDOW_CLOSED" };
+      }
+
+      // 仅接受 H4 预案决定（H3 正向发布授权不得冒用为恢复授权）
+      const matching = [...decisions.values()].filter(
+        (decision) => decision.kind === "H4" && decision.envId === envId && decision.digest === digest,
+      );
+      if (matching.length === 0) return { ok: false, code: "NO_VALID_DECISION" };
+
+      const requestTime = Date.parse(at);
+      const unrevoked = matching.filter((decision) => !decision.revoked);
+      const usable = unrevoked.filter(
+        (decision) => Date.parse(decision.at) <= requestTime && Date.parse(decision.expiresAt) >= requestTime,
+      );
+      if (usable.length === 0) {
+        const hasStartedDecision = unrevoked.some((decision) => Date.parse(decision.at) <= requestTime);
+        return {
+          ok: false,
+          code: unrevoked.length === 0 ? "DECISION_REVOKED" : hasStartedDecision ? "DECISION_EXPIRED" : "NO_VALID_DECISION",
+        };
+      }
+      const selected = usable.reduce((latest, decision) =>
+        Date.parse(decision.expiresAt) > Date.parse(latest.expiresAt) ? decision : latest,
+      );
+
+      if (env.active !== undefined) {
+        if (env.active.releaseId === releaseId) return { ok: true, decisionId: env.active.decisionId };
+        return { ok: false, code: "ENV_MUTEX_HELD" };
+      }
+
+      env.active = { releaseId, digest, state: "ACTIVE", decisionId: selected.decisionId, at };
       return { ok: true, decisionId: selected.decisionId };
     },
 

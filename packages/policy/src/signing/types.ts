@@ -19,6 +19,8 @@ export interface SignChannelPresentation {
   role: LogicalChannelRole;
   externalRef: string;           // 通道侧句柄（T3 runId / 企微消息 ID / 主控会话待办句柄等）
   presentedAtUtc: string;
+  /** 通道侧实际呈现给用户的选项（用于选项一致性读回核验）。能读回的适配器必须如实填写；未填写视为 UNREPORTED */
+  presentedOptions?: string[];
 }
 
 export interface RawChannelAnswer {

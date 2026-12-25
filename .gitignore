@@ -29,6 +29,11 @@ swarm-inbox/
 # E2E run scratch clones (keep on disk for audit, never commit)
 reports/Swarm/**/work/
 reports/Swarm/**/verify/
+reports/Swarm/A2-run/base-integration/
+reports/Swarm/A2-run/verify-a2/
+reports/Swarm/A2-run/export-readback-a2/
+reports/Swarm/A2-run/mutant-old-15min/
+reports/Swarm/A2-run/mutant-repeat-redeem/
 
 reports/Swarm/A1-formal/verify-*/
 reports/Swarm/A1-formal/export-readback/

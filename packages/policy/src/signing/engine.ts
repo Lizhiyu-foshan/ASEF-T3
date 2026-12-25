@@ -48,6 +48,33 @@ export interface MultiChannelSignOptions {
   nowUtc?: () => string;
   /** 收敛窗口阈值：两票间隔在此内且异值判并发冲突；已收敛完成后的异票判迟到废票 */
   syncWindowMs?: number;
+  /**
+   * 严格选项一致性开关（默认 false 兼容未回报 presentedOptions 的旧适配器）：
+   * - 无论开关如何，规范 options 必须 >=2 个不重复非空字符串（杜绝「只能选接受」的单选橡皮图章卡）；
+   * - 无论开关如何，凡读回 presentedOptions 且与规范不一致的通道一律作废卡片并排除；
+   * - strictOptionParity=true 时，连未回报 presentedOptions 的通道也一并拒收作废。
+   */
+  strictOptionParity?: boolean;
+}
+
+/** 规范选项校验：>=2 个不重复、非空、无首尾空白的字符串。不合法在呈现任何通道之前抛错。 */
+export function validateCanonicalOptions(raw: unknown): string[] {
+  if (!Array.isArray(raw) || raw.length < 2) {
+    throw new Error(`INVALID_OPTIONS: decision requires >=2 distinct options (single-option rubber-stamp cards are forbidden), got ${JSON.stringify(raw)}`);
+  }
+  const seen = new Set<string>();
+  for (const x of raw) {
+    if (typeof x !== "string" || x.length === 0 || x.trim() !== x) {
+      throw new Error(`INVALID_OPTIONS: option must be non-blank trimmed string, got ${JSON.stringify(x)}`);
+    }
+    if (seen.has(x)) throw new Error(`INVALID_OPTIONS: duplicate option ${JSON.stringify(x)}`);
+    seen.add(x);
+  }
+  return [...raw] as string[];
+}
+
+export function sameOrderedOptions(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((v, i) => b[i] === v);
 }
 
 function clone(s: SignStateSnapshot): SignStateSnapshot {
@@ -59,6 +86,50 @@ export function createMultiChannelSigner(opts: MultiChannelSignOptions) {
   const nowMs = opts.nowMs ?? (() => Date.now());
   const nowUtc = opts.nowUtc ?? (() => new Date().toISOString());
   const defaultSyncWindowMs = opts.syncWindowMs ?? 15_000;
+  const strictOptionParity = opts.strictOptionParity ?? false;
+
+  /** 逐通道呈现并做选项一致性核验：不一致（或严格模式下未回报）的卡片立即作废、不计入有效 channelRefs */
+  async function presentWithParity(req: ChannelPresentRequest, channels: HumanSignChannel[]) {
+    const refs: SignChannelPresentation[] = [];
+    const failed: string[] = [];
+    const parityViolations: Array<Record<string, unknown>> = [];
+    const acceptedDetails: Array<{ channelId: string; parity: "VERIFIED_MATCH" | "UNREPORTED" }> = [];
+    for (const ch of channels) {
+      let p: SignChannelPresentation;
+      try {
+        p = await ch.present({ ...req, options: [...req.options] });
+      } catch (e) {
+        failed.push(`${ch.channelId}: ${(e as Error).message}`);
+        continue;
+      }
+      if (p.presentedOptions !== undefined) {
+        if (!sameOrderedOptions(req.options, p.presentedOptions)) {
+          try { await ch.invalidate?.(p, `OPTION_PARITY_VIOLATION: channel presented ${JSON.stringify(p.presentedOptions)} != canonical ${JSON.stringify(req.options)}`); } catch { /* best effort */ }
+          failed.push(`${ch.channelId}: OPTION_PARITY_VIOLATION`);
+          parityViolations.push({ channelId: ch.channelId, expected: [...req.options], presented: [...p.presentedOptions], reason: "MISMATCH", action: "INVALIDATED_AND_EXCLUDED" });
+          continue;
+        }
+        refs.push(p);
+        acceptedDetails.push({ channelId: ch.channelId, parity: "VERIFIED_MATCH" });
+      } else if (strictOptionParity) {
+        try { await ch.invalidate?.(p, "OPTION_PARITY_UNVERIFIED: strictOptionParity requires presentedOptions readback"); } catch { /* best effort */ }
+        failed.push(`${ch.channelId}: OPTION_PARITY_UNVERIFIED`);
+        parityViolations.push({ channelId: ch.channelId, expected: [...req.options], presented: null, reason: "UNREPORTED_IN_STRICT_MODE", action: "INVALIDATED_AND_EXCLUDED" });
+      } else {
+        refs.push(p);
+        acceptedDetails.push({ channelId: ch.channelId, parity: "UNREPORTED" });
+      }
+    }
+    return { refs, failed, parityViolations, acceptedDetails };
+  }
+
+  function logParityAudit(s: SignStateSnapshot, result: Awaited<ReturnType<typeof presentWithParity>>, arbitration: boolean) {
+    for (const v of result.parityViolations) log(s, "OPTION_PARITY_VIOLATION", v);
+    for (const a of result.acceptedDetails) {
+      if (arbitration) log(s, "ARBITRATION_CARD_PRESENTED", { channelId: a.channelId, options: [...s.options], parity: a.parity });
+      if (a.parity === "UNREPORTED") log(s, "OPTION_PARITY_UNVERIFIED", { channelId: a.channelId, note: "adapter did not report presentedOptions; enable strictOptionParity:true to require readback" });
+    }
+  }
 
   function log(s: SignStateSnapshot, type: string, detail: Record<string, unknown>) {
     const seq = (s.events[s.events.length - 1]?.seq ?? 0) + 1;
@@ -210,31 +281,24 @@ export function createMultiChannelSigner(opts: MultiChannelSignOptions) {
       options: string[]; bindingDigest: string;
       timeoutMs?: number; syncWindowMs?: number;
     }, channels: HumanSignChannel[]): Promise<SignStateSnapshot> {
+      const canonicalOptions = validateCanonicalOptions(input.options); // 先校验再产生任何外部副作用
       const timeoutMs = input.timeoutMs ?? 30 * 60 * 1000;
       const expiresAtMs = nowMs() + timeoutMs;
       const req: ChannelPresentRequest = {
         decisionId: input.decisionId, kind: input.kind, title: input.title, body: input.body,
-        options: [...input.options], bindingDigest: input.bindingDigest, expiresAtUtc: new Date(expiresAtMs).toISOString(),
+        options: canonicalOptions, bindingDigest: input.bindingDigest, expiresAtUtc: new Date(expiresAtMs).toISOString(),
       };
-      const refs: SignChannelPresentation[] = [];
-      const failedChannels: string[] = [];
-      for (const ch of channels) {
-        try {
-          const p = await ch.present(req);
-          refs.push(p);
-        } catch (e) {
-          failedChannels.push(`${ch.channelId}: ${(e as Error).message}`);
-        }
-      }
+      const r = await presentWithParity(req, channels);
       const snap: SignStateSnapshot = {
         decisionId: input.decisionId, kind: input.kind, bindingDigest: input.bindingDigest,
-        options: [...input.options], expiresAtMs, timeoutMs,
-        version: 1, status: failedChannels.length > 0 ? "PARTIAL_PRESENTATION" : "PENDING",
-        executionHold: true, finalChoice: null, channelRefs: refs,
+        options: [...canonicalOptions], expiresAtMs, timeoutMs,
+        version: 1, status: r.failed.length > 0 ? "PARTIAL_PRESENTATION" : "PENDING",
+        executionHold: true, finalChoice: null, channelRefs: r.refs,
         channelConverged: {}, votes: [], conflicts: [], arbitrationHistory: [],
         syncWindowMs: input.syncWindowMs ?? defaultSyncWindowMs, events: [],
       };
-      log(snap, "GATE_OPENED", { channels: refs.map((r) => r.channelId), failedChannels, bindingDigest: input.bindingDigest });
+      log(snap, "GATE_OPENED", { channels: r.refs.map((x) => x.channelId), failedChannels: r.failed, bindingDigest: input.bindingDigest, strictOptionParity });
+      logParityAudit(snap, r, false);
       store.compareAndSwap(store.load()?.version ?? 0, snap);
       return clone(store.load()!);
     },
@@ -290,11 +354,12 @@ export function createMultiChannelSigner(opts: MultiChannelSignOptions) {
     /** 冲突检测后的善后：作废各端过期待办（防第三票误点），并向所有活动通道弹出「冲突仲裁待办」 */
     async escalateConflictArbitration(input: {
       kind?: string; title: string;
-      options: string[];
+      options?: string[];
       canArbitrateNote?: string;
     }, channels: HumanSignChannel[]): Promise<SignStateSnapshot | null> {
       const cur = store.load();
       if (!cur || cur.status !== "CONFLICT_REVIEW") return cur;
+      const canonicalOptions = validateCanonicalOptions(input.options ?? cur.options);
       const openConflicts = cur.conflicts.filter((c) => c.status === "OPEN");
       const body = [
         "【异常处置】检测到双端/多通道在同步时间差内签署了不同选项，系统已自动冻结执行（Fail-Safe，不采用任何一方旧票自动放行）。",
@@ -308,25 +373,35 @@ export function createMultiChannelSigner(opts: MultiChannelSignOptions) {
           try { await ch.invalidate(ref, "双端签署发生冲突，旧卡片作废，请以新弹出的冲突仲裁待办为准"); } catch { /* best effort */ }
         }
       }
-      const refs: SignChannelPresentation[] = [];
-      for (const ch of channels) {
-        try {
-          refs.push(await ch.present({
-            decisionId: `${cur.decisionId}-ARBITRATE`,
-            kind: input.kind ?? "CONFLICT_ARBITRATION",
-            title: input.title || `【冲突仲裁】${cur.decisionId}`,
-            body,
-            options: input.options,
-            bindingDigest: cur.bindingDigest,
-            expiresAtUtc: new Date(nowMs() + cur.timeoutMs).toISOString(),
-          }));
-        } catch { /* 记录缺失通道 */ }
-      }
+      const req: ChannelPresentRequest = {
+        decisionId: `${cur.decisionId}-ARBITRATE`,
+        kind: input.kind ?? "CONFLICT_ARBITRATION",
+        title: input.title || `【冲突仲裁】${cur.decisionId}`,
+        body,
+        options: canonicalOptions,
+        bindingDigest: cur.bindingDigest,
+        expiresAtUtc: new Date(nowMs() + cur.timeoutMs).toISOString(),
+      };
+      const r = await presentWithParity(req, channels);
       return mutate((d) => {
-        d.channelRefs = refs;
+        d.channelRefs = r.refs;
         d.channelConverged = {};
-        log(d, "CONFLICT_ESCALATED_TO_ARBITRATION", { openConflicts: openConflicts.map((c) => c.conflictId) });
+        log(d, "CONFLICT_ESCALATED_TO_ARBITRATION", { openConflicts: openConflicts.map((c) => c.conflictId), failedChannels: r.failed });
+        logParityAudit(d, r, true);
       });
+    },
+
+    /** 读回当前所有有效呈现通道的选项一致性核验结果 */
+    assertOptionParity(): { ok: boolean; mismatches: Array<{ channelId: string; expected: string[]; presented?: string[] }>; unverified: string[] } {
+      const s = store.load();
+      if (!s) return { ok: false, mismatches: [{ channelId: "(none)", expected: [] }], unverified: [] };
+      const mismatches: Array<{ channelId: string; expected: string[]; presented?: string[] }> = [];
+      const unverified: string[] = [];
+      for (const ref of s.channelRefs) {
+        if (ref.presentedOptions === undefined) unverified.push(ref.channelId);
+        else if (!sameOrderedOptions(s.options, ref.presentedOptions)) mismatches.push({ channelId: ref.channelId, expected: [...s.options], presented: [...ref.presentedOptions] });
+      }
+      return { ok: mismatches.length === 0 && (!strictOptionParity || unverified.length === 0), mismatches, unverified };
     },
 
     /** 冲突仲裁签署（仅 canArbitrate 角色可调用；解除冻结并收敛到全部通道） */

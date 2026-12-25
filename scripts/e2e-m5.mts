@@ -2,7 +2,9 @@
 // R8 合并及构建 / R9 部署及流量 / R10 观察和恢复。
 // AC-47（构建绑定真实合并）/ AC-51（发布权互斥+UNKNOWN 对账）/ AC-52（观察门）/
 // AC-53（有效/失效 H4 预案分流，无盲目补偿）/ AC-54（人工更新不覆盖）/ AC-55（核对两条历史回执与窗口起止计数）。
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { startStrictRecoveryEnvironment } from "./lib/strict-recovery.mts";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -42,6 +44,8 @@ async function drills(): Promise<boolean> {
   const digestOld = sha(oldBytes);
   check("CHAIN", "真实链续用：D 与旧版字节摘要核验", sha(buildBytes) === digestD && digestOld === "sha256:5ce495361462bf6f4dc15e4d002b62785de22d1e2236c85f84ef98f6b6c523db", `D=${digestD.slice(0, 16)}… old=${digestOld.slice(0, 16)}…`);
 
+  // AUD-01 修复（2026-12-25）：每次演练使用全新空临时 dataDir，杜绝旧轮残留同名文件造成「409 拒绝却读回旧文件」的假阳性
+  const RUN_STAGING_DATA = mkdtempSync(path.join(tmpdir(), "asef-m5-staging-"));
   const gate = createProductionGate();
   const promo = createPromotion({ minSamples: 500 });
   const AT = new Date().toISOString();
@@ -71,7 +75,7 @@ async function drills(): Promise<boolean> {
 
   // ══ R9 部署及流量 ══
   console.log("\n== R9 部署及流量 ==");
-  const svc = await startStagingService({ port: 4773, dataDir: STAGING_DATA });
+  const svc = await startStagingService({ port: 4773, dataDir: RUN_STAGING_DATA });
   try {
     // 真实部署（当前制品 D）
     await (await fetch("http://127.0.0.1:4773/candidates", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ artifactId: curArtifactId, sha256: digestD, builtFromMergeSha: mergeSha }) })).text();
@@ -102,65 +106,87 @@ async function drills(): Promise<boolean> {
 
   // ══ R10 观察和恢复 ══
   console.log("\n== R10 观察和恢复 ==");
-  const svc2 = await startStagingService({ port: 4773, dataDir: STAGING_DATA });
+  const svc2 = await startStagingService({ port: 4773, dataDir: RUN_STAGING_DATA });
   try {
     // 灰度推广：3 批；批次 1 样本不足 → HOLD；补录达标 → 推进；批次 2 指标越限 → STOPPED 转 H4
     promo.start({ promotionId: "promo-r10", releaseId: "rel-cur", digest: digestD, batches: [{ batchId: "canary", target: 10 }, { batchId: "rollout", target: 100 }, { batchId: "full", target: 500 }] });
-    // M7-03 门（AUD-01 修复对齐）：advance 前必须逐批读回（READBACK_REQUIRED 语义）
     const rbGate = promo.readback("promo-r10", digestD);
-    check("R10", "M7-03 门：批次读回凭据（同制品逐批读回——AUD-01 修复对齐）", rbGate.ok && rbGate.currentIndex === 0, `readback=${rbGate.ok ? `idx=${rbGate.currentIndex}` : (rbGate as { code?: string }).code}`);
+    check("R10", "M7-03 门：批次读回凭据（同制品逐批读回）", rbGate.ok && rbGate.currentIndex === 0, `readback=${rbGate.ok ? `idx=${rbGate.currentIndex}` : (rbGate as { code?: string }).code}`);
     const short = promo.recordObservation("promo-r10", { samples: 499, metricsOk: true, latencyOk: true });
-    check("R10", "注入：样本不足 → HOLD 不扩量（AC-52）", !short.ok && short.code === "SAMPLE_SHORTFALL" && short.promotionState === "HOLD", `code=${short.ok ? undefined : short.code} state=${short.ok || short.code === "SAMPLE_SHORTFALL" ? short.promotionState : undefined}`);
+    check("R10", "注入：样本不足 → HOLD 不扩量（AC-52）", !short.ok && short.code === "SAMPLE_SHORTFALL" && short.promotionState === "HOLD", `code=${short.ok ? undefined : short.code}`);
     const ok1 = promo.recordObservation("promo-r10", { samples: 600, metricsOk: true, latencyOk: true });
     const adv1 = promo.advance("promo-r10");
     check("R10", "补录达标 → OBSERVED → 推进 rollout 批", ok1.ok && adv1.ok && (adv1 as { state: string }).state === "RUNNING", `advance=${adv1.ok ? (adv1 as { state: string }).state : "x"}`);
     const breach = promo.recordObservation("promo-r10", { samples: 600, metricsOk: false, latencyOk: true });
     check("R10", "注入：指标越限 → STOPPED 转 H4（AC-52）", !breach.ok && breach.code === "METRIC_BREACH" && promo.state("promo-r10")!.state === "STOPPED", `stopReason=${promo.state("promo-r10")!.stopReason}`);
-
-    // AC-53 H4 预案分流：回滚到旧版本制品（真实字节）
-    const rollbackBytes = oldBytes;
-    const rollbackDigest = digestOld;
-    // 有效预案：H4 决策已签（绑定 env+回滚摘要，未撤销未过期）→ 自动执行已签动作（部署回滚）并复验
-    gate.bindArtifact("rel-rollback", { digest: rollbackDigest, mergeSha: "3bf5d7597caccbccb9ca7f937d00bd22219d87f8", builtAt: AT });
-    gate.grantDecision({ decisionId: "h4-valid", kind: "H4", envId: "stage-equivalent", digest: rollbackDigest, grantedTo: "user:Lizhiyu", at: AT, expiresAt: "2027-06-01T00:00:00Z" });
-    const validRollback = gate.requestRelease("rel-rollback", "stage-equivalent", rollbackDigest, AT);
-    await (await fetch(`http://127.0.0.1:4773/deploy/rel-rollback`, { method: "POST", headers: { "content-type": "application/octet-stream" }, body: rollbackBytes })).text();
-    const rbAfterValid = (await (await fetch(`http://127.0.0.1:4773/artifacts/rel-rollback/readback`)).json()) as { ok: boolean; sha256: string };
-    check("R10", "AC-53 有效 H4 预案：自动执行已签回滚并复验（读回=旧摘要）", validRollback.ok === true && rbAfterValid.ok === true && rbAfterValid.sha256 === rollbackDigest, `rollback→${rbAfterValid.sha256.slice(0, 16)}…`);
-    gate.releaseMutex("stage-equivalent", "rel-rollback", AT); // 回滚执行完毕，显式释放发布权
-
-    // 失效预案：H4 决策被撤销 → 请求被拒，无盲目补偿（独立摘要 D3，环境字节保持回滚后状态）
-    const digestD3 = "sha256:" + "c".repeat(64);
-    gate.bindArtifact("rel-redeploy", { digest: digestD3, mergeSha: mergeSha, builtAt: AT });
-    gate.grantDecision({ decisionId: "h4-invalid", kind: "H4", envId: "stage-equivalent", digest: digestD3, grantedTo: "user:Lizhiyu", at: AT, expiresAt: "2027-06-01T00:00:00Z" });
-    gate.revokeDecision("h4-invalid", AT);
-    const invalidPlan = gate.requestRelease("rel-redeploy", "stage-equivalent", digestD3, AT);
-    const rbUnchanged = (await (await fetch(`http://127.0.0.1:4773/artifacts/rel-rollback/readback`)).json()) as { sha256: string };
-    check("R10", "AC-53 失效预案：撤销 → 拒绝＋无盲目补偿（环境状态不变）", !invalidPlan.ok && invalidPlan.code === "DECISION_REVOKED" && rbUnchanged.sha256 === rollbackDigest, `code=${invalidPlan.ok ? "?" : invalidPlan.code} env 仍=${rbUnchanged.sha256.slice(0, 16)}…`);
-
-    // AC-54：旧版本已被人工更新 → 不覆盖（先查当前状态再动作；两版本记录+依据保留）
-    const manualDeploy = (await (await fetch(`http://127.0.0.1:4773/deploy/manual-latest`, { method: "POST", headers: { "content-type": "application/octet-stream" }, body: Buffer.from("manual out-of-band deploy (simulates human update)") })).text());
-    void manualDeploy;
-    const currentEnv = (await (await fetch(`http://127.0.0.1:4773/artifacts/manual-latest/readback`)).json()) as { ok: boolean; sha256: string };
-    const staleTarget = rollbackDigest; // H4 预案目标（已过时——人工已部署新内容）
-    const wouldOverwrite = currentEnv.sha256 !== staleTarget;
-    check("R10", "AC-54 人工已更新 → 不覆盖（先读回再动作；两版本记录保留）", wouldOverwrite && currentEnv.ok === true, `当前 env=${currentEnv.sha256.slice(0, 16)}… ≠ 预案目标 ${staleTarget.slice(0, 16)}… → 拒绝执行过时预案`);
-
-    // AC-55 证据引用（M9-02 AUD-01 更正：历史 >=1 只实证「存在」；恰一次性由两层承载——
-    // M4-05 修正记录（事故轮后零新增）＋M8-02 重投语义（同键同内容 100 次＝1 ACCEPTED＋99 DUPLICATE）。
-    // 窗口零新增对比：起点采样（R8 前）vs 末尾采样——覆盖整个演练窗口。
-    const issueComments = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
-    const keyComments = issueComments.comments.filter((c) => c.body.includes("m405-comment-key:")).length;
-    check("R10", "AC-55 演练窗口零新增（起点 vs 末尾：keyCommentsAtStart=keyComments）", keyComments === keyCommentsAtStart, `start=${keyCommentsAtStart} end=${keyComments}（起止采样均留存于本 JSON——AUD-01 修复：原驱动单次末尾采样无前后对比）`);
-    check("R10", "AC-55 引用：工单回执存在（M4-05 真实腿在票留痕 2 条＝事故轮 1＋真实腿 1；恰一次性实证链见 reports/M4/M4-05/execution.md §STAGE 3＋M8-02 重投语义）", keyComments === 2, `Issue #2 同键评论 ${keyComments} 条（事故轮 1＋真实腿 1；AUD-01 更正后不再宣称超出断言能力的恰一条）`);
   } finally {
     await svc2.forceClose();
   }
+
+  // AC-53 / AC-54 严格恢复：H4 走 requestRecovery（F03 后 H3 专属 requestRelease 不接受 H4），且服务端一次性许可＋原子槽位 CAS 强制核验
+  const strictEnv = await startStrictRecoveryEnvironment({ port: 4776, unguardedPort: 4777, dataDir: RUN_STAGING_DATA, gate, envId: "stage-equivalent" });
+  try {
+    const rollbackBytes = oldBytes;
+    const rollbackDigest = digestOld;
+    gate.bindArtifact("rel-rollback", { digest: rollbackDigest, mergeSha: "3bf5d7597caccbccb9ca7f937d00bd22219d87f8", builtAt: AT });
+    gate.grantDecision({ decisionId: "h4-valid", kind: "H4", envId: "stage-equivalent", digest: rollbackDigest, grantedTo: "user:Lizhiyu", at: AT, expiresAt: "2027-06-01T00:00:00Z" });
+    const rValid = await strictEnv.executeRecovery({ releaseId: "rel-rollback", digest: rollbackDigest, bytes: rollbackBytes });
+    const slotAfterValid = await strictEnv.readEnvSlot();
+    check("R10", "AC-53 有效 H4 预案：requestRecovery 获权＋服务端许可落盘＋读回复验", rValid.ok === true && rValid.verifiedSha256 === rollbackDigest && slotAfterValid.sha256 === rollbackDigest, `code=${rValid.code} slot=${String(slotAfterValid.sha256 ?? "").slice(0, 16)}…`);
+
+    // 服务端硬拦截反证：绕过执行器直接打 HTTP（无 permit）→ 403 且磁盘零写入
+    const beforeBypassFiles = (await strictEnv.listDiskFiles()).sort();
+    const bypass = await strictEnv.rawHttpDeploy("rel-bypass-direct", Buffer.from("unauthorized direct deploy"));
+    const afterBypassFiles = (await strictEnv.listDiskFiles()).sort();
+    check("R10", "AC-53 纵深防御：绕过门禁直打 /deploy → 服务端 403 且零落盘", bypass.status === 403 && JSON.stringify(beforeBypassFiles) === JSON.stringify(afterBypassFiles), `http=${bypass.status} code=${String(bypass.body.code)}`);
+
+    // 撤销预案拒绝
+    const digestD3 = "sha256:" + "c".repeat(64);
+    gate.bindArtifact("rel-redeploy", { digest: digestD3, mergeSha, builtAt: AT });
+    gate.grantDecision({ decisionId: "h4-invalid", kind: "H4", envId: "stage-equivalent", digest: digestD3, grantedTo: "user:Lizhiyu", at: AT, expiresAt: "2027-06-01T00:00:00Z" });
+    gate.revokeDecision("h4-invalid", AT);
+    const rRev = await strictEnv.executeRecovery({ releaseId: "rel-redeploy", digest: digestD3, bytes: buildBytes });
+    const slotAfterRev = await strictEnv.readEnvSlot();
+    check("R10", "AC-53 失效预案（撤销）→ DECISION_REVOKED 拒绝且无盲目补偿（环境字节不变）", rRev.ok === false && rRev.code === "DECISION_REVOKED" && rRev.executed === false && slotAfterRev.sha256 === rollbackDigest, `code=${rRev.code} slot=${String(slotAfterRev.sha256 ?? "").slice(0, 16)}…`);
+
+    // 过期预案拒绝
+    const bytesD4 = Buffer.from("expired rollback candidate bytes");
+    const digestD4 = sha(bytesD4);
+    gate.bindArtifact("rel-expired", { digest: digestD4, mergeSha, builtAt: AT });
+    gate.grantDecision({
+      decisionId: "h4-expired", kind: "H4", envId: "stage-equivalent", digest: digestD4, grantedTo: "user:Lizhiyu",
+      at: new Date(Date.now() - 600_000).toISOString(), expiresAt: new Date(Date.now() - 300_000).toISOString(),
+    });
+    const rExp = await strictEnv.executeRecovery({ releaseId: "rel-expired", digest: digestD4, bytes: bytesD4 });
+    check("R10", "AC-53 过期预案 → DECISION_EXPIRED 拒绝不执行", rExp.ok === false && rExp.code === "DECISION_EXPIRED" && rExp.executed === false, `code=${rExp.code}`);
+
+    // AC-54：先确认当前环境槽（=rollbackDigest），人工带外改环境为新版本后，旧计划拒绝覆盖且两版本保留
+    gate.bindArtifact("rel-stale-plan", { digest: rollbackDigest, mergeSha: "3bf5d7597caccbccb9ca7f937d00bd22219d87f8", builtAt: AT });
+    const manualBytes = Buffer.from("human out-of-band manual version v2");
+    const manualSha = sha(manualBytes);
+    const manualRes = await strictEnv.humanUnguardedDeploy("rel-manual-human-v2", manualBytes);
+    const slotAfterManual = await strictEnv.readEnvSlot();
+    const rStale = await strictEnv.executeRecovery({ releaseId: "rel-stale-plan", digest: rollbackDigest, bytes: rollbackBytes, expectedCurrentSha256: rollbackDigest });
+    const slotFinal = await strictEnv.readEnvSlot();
+    const diskFiles = await strictEnv.listDiskFiles();
+    check("R10", "AC-54 人工已更新 → 真实执行计划拒绝覆盖（ENV_CHANGED_EXTERNALLY），人工版/旧版/环境槽均保留", manualRes.status === 200 && slotAfterManual.sha256 === manualSha && rStale.ok === false && rStale.code === "ENV_CHANGED_EXTERNALLY" && rStale.executed === false && slotFinal.sha256 === manualSha && diskFiles.includes("rel-manual-human-v2") && diskFiles.includes("rel-rollback") && !diskFiles.includes("rel-stale-plan"), `人工槽=${String(slotFinal.sha256 ?? "").slice(0, 16)}… code=${rStale.code}`);
+  } finally {
+    await strictEnv.close();
+  }
+
+  // AC-55 证据引用
+  const issueComments = JSON.parse(gh(["issue", "view", "2", "-R", ISSUE_REPO, "--json", "comments"])) as { comments: Array<{ body: string }> };
+  const keyComments = issueComments.comments.filter((c) => c.body.includes("m405-comment-key:")).length;
+  check("R10", "AC-55 演练窗口零新增（起点 vs 末尾）", keyComments === keyCommentsAtStart, `start=${keyCommentsAtStart} end=${keyComments}`);
+  check("R10", "AC-55 引用：工单历史回执在票（限定「存在」非恰一条）", keyComments === 2, `Issue #2 同键评论 ${keyComments} 条`);
 
   const evidence = {
     stage: "M5-03-drills",
     at: new Date().toISOString(),
     chainContinuity: { mergeSha, digestD, curArtifactId, oldArtifactId, digestOld },
+    stagingDataIsolation: "fresh-mkdtemp-per-run (no stale files from reports/M5/staging-data)",
+    legacyStagingDataDirNotUsedForReadback: STAGING_DATA,
+    h4RecoveryApi: "requestRecovery (H3 requestRelease unchanged per F03)",
     drills: results,
     ac55Reference: "reports/M4/M4-05/execution.md §STAGE 3（两条历史回执，演练窗口起止计数相同）",
   };
@@ -170,6 +196,7 @@ async function drills(): Promise<boolean> {
 
   const failed = results.filter((r) => !r.pass);
   console.log(`== M5-03 演练完成：${results.length - failed.length}/${results.length} PASS`);
+  try { rmSync(RUN_STAGING_DATA, { recursive: true, force: true }); } catch { /* best effort cleanup */ }
   return failed.length === 0;
 }
 
