@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { validateSpecPackageInput } from "../packages/drafting/src/spec-package.ts";
 import type { SpecPackageInput, ValidationIssue } from "../packages/drafting/src/spec-package.ts";
@@ -82,7 +83,7 @@ async function main() {
     '  "claims": [{ "id": string, "kind": "FACT"|"REQUIREMENT"|"ASSUMPTION", "text": string, "sourceRefs": string[] }],  // 5~9 条，sourceRefs 只能取给定来源 id',
     '  "nonGoals": string[],',
     '  "requirements": [{ "id": string, "user": string, "scenario": string, "text": string, "priority": "MUST"|"SHOULD"|"MAY", "rationale": string, "claimRefs": string[] }],',
-    '  "acs": [{ "id": string, "requirementIds": string[], "given": string, "when": string, "then": string, "stage": "CANDIDATE", "judge": "RULE", "command": "npm test" 或 "npm run test:e2e", "mandatory": true }],  // 6~8 条，覆盖全部强制判据；不要输出 protectedDigest',
+    '  "acs": [{ "id": string, "requirementIds": string[], "given": string, "when": string, "then": string, "stage": "CANDIDATE", "judge": "RULE", "command": "npm test" 或 "npm run test:e2e", "mandatory": true }],  // 6~8 条，覆盖全部强制判据；protectedDigest 由统筹程序统一注入真实测试哈希，你可不写',
     '  "workItems": [{ "id": string, "title": string, "dependsOn": string[], "readScope": string[], "writeScope": string[], "acIds": string[] }],',
     '  "constraints": string[]',
     '}',
@@ -130,8 +131,13 @@ async function main() {
         workItems: Array.isArray(obj["workItems"]) ? obj["workItems"] as never : [],
         ...(Array.isArray(obj["constraints"]) ? { constraints: obj["constraints"] as string[] } : {}),
       };
-      // 删除模型若自填的 protectedDigest（由统筹 H2 真实绑定）
-      for (const ac of candidate.acs as Array<Record<string, unknown>>) { if ("protectedDigest" in ac) delete ac["protectedDigest"]; }
+      // protectedDigest 属统筹可信测试角色注入字段（与 extract.ts 强制覆盖 sources/claims 同理）：绑定统筹真实受保护测试文件 sha256，绝不取模型自报或留空
+      const apiTestSha = "sha256:" + createHash("sha256").update(readFileSync(join(ROOT, "reports/Swarm/B-run/protected-tests/b-protected.test.js"))).digest("hex");
+      const e2eTestSha = "sha256:" + createHash("sha256").update(readFileSync(join(ROOT, "reports/Swarm/B-run/protected-tests/e2e-browser.mjs"))).digest("hex");
+      for (const ac of candidate.acs as Array<Record<string, unknown>>) {
+        const cmd = typeof ac["command"] === "string" ? ac["command"] : "npm test";
+        ac["protectedDigest"] = cmd.includes("test:e2e") ? e2eTestSha : apiTestSha;
+      }
 
       const s01Issues: ValidationIssue[] = validateSpecPackageInput(candidate);
       for (const i of s01Issues) issues.push(`${i.code} (${i.path}): ${i.message}`);
