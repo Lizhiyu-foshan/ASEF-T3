@@ -3,10 +3,10 @@
   "at": "2026-12-24T13:45:26.843Z",
   "instanceBaseUrl": "http://127.0.0.1:4901（仅运行期，文件实例持久于 instances/）",
   "realIssue": {
-    "repo": "Lizhiyu-foshan/T3-Test",
+    "repo": "Lizhiyu-foshan/T3-ASEF",
     "number": 2,
     "state": "open",
-    "url": "https://github.com/Lizhiyu-foshan/T3-Test/issues/2"
+    "url": "https://github.com/Lizhiyu-foshan/T3-ASEF/issues/2"
   },
   "receipts": {
     "im": [
@@ -77,7 +77,7 @@
   ],
   "proposal": {
     "count": 1,
-    "linkRef": "github:T3-Test#2",
+    "linkRef": "github:T3-ASEF#2",
     "sourceRefs": [
       {
         "signalId": "sig-m405-001",
@@ -149,7 +149,7 @@
     ],
     "bugRefs": [
       {
-        "bugId": "github:T3-Test#2",
+        "bugId": "github:T3-ASEF#2",
         "currentState": "open"
       }
     ],

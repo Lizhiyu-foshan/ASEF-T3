@@ -12,7 +12,7 @@
     "commit": "0c1a852"
   },
   "branch": "agent/fix-login-375",
-  "pr": "T3-Test#4",
+  "pr": "T3-ASEF#4",
   "headSha": "9d69126723eeaad91cfdc302388e59be40a3945a",
   "checks": [
     {
@@ -35,7 +35,7 @@
   "selfApprovalAttempt": "REJECTED（真实平台行为）: failed to create review: GraphQL: Review Can not approve your own pull request (addPullRequestReview) ",
   "policyDecision": {
     "decision": "MERGE_ALLOWED",
-    "prId": "T3-Test#4"
+    "prId": "T3-ASEF#4"
   },
   "merge": {
     "key": "1b393a882c5826173860be78084005956b34d34c2363b3cb39f8cecbdbdb9280",
@@ -48,7 +48,7 @@
     "manifest": {
       "scenario": "synthetic_login@2",
       "mergeSha": "23ee37fc71d6b641985a29f1fa259e39bb10b44c",
-      "pr": "T3-Test#4",
+      "pr": "T3-ASEF#4",
       "files": {
         "login.js": "sha256:57a0b1df14b7bdec14f56a2a144239027d02b2491627793942fd4c1bffffa22c",
         "app.js": "sha256:9c634a0aef00cc5769f90d65ab2dc040dbbdd83f18c90dca8362dfde6e561363",
@@ -102,7 +102,7 @@
       "leg": "PRPOLICY",
       "check": "门评估 MERGE_ALLOWED（检查全绿＋跨 Harness 评审 SHA 对齐）",
       "pass": true,
-      "detail": "{\"decision\":\"MERGE_ALLOWED\",\"prId\":\"T3-Test#4\"}"
+      "detail": "{\"decision\":\"MERGE_ALLOWED\",\"prId\":\"T3-ASEF#4\"}"
     },
     {
       "leg": "MERGECTL",

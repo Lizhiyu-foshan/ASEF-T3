@@ -15,7 +15,7 @@
 | M9-03 准入材料 | dd07541（pilot-admission-review.md） | 文件在案（三层评估＋七项准入条件＋HOLD 结论） | 一致 |
 | H4 演练 | 6/6 PASS（h4-drill.json） | evidence 文件在案；六分支判定逐条与脚本一致 | 一致 |
 | 任务状态 | docs/05 §2 三行 DONE（归一化后） | 三行 DONE＋各含 reports/M9/ 证据路径 | 一致 |
-| 外部写入 | 无（M9 本轮零外部写入；T3-Test PR #7/Issue #6 状态未动） | gh 远端状态维持 OPEN（未合并） | 一致 |
+| 外部写入 | 无（M9 本轮零外部写入；T3-ASEF PR #7/Issue #6 状态未动） | gh 远端状态维持 OPEN（未合并） | 一致 |
 
 ## 2. 测试独立复跑（本审计执行）
 

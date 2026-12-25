@@ -27,7 +27,7 @@
   },
   "observe": "见 checks（AC-14/38 链上抑制）",
   "ticket": {
-    "issue": "T3-Test#2",
+    "issue": "T3-ASEF#2",
     "commentDigest": "sha256:674f469a1b5641b3fe4a83d60e1afe909e7f02de427dab4ade216004ca35752c",
     "storeFile": "D:\\ASEF-T3\\reports\\M4\\M4-05\\evidence\\ticket-store.json"
   },
