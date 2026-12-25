@@ -1,0 +1,27 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/intake/tests/merge.test.ts (10 tests) 49ms
+ ✓ packages/intake/tests/merge.isolation.test.ts (7 tests) 259ms
+ ✓ packages/intake/tests/intake.test.ts (11 tests) 30ms
+ ✓ packages/intake/tests/m802-contract.test.ts (7 tests) 96ms
+ ✓ packages/intake/tests/merge.permutations.test.ts (3 tests) 450ms
+   ✓ 归并顺序无关——穷举验收（AC-33 / AC-67） > 多实例：两个纪要＋两个日志窗口，5040 种输入顺序原始输出只有一种 361ms
+ ✓ packages/contracts/tests/i02-compile-contract.test.ts (11 tests) 54ms
+ ✓ packages/intake/tests/m802r-contract.test.ts (9 tests | 1 skipped) 103ms
+ ✓ packages/contracts/tests/signal-v2.test.ts (10 tests) 19ms
+ ✓ packages/intake/tests/prototype.test.ts (7 tests) 13ms
+ ✓ packages/intake/tests/revision.test.ts (9 tests) 13ms
+ ✓ packages/intake/tests/intake.redelivery.test.ts (2 tests) 34ms
+ ✓ packages/intake/tests/reference.test.ts (4 tests) 19ms
+ ✓ packages/contracts/tests/digest.test.ts (9 tests) 23ms
+ ✓ packages/contracts/tests/contract.test.ts (9 tests) 26ms
+ ✓ packages/contracts/tests/secretscan.test.ts (5 tests) 9ms
+
+ Test Files  15 passed (15)
+      Tests  112 passed | 1 skipped (113)
+   Start at  18:30:29
+   Duration  3.13s (transform 1.09s, setup 0ms, collect 4.75s, tests 1.20s, environment 7ms, prepare 3.43s)
+
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m

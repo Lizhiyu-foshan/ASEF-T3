@@ -1,0 +1,8 @@
+{
+  "createdAt": "2026-12-25T10:35:40.154Z",
+  "sandboxRoot": "sandboxes/swarm-d02",
+  "files": {
+    "packages/runtime/tests/d02-daemon-contract.test.ts": "39fbf05656703e97a95b9a910ca1ff20766bb52ec91cdb879d0f5fae1767fd56",
+    "packages/runtime/tests/runtime.test.ts": "9447799f1954538a38e1fa9021328fcd2eca9792b4645be234f997d27c0be68a"
+  }
+}
