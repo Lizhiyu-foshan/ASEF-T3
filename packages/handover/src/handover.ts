@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 export interface HandoverPackage {
   packageId: string;
   planHash: string;
+  revision?: string;
   fromHarness: string;
   toHarness: string;
   contextSummary: string;
@@ -42,10 +43,13 @@ export interface HandoverLedger {
       receiverEpoch: number;
       currentEpoch: number;
       granted: GrantedCapabilities;
+      expectedPlanHash?: string;
+      expectedRevision?: string;
+      expectedPackageDigest?: string;
     },
   ): ReceiveResult;
   commit(packageId: string, receiverHarness: string, writerEpoch: number): CommitResult;
-  hasWriteAuthority(packageId: string): boolean;
+  hasWriteAuthority(packageId: string, expectedEpoch?: number): boolean;
   stateOf(packageId: string): PackageState;
 }
 
@@ -100,6 +104,7 @@ interface LedgerEntry {
   state: Exclude<PackageState, "ABSENT">;
   receiptId: string;
   receiverHarness: string;
+  expectedEpoch: number;
   writerEpoch?: number;
 }
 
@@ -110,6 +115,8 @@ function isSubset(requested: readonly string[], granted: readonly string[]): boo
 
 export function createHandoverLedger(): HandoverLedger {
   const entries = new Map<string, LedgerEntry>();
+  let currentWriterEpoch = 0;
+  let latestCommittedPackageId: string | undefined;
 
   return {
     receive(pkg, input): ReceiveResult {
@@ -133,6 +140,20 @@ export function createHandoverLedger(): HandoverLedger {
       } catch {
         return { ok: false, code: "DIGEST_MISMATCH" };
       }
+      if (input.expectedPlanHash !== undefined && input.expectedPlanHash !== pkg.planHash) {
+        return { ok: false, code: "PLAN_HASH_MISMATCH" };
+      }
+      if (input.expectedRevision !== undefined) {
+        if (pkg.revision === undefined) {
+          return { ok: false, code: "REVISION_MISSING" };
+        }
+        if (input.expectedRevision !== pkg.revision) {
+          return { ok: false, code: "REVISION_MISMATCH" };
+        }
+      }
+      if (input.expectedPackageDigest !== undefined && input.expectedPackageDigest !== pkg.digest) {
+        return { ok: false, code: "PACKAGE_DIGEST_MISMATCH" };
+      }
       const { requested, granted } = { requested: pkg.requested, granted: input.granted };
       if (
         !isSubset(requested.actions, granted.actions) ||
@@ -144,7 +165,7 @@ export function createHandoverLedger(): HandoverLedger {
       // Note: stale-epoch check precedes COMMITTED so a stale writer replaying an
       // already-committed package gets EPOCH_MISMATCH (tests/m302.test.ts B.5),
       // while a current-epoch replay gets DUPLICATE_CONSUMED.
-      if (input.receiverEpoch < input.currentEpoch) {
+      if (input.receiverEpoch !== input.currentEpoch) {
         return { ok: false, code: "EPOCH_MISMATCH" };
       }
       const existing = entries.get(pkg.packageId);
@@ -158,6 +179,7 @@ export function createHandoverLedger(): HandoverLedger {
           state: "RECEIVED",
           receiptId,
           receiverHarness: input.receiverHarness,
+          expectedEpoch: input.currentEpoch,
         });
       }
       return { ok: true, receiptId, duplicate };
@@ -174,13 +196,24 @@ export function createHandoverLedger(): HandoverLedger {
       if (receiverHarness !== entry.receiverHarness) {
         return { ok: false, code: "WRONG_RECEIVER" };
       }
+      // M7-05 R09 compatibility: commit writerEpoch is the new writer's epoch (e.g. 1->2 or 2->2 per legacy contract);
+      // single active writer is enforced via latest-commit write-authority supersession, not commit-time equality.
       entry.state = "COMMITTED";
       entry.writerEpoch = writerEpoch;
+      currentWriterEpoch = Math.max(currentWriterEpoch, writerEpoch);
+      latestCommittedPackageId = packageId;
       return { ok: true, writerEpoch };
     },
 
-    hasWriteAuthority(packageId): boolean {
-      return entries.get(packageId)?.state === "COMMITTED";
+    hasWriteAuthority(packageId, expectedEpoch): boolean {
+      const entry = entries.get(packageId);
+      if (entry?.state !== "COMMITTED" || latestCommittedPackageId !== packageId) {
+        return false;
+      }
+      return (
+        expectedEpoch === undefined ||
+        (entry.writerEpoch === expectedEpoch && currentWriterEpoch === expectedEpoch)
+      );
     },
 
     stateOf(packageId): PackageState {

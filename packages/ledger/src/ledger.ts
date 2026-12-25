@@ -178,7 +178,8 @@ function loadSchema(): string {
   return readFileSync(path.join(here, "schema.sql"), "utf8");
 }
 
-export function openLedger(dbPath: string): LedgerDb {
+export function openLedger(dbPath: string, options?: { strictOwnership?: boolean }): LedgerDb {
+  const strictOwnership = options?.strictOwnership === true;
   const db = new DatabaseSync(dbPath);
   db.exec("PRAGMA journal_mode = WAL;");
   db.exec("PRAGMA busy_timeout = 5000;");
@@ -300,6 +301,12 @@ export function openLedger(dbPath: string): LedgerDb {
             `Task ${taskId} is owned by run ${existing.run_id}, not ${runId}`,
           );
         }
+        if (revision !== existing.revision) {
+          throw ledgerError(
+            "REVISION_MISMATCH",
+            `Revision ${revision} does not match stored revision ${existing.revision} for task ${taskId}`,
+          );
+        }
         if (epoch < existing.epoch) {
           throw ledgerError(
             "EPOCH_MISMATCH",
@@ -344,7 +351,14 @@ export function openLedger(dbPath: string): LedgerDb {
     startAttempt(attemptId, taskId, revision, epoch, startedUtc, assets = []) {
       runInTransaction(db, () => {
         const ownership = selectOwnership.get(taskId) as Ownership | undefined;
-        if (ownership) {
+        if (!ownership) {
+          if (strictOwnership) {
+            throw ledgerError(
+              "OWNERSHIP_REQUIRED",
+              `OWNERSHIP_REQUIRED: task ${taskId} has no ownership record`,
+            );
+          }
+        } else {
           if (epoch !== ownership.epoch) {
             throw ledgerError(
               "EPOCH_MISMATCH",

@@ -1,0 +1,330 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 355
++ ... s\" -Force }; Push-Location $sb; $o = npx.cmd vitest run 2>&1 | Out-S ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3/sandboxes/swarm-f02
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts (17 tests | 14 failed) 52ms
+   脳 determineCandidate (AC-11/12/41) > all required PASS -> candidate 21ms
+     鈫?expected false to be true // Object.is equality
+   脳 determineCandidate (AC-11/12/41) > required FAIL blocks candidate (AC-11 鍓嶇疆) 4ms
+     鈫?expected [] to deeply equal [ 'lint' ]
+   脳 determineCandidate (AC-11/12/41) > required UNKNOWN blocks (AC-12) 2ms
+     鈫?expected [] to deeply equal [ 'unit' ]
+   脳 determineCandidate (AC-11/12/41) > missing result for required blocks (AC-12 NOT_RUN 璇箟) 2ms
+     鈫?expected [] to deeply equal [ 'e2e' ]
+   脳 determineCandidate (AC-11/12/41) > selfReport success with FAILed required check does NOT become candidate (AC-11 鏍稿績) 4ms
+     鈫?expected [] to include 'unit'
+   脳 determineCandidate (AC-11/12/41) > selfReport is structurally ignored even when all checks pass 1ms
+     鈫?expected false to be true // Object.is equality
+   脳 determineCandidate (AC-11/12/41) > non-required failures are recorded but do not block 1ms
+     鈫?expected false to be true // Object.is equality
+   脳 determineCandidate M7-01 (R01/R02) > explicit NOT_RUN on a required check blocks candidate (R01/AC-12) 2ms
+     鈫?expected [] to include 'e2e'
+   脳 determineCandidate M7-01 (R01/R02) > conflicting attempts block regardless of order - no cherry-picking (R02) 2ms
+     鈫?expected 'missing subject sha' to match /conflict/i
+   脳 determineCandidate M7-01 (R01/R02) > identical-status retries do not block 1ms
+     鈫?expected false to be true // Object.is equality
+   脳 determineCandidate M7-01 (R01/R02) > zero-executed PASS is not a valid pass (M7-01 闆朵緥闃绘柇) 1ms
+     鈫?expected 'missing subject sha' to match /zero|no tests|executed/i
+   脳 determineCandidate M7-01 (R01/R02) > PASS with executed tests stays valid 2ms
+     鈫?expected false to be true // Object.is equality
+   脳 determineCandidate M7-01 (R01/R02) > matching subjectSha stays a candidate (M7-01 鐗堟湰缁戝畾) 1ms
+     鈫?expected false to be true // Object.is equality
+   脳 determineCandidate M7-01 (R01/R02) > backward compatible: results without v2 fields decide as before 1ms
+     鈫?expected false to be true // Object.is equality
+ 鉁?packages/testgen/tests/m805-contract.test.ts (6 tests) 17ms
+ 鉁?packages/checkrunner/tests/f02-quality-contract.test.ts (12 tests) 18ms
+ 鉂?packages/delivery/tests/m901-contract.test.ts (14 tests | 1 failed) 38ms
+   脳 浜や粯闂細浜斾釜璐熷悜鏉′欢鍏ㄩ儴鎷︽埅 > 鍏ㄧ豢锛堟巿鏉冨彂甯冭€咃紜闈為浂渚嬶紜head 鏂伴矞锛嬮槦鍒楁湭鍔紜鎽樿涓€鑷达級鈫?ok 19ms
+     鈫?expected false to be true // Object.is equality
+ 鉁?packages/checkrunner/tests/checkrunner.test.ts (12 tests) 464ms
+
+鈳幆鈳幆鈳幆 Failed Tests 15 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate (AC-11/12/41) > all required PASS -> candidate
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:25:25
+     23|       requiredChecks: required,
+     24|     });
+     25|     expect(d.candidate).toBe(true);
+       |                         ^
+     26|     expect(d.missing).toEqual([]);
+     27|     expect(d.failed).toEqual([]);
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆1/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate (AC-11/12/41) > required FAIL blocks candidate
+ (AC-11 鍓嶇疆)
+AssertionError: expected [] to deeply equal [ 'lint' ]
+
+- Expected
++ Received
+
+- Array [
+-   "lint",
+- ]
++ Array []
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:37:22
+     35|     });
+     36|     expect(d.candidate).toBe(false);
+     37|     expect(d.failed).toEqual(["lint"]);
+       |                      ^
+     38|   });
+     39| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆2/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate (AC-11/12/41) > required UNKNOWN blocks (AC-12
+)
+AssertionError: expected [] to deeply equal [ 'unit' ]
+
+- Expected
++ Received
+
+- Array [
+-   "unit",
+- ]
++ Array []
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:46:22
+     44|     });
+     45|     expect(d.candidate).toBe(false);
+     46|     expect(d.failed).toEqual(["unit"]);
+       |                      ^
+     47|   });
+     48| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆3/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate (AC-11/12/41) > missing result for required bl
+ocks (AC-12 NOT_RUN 璇箟)
+AssertionError: expected [] to deeply equal [ 'e2e' ]
+
+- Expected
++ Received
+
+- Array [
+-   "e2e",
+- ]
++ Array []
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:55:23
+     53|     });
+     54|     expect(d.candidate).toBe(false);
+     55|     expect(d.missing).toEqual(["e2e"]);
+       |                       ^
+     56|   });
+     57| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆4/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate (AC-11/12/41) > selfReport success with FAILed
+ required check does NOT become candidate (AC-11 鏍稿績)
+AssertionError: expected [] to include 'unit'
+ 鉂?packages/checkrunner/tests/candidate.test.ts:71:22
+     69|     });
+     70|     expect(d.candidate).toBe(false);
+     71|     expect(d.failed).toContain("unit");
+       |                      ^
+     72|   });
+     73| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆5/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate (AC-11/12/41) > selfReport is structurally ign
+ored even when all checks pass
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:80:25
+     78|       selfReport: { success: false, claims: "I claim failure" },
+     79|     });
+     80|     expect(d.candidate).toBe(true);
+       |                         ^
+     81|   });
+     82| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆6/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate (AC-11/12/41) > non-required failures are reco
+rded but do not block
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:88:25
+     86|       requiredChecks: required,
+     87|     });
+     88|     expect(d.candidate).toBe(true);
+       |                         ^
+     89|     expect(d.failed).toEqual([]);
+     90|   });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆7/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate M7-01 (R01/R02) > explicit NOT_RUN on a requir
+ed check blocks candidate (R01/AC-12)
+AssertionError: expected [] to include 'e2e'
+ 鉂?packages/checkrunner/tests/candidate.test.ts:101:22
+     99|     });
+    100|     expect(d.candidate).toBe(false);
+    101|     expect(d.failed).toContain("e2e");
+       |                      ^
+    102|   });
+    103| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆8/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate M7-01 (R01/R02) > conflicting attempts block r
+egardless of order - no cherry-picking (R02)
+AssertionError: expected 'missing subject sha' to match /conflict/i
+
+- Expected: 
+/conflict/i
+
++ Received: 
+"missing subject sha"
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:115:33
+    113|     expect(passThenFail.candidate).toBe(false);
+    114|     expect(failThenPass.candidate).toBe(false);
+    115|     expect(passThenFail.reason).toMatch(/conflict/i);
+       |                                 ^
+    116|   });
+    117| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳痆9/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate M7-01 (R01/R02) > identical-status retries do 
+not block
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:130:25
+    128|       requiredChecks: ["unit"],
+    129|     });
+    130|     expect(d.candidate).toBe(true);
+       |                         ^
+    131|   });
+    132| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[10/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate M7-01 (R01/R02) > zero-executed PASS is not a 
+valid pass (M7-01 闆朵緥闃绘柇)
+AssertionError: expected 'missing subject sha' to match /zero|no tests|executed/i
+
+- Expected: 
+/zero|no tests|executed/i
+
++ Received: 
+"missing subject sha"
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:137:22
+    135|     const d = determineCandidate({ results: [zero], requiredChecks: ["鈥?    136|     expect(d.candidate).toBe(
+false);
+    137|     expect(d.reason).toMatch(/zero|no tests|executed/i);
+       |                      ^
+    138|   });
+    139| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[11/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate M7-01 (R01/R02) > PASS with executed tests sta
+ys valid
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:142:87
+    140|   it("PASS with executed tests stays valid", () => {
+    141|     const ok = { ...res("unit", "PASS"), testCounts: { executed: 5, pa鈥?    142|     expect(determineCandidate
+({ results: [ok], requiredChecks: ["unit"鈥?       |                                                                    
+                   ^
+    143|   });
+    144| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[12/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate M7-01 (R01/R02) > matching subjectSha stays a 
+candidate (M7-01 鐗堟湰缁戝畾)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:163:25
+    161|       subjectSha: "a".repeat(40),
+    162|     });
+ Test Files  2 failed | 3 passed (5)
+      Tests  15 failed | 46 passed (61)
+   Start at  11:11:50
+   Duration  1.45s (transform 338ms, setup 0ms, collect 850ms, tests 590ms, environment 2ms, prepare 1.28s)
+
+    163|     expect(d.candidate).toBe(true);
+       |                         ^
+    164|   });
+    165| 
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[13/15]鈳?
+ FAIL  packages/checkrunner/tests/candidate.test.ts > determineCandidate M7-01 (R01/R02) > backward compatible: results
+ without v2 fields decide as before
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/checkrunner/tests/candidate.test.ts:172:25
+    170|       subjectSha: "a".repeat(40),
+    171|     });
+    172|     expect(d.candidate).toBe(true);
+       |                         ^
+    173|   });
+    174| });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[14/15]鈳?
+ FAIL  packages/delivery/tests/m901-contract.test.ts > 浜や粯闂細浜斾釜璐熷悜鏉′欢鍏ㄩ儴鎷︽埅 > 鍏ㄧ豢锛堟巿鏉冨彂甯冭€咃紜闈為浂渚嬶紜head 鏂伴矞锛嬮槦鍒楁湭鍔紜鎽樿
+涓€鑷达級鈫?ok
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?packages/delivery/tests/m901-contract.test.ts:64:18
+     62|   it("鍏ㄧ豢锛堟巿鏉冨彂甯冭€咃紜闈為浂渚嬶紜head 鏂伴矞锛嬮槦鍒楁湭鍔紜鎽樿涓€鑷达級鈫?ok", 鈥?     63|     const r = preDeliveryGate(gateInput()
+);
+     64|     expect(r.ok).toBe(true);
+       |                  ^
+     65|   });
+     66| });
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[15/15]鈳?
+

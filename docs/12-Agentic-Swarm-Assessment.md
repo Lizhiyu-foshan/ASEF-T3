@@ -57,9 +57,9 @@
 |---|---|---|---|---|---|---|---|---|---|
 | **F01** W0 P0 | CI run 14 EUSAGE；634+3 失败；tsconfig 漏 3 脚本（已复核） | `package-lock.json`、`test.yml`、`tsconfig.scripts.json`、`m802r`/`m704` 测试、`e2e-m8/m8b` 类型 | 测试 LIVE 分组（`ASEF_LIVE_GH=1`）＋`createGitHubIssuesAdapter` 可选 runner 注入 | 干净检出（已满足） | 0.5–1 人日 | 修复顺带升依赖或削弱断言（已用 0 version 变更规避） | 干净副本 `npm ci` EUSAGE、Linux `npx.cmd` 127、`test.log` ENOENT（均已复现） | 统筹＋CI 3 OS | **DONE**（`531b58f`＋`29a1633`，CI run `51713568252` 4/4 success） |
 | **D01** W0 P0 | `t3adapter.ts` 有启动/问答/查询/取消；`config/t3-version.lock` | `packages/adapters/t3/src/t3adapter.ts`、新增 `daemon.config.schema.json`、探测脚本 | `asefd doctor` 能力探测报告结构 | 目标主机＋版本锁（本机已有） | 1–2 人日；假设 T3 Server 本机可起 | T3 内部 API 版本漂移；同步子进程阻塞 | 同一幂等键并发 `workflowStart` 是否只起一个 Run（实测验证） | 统筹＋用户 | **可开工**（只读探测＋夹具） |
-| **F02** W0 P0 | `preDeliveryGate` 空必需清单放行；`determineCandidate` 缺 SHA/执行数放行；`testgen` 空计划 accepted（已实测 9 红） | `candidate.ts`、`delivery.ts`、`testgen.ts` | 无新函数签名（行为收紧） | F01（已满足） | 1 人日（测试与 SPEC 已就绪） | 收紧误伤既有合法测试（已备 3 对照组） | `f02-quality-contract.test.ts` 9 红（基线已存证） | 统筹＋全量回归 | **开工中**（沙箱委派已发） |
-| **F03** W0 P0 | H4 可直接 `requestRelease`；未来签署可用；policy/gateway 无导出上限（已实测 6 红） | `policy.ts`、`release.ts`、`gateway.ts` | `DeliveryCap` 类型；`PolicyRequest.deliveryCap?`；`createGateway({deliveryCap?})` | F01（已满足） | 1–1.5 人日 | release 收紧与既有 `M5` 测试冲突（需集成核对旧测试是否用 H4 发布） | `f03-policy-contract.test.ts` 6 红（基线已存证） | 统筹＋全量回归 | **开工中**（沙箱委派已发） |
-| **F04** W0 P0 | 未来代次放行、commit 不校验 epoch、旧包权限不失效、toolgate 无写权重查、无 ownership 可 startAttempt（已实测 10 红） | `handover.ts`、`toolgate.ts`、`ledger.ts` | `writeGuard`/`writeScope` 选项；`receive` 的 `expectedPlanHash/expectedRevision`；`hasWriteAuthority(pkg, epoch?)` | F01（已满足） | 1.5–2 人日；假设主仓旧 ledger 测试均先 acquireOwnership（集成时核实） | `startAttempt` 无 ownership 拒绝若撞既有旧测试需逐条裁定（不改测试语义） | `f04-writer-contract.test.ts` 10 红（基线已存证） | 统筹＋全量回归 | **开工中**（沙箱委派已发） |
+| **F02** W0 P0 | `preDeliveryGate` 空必需清单放行；`determineCandidate` 缺 SHA/执行数放行；`testgen` 空计划 accepted（已实测 9 红） | `candidate.ts`、`delivery.ts`、`testgen.ts` | 无新函数签名（行为收紧） | F01（已满足） | 1 人日（测试与 SPEC 已就绪） | 收紧误伤既有合法测试（已备 3 对照组） | `f02-quality-contract.test.ts` 缺口（v1 基线 9 红已存证） | 统筹＋全量回归 | **DONE**（`ceda0ab`，主仓全量 662 passed，tsc 0） |
+| **F03** W0 P0 | H4 可直接 `requestRelease`；未来签署可用；policy/gateway 无导出上限（已实测 6 红） | `policy.ts`、`release.ts`、`gateway.ts` | `DeliveryCap` 类型；`PolicyRequest.deliveryCap?`；`createGateway({deliveryCap?})` | F01（已满足） | 1–1.5 人日 | release 收紧与既有 `M5` 测试冲突（需集成核对旧测试是否用 H4 发布） | `f03-policy-contract.test.ts` 6 红（基线已存证） | 统筹＋全量回归 | **DONE**（`844e239`，沙箱新旧 127/127，主仓 649 passed） |
+| **F04** W0 P0 | 未来代次放行、commit 不校验 epoch、旧包权限不失效、toolgate 无写权重查、无 ownership 可 startAttempt（已实测 10 红） | `handover.ts`、`toolgate.ts`、`ledger.ts` | `writeGuard`/`writeScope` 选项；`receive` 的 `expectedPlanHash/expectedRevision`；`hasWriteAuthority(pkg, epoch?)` | F01（已满足） | 1.5–2 人日；假设主仓旧 ledger 测试均先 acquireOwnership（集成时核实） | `startAttempt` 无 ownership 拒绝若撞既有旧测试需逐条裁定（不改测试语义） | `f04-writer-contract.test.ts` 缺口（v1 基线 10 红已存证） | 统筹＋全量回归 | **DONE**（主仓全量 674 passed＋4 skip，评审 23/23） |
 | **D02** W1 P0 | `ledger` SQLite(WAL)、`effects` 效果账已有；无常驻 Daemon | 新建 `src/daemon/`（或 `packages/daemon`）：入口、迁移、发件箱、实例锁、`t3adapter` 异步化 | `asefd run/status/stop/doctor` 四命令 | D01、F04 | 3–5 人日；假设 Node≥22 内置 sqlite 可用 | 进程中断与写前/写后回执不明窗口（G07）；Windows 计划任务权限 | 杀进程于 T3 启动前/后：重启对账后一个业务键只启动一次 Run | 统筹＋用户 | **可备接口**（待 D01/F04 集成后主体开工） |
 | **I01** W1 P0 | `adapters.ts` 五文件适配器、`github-issues.ts` 快照、`replay.ts`；无监听/无机器人 | `intake`（监听器目录新增 bot/directory/github 连接器、状态转移表、游标持久化） | 三种监听器统一 `pollOnce()`/`cursor` 接口＋事件状态表 | D02（接口可先行）；GitHub 只读可先行 | 4–6 人日；机器人平台未定（首期可能只能做夹具＋1 平台） | GitHub 分页漏关闭/重开瞬态（缺口可见）；机器人平台授权 | 100 次同投递重发仅 1 次业务效果；跨项目误并=0（注意现 `delivery_id` 含 `fetchedAt` 必失败） | 统筹＋用户（三路真实事件） | **部分**：GitHub 增量与目录监听可先行；机器人真实连接标 BLOCKED 待 D-B |
 | **S01** W1 P0 | `freeze.ts` 需调用者先给条款/AC；`merge.ts` 有归并 | `drafting`、`intake/src/merge.ts`、规格包生成器（`spec-packages/<p>/<prop>/r<n>/`） | 提取→校准→生成→独立评审→H1/H2 编译流水线接口 | I01 首条真实链（离线可用合成事件先开发） | 4–6 人日（含 Harness 提取提示与 Schema 约束） | 模型编造 AC 或无依据条款（强制 source_ref 校验） | 输入无预填 AC 时自动产出 `requirements.json` 每条款≥1 来源引用 | 统筹＋用户（H1 样例） | **接口先行**：提取 Schema＋编译器可先做；端到端等 I01 |
@@ -100,3 +100,24 @@
 3. **能做的照常做**：机械核对 `audit-stage.mts`、全量测试、类型检查与统筹独立复核照常执行并单独出报告，但阶段收口结论如实标为「**交叉审计待 Codex 额度恢复补跑**」——不宣布 `ALL PASS — READY FOR ACCEPTANCE`。
 4. **主动提醒用户延后检验**：到达需要阶段交叉检验/验收签收的节点时，若 Codex 额度仍不可用，**主动向用户提醒并说明哪些检验被延后**（用户明示由用户延后）；在不依赖该交叉检验且硬依赖已满足的后续开发任务上继续推进，但不跳过验收签署本身。
 5. **补跑机制**：用户告知额度恢复后，对挂账的阶段逐个补跑交叉审计并附回原审计对象提交 SHA，核对补跑基线一致性（若代码已演进，明确标注审计对象提交而非混同）。
+
+
+---
+
+## 6. Wave 0 集成裁定：初筛/旧契约兼容 vs 严格最终接受门（下游任务必读）
+
+**事实**：沙箱合并测试证明无条件收紧会撞已签署受保护契约（F02 撞 AC-11/12/41 与 M9-01 共 15 例；F04 撞 **M7-05 R07「无 ownership 允许 startAttempt」**、**M7-05 R09「receive(epoch=1)→commit(epoch=2) 现行语义」**）。按「不变更既有签署/不修改受保护测试」纪律，全部新防线以**显式可选严格开关**落地，旧 API 默认行为分毫不动。
+
+**下游新链路（I02 合同、I03 失效阻断、I04 执行器、D02 Daemon、E01–E04 验收）必须开启下列严格开关，严禁用默认宽松模式跑最终验收：**
+
+| 模块 | 严格开关与函数签名 | 严格模式行为 | 默认（旧）行为 |
+|---|---|---|---|
+| 候选判定 | `determineCandidate({ ..., subjectSha, strict: true })` | 强制 input.subjectSha 非空、每必需项 PASS 结果 testCounts.executed 正整数且 result.subjectSha 匹配 | 原 AC-11/12 初筛语义 |
+| 交付前六门 | `preDeliveryGate(input, publishers?, { strictPin: true })` | 强制 expectedArtifactDigest 钉住；且两模式共同拒绝空必需清单/空 SHA/非法用例数 | expectedArtifactDigest 可选 |
+| 测试计划 | `buildTestPlan` / `runDevLoop` | 已全局拒绝空 acceptance_criteria 与空 cases（EMPTY_PLAN） | 已全局生效 |
+| 交付上限策略 | `evaluate({ ..., deliveryCap: "EXPORT_ONLY" })`（另有 `DeliveryCap` 类型） | 按 EXPORT_ONLY / PR_ONLY / STAGING / PRODUCTION 拦截远端写与发布 | 未传 deliveryCap 走原 riskCeiling |
+| 发布门 | `createProductionGate()` | 已全局：只接受 H3 正向发布、拒绝未来签署（decision.at > at）与非 ISO-Z 签署时间 | 已全局生效 |
+| 网关 | `createGateway({ deliveryCap: "EXPORT_ONLY" })` | 即便 policyVerdict=ALLOW 也返回 DELIVERY_CAP_DENIED | 未传则原行为 |
+| 交接账本 | `createHandoverLedger()` → `receive(pkg, { ..., expectedPlanHash })`、`hasWriteAuthority(id, epoch)` | receive 已全局拒绝未来代次与 expectedPlanHash 不符；最新 commit 自动使旧包 `hasWriteAuthority` 失效；可按 epoch 精确核对 | M7-05 R09 commit epoch 语义保持 |
+| 工具写门 | `createToolGate({ ..., writeGuard, writeScope })` | 每次 edit/runLocal 前重查 writeGuard；写域按目录边界（防 `src-evil` 与 `..` 逃逸）拒绝 WRITE_SCOPE_DENIED；read 不受 writeGuard 影响 | 未传则不限制 |
+| SQLite 账本 | `openLedger(path, { strictOwnership: true })` | startAttempt 无 ownership 抛 OWNERSHIP_REQUIRED；另 `acquireOwnership` 已全局拒绝同 runId 静默改 revision（REVISION_MISMATCH） | 默认无 ownership 仍可 startAttempt（M7-05 R07） |

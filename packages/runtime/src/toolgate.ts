@@ -14,6 +14,8 @@ export interface ToolGateOptions {
   tools: string[];
   localCommands?: LocalCommand[];
   timeoutMs?: number;
+  writeGuard?: () => { ok: boolean; code?: string };
+  writeScope?: string[];
 }
 
 export interface ToolGate {
@@ -33,13 +35,45 @@ function gateError(code: string, message: string): Error {
 }
 
 export function createToolGate(options: ToolGateOptions): ToolGate {
-  const { worktree, tools, localCommands = [], timeoutMs = 10000 } = options;
+  const { worktree, tools, localCommands = [], timeoutMs = 10000, writeGuard, writeScope } = options;
   const allowed = new Set(tools);
   const commands = new Map(localCommands.map((cmd) => [cmd.name, cmd]));
 
   function assertTool(tool: string): void {
     if (!allowed.has(tool)) {
       throw gateError("TOOL_NOT_ALLOWED", `Tool not allowed: ${tool}`);
+    }
+  }
+
+  function assertWriteAllowed(): void {
+    const result = writeGuard?.();
+    if (result && !result.ok) {
+      const code = result.code ?? "WRITE_FORBIDDEN";
+      throw gateError(code, `Write guard rejected operation: ${code}`);
+    }
+  }
+
+  function assertWriteScope(relPath: string): void {
+    if (!writeScope || writeScope.length === 0) {
+      return;
+    }
+
+    const rel = path.posix.normalize(relPath.replace(/\\/g, "/"));
+    if (
+      path.posix.isAbsolute(rel) ||
+      /^[A-Za-z]:\//.test(rel) ||
+      rel === ".." ||
+      rel.startsWith("../")
+    ) {
+      throw gateError("WRITE_SCOPE_DENIED", `Write path outside allowed scope: ${relPath}`);
+    }
+
+    const inScope = writeScope.some((scopePath) => {
+      const scope = path.posix.normalize(scopePath.replace(/\\/g, "/")).replace(/\/+$/, "");
+      return rel === scope || rel.startsWith(scope + "/");
+    });
+    if (!inScope) {
+      throw gateError("WRITE_SCOPE_DENIED", `Write path outside allowed scope: ${relPath}`);
     }
   }
 
@@ -52,6 +86,8 @@ export function createToolGate(options: ToolGateOptions): ToolGate {
 
     edit(relPath: string, content: string): void {
       assertTool("edit");
+      assertWriteAllowed();
+      assertWriteScope(relPath);
       const safePath = resolveSafePath(worktree, relPath);
       mkdirSync(path.dirname(safePath), { recursive: true });
       writeFileSync(safePath, content, "utf8");
@@ -59,6 +95,7 @@ export function createToolGate(options: ToolGateOptions): ToolGate {
 
     runLocal(name: string) {
       assertTool("approved_local_command");
+      assertWriteAllowed();
       const cmd = commands.get(name);
       if (!cmd) {
         throw gateError("COMMAND_NOT_ALLOWED", `Command not registered: ${name}`);
