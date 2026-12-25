@@ -1,0 +1,12 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/contracts/tests/i02-compile-contract.test.ts (11 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  18:30:59
+   Duration  1.02s (transform 133ms, setup 0ms, collect 367ms, tests 19ms, environment 0ms, prepare 226ms)
+
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
