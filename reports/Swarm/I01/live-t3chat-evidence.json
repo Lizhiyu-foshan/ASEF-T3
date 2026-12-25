@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-25T10:32:16.641Z",
+  "threadId": "mcp:87eb1356-be1f-4012-bf36-c5cf6bebdadf",
+  "note": "默认 CLI 适配（t3 thread show --json）只读真实 T3 线程；零模型调用",
+  "firstPollEmitted": 1,
+  "firstPollStats": {
+    "offline": false,
+    "errors": [],
+    "skippedEcho": 4,
+    "skippedTrigger": 0,
+    "unchanged": 0,
+    "emittedCount": 1
+  },
+  "secondPollEmitted": 0,
+  "sampleEnvelope": {
+    "source": "IM",
+    "source_instance": "t3chat-live",
+    "source_object_id": "t3chat:mcp:87eb1356-be1f-4012-bf36-c5cf6bebdadf:run-5dc1c47d92caf424",
+    "delivery_id": "del-bc8e04910a512455665f5ce3",
+    "excerptHead": "# SPEC — I02 首批：正式合同编译器与 H1/H2/规格包摘要绑定\n\n**落点**：新建 `packages/"
+  },
+  "intakeStatuses": [
+    "ACCEPTED"
+  ],
+  "allAccepted": true,
+  "secondPollZeroNew": true
+}

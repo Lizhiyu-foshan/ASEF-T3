@@ -35,7 +35,11 @@ function isIssue(value: unknown): value is GitHubIssue {
 export type GhRunner = (args: string[]) => string;
 const defaultGhRunner: GhRunner = (args) => execFileSync("gh", args, { encoding: "utf8" });
 
-export function createGitHubIssuesAdapter(repo: string, runGh: GhRunner = defaultGhRunner): GitHubIssuesAdapter {
+export function createGitHubIssuesAdapter(
+  repo: string,
+  runGh: GhRunner = defaultGhRunner,
+  nowUtc: () => string = () => new Date().toISOString(),
+): GitHubIssuesAdapter {
   if (repo.trim().length === 0) throw new TypeError("repo must be a non-empty string");
 
   return {
@@ -59,12 +63,17 @@ export function createGitHubIssuesAdapter(repo: string, runGh: GhRunner = defaul
         throw new TypeError("gh issue list returned an unexpected payload");
       }
 
-      const fetchedAt = new Date().toISOString();
+      const fetchedAt = nowUtc();
       return parsed.map(issue => {
         const body = issue.body ?? "";
         const contentHash = sha256(body);
-        const sourceRevision = idPart(JSON.stringify(issue));
-        const identity = [repo, issue.number, sourceRevision, fetchedAt].join("\0");
+        const sourceRevision = idPart(JSON.stringify({
+          number: issue.number,
+          title: issue.title,
+          body: issue.body ?? null,
+          state: issue.state,
+        }));
+        const identity = [repo, issue.number, sourceRevision, "UPSERT"].join("\0");
         const excerpt = body.length > 0 ? `${issue.title}\n\n${body}` : issue.title;
 
         return {

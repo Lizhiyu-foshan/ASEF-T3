@@ -1,0 +1,12 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/intake/tests/i01-listeners-contract.test.ts (13 tests) 68ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  18:31:02
+   Duration  1.05s (transform 185ms, setup 0ms, collect 374ms, tests 68ms, environment 0ms, prepare 184ms)
+
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
