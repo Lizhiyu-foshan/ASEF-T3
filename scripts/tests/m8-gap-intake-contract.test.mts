@@ -139,7 +139,8 @@ describe("M8-GAP-INTAKE：GitHub Issues 幂等与 IM 渠道/分流补齐", () =>
       const prdFp = path.join(dir, "prd.md");
       writeFileSync(prdFp, "## 登录规则\n单击登录一次请求\n", "utf8");
       const prd = createPrdAdapter(prdFp, { projectId: "p" });
-      const b2 = computeChangeAttemptBudget([...logs, ...prd[0]!], 3);
+      // 协调者测试语法笔误修正（2026-12-26，Kimi 线程 mcp:63238b51 发现原写 ...prd[0]! 对非可迭代对象展开导致 TypeError）：原意是把第 1 个 PRD 信封加入数组，非 ...prd[0]
+      const b2 = computeChangeAttemptBudget([...logs, prd[0]!], 3);
       expect(b2.logOnly).toBe(false);
       expect(b2.maxAttempts).toBe(3);
 
@@ -159,7 +160,7 @@ describe("M8-GAP-INTAKE：GitHub Issues 幂等与 IM 渠道/分流补齐", () =>
 
       const logEnv = createLogAdapter(logFp, "fp")[0]!;
       const protoEnv = createPrototypeAdapter(protoFp)[0]!;
-      const minDraft = { ...createMinutesAdapter(minDraftFp)[0]!, document: { title: "纪要", status: "DRAFT", snapshot_ref: "x", snapshot_sha256: "sha256:" + "a".repeat(64), locator: "x" } };
+      const minDraft = { ...createMinutesAdapter(minDraftFp)[0]!, document: { title: "纪要", status: "DRAFT" as const, snapshot_ref: "x", snapshot_sha256: "sha256:" + "a".repeat(64), locator: "x" } };
       // 用无 document 的 MINUTES（默认非 DRAFT）作对照
       const minPlain = createMinutesAdapter(minOkFp)[0]!;
       const prdEnv = createPrdAdapter(prdFp)[0]!;

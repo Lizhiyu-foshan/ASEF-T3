@@ -80,10 +80,11 @@ describe("computeBaselinePropagation：基线 diff × 依赖图传递闭包闭�
 
   it("4. WITHDRAWN 资产一律进 withdrawnExcluded，绝不进 reverify / reusable / unaffected（即便未直接受影响）", () => {
     const inp = baseInput();
-    inp.assets.push(
+    inp.assets = [
+      ...inp.assets,
       { assetId: "w-hit", kind: "TEST", dependsOn: ["REQ-217"], status: "WITHDRAWN" },
       { assetId: "w-clean", kind: "TEST", dependsOn: ["REQ-218"], status: "WITHDRAWN" },
-    );
+    ];
     const r = computeBaselinePropagation(inp);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
@@ -119,16 +120,17 @@ describe("computeBaselinePropagation：基线 diff × 依赖图传递闭包闭�
 
   it("7. 资产间环依赖 → CYCLE_REJECTED；重复 assetId → DUPLICATE_ASSET_ID", () => {
     const cyc = baseInput();
-    cyc.assets.push(
+    cyc.assets = [
+      ...cyc.assets,
       { assetId: "A", kind: "IMPL", dependsOn: ["B"] },
       { assetId: "B", kind: "IMPL", dependsOn: ["A"] },
-    );
+    ];
     const r1 = computeBaselinePropagation(cyc);
     expect(r1.ok).toBe(false);
     if (!r1.ok) expect(r1.code).toBe("CYCLE_REJECTED");
 
     const dup = baseInput();
-    dup.assets.push({ assetId: "impl-1", kind: "DOC", dependsOn: [] });
+    dup.assets = [...dup.assets, { assetId: "impl-1", kind: "DOC", dependsOn: [] }];
     const r2 = computeBaselinePropagation(dup);
     expect(r2.ok).toBe(false);
     if (!r2.ok) expect(r2.code).toBe("DUPLICATE_ASSET_ID");

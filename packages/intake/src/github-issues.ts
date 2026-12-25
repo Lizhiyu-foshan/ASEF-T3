@@ -7,6 +7,7 @@ export interface GitHubIssue {
   title: string;
   body: string | null;
   state: string;
+  updatedAt?: string;
 }
 
 export interface GitHubIssuesAdapter {
@@ -28,7 +29,8 @@ function isIssue(value: unknown): value is GitHubIssue {
     && Number.isInteger(issue.number)
     && typeof issue.title === "string"
     && (typeof issue.body === "string" || issue.body === null)
-    && typeof issue.state === "string";
+    && typeof issue.state === "string"
+    && (issue.updatedAt === undefined || typeof issue.updatedAt === "string");
 }
 
 /** Read real issues through the authenticated GitHub CLI; no network fallback or fixture data. */
@@ -54,7 +56,7 @@ export function createGitHubIssuesAdapter(
         "-R",
         repo,
         "--json",
-        "number,title,body,state",
+        "number,title,body,state,updatedAt",
         "--limit",
         String(limit),
       ]);
@@ -63,16 +65,22 @@ export function createGitHubIssuesAdapter(
         throw new TypeError("gh issue list returned an unexpected payload");
       }
 
-      const fetchedAt = nowUtc();
       return parsed.map(issue => {
         const body = issue.body ?? "";
         const contentHash = sha256(body);
-        const sourceRevision = idPart(JSON.stringify({
-          number: issue.number,
-          title: issue.title,
-          body: issue.body ?? null,
-          state: issue.state,
-        }));
+        const updatedAtMs = issue.updatedAt === undefined ? Number.NaN : Date.parse(issue.updatedAt);
+        const hasValidUpdatedAt = !Number.isNaN(updatedAtMs);
+        const atIso = hasValidUpdatedAt
+          ? new Date(updatedAtMs).toISOString()
+          : "1970-01-01T00:00:00.000Z";
+        const sourceRevision = hasValidUpdatedAt
+          ? String(updatedAtMs)
+          : idPart(JSON.stringify({
+            number: issue.number,
+            title: issue.title,
+            body: issue.body ?? null,
+            state: issue.state,
+          }));
         const identity = [repo, issue.number, sourceRevision, "UPSERT"].join("\0");
         const excerpt = body.length > 0 ? `${issue.title}\n\n${body}` : issue.title;
 
@@ -86,8 +94,8 @@ export function createGitHubIssuesAdapter(
           source_revision: sourceRevision,
           delivery_id: `github-issue-${idPart(identity)}`,
           operation: "UPSERT",
-          occurred_at: fetchedAt,
-          received_at: fetchedAt,
+          occurred_at: atIso,
+          received_at: atIso,
           actor_ref: `github:${repo}`,
           classification: "internal",
           content_hash: contentHash,
