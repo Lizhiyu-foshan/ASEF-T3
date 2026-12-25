@@ -1,0 +1,44 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 295
++ ... -s01x; $o = npx.cmd vitest run packages/drafting/tests/s01-extract-co ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3/sandboxes/swarm-s01x
+
+ 鉂?packages/drafting/tests/s01-extract-contract.test.ts (0 test)
+
+鈳幆鈳幆鈳幆 Failed Suites 1 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/drafting/tests/s01-extract-contract.test.ts [ packages/drafting/tests/s01-extract-contract.test.ts ]
+Error: Transform failed with 1 error:
+D:/ASEF-T3/sandboxes/swarm-s01x/packages/drafting/tests/s01-extract-contract.test.ts:106:147: ERROR: Expected "}" but f
+ound ";"
+  Plugin: vite:esbuild
+  File: D:/ASEF-T3/sandboxes/swarm-s01x/packages/drafting/tests/s01-extract-contract.test.ts:106:147
+  
+  Expected "}" but found ";"
+  104|        async (_prompt, n) => {
+  105|          calls.push(n);
+  106|          if (n === 1) return { ...goodDraft().workItems ? { ...goodDraft(), workItems: [{ ...goodDraft().workIte
+ms[0]!, acIds: [] }] } : goodDraft(); }
+     |                                                                                                                 
+                                    ^
+  107|          return goodDraft();
+  108|        },
+  
+ 鉂?failureErrorWithLog node_modules/esbuild/lib/main.js:1472:15
+ 鉂?node_modules/esbuild/lib/main.js:755:50
+ 鉂?responseCallbacks.<computed> node_modules/esbuild/lib/main.js:622:9
+ 鉂?handleIncomingPacket node_modules/esbuild/lib/main.js:677:12
+ 鉂?Socket.readFromStdout node_modules/esbuild/lib/main.js:600:7
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/1]鈳?
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:10:51
+   Duration  1.36s (transform 49ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 751ms)
+
+

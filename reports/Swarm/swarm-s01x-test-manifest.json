@@ -1,0 +1,9 @@
+{
+  "createdAt": "2026-12-25T11:10:45.701Z",
+  "sandboxRoot": "sandboxes/swarm-s01x",
+  "files": {
+    "packages/drafting/tests/m803-contract.test.ts": "de618247c293bd9e49ee09267460cbc5497a9b33f51e1dd4511ed9e32bedecd1",
+    "packages/drafting/tests/s01-extract-contract.test.ts": "d648c2a1267cce68c53cdd358e8f3fd875ac0b6dc083b35fb187f174a0b42c72",
+    "packages/drafting/tests/s01-spec-package-contract.test.ts": "6002590c88760fc0df6185d9011928f707c367a4b663c358813a9c14e33971bf"
+  }
+}
