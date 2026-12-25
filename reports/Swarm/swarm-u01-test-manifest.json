@@ -1,0 +1,8 @@
+{
+  "createdAt": "2026-12-25T10:52:55.999Z",
+  "sandboxRoot": "sandboxes/swarm-u01",
+  "files": {
+    "packages/gateway/tests/gateway.test.ts": "e74866fd45115440b9d43461af78ccd5ad2f1d65192658b5573081ac4132204a",
+    "packages/gateway/tests/u01-console-contract.test.ts": "919798d60ec0ae2b71710f821bbcdde41a9155b2ecde4ccc19a42a5026f2b59b"
+  }
+}

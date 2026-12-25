@@ -1,0 +1,8 @@
+{
+  "createdAt": "2026-12-25T10:53:04.705Z",
+  "sandboxRoot": "sandboxes/swarm-s02",
+  "files": {
+    "packages/testgen/tests/m805-contract.test.ts": "817930f7425d4ede51e4885cd3308be7adb67d7f97874c8e81af73da2bd9f725",
+    "packages/testgen/tests/s02-semantic-contract.test.ts": "aede36df108c224d23fb308c1e6760a34c18bde9f3b5cf8c0a2dfce5974fb156"
+  }
+}

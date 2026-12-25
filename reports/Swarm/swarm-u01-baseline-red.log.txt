@@ -1,0 +1,26 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 241
++ ... Push-Location "sandboxes\$s"; $o = npx.cmd vitest run $t 2>&1 | Out-S ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3/sandboxes/swarm-u01
+
+ 鉂?packages/gateway/tests/u01-console-contract.test.ts (0 test)
+
+鈳幆鈳幆鈳幆 Failed Suites 1 鈳幆鈳幆鈳幆鈳?
+ FAIL  packages/gateway/tests/u01-console-contract.test.ts [ packages/gateway/tests/u01-console-contract.test.ts ]
+Error: Failed to load url ../src/console/index (resolved id: ../src/console/index) in D:/ASEF-T3/sandboxes/swarm-u01/pa
+ckages/gateway/tests/u01-console-contract.test.ts. Does the file exist?
+ 鉂?loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/1]鈳?
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  18:52:53
+   Duration  1.86s (transform 120ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 988ms)
+
+
