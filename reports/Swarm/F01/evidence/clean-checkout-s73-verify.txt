@@ -1,0 +1,6 @@
+EXIT=0 | npm ci --no-audit --no-fund | 
+EXIT=0 | npm test | Tests  638 passed | 4 skipped (642)
+EXIT=0 | node --import tsx --test scripts/review/asef-review.test.mjs | PASS 时可以成为候选 (2.739ms) ; PASS (4.8545ms) ; pass 23 ; fail 0
+EXIT=0 | npm run typecheck | 
+EXIT=0 | npm run typecheck:scripts | 
+EXIT=0 | node scripts/validate-config.mjs | PASS: config conforms to schema structure and delivery constraints

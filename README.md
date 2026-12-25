@@ -146,6 +146,8 @@ npm run typecheck    # contracts schema 包类型检查
 | [08 Runbook](docs/08-Runbook.md) | 运维手册：恢复时限、故障处置 |
 | [09 部署 Wiki](docs/09-Deployment-Wiki.md) | 部署知识库 |
 | [10 架构评审](docs/10-Architecture-Review-M7-M9.md) | M7–M9 评审路线图与拓扑 |
+| [11 Swarm 提案原件](docs/11-Agentic-Swarm-Proposal-2026-12-25.md) | 2026-12-25 用户交付的近期实施与架构演进提案（逐字归档，波次 0–4 验收题 A1/A2/B 与 G01–G09） |
+| [12 Swarm 开工评估](docs/12-Agentic-Swarm-Assessment.md) | 提案事实复核、18 任务开工评估表、H1/H2 待裁定项、Wave 0 登记与 Codex 配额处置规则 |
 
 ---
 
