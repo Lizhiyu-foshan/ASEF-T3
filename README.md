@@ -1,96 +1,174 @@
-# ASEF × T3 Code 开发启动包
+# ASEF × T3 Code
 
-**V3.1 · 2026-12-13　｜　需求基线 V3.0　｜　当前进度 M0 未开始**
+**多 Harness AI 编排开发框架　｜　24 个 TypeScript 包　｜　640 测试全绿　｜　M0–M9 路线图已完成（2026-12-23 收官，12-24 补齐范围开发）**
 
-**今天从负责统筹的开发 Agent 对话框开工。** 如果你用 T3 Code 管理编码会话，就在 T3 中打开框架仓库，选一个可用的开发 Agent，新建一个普通项目对话并一直用它统筹。用独立 Codex 或 Claude Code 也可以，二选一即可。
+> ASEF（AI Software Engineering Framework）运行在 [T3 Code](https://github.com/pingdotgg/t3code) 之上：把散落在六个渠道的需求信号，编排成**有证据链、有人工决策门、恰好一次外部效果**的可验收交付。
 
-这套文件用于建设框架。目前只有文档，尚未安装 ASEF、注册 Workflow 或接通 GitHub。**只有某项任务已正式由 ASEF 工作流接管，才去 T3 的工作流待办作决定。** 试验用 Run 不会接管整个框架的开发。
+---
 
-## 1. 第一次使用
+## 1. 这是什么框架，解决什么问题
 
-1. 解压 ZIP。进入能同时看到 `README.md`、`AGENTS.md`、`START.md` 和 `docs/` 的目录。建议把它作为独立的 ASEF 开发仓库根目录，和 T3 上游源码、未来的业务项目分开。已有仓库先对照合并同名文件，保留原有约束。
-2. 用开发 Agent 打开这个目录，确认它能读取文件、执行本地检查并写入项目。若 Agent 只接受聊天附件，应把八份文档一并提供。纯聊天模式只能做评审，不能交付真实运行证据。
-3. 打开 [START.md](START.md)，复制第一个代码块到**唯一的统筹开发对话**。也可以只发送下面这一句。
+### 1.1 一句话定位
 
-   > 请读取仓库根目录的 START.md 并执行其中的“首次启动”指令，从 M0-01 开始，仅推进 M0。不要用模拟结果冒充实测。
+ASEF 是一个**受控的 AI 开发流水线编排框架**：多个 AI 编码 Harness（实现者／评审者／审计者／统筹者）在合同、预算与决策门的约束下接力干活，人类只在关键节点作决定，其余全程留证可回溯。
 
-4. 先看它返回的目录、版本和可用性检查。缺少第二种 Harness 或测试环境时，先做独立可做的工作。缺口应列出所需能力和最小配置，不要在对话里贴密钥。
-5. M0 结束时打开 [开发进度](docs/05-Development-Progress.md)，检查 Agent 给出的报告路径与证据。按第 4 节判断能否启动 M1。默认启动范围只到 M0。
+### 1.2 它解决的问题
 
-## 2. 我现在应该打开哪里？
+| 痛点 | ASEF 的答案 |
+|---|---|
+| 需求散落各处：PRD、会议纪要、日志、Bug 单、原型、GitHub Issues 各说各话，冲突无人仲裁 | **六源摄入**：统一信封化 → 冲突检测 → 人工 H1 裁定 → 唯一提案 |
+| AI Agent 乱写：改了什么、谁批的、能不能回滚说不清 | **全程证据链**：每步落盘 evidence JSON＋digest，提交、审计、签署全部入账本 |
+| 多 Harness 协作失控：配额耗尽、模型故障、重启丢状态、外部效果重复执行 | **合同化接力**：角色回退链（quota_exhausted 等触发）、重启按原键查证、效果账恰好一次、FROZEN_H4 冻结转人工 |
+| AI 越权：自动合并、自动部署、自动发外部消息 | **四档交付门**：EXPORT_ONLY（默认）→ PR_ONLY → STAGING → PRODUCTION，逐档人工授权；合并/发布/生产各有独立签署 |
+| 需求变更后不知道哪些东西要重测 | **依赖图传递失效**：源变更 → 直接绑定资产失效 → 递归传播下游，TEST 类进重验队列 |
+| 验收靠嘴说「做完了」 | **三腿收口**：机械核对（audit-stage）＋跨 Harness 交叉审计（Codex）＋统筹独立审计，ALL PASS 才提交验收 |
 
-| 你要做的事 | 建设 ASEF 框架期间 | 已由 ASEF 接管的业务任务 |
-|---|---|---|
-| 提出需求、纠正范围 | 在统筹对话说明目标和约束 | 通过已登记的 IM、纪要、日志、Bug 入口形成提案。冲突进入 H1 |
-| 派开发任务 | 给主对话发一次启动指令。Agent 按 [任务清单](docs/03-Implementation-Backlog.md) 推进 | T3 主 Workflow 按合同启动和交接 Harness，不再向 A、B 各发一遍 |
-| 了解进度 | 看主对话的任务编号和 [05 进度表](docs/05-Development-Progress.md) | T3 命令面板 → `Open workflows` → `All runs` → 对应 Run → 步骤及关联 Thread |
-| 看改了什么 | 主对话给出 diff、本地证据或已授权的 GitHub PR | T3 的关联 Thread、GitHub PR 的 `Files changed` 和受控工件清单 |
-| 检查测试 | 看 [04 验收手册](docs/04-Testing-and-Acceptance.md) 对应 AC 和实际报告。已接入 CI 时看 GitHub PR → `Checks` 或 `Actions` | 从 Run 的证据链接看 CheckRunner、GitHub Actions、预发布验收和监控读回 |
-| 做人工取舍 | 在主对话针对具体问题和版本作答，记录到 05。平台权限另走原生授权 | T3 命令面板 → `Open workflows` → `Needs you` → 匹配任务、版本和门的待办 |
-| 验收和退回 | 在主对话确认这次里程碑的证据范围，明确接受或列出失败项 | 客观标准按合同自动记账。主观验收在对应 H3 ACCEPT 待办处理 |
-| 批准合并或上线 | 本次 M0 不包括这两项。后续按实际授权和平台限制执行 | H3 REVIEW、ACCEPT、RELEASE 各有不同对象。GitHub 必需 Review 或环境审批在 GitHub 完成 |
-| 异常、取消、回滚 | 在主对话要求停写和查证，先看恢复记录再决定 | 查 Run 和外部状态，必要时处理 H4。结果不明时不要点 Resume 或重复提交 |
+### 1.3 核心管线
 
-**如何辨认两种 T3 窗口**　能直接输入开发要求的项目 Thread 是聊天入口。工作流待办会指向正在等待的 Run 和具体问题。即使开发 Agent 就在 T3 里，回复 Thread 也不会自动完成 Workflow 的待办。
-
-## 3. 哪个入口有决定权？
-
-- **建设期**　对于框架开发的范围、方案和阶段验收，使用同一统筹对话。需要审批时让 Agent 给出决策 ID、目标版本、证据、选项、影响和默认动作。回复只适用于这个开发问题。进度表保存引用，不能授权真实平台写入。
-- **切换条件**　对某个业务任务，查到有效的任务 ID、合同版本、正式主 Run ID、当前所有者以及已验证的身份与决策回写链路后，才使用工作流入口。若要把框架自身开发也交给 ASEF，须明确移交范围、冻结旧写入、核对在途动作并登记接管结果。仅安装 T3 或完成 M0 不会自动切换。
-- **运行期**　H1 若在合同冻结之前，由受控接入 Run 提问，按提案版本核对。合同生效后由唯一主 Run 管理后续决定。普通消息、表情、模型建议和通知不算批准。界面回答还须经角色、版本、有效期核验并形成有效 DecisionRecord。
-- **平台的强制条件**　GitHub 需要审查时，进入 PR → `Files changed` → `Review changes`。环境需要审批时，进入 `Actions` → 对应运行 → `Review deployments`，核对环境再决定。工作流读回原生结果。若只需一次原生决定，T3 可展示链接和等待状态，无须再用聊天重复授权。
-- **入口不可用**　查明是否选错 Server、工作流未启用、问题已撤回、过期或仍在等待外部检查。已移交任务先冻结并查证，不能改在对话框里临时批准。恢复后沿原 Run 继续。
-
-T3 菜单依据[上游 Workflows 参考版本](https://github.com/pingdotgg/t3code/blob/bde3b7372e2f0a78a41bcf7041e8e4c277694d5b/docs/user/workflows.md)。该版本在 `Settings → Labs → Workflows` 启用。实际名称和能力以 M0 记录为准。H1–H4 是本项目拟实现的决策类型，T3 不会预装四个对应按钮。
-
-## 4. 我怎么验收？
-
-### 4.1 今天验收的是 M0 技术验证
-
-在主对话要求返回 `reports/M0/summary.md`、`config/t3-version.lock`、双 Harness 矩阵、最小原型、实际运行 ID 和可复测步骤。这些文件应由开发 Agent 生成。对照 [04 的 M0 检查表](docs/04-Testing-and-Acceptance.md) 看四件事。
-
-- [ ] 版本、环境、两种 Harness 的实测结果有出处。仅列出可选模型不算两种 Harness。
-- [ ] 同键启动一次有效，提问有回答记录，暂停、取消及重启都有可核对的结果。
-- [ ] 能将主 Run、步骤、Thread 与真实执行对应起来。出现未知效果时不会重复派发。
-- [ ] 通过项有实际证据，未测、失败和受阻项分开列出。没有未解决的 M0 必需项才进入 M1。
-
-主对话回复示例，替换尖括号中的内容后使用。
-
-```text
-我接受 M0 报告 <报告版本与摘要> 对 <仓库与提交> 的验证结论。
-允许按清单继续 M1，仅本地隔离执行和 EXPORT_ONLY。外部写入、合并和部署不在本次授权内。
+```
+六源摄入 intake ──→ 归一/隔离 normalize ──→ 规划 planning（依赖图/传递失效）
+     │                                            │
+     └── docparse / testgen / drafting ←──────────┘
+                        │
+                 checkrunner（双 Harness 验证）
+                        │
+        prpolicy 四档门 ──→ mergectl ──→ delivery ──→ promote / staging
+                        │
+        observation / observe（指标·回声抑制）──→ effects 效果账（恰好一次）
+                        │
+        ledger 账本 ──→ handover 交接 ──→ gateway / runtime / meter / policy
 ```
 
-```text
-退回 M0-04。报告缺少取消后是否仍有后台写入的证据。
-请补做原环境验证，更新报告和进度。其他有效证据保留，不启动 M1。
+### 1.4 包清单（npm workspaces，24 个）
+
+| 分组 | 包 |
+|---|---|
+| 接入 | `intake`（六源＋渠道适配器＋GitHub Issues）· `docparse` · `adapters` |
+| 处理 | `normalize`（在 intake 内）· `planning`（依赖图＋传递失效）· `drafting` · `testgen` |
+| 验证 | `checkrunner` · `prpolicy` · `mergectl` · `contracts`（draft-07 schema） |
+| 交付 | `delivery` · `export` · `staging` · `promote` · `release` |
+| 运行 | `runtime` · `gateway` · `effects`（效果账）· `handover` |
+| 观测治理 | `observe` · `observation` · `meter` · `ledger` · `policy` |
+
+---
+
+## 2. 目前进展（2026-12-25）
+
+### 2.1 里程碑
+
+| 里程碑 | 内容（依 docs/01 基线） | 状态 |
+|---|---|---|
+| M0 | 技术验证：T3 版本锁、双 Harness 矩阵、同键幂等、重启安全 | ✅ USER 签署（2026-12-14） |
+| M1 | 基础管线：Schema、策略、事务账、单主流程、沙箱、检查器与导出——L1 真实任务从固定夹具到可复现包 | ✅ USER 签署（2026-12-15） |
+| M2 | 需求合成：四源接入、提案、冲突与修订、H1/H2、回声过滤——把输入合成一项需求 | ✅ USER 签署（2026-12-16） |
+| M3 | 编排与韧性：Router、双向交接、故障恢复、幂等网关与 H4——两种真实 Harness | ✅ USER 签署（2026-12-17） |
+| M4 | 真实集成：GitHub PR、CI、合并、制品、预发布、H3、观察和回写——真实测试仓库跑到 STAGING | ✅ USER 签署（2026-12-18） |
+| M5 | 生产准备：生产适配器、灰度与恢复、R8–R10 演练、运行手册——等价环境正反路径 | ✅ USER 签署（2026-12-18） |
+| M6 | 计量与试点：反馈、资产复用、时间账本分析、试点报告（M4 起持续计量） | ✅ USER 签署（2026-12-21） |
+| M7 | 扩展·评审强化：交叉审计基建、评审门模板、外部评审 23 项闭环 | ✅ USER 签署（2026-12-23） |
+| M8 | 扩展·多通道交付：渠道适配、效果账流水线、E2E 双通道 EXPORT_ONLY→PR_ONLY | ✅ USER 签署（2026-12-23） |
+| M9 | 扩展·交付与观察：preDeliveryGate 六门、观察四件套、试点准入评审 | ✅ USER 签署（2026-12-23） |
+
+### 2.2 质量数字
+
+- **测试**：640 例＝637 passed＋3 skipped，`EXIT=0`（2026-12-24 全量复跑）
+- **类型**：`tsc --noEmit` 0 错（contracts/scripts 及各包）
+- **审计**：AUD-01 审计事故已彻底处置——动态阶段提示词强制、七阶段交叉重测、23/23 评审用例关闭；不可回溯历史缺口以 dated 注记披露（用户裁定终态）
+
+### 2.3 最新能力（2026-12-24）
+
+- **渠道适配器**（`packages/intake`）：PRD Markdown／纪要 JSON／日志文本／Bug JSON／原型 JSON 五类文件适配器＋GitHub Issues 真实适配器（gh CLI）＋六源回放
+- **传递失效**（`packages/planning`）：`buildDependencyGraph`（环拒绝）＋`propagateInvalidation`（源变更→直接资产→递归下游）
+
+### 2.4 待决事项
+
+| 事项 | 状态 |
+|---|---|
+| **真实试点准入（M9-03）** | HOLD——等三项前置：①试点项目与范围授权 ②SLO 红线 ③真实读回源与目标仓 |
+| PROD_VERIFIED | **false**（纪律：独立批准的真实生产试点前不翻 true） |
+| 净收益实证 | 初步（M6 时点 3 样本净省约 1419 分钟）；任务级样本待试点补齐 |
+
+---
+
+## 3. 怎么使用
+
+### 3.1 前置依赖
+
+| 依赖 | 要求 | 用途 | 安装 |
+|---|---|---|---|
+| Node.js | ≥ 22.x | npm workspaces、tsx、vitest | [nodejs.org](https://nodejs.org) 或 nvm-windows |
+| npm | 随 Node | 依赖安装 | 随 Node |
+| git | 任意近期版 | 仓库操作 | [git-scm.com](https://git-scm.com) |
+| gh CLI | 已登录（repo scope） | GitHub 远程操作（PR/Issue 适配器） | [cli.github.com](https://cli.github.com)，`gh auth login` |
+| T3 Code | Workflows 已启用（Settings → Labs → Workflows） | 多 Harness 编排运行时（建设期外为可选） | 上游安装 |
+| AI Harness | 按角色配置 provider/model | 实现（KimiCode）／评审（OpenCode）／审计（Codex）／统筹 | 见 `config/project.example.json` 的 `harness.roles` |
+
+### 3.2 安装与验证（3 条命令）
+
+```bash
+npm install          # 安装 24 个 workspace 包依赖
+npm test             # vitest 全量 640 例
+npm run typecheck    # contracts schema 包类型检查
 ```
 
-### 4.2 以后验收的是一个业务结果
+### 3.3 入口在哪
 
-以“移动端登录失效”为例。聊天和 Bug 指向同一问题，纪要给出预期，日志说明影响面。
+| 你想做什么 | 入口 |
+|---|---|
+| **接入一个业务项目** | 复制 [`config/project.example.json`](config/project.example.json) 为 `project.config.json`（schema 见 [`config/project.config.schema.json`](config/project.config.schema.json)），填 stack/paths/environments/harness/delivery——`delivery.mode` 默认 `EXPORT_ONLY`，逐档升级需人工授权 |
+| **跑 E2E 演练** | `npx tsx scripts/e2e-m4.mts stage1|stage2|stage3`、`scripts/e2e-m5.mts`、`scripts/e2e-m8.mts`／`e2e-m8b.mts`（演练目标仓：`Lizhiyu-foshan/T3-Test`，已归档只读；新演练需专用仓） |
+| **业务项目 CI** | 模板 [`templates/business-ci-template.yml`](templates/business-ci-template.yml) |
+| **开发 ASEF 框架本身** | 读 [`AGENTS.md`](AGENTS.md)（执行约束）→ 在统筹对话发 [`START.md`](START.md) 中的启动指令；阶段收口跑 `npx tsx scripts/stage-close.mts <阶段>` |
+| **配置/环境校验** | `node scripts/validate-config.mjs`；部署按 [`docs/07-Deployment-Guide.md`](docs/07-Deployment-Guide.md)，运维按 [`docs/08-Runbook.md`](docs/08-Runbook.md) |
 
-| 待办 | 谁看 | 看什么和怎么决定 |
-|---|---|---|
-| H1 需求 | 产品负责人 | 比对冲突原文与 AC，选定“单击只发一次请求”等可测目标，或退回补证 |
-| H2 / H2′ 计划与偏离 | 技术负责人 | 核对目录、工具、预算、目标环境和权限增量。可选缩小方案 |
-| H3 ACCEPT 验收 | 业务负责人 | 打开预发布地址，复核 375px 登录及过期账号反例。接受指定制品，或写明失败 AC 和复现 |
-| H3 RELEASE 发布 | 发布负责人 | 比对已验收制品摘要、生产目标、当前版本、灰度和停止条件，单独决定是否放行 |
-| H4 恢复 | 运维负责人 | 核对实际版本、是否有后续变更、恢复目标和风险。证据不足时保持冻结 |
+### 3.4 治理与决策入口（浓缩版）
 
-如果目标仅为 STAGING，验收与观察通过后只回写预发布结论。若目标为 PRODUCTION，还需看生产真实版本、流量、观察窗口和必需回写。检查通过、验收通过和部署成功分别查看。没有待办也可能是在等测试或等待对账。
+- **建设期**：框架开发的范围、方案、阶段验收都在**唯一统筹对话**决定；需要审批时 Agent 给出决策 ID、对象版本、证据、选项、影响、默认动作
+- **运行期（业务任务已被 ASEF 接管后）**：H1 需求冲突／H2 计划授权／H3 验收发布／H4 恢复四类决定走 T3 命令面板 → `Open workflows` → `Needs you` 对应待办；普通聊天回复不构成批准
+- **GitHub 原生门**：必需审查进 PR → `Files changed` → Review changes；环境审批进 Actions → Review deployments；T3 只读回原生结果
+- **验收方法**：全部 58 个 AC 的检查方法见 [`docs/04-Testing-and-Acceptance.md`](docs/04-Testing-and-Acceptance.md)；里程碑三腿收口材料见 `reports/audit/`
 
-## 5. 文件导航
+---
+
+## 4. 文件导航
 
 | 文件 | 什么时候读 |
 |---|---|
-| [START.md](START.md) | 首次开工、换会话恢复、进入下一阶段时，按需复制其中一个指令 |
-| [AGENTS.md](AGENTS.md) | 开发 Agent 接手时先读的执行约束 |
-| [01 需求基线](docs/01-ASEF-T3-Requirements-V3.0.md) | V3.0 原文，定义交付边界和验收编号 |
-| [02 技术决策](docs/02-Technical-Decisions.md) | 实现方案、上游适配、待验证假设 |
-| [03 实施清单](docs/03-Implementation-Backlog.md) | 任务依赖、交付物、验证条件 |
-| [04 测试与验收](docs/04-Testing-and-Acceptance.md) | M0 实测和全部 58 个 AC 的检查方法 |
-| [05 开发进度](docs/05-Development-Progress.md) | 当前状态、决策、阻塞、证据、交接与签署 |
+| [START.md](START.md) | 首次开工、换会话恢复、进入下一阶段时，复制其中指令到统筹对话 |
+| [AGENTS.md](AGENTS.md) | 开发 Agent 接手前必读的执行约束（工作循环、决策边界、审计纪律） |
+| [01 需求基线](docs/01-ASEF-T3-Requirements-V3.0.md) | V3.0 原文：交付边界、硬约束、58 个 AC 编号 |
+| [02 技术决策](docs/02-Technical-Decisions.md) | 实现方案、上游适配、已验证假设 |
+| [03 实施清单](docs/03-Implementation-Backlog.md) | 任务依赖、交付物、完成条件 |
+| [04 测试与验收](docs/04-Testing-and-Acceptance.md) | 每个 AC 的实测方法与验收标准 |
+| [05 开发进度](docs/05-Development-Progress.md) | 当前状态、全部决策记录、证据路径、签署 |
+| [06 输入渠道](docs/06-M2-Input-Channels-V3.2.md) | 六源接入的渠道契约 |
+| [07 部署指南](docs/07-Deployment-Guide.md) | ENV-01 跨机部署（Linux 迁移要点） |
+| [08 Runbook](docs/08-Runbook.md) | 运维手册：恢复时限、故障处置 |
+| [09 部署 Wiki](docs/09-Deployment-Wiki.md) | 部署知识库 |
+| [10 架构评审](docs/10-Architecture-Review-M7-M9.md) | M7–M9 评审路线图与拓扑 |
 
-启动包版本 V3.1 表示新增实施配套文件。需求原文保留 V3.0，初始技术方案尚待项目验证。
+---
 
+## 5. 仓库布局
+
+```
+packages/      24 个框架包（npm workspaces）
+scripts/       e2e 演练、审计（stage-close/cross-audit/audit-stage）、探针、推送
+workflows/     T3 workflow 定义（asef-export-v1 等）
+templates/     业务项目 CI 模板
+config/        项目配置 schema＋示例＋T3 版本锁
+docs/          01–10 全套文档（需求/决策/清单/验收/进度/部署/运维）
+reports/       各里程碑执行报告与证据（M0–M9）＋审计报告（reports/audit/）
+sandboxes/     开发期沙箱（不入库内容见 .gitignore）
+```
+
+## 6. 纪律红线（摘要，全文见 AGENTS.md）
+
+- 初始交付上限 **EXPORT_ONLY**：未经明确授权不推送、不合并、不部署、不发外部消息
+- 不伪造证据：拟议命令不得记成已运行；失败证据不删除；验收只认已验证结果
+- 外部效果恰好一次：重启按原键查证；未知效果冻结转人工（H4），不盲目重试
+- 审计独立：交叉审计只读边界强制；判定 `X≠Y 记 PARTIAL，X 或 Y=0 记 UNDETERMINED`
+
+---
+
+*需求基线 V3.0　·　启动包 V3.1　·　本 README：2026-12-25 全面改版（原「开发启动包」版本已退役，其 M0 时代操作指引由本文 §3–§4 取代）*
