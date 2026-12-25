@@ -52,3 +52,9 @@ jobs:
           npx tsc -p tsconfig.scripts.json --noEmit
           echo "  typecheck FAIL count: $FAIL"
           exit $FAIL
+
+      - name: Run independent review assertions (23 required, 0 skipped)
+        run: node --import tsx --test scripts/review/asef-review.test.mjs
+
+      - name: Validate example project config
+        run: node scripts/validate-config.mjs

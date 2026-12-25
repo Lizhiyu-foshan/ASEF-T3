@@ -110,7 +110,7 @@ async function stage1(): Promise<boolean> {
   }
 
   // 重投幂等：案例 A PRD 信封原样重投 3 次 → DUPLICATE×3（R04/AC-34 语义在 M8 链路保持）
-  const replayStatuses = [1, 2, 3].map(() => (intake.ingest(loginEnvelopes()[0]) as { status: string }).status);
+  const replayStatuses = [1, 2, 3].map(() => (intake.ingest(loginEnvelopes()[0]!) as { status: string }).status);
   const replayAllDuplicate = replayStatuses.every((s) => s === "DUPLICATE");
 
   // 游标推进（六源游标形态演示：github/docs/svc/tracker/meeting）

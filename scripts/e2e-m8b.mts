@@ -23,7 +23,7 @@ const EV = "reports/M8/M8-06/evidence";
 const T3ASEF = "Lizhiyu-foshan/T3-Test";
 const authorizedRoles = ["drafter", "reviewer", "signer"];
 const results: Array<{ stage: string; ok: boolean; detail: Record<string, unknown> }> = [];
-let frozenCache: Array<{ caseId: string; digest: string }> = [];
+let frozenCache: Array<{ caseId: string; digest: string; frozen?: unknown }> = [];
 
 function sh(cmd: string, args: string[], opts: { cwd?: string; input?: string; timeout?: number } = {}) {
   // gh/git 直连（.exe 由 node PATH 解析；args 原样传递，含空格/换行的 title/body 不被 cmd 拆坏——
@@ -160,7 +160,7 @@ function stage2and3(): boolean {
   // ── S3：计划＋测试生成＋基线 ──
   for (const { caseId, digest } of frozenCache) {
     const c = cases.find((x) => x.caseId === caseId)!;
-    const frozenRow = frozenCache.find((x) => x.caseId === caseId)!.frozen as { acceptance_criteria: Array<{ ac_id: string; source_claims: string[] }>; contract_digest: string };
+    const frozenRow = frozenCache.find((x) => x.caseId === caseId)!.frozen as { acceptance_criteria: Array<{ ac_id: string; given: string; when: string; then: string; source_claims: string[] }>; contract_digest: string };
     const acs = frozenRow.acceptance_criteria.map((a) => ({ acId: a.ac_id, sourceClaimIds: a.source_claims }));
     const plan = buildImplementationPlan({
       planId: `plan-${caseId}`,

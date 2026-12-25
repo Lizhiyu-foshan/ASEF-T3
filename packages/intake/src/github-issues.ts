@@ -32,7 +32,10 @@ function isIssue(value: unknown): value is GitHubIssue {
 }
 
 /** Read real issues through the authenticated GitHub CLI; no network fallback or fixture data. */
-export function createGitHubIssuesAdapter(repo: string): GitHubIssuesAdapter {
+export type GhRunner = (args: string[]) => string;
+const defaultGhRunner: GhRunner = (args) => execFileSync("gh", args, { encoding: "utf8" });
+
+export function createGitHubIssuesAdapter(repo: string, runGh: GhRunner = defaultGhRunner): GitHubIssuesAdapter {
   if (repo.trim().length === 0) throw new TypeError("repo must be a non-empty string");
 
   return {
@@ -41,7 +44,7 @@ export function createGitHubIssuesAdapter(repo: string): GitHubIssuesAdapter {
         throw new RangeError("limit must be a positive integer");
       }
 
-      const output = execFileSync("gh", [
+      const output = runGh([
         "issue",
         "list",
         "-R",
@@ -50,7 +53,7 @@ export function createGitHubIssuesAdapter(repo: string): GitHubIssuesAdapter {
         "number,title,body,state",
         "--limit",
         String(limit),
-      ], { encoding: "utf8" });
+      ]);
       const parsed: unknown = JSON.parse(output);
       if (!Array.isArray(parsed) || !parsed.every(isIssue)) {
         throw new TypeError("gh issue list returned an unexpected payload");

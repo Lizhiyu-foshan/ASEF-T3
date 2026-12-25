@@ -111,8 +111,9 @@ describe("M7-04 CI 与脚本类型检查全量覆盖", () => {
   });
 
   it("扩展后的脚本类型检查 0 错误（评审 11 条诊断清零）", () => {
-    const r = spawnSync("npx.cmd", ["tsc", "-p", "tsconfig.scripts.json", "--noEmit"], {
-      cwd: ROOT, encoding: "utf8", shell: true,
+    // F01 跨平台修正（2026-12-25）：npx.cmd 仅存在于 Windows；改用当前 Node 直接执行本地 tsc，零 shell/平台依赖。
+    const r = spawnSync(process.execPath, [resolve(ROOT, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.scripts.json", "--noEmit"], {
+      cwd: ROOT, encoding: "utf8",
     });
     expect(r.status).toBe(0);
   });

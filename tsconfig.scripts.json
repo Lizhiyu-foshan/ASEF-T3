@@ -13,6 +13,9 @@
     "scripts/e2e-m1.ts",
     "scripts/e2e-m4.mts",
     "scripts/e2e-m5.mts",
+    "scripts/e2e-m8.mts",
+    "scripts/e2e-m8b.mts",
+    "scripts/h4-drill.mts",
     "scripts/tests/**/*.test.mts"
   ]
 }
