@@ -1,0 +1,20 @@
+{
+  "schema_version": "asef.signal/v2",
+  "signal_id": "sig-a7163cd873d21d6c59619380",
+  "project_id": "b-ticket-mvp",
+  "source": "IM",
+  "source_instance": "t3chat:bot-sim-room",
+  "source_object_id": "t3chat:mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf:run-a95c4f87959ee331",
+  "source_revision": "1",
+  "delivery_id": "del-a7163cd873d21d6c59619380",
+  "operation": "UPSERT",
+  "occurred_at": "2026-12-25T16:40:27.456Z",
+  "received_at": "2026-12-25T16:40:27.456Z",
+  "actor_ref": "t3chat:user",
+  "classification": "internal",
+  "content_hash": "sha256:3cfe06dce2c1950052710eacc3e2635a133ade44214850a279378fbecf77a863",
+  "excerpt": "报了故障以后，想看谁在处理，能先做个小工具吗？",
+  "links": [
+    "t3thread:mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf"
+  ]
+}

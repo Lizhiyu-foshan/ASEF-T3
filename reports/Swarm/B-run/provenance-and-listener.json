@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-25T16:40:28.744Z",
+  "decisionRef": "DEV-027（三方角色分离：需求提出者 ≠ 认领处理机器人/流水线 ≠ 主控 Harness 操作人）",
+  "inputSentenceExact": "报了故障以后，想看谁在处理，能先做个小工具吗？",
+  "sentenceExactMatchInListenerEnvelope": true,
+  "roles": {
+    "requester": {
+      "ref": "member:group-lisi",
+      "label": "群聊里的需求提出者（模拟群成员李四）",
+      "note": "非机器人、非主控操作人；在真实群里通过 @机器人 提出需求"
+    },
+    "relayBot": {
+      "ref": "bot:entry-t3chat-sim",
+      "label": "入口机器人（T3 Chat 仅为其模拟承载）",
+      "note": "引述/带入群成员需求；用户在 OpenCode 授权统筹把原句原样送入 T3 Chat 模拟这一过程"
+    },
+    "processor": {
+      "ref": "processor:asef-agent-pipeline",
+      "label": "认领处理方（机器人 + ASEF Agent 流水线）",
+      "note": "认领后调调度 Agent 甄别 → 卡片式多轮澄清 → 转化 Agent 生成 Spec-Package"
+    },
+    "operator": {
+      "ref": "user:operator",
+      "label": "主控 Harness 操作人（用户本人）",
+      "note": "对 Spec-Package 做 H1/H2/H3 决策，非需求提出者"
+    }
+  },
+  "t3TransportEvidence": {
+    "botThreadId": "mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf",
+    "t3ProviderModelForNativeEchoTurn": "opencode/glm-5.3-flash（T3 原生回合，I01 监听器已把其回复作为 assistant 回声跳过）",
+    "listenerPoll1": {
+      "emitted": 1,
+      "stats": {
+        "offline": false,
+        "errors": [],
+        "skippedEcho": 1,
+        "skippedTrigger": 0,
+        "unchanged": 0,
+        "emittedCount": 1
+      }
+    },
+    "listenerPoll2": {
+      "emitted": 0,
+      "stats": {
+        "offline": false,
+        "errors": [],
+        "skippedEcho": 1,
+        "skippedTrigger": 0,
+        "unchanged": 1,
+        "emittedCount": 0
+      }
+    },
+    "intakeReceiptFirst": "ACCEPTED",
+    "intakeReceiptSecond": "DUPLICATE",
+    "listenerEnvelopeSignalId": "sig-a7163cd873d21d6c59619380",
+    "imChannelClassificationGate": {
+      "proposalEligible": true,
+      "codeChangePermittedWithoutHumanGate": false,
+      "bucket": "REQUIREMENT_CANDIDATE"
+    }
+  }
+}
