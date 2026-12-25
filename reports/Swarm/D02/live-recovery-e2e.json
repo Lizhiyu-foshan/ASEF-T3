@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-25T10:49:36.156Z",
+  "summary": "T3 离线积压→重启换正常 launcher→补投到真实 T3 workflow（同 intentKey 作 --key）→SQLite run_id 读回→T3 show 存在→全部 cancel 清场",
+  "outboxRows": [
+    {
+      "intent_key": "notify:sha256:d204aeb459683baa4c337011dc6d9e2ef78441a47c05991cb16793c71ea364e5",
+      "run_id": "d06dbed706734a8af7e83cb93004bee5",
+      "status": "SENT",
+      "attempts": 2
+    },
+    {
+      "intent_key": "notify:sha256:908b6698ce0d2f648077a91c507f8e94faa93d49d1ed9fc88db6e394552bd695",
+      "run_id": "f01c623143520436bebbbb6a51f6dd21",
+      "status": "SENT",
+      "attempts": 2
+    }
+  ],
+  "t3StatusesAfterCancelAttempt": [
+    "waiting",
+    "waiting"
+  ],
+  "verifiedRealRunIds": [
+    "d06dbed706734a8af7e83cb93004bee5",
+    "f01c623143520436bebbbb6a51f6dd21"
+  ],
+  "leftoverOpenQuestions": 0
+}

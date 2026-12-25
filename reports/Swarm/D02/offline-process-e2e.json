@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-25T10:49:22.431Z",
+  "offlineAccepted": 1,
+  "offlineOutboxFailed": 4,
+  "offlineOutboxSent": 0,
+  "duplicateStartExit": 4,
+  "stopCode": "STOP_CONFIRMED_BY_READBACK",
+  "childExitCode": 0
+}

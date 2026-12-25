@@ -1,10 +1,18 @@
-// asefd — ASEF 本机轻量 Daemon 入口（Wave 0 D01 骨架＋doctor 实测）。
+// asefd — ASEF 本机轻量 Daemon 入口（D01 doctor 实测＋D02 常驻收件/发件循环）。
 // 边界：asefd 不决定下一业务步骤、不直接派 Harness、不回答审批；流程推进归 T3。
-// D01 交付：doctor（只读体检）＋配置 Schema 绑定；run/status/stop 属 D02，显式 NOT_IMPLEMENTED_IN_D01（不假装运行）。
-import { existsSync, readFileSync } from "node:fs";
+// run/status/stop 在 D02 接通：SQLite 持久收件箱＋outbox 按键幂等投递＋实例锁＋控制文件停止读回。
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createFileStore } from "../packages/intake/src/listeners/store.ts";
+import { createDirectoryListener } from "../packages/intake/src/listeners/directory.ts";
+import { createT3ChatListener } from "../packages/intake/src/listeners/t3chat.ts";
+import { createGitHubPoller } from "../packages/intake/src/listeners/github-poll.ts";
+import { createAsyncT3Runner } from "../packages/adapters/t3/src/t3adapter.ts";
+import { runDaemonLoop, getDaemonReadout, requestDaemonStop } from "../packages/runtime/src/daemon/runner.ts";
+import type { ReceiveBatchInput } from "../packages/runtime/src/daemon/inbox-db.ts";
+import { resolveInboxDir } from "./lib/resolve-inbox.mts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -119,26 +127,177 @@ export function doctor(opts: { configPath?: string; projectConfigPath?: string; 
   return { ok, checks };
 }
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   const cmd = args[0] ?? "doctor";
+  const getOpt = (flag: string) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
+
   if (cmd === "doctor") {
-    const getOpt = (flag: string) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
     const report = doctor({ configPath: getOpt("--config"), projectConfigPath: getOpt("--project-config"), launcherPath: getOpt("--launcher") });
     console.log(JSON.stringify(report, null, 2));
     process.exit(report.ok ? 0 : 1);
   }
+
   if (cmd === "run" || cmd === "status" || cmd === "stop") {
-    console.log(JSON.stringify({
-      action: cmd,
-      status: "NOT_IMPLEMENTED_IN_D01",
-      scheduledTask: "D02",
-      note: "Daemon 主循环/状态投影/停止握手在 Wave 1 D02 交付；本命令绝不伪装为运行中或已停止。",
-    }));
-    process.exit(3);
+    const configPath = resolve(ROOT, getOpt("--config") ?? "config/daemon.config.example.json");
+    const dc = readJson(configPath) as Record<string, unknown> & {
+      data_dir: string;
+      project_config_path: string;
+      automation_config_path: string;
+      t3: { intake_workflow: string; launcher_path?: string; server_port: number };
+      poll_defaults: { directory_stability_ms: number };
+      delivery_cap: string;
+    };
+    const dataDir = resolve(getOpt("--data-dir") ?? dc.data_dir);
+
+    if (cmd === "status") {
+      const r = getDaemonReadout(dataDir);
+      console.log(JSON.stringify({ dataDir, ...r }, null, 2));
+      process.exit(r.running ? 0 : 1);
+    }
+    if (cmd === "stop") {
+      const r = await requestDaemonStop(dataDir, 15000);
+      console.log(JSON.stringify(r, null, 2));
+      process.exit(r.stopped ? 0 : 1);
+    }
+
+    // ── cmd === "run" ──
+    const automationPath = resolve(ROOT, getOpt("--automation") ?? dc.automation_config_path);
+    const projectPath = resolve(ROOT, dc.project_config_path);
+    const auto = readJson(automationPath) as { project_id: string; sources: Array<Record<string, unknown>> };
+    const proj = readJson(projectPath) as { project?: { paths?: { workspace: string; inbox?: string } } };
+    const projectPaths = proj.project?.paths ?? { workspace: dataDir };
+    const cursorDir = join(dataDir, "listener-cursors");
+    mkdirSync(cursorDir, { recursive: true });
+
+    type PollFn = () => { emitted: Array<Record<string, any>>; stats: Record<string, unknown> };
+    const pollers: Array<{ id: string; poll: PollFn }> = [];
+
+    for (const s of auto.sources ?? []) {
+      const id = String(s.id ?? "src");
+      const store = createFileStore(join(cursorDir, `${id.replace(/[^A-Za-z0-9_-]/g, "_")}.json`));
+      if (s.kind === "directory") {
+        let rootDir = String(s.root_ref ?? "");
+        if (rootDir === "project-inbox") {
+          rootDir = resolveInboxDir(projectPaths);
+        } else if (!isAbsolute(rootDir)) {
+          rootDir = resolve(ROOT, rootDir);
+        }
+        mkdirSync(rootDir, { recursive: true });
+        const exts = Array.isArray(s.include)
+          ? (s.include as string[]).map((g) => /\.([a-z0-9]+)$/i.exec(g)?.[0]).filter((x): x is string => Boolean(x))
+          : undefined;
+        const l = createDirectoryListener({
+          projectId: auto.project_id,
+          rootDir,
+          sourceInstanceId: `dir:${id}`,
+          stabilityMs: dc.poll_defaults?.directory_stability_ms ?? 2000,
+          ...(exts && exts.length > 0 ? { includeExtensions: exts } : {}),
+          store,
+        });
+        pollers.push({ id, poll: () => l.poll() });
+      } else if (s.kind === "bot") {
+        // DEV-024 D-B：当前机器人连接器为 T3 Chat Room（t3 thread 读取），后续优先替换/新增企业微信连接器。
+        const l = createT3ChatListener({
+          projectId: auto.project_id,
+          threadIds: Array.isArray(s.allow_threads) ? (s.allow_threads as string[]) : undefined,
+          ...(s.trigger_keyword ? { triggerKeyword: String(s.trigger_keyword) } : {}),
+          projectRef: String(s.connection_ref ?? ""),
+          sourceInstanceId: `t3chat:${id}`,
+          store,
+        });
+        pollers.push({ id, poll: () => l.poll() });
+      } else if (s.kind === "github") {
+        const l = createGitHubPoller({
+          projectId: auto.project_id,
+          repo: String(s.repository_ref ?? ""),
+          sourceInstanceId: `github:${id}`,
+          store,
+        });
+        pollers.push({ id, poll: () => l.poll() });
+      }
+    }
+
+    let cursorSeq = 0;
+    const pollSources = (): ReceiveBatchInput[] => {
+      const grouped = new Map<string, ReceiveBatchInput["items"]>();
+      for (const p of pollers) {
+        try {
+          const r = p.poll();
+          for (const e of r.emitted) {
+            const src = String(e.source_instance ?? `src:${p.id}`);
+            const item = {
+              deliveryId: String(e.delivery_id),
+              projectId: String(e.project_id),
+              objectId: String(e.source_object_id),
+              revision: String(e.source_revision),
+              operation: e.operation === "DELETE" ? "DELETE" as const : "UPSERT" as const,
+              occurredAt: String(e.occurred_at),
+              payload: e,
+            };
+            if (!grouped.has(src)) grouped.set(src, []);
+            grouped.get(src)!.push(item);
+          }
+        } catch (e) {
+          console.error(`[asefd] source ${p.id} poll error:`, e instanceof Error ? e.message : e);
+        }
+      }
+      return [...grouped.entries()].map(([src, items]) => ({
+        sourceInstance: src, cursorValue: String(++cursorSeq), items,
+      }));
+    };
+
+    const t3 = dc.t3;
+    const asyncRunner = createAsyncT3Runner({
+      launcherPath: t3.launcher_path ?? "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs",
+      timeoutMs: 20000,
+    });
+    const startWorkflow = async (name: string, key: string, input: unknown): Promise<{ runId: string }> => {
+      const r = await asyncRunner(["start", name, "--key", key, "--input", JSON.stringify(input ?? {}), "--json"]);
+      if (r.exitCode !== 0) throw new Error(`t3 workflow start failed exit=${r.exitCode}: ${r.stderr.slice(0, 160)}`);
+      const parsed = JSON.parse(r.stdout) as { run?: { runId?: string } };
+      if (!parsed.run?.runId) throw new Error("t3 workflow start returned no runId");
+      return { runId: parsed.run.runId };
+    };
+
+    const pollIntervalMs = Number(getOpt("--poll-ms") ?? 1500);
+    const maxPollsArg = getOpt("--max-polls");
+    const onSignal = () => {
+      // 信号转成与 stop 命令一致的受控停止文件，统一走 stopToken 校验与 stopped 读回
+      try {
+        const status = getDaemonReadout(dataDir).status;
+        if (status?.stopToken) {
+          writeFileSync(join(dataDir, "stop.request.json"), JSON.stringify({ token: status.stopToken, requestedAt: new Date().toISOString() }), "utf8");
+        }
+      } catch { /* ignore */ }
+    };
+    process.on("SIGINT", onSignal);
+    process.on("SIGTERM", onSignal);
+
+    console.log(JSON.stringify({ event: "asefd_starting", dataDir, sources: pollers.map((p) => p.id), workflow: t3.intake_workflow, pid: process.pid }));
+    try {
+      const res = await runDaemonLoop({
+        dataDir,
+        workflowName: t3.intake_workflow,
+        pollSources,
+        startWorkflow,
+        pollIntervalMs,
+        ...(maxPollsArg !== undefined ? { maxPolls: Number(maxPollsArg) } : {}),
+      });
+      console.log(JSON.stringify({ event: "asefd_stopped", ...res }));
+      process.exit(0);
+    } catch (e) {
+      const err = e as Error & { code?: string };
+      console.error(JSON.stringify({ event: "asefd_start_failed", code: err.code ?? "ERROR", message: err.message }));
+      process.exit(4);
+    }
   }
+
   console.error("Usage: npx tsx scripts/asefd.mts doctor|run|status|stop [options]");
   process.exit(2);
 }
 
-main();
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

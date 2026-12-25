@@ -1,0 +1,3 @@
+scripts/tests/asefd-process-contract.test.mts(187,64): error TS2322: Type 'number | null' is not assignable to type 'number'.
+  Type 'null' is not assignable to type 'number'.
+

@@ -1,0 +1,14 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/asefd-process-contract.test.mts (2 tests) 19004ms
+   ✓ D02 进程级端到端：离线收件、互斥、停止读回 > T3 不可达时 asefd 子进程仍收件入库（outbox 保持 PENDING），单实例互斥，stop 真实读回 3185ms
+   ✓ LIVE D02：T3 恢复后重启补投真实 T3 workflow（ASEF_T3_LIVE=1） > 离线积压→换正常 launcher 重启→真实 T3 Run 创建→run_id 读回存在→取消清场零遗留 13723ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:49:18
+   Duration  19.75s (transform 68ms, setup 0ms, collect 86ms, tests 19.00s, environment 0ms, prepare 229ms)
+
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m

@@ -1,0 +1,20 @@
+﻿npx.cmd : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs
+-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 119
++ ... "1"; $out = npx.cmd vitest run scripts/tests/asefd-process-contract.t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ 鉁?scripts/tests/asefd-process-contract.test.mts > D02 杩涚▼绾х鍒扮锛氱绾挎敹浠躲€佷簰鏂ャ€佸仠姝㈣鍥?> T3 涓嶅彲杈炬椂 asefd 瀛愯繘绋嬩粛鏀朵欢鍏ュ簱锛坥utbox 淇濇寔 PENDING锛夛紝鍗曞疄渚嬩簰鏂ワ紝stop 鐪熷疄璇诲洖 3497ms
+ 鉁?scripts/tests/asefd-process-contract.test.mts > LIVE D02锛歍3 鎭㈠鍚庨噸鍚ˉ鎶曠湡瀹?T3 workflow锛圓SEF_T3_LIVE=1锛?> 绂荤嚎绉帇鈫掓崲姝ｅ父 launcher 閲嶅惎鈫掔湡瀹?T3 Run 鍒涘缓鈫抮un_id 璇诲洖瀛樺湪鈫掑彇娑堟竻鍦洪浂閬楃暀 14114ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:46:04
+   Duration  20.34s (transform 78ms, setup 0ms, collect 97ms, tests 19.56s, environment 0ms, prepare 226ms)
+
+

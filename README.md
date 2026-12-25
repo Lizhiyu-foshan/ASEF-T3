@@ -117,6 +117,7 @@ npm run typecheck    # contracts schema 包类型检查
 |---|---|
 | **接入一个业务项目** | 复制 [`config/project.example.json`](config/project.example.json) 为 `project.config.json`（schema 见 [`config/project.config.schema.json`](config/project.config.schema.json)），填 stack/paths/environments/harness/delivery——`delivery.mode` 默认 `EXPORT_ONLY`，逐档升级需人工授权 |
 | **跑 E2E 演练** | `npx tsx scripts/e2e-m4.mts stage1|stage2|stage3`、`scripts/e2e-m5.mts`、`scripts/e2e-m8.mts`／`e2e-m8b.mts`（演练目标仓：`Lizhiyu-foshan/T3-Test`，已归档只读；新演练需专用仓） |
+| **本机守护进程 `asefd`** | `npx tsx scripts/asefd.mts doctor [--config <path>]`（只读体检）／`run [--config <path>]`（持久收件＋outbox 投递循环）／`status`／`stop`（停止读回确认） |
 | **业务项目 CI** | 模板 [`templates/business-ci-template.yml`](templates/business-ci-template.yml) |
 | **开发 ASEF 框架本身** | 读 [`AGENTS.md`](AGENTS.md)（执行约束）→ 在统筹对话发 [`START.md`](START.md) 中的启动指令；阶段收口跑 `npx tsx scripts/stage-close.mts <阶段>` |
 | **配置/环境校验** | `node scripts/validate-config.mjs`；部署按 [`docs/07-Deployment-Guide.md`](docs/07-Deployment-Guide.md)，运维按 [`docs/08-Runbook.md`](docs/08-Runbook.md) |

@@ -8,7 +8,7 @@
   "automation_config_path": "config/automation.config.example.json",
   "t3": {
     "server_port": 3773,
-    "intake_workflow": "asef_export",
+    "intake_workflow": "asef-export",
     "version_lock_path": "config/t3-version.lock",
     "launcher_path": "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs"
   },
