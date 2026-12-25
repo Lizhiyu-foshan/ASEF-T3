@@ -1,0 +1,109 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/release/tests/release.test.ts (20 tests) 27ms
+ ✓ packages/meter/tests/meter.test.ts (20 tests) 27ms
+ ✓ packages/observe/tests/observe.test.ts (20 tests) 34ms
+ ✓ packages/handover/tests/handover.test.ts (22 tests) 34ms
+ ✓ packages/drafting/tests/m803-contract.test.ts (14 tests) 29ms
+ ✓ packages/policy/tests/orchestration.test.ts (26 tests) 26ms
+ ✓ packages/intake/tests/i01-listeners-contract.test.ts (13 tests) 142ms
+ ✓ packages/planning/tests/m804-contract.test.ts (15 tests) 27ms
+ ✓ packages/policy/tests/policy.test.ts (26 tests) 34ms
+ ✓ packages/drafting/tests/s01-spec-package-contract.test.ts (13 tests) 233ms
+ ✓ packages/intake/tests/merge.isolation.test.ts (7 tests) 277ms
+ ✓ packages/contracts/tests/i02-compile-contract.test.ts (11 tests) 34ms
+ ✓ packages/effects/tests/m801-contract.test.ts (10 tests) 764ms
+ ✓ packages/promote/tests/promote.test.ts (18 tests) 24ms
+ ✓ packages/observation/tests/m902-contract.test.ts (10 tests) 23ms
+ ✓ packages/intake/tests/merge.test.ts (10 tests) 47ms
+ ✓ packages/prpolicy/tests/prpolicy.test.ts (18 tests) 23ms
+ ✓ packages/intake/tests/m802-contract.test.ts (7 tests) 88ms
+ ✓ scripts/tests/ledger.test.mts (19 tests) 28ms
+ ✓ scripts/tests/m403-drill.test.mts (12 tests) 859ms
+ ✓ packages/runtime/tests/d02-daemon-contract.test.ts (8 tests) 343ms
+ ✓ packages/effects/tests/effects-unit.test.ts (6 tests) 723ms
+ ✓ packages/ledger/tests/m705-contract.test.ts (10 tests) 204ms
+ ✓ packages/adapters/t3/tests/t3adapter.test.ts (9 tests) 27ms
+ ✓ packages/mergectl/tests/mergectl.test.ts (16 tests) 25ms
+ ✓ packages/ledger/tests/ledger.test.ts (17 tests) 132ms
+ ✓ packages/gateway/tests/gateway.test.ts (17 tests) 26ms
+ ✓ packages/handover/tests/f04-writer-contract.test.ts (12 tests) 219ms
+ ✓ packages/intake/tests/merge.permutations.test.ts (3 tests) 554ms
+   ✓ 归并顺序无关——穷举验收（AC-33 / AC-67） > 多实例：两个纪要＋两个日志窗口，5040 种输入顺序原始输出只有一种 453ms
+ ✓ packages/intake/tests/m802r-contract.test.ts (9 tests | 1 skipped) 106ms
+ ✓ packages/delivery/tests/m901-contract.test.ts (14 tests) 24ms
+ ✓ packages/checkrunner/tests/candidate.test.ts (17 tests) 23ms
+ ✓ packages/staging/tests/staging.test.ts (13 tests) 22ms
+ ✓ packages/checkrunner/tests/f02-quality-contract.test.ts (13 tests) 20ms
+ ✓ packages/meter/tests/m707-contract.test.ts (7 tests) 19ms
+ ✓ packages/intake/tests/intake.test.ts (11 tests) 24ms
+ ✓ packages/effects/tests/pipeline-unit.test.ts (4 tests) 561ms
+ ✓ packages/contracts/tests/signal-v2.test.ts (10 tests) 18ms
+ ✓ packages/testgen/tests/m805-contract.test.ts (6 tests) 21ms
+ ✓ packages/checkrunner/tests/checkrunner.test.ts (12 tests) 664ms
+ ✓ packages/policy/tests/f03-policy-contract.test.ts (11 tests) 18ms
+ ✓ scripts/tests/verdict.test.mts (15 tests) 17ms
+ ✓ packages/docparse/tests/docparse.test.ts (9 tests) 25ms
+ ✓ packages/ledger/tests/decisions.test.ts (3 tests) 49ms
+ ✓ scripts/tests/m703-contract.test.mts (2 tests) 1139ms
+   ✓ R17 拒绝不匹配制品后磁盘读回必须不变 > 拒绝路径：磁盘、读回、登记状态均不变（原子切换） 608ms
+   ✓ R17 拒绝不匹配制品后磁盘读回必须不变 > 同字节重部署幂等（现行语义不回归） 527ms
+ ✓ packages/intake/tests/revision.test.ts (9 tests) 18ms
+ ✓ packages/runtime/tests/runtime.test.ts (22 tests) 7661ms
+   ✓ worktree lifecycle > removeWorktree removes it (verified on a throwaway second worktree) 1354ms
+   ✓ tool gate (AC-21 内容按数据处理) > runLocal executes a registered command 306ms
+   ✓ tool gate (AC-21 内容按数据处理) > runLocal times out -> TOOL_TIMEOUT 1515ms
+   ✓ checkpointing (AC-15) > save creates snapshot + manifest with per-file hashes 335ms
+   ✓ checkpointing (AC-15) > list returns checkpoints ordered by creation 331ms
+ ✓ packages/adapters/t3/tests/m706-contract.test.ts (5 tests) 18ms
+ ✓ packages/adapters/t3/tests/d01-adapter-contract.test.ts (6 tests) 1220ms
+   ✓ D01-B 超时保护与非阻塞异步 runner（Daemon 需要） > 内置同步分支超时抛 T3_TIMEOUT（不无限阻塞） 342ms
+   ✓ D01-B 超时保护与非阻塞异步 runner（Daemon 需要） > createAsyncT3Runner 不阻塞事件循环且能拿到正常输出 552ms
+   ✓ D01-B 超时保护与非阻塞异步 runner（Daemon 需要） > createAsyncT3Runner 超时 kill 并抛 T3_TIMEOUT 308ms
+ ✓ packages/adapters/tests/bugadapter.test.ts (8 tests) 16ms
+ ✓ packages/staging/tests/m702-contract.test.ts (5 tests) 12ms
+ ✓ packages/intake/tests/prototype.test.ts (7 tests) 14ms
+ ✓ packages/promote/tests/m703-contract.test.ts (5 tests) 15ms
+ ✓ packages/prpolicy/tests/m702-contract.test.ts (6 tests) 17ms
+ ✓ packages/export/tests/exporter.test.ts (6 tests) 88ms
+ ✓ packages/intake/tests/reference.test.ts (4 tests) 21ms
+ ✓ packages/intake/tests/intake.redelivery.test.ts (2 tests) 36ms
+ ✓ packages/contracts/tests/contract.test.ts (9 tests) 25ms
+ ✓ packages/adapters/tests/logadapter.test.ts (6 tests) 22ms
+ ✓ packages/contracts/tests/digest.test.ts (9 tests) 17ms
+ ✓ packages/release/tests/m703-contract.test.ts (4 tests) 14ms
+ ✓ scripts/tests/m704-contract.test.mts (14 tests) 10375ms
+   ✓ M7-04 validate-config 路径无关＋完整语义 > 不存在的配置文件 → 非零退出（不再硬编码 D 盘绝对路径） 355ms
+   ✓ M7-04 CI 与脚本类型检查全量覆盖 > 枚举逻辑实际找到嵌套适配器配置（≥19 个包清单口径） 320ms
+   ✓ M7-04 CI 与脚本类型检查全量覆盖 > 扩展后的脚本类型检查 0 错误（评审 11 条诊断清零） 8598ms
+ ✓ packages/planning/tests/m904-contract.test.ts (4 tests) 12ms
+ ✓ scripts/tests/scan-c.test.mts (3 tests) 76ms
+ ✓ scripts/tests/inbox-resolve.test.mts (4 tests) 17ms
+ ✓ packages/ledger/tests/assets.test.ts (1 test) 21ms
+ ✓ packages/handover/tests/m705-contract.test.ts (2 tests) 12ms
+ ✓ scripts/tests/closure.test.mts (3 tests) 10ms
+ ✓ packages/contracts/tests/secretscan.test.ts (5 tests) 13ms
+ ✓ scripts/tests/test-integrity.test.mts (4 tests) 2468ms
+   ✓ 测试不可变守卫 > 快照后未改动 → verify 通过 553ms
+   ✓ 测试不可变守卫 > 删除受保护测试 → verify 拒绝（MISSING） 527ms
+   ✓ 测试不可变守卫 > 篡改测试内容 → verify 拒绝（MODIFIED） 598ms
+   ✓ 测试不可变守卫 > 偷加测试文件未声明 → 拒绝；声明 allow-new 后通过 787ms
+ ✓ scripts/tests/cross-audit-t3.test.mts (3 tests) 12ms
+ ↓ packages/adapters/t3/tests/t3adapter.live.test.ts (3 tests | 3 skipped)
+ ✓ scripts/tests/cross-audit-prompt.test.mts (10 tests) 37ms
+ ✓ scripts/tests/check-ledger-encoding.test.mts (3 tests) 10ms
+ ✓ scripts/tests/d01-config.test.mts (5 tests) 4189ms
+   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 1106ms
+   ✓ D01 配置 Schema 与策略校验 > 未知字段/非法 delivery_cap 拒绝 502ms
+   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 1783ms
+   ✓ D01 配置 Schema 与策略校验 > daemon host 必须回环（0.0.0.0 拒绝） 373ms
+   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 422ms
+
+ Test Files  74 passed | 1 skipped (75)
+      Tests  738 passed | 4 skipped (742)
+   Start at  18:41:58
+   Duration  16.54s (transform 4.75s, setup 0ms, collect 14.61s, tests 34.25s, environment 35ms, prepare 18.51s)
+
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
