@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sig-a7163cd873d21d6c59619380",
+    "sourceType": "T3_CHAT_BOT_RELAY",
+    "objectRef": "t3chat:mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf",
+    "revision": "1",
+    "excerpt": "报了故障以后，想看谁在处理，能先做个小工具吗？"
+  },
+  {
+    "id": "clarif-operator-confirmed",
+    "sourceType": "OPERATOR_CARD_CLARIFICATION",
+    "objectRef": "clarification-rounds-verbatim.json",
+    "revision": "1",
+    "excerpt": "{\"creator\":\"单团队模拟成员可登记（如模拟成员甲、乙，无真实登录）\",\"claim\":\"每单最多 1 位处理人；并发认领仅 1 人成功，另一人收到冲突提示（B-03）；仅认领人可把处理中工单标为已完成\",\"persist\":\"使用 Node 24 内置 node:sqlite 持久化到本地文件数据库，重启后记录与处理人保留\",\"statusFlow\":[\"待处理\",\"处理中\",\"已完成\"],\"pages\":\"单页工作台（登记表单＋工单列表显示单号/标题/状态/处理人＋认领/完成操作＋冲突或错误原因提示区）\"}"
+  },
+  {
+    "id": "proposal-b-fixed-acceptance",
+    "sourceType": "PROPOSAL_SECTION_8_1_B",
+    "objectRef": "docs/11#8.1",
+    "revision": "2026-12-25",
+    "excerpt": "提案 §8.1 B 固定判据：单团队、模拟成员、状态流待处理→处理中→已完成，不做真实单点登录、外部通知、多租户。 B-03：一条待处理工单，甲乙同时打开 → 甲乙分别提交认领 → 仅一人成功，另一人收到冲突提示，刷新后双方看到同一处理人。 打开应用从空列表开始，空标题被拒，正常登记生成唯一工单号；可查处理人和状态，完成后重启仍保留。 两个退化必须被测试检出：故意移除并发保护 → 并发认领测试失败；改用内存存储 → 重启保留测试失败。 干净目录可复验：提供 npm ci / npm start / npm test / npm run test:e2e、运行时版本与锁文件、示例配置、初始化或重置数据说明、启动地址与停止方法。"
+  }
+]

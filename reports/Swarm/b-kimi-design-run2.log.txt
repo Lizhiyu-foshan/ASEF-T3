@@ -1,0 +1,109 @@
+{
+  "outcome": "KIMI_SUBSTITUTE_SPEC_OK",
+  "attemptsUsed": 1,
+  "packageHash": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173",
+  "packageDir": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\design-kimi-substitute\\spec-packages\\spec-packages\\b-ticket-mvp\\ticket-progress-mvp\\r1",
+  "workItems": [
+    {
+      "id": "WI-SRC",
+      "title": "实现工单 API、状态规则、并发保护与 node:sqlite 文件持久化",
+      "dependsOn": [],
+      "readScope": [
+        "src",
+        "web",
+        "test",
+        "package.json",
+        "package-lock.json"
+      ],
+      "writeScope": [
+        "src"
+      ],
+      "acIds": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06"
+      ]
+    },
+    {
+      "id": "WI-WEB",
+      "title": "实现单页工作台、冲突提示及干净目录端到端复验支持",
+      "dependsOn": [],
+      "readScope": [
+        "web",
+        "src",
+        "test",
+        "package.json",
+        "package-lock.json"
+      ],
+      "writeScope": [
+        "web"
+      ],
+      "acIds": [
+        "AC-07",
+        "AC-08"
+      ]
+    }
+  ],
+  "acs": [
+    {
+      "id": "AC-01",
+      "given": "使用全新的 TICKET_DB_PATH，数据库中没有任何工单，应用已成功启动",
+      "when": "请求 GET /api/tickets 并打开工作台初始页面",
+      "then": "接口返回 200 且响应为 ok:true、tickets:[]，页面呈现空列表且不显示预置或残留工单。",
+      "command": "npm test"
+    },
+    {
+      "id": "AC-02",
+      "given": "应用已启动且当前工单数量已记录",
+      "when": "分别以空字符串及仅含空格、制表符的标题调用 POST /api/tickets",
+      "then": "每次请求均返回 400，不生成工单，随后 GET /api/tickets 的数量和内容均未增加。",
+      "command": "npm test"
+    },
+    {
+      "id": "AC-03",
+      "given": "应用从空数据库启动，模拟成员甲提交非空标题和 creator",
+      "when": "连续登记至少两张工单，其中包括相同标题的工单",
+      "then": "每次返回 200、ok:true 和完整 ticket；各 ticket.id 均非空且互不相同，title 与 creator 正确，status 为待处理，assignee 为 null，并能通过 GET /api/tickets 查询。",
+      "command": "npm test"
+    },
+    {
+      "id": "AC-04",
+      "given": "已登记一张待处理工单，模拟成员甲和乙同时准备认领该工单",
+      "when": "并发调用 POST /api/tickets/:id/claim，分别提交 member 为甲和乙的请求",
+      "then": "恰有一个请求返回 200 并将该成员写为 assignee、状态改为处理中；另一个返回 409、ok:false、code:CLAIM_CONFLICT 及当前 ticket；再次查询只有同一处理人，且故意移除并发保护时本测试必须失败。",
+      "command": "npm test"
+    },
+    {
+      "id": "AC-05",
+      "given": "存在一张由甲认领且处于处理中的工单，以及另一张仍待处理的工单",
+      "when": "乙尝试完成甲的处理中工单，甲随后完成该工单，再重复完成，并尝试直接完成待处理工单",
+      "then": "乙收到 403 且记录不变；甲收到 200 且状态变为已完成；重复完成和直接完成待处理工单均返回 409，状态不被非法改变。",
+      "command": "npm test"
+    },
+    {
+      "id": "AC-06",
+      "given": "使用本地 TICKET_DB_PATH 文件数据库，一张工单已由甲认领并完成为已完成",
+      "when": "停止应用后以相同 TICKET_DB_PATH 重新启动，并查询工单列表",
+      "then": "该工单的 id、title、creator、assignee:甲 和 status:已完成 均完整保留；若将实现改为内存存储，本测试必须失败。",
+      "command": "npm test"
+    },
+    {
+      "id": "AC-07",
+      "given": "应用从空列表启动，甲乙分别打开启动地址提供的同一单页工作台",
+      "when": "登记一张工单后，甲乙分别提交认领，随后双方刷新页面",
+      "then": "页面无需跳转即可使用登记表单、列表和认领/完成操作；列表显示单号、标题、状态和处理人；仅一人认领成功，另一人的提示区显示明确冲突原因，刷新后双方显示同一处理人和处理中状态。",
+      "command": "npm run test:e2e"
+    },
+    {
+      "id": "AC-08",
+      "given": "干净目录仅含交付源码、锁文件、示例配置和说明文档，不含 node_modules、既有数据库或运行中的服务",
+      "when": "严格按文档使用 Node 24 执行 npm ci、npm start、npm test 和 npm run test:e2e，并按说明检查数据初始化或重置、启动地址及停止方法",
+      "then": "安装、启动及全部测试成功，页面和接口可在文档地址访问；示例配置可初始化或重置数据，停止方法有效，整个复验不依赖目录外的隐含服务或数据。",
+      "command": "npm run test:e2e"
+    }
+  ],
+  "summaryPreview": "# 故障处理进度查看小工具（一句话→多轮澄清→Kimi 替代设计 Agent 出 Spec-Package）\n\n## 目标\n故障处理进度查看小工具（一句话→多轮澄清→Kimi 替代设计 Agent 出 Spec-Package）\n\n## 非目标\n- 不实现真实登录或单点登录。\n- 不实现邮件、即时通信等外部通知。\n- 不实现多租户或跨团队隔离。\n\n## 数量概览\n- 来源数：3\n- 需求数：6（MUST：6）\n- AC 数：8（mandatory：8）\n- 待办项数：2\n\n## 缺项风险\n- 无未解决的 COUNTER 反证。\n"
+}

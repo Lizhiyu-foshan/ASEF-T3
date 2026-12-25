@@ -1,0 +1,12 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/context-collector-contract.test.mts (6 tests) 11ms
+ ✓ scripts/tests/design-router-contract.test.mts (6 tests) 12ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  01:06:00
+   Duration  925ms (transform 138ms, setup 0ms, collect 272ms, tests 24ms, environment 1ms, prepare 522ms)
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m

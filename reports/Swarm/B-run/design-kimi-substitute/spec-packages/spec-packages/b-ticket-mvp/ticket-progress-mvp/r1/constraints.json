@@ -1,0 +1,13 @@
+{
+  "constraints": [
+    "运行时必须为 Node 24；持久化必须使用内置 node:sqlite 和本地文件数据库，禁止以内存存储替代。",
+    "配置环境变量 PORT 默认 4173，TICKET_DB_PATH 默认 data/tickets.db。",
+    "GET /api/tickets 返回 200，响应结构为 {ok:true,tickets:[...]}。",
+    "POST /api/tickets 接收 {title,creator}；title trim 后为空时返回 400，否则返回 200，结构为 {ok:true,ticket:{id,title,status:'待处理',creator,assignee:null}}。",
+    "POST /api/tickets/:id/claim 接收 {member}；未认领且状态为待处理时返回 200，ticket.assignee 为 member、status 为处理中；已认领或状态非待处理时返回 409，结构为 {ok:false,code:'CLAIM_CONFLICT',ticket}。",
+    "POST /api/tickets/:id/complete 接收 {member}；仅 status 为处理中且 assignee===member 时返回 200 并将 status 改为已完成；非认领人返回 403，状态不符返回 409。",
+    "package.json 由初始化器预置：start=node src/server.js，test=node --test test/b-protected.test.js，test:e2e=node test/e2e-browser.mjs；实现任务禁止修改 package.json 和 test/。",
+    "并发认领与完成授权必须由服务端强制执行，前端提示不得替代 API 状态码和持久化规则。",
+    "交付必须包含锁文件、Node 24 运行时说明、示例配置、数据初始化或重置说明、启动地址及停止方法，并支持 npm ci、npm start、npm test、npm run test:e2e。"
+  ]
+}

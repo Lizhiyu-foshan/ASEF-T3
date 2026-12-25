@@ -1,0 +1,47 @@
+{
+  "outcome": "KIMI_SUBSTITUTE_SPEC_FAILED",
+  "attemptsLog": [
+    {
+      "attemptNo": 1,
+      "threadId": "mcp:4b4b3fb9-2c08-4cb0-9835-8cb55a2a84cb",
+      "issues": [
+        "AC_FIELD_MISSING (acs[0].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[1].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[2].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[3].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[4].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[5].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[6].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[7].protectedDigest): Mandatory AC field \"protectedDigest\" is blank."
+      ]
+    },
+    {
+      "attemptNo": 2,
+      "threadId": "mcp:59fb021f-062f-422c-8474-79fd17a352d5",
+      "issues": [
+        "AC_FIELD_MISSING (acs[0].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[1].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[2].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[3].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[4].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[5].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[6].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[7].protectedDigest): Mandatory AC field \"protectedDigest\" is blank."
+      ]
+    },
+    {
+      "attemptNo": 3,
+      "threadId": "mcp:14d7a379-32c7-48b2-b784-e54a86edc2f5",
+      "issues": [
+        "AC_FIELD_MISSING (acs[0].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[1].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[2].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[3].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[4].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[5].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[6].protectedDigest): Mandatory AC field \"protectedDigest\" is blank.",
+        "AC_FIELD_MISSING (acs[7].protectedDigest): Mandatory AC field \"protectedDigest\" is blank."
+      ]
+    }
+  ]
+}

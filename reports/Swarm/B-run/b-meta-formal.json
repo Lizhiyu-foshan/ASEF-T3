@@ -1,0 +1,328 @@
+{
+  "designAgent": {
+    "role": "设计 Agent（出 Spec-Package）",
+    "actual": "kimi-code (kimi-code/k3.1-pro,thinking)",
+    "substituteFor": "Codex chat（DEV-028 原指定）",
+    "substituteAuthorizedBy": "DEV-029 用户原话授权本轮 Kimi 替代（因 Codex 额度 Exhausted）",
+    "productionPolicy": "实际运行时：Codex CLI 主用设计 Agent；额度耗尽时经 packages/drafting/src/design-router.ts fallback 到开发 Agent（Kimi Code）"
+  },
+  "codexQuotaStatus": "PENDING_CODEX_QUOTA（正式 Codex 设计版补跑待 Codex 额度恢复后另行补审/补做，本轮不阻塞）",
+  "packageDir": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\design-kimi-substitute\\spec-packages\\spec-packages\\b-ticket-mvp\\ticket-progress-mvp\\r1",
+  "packageHash": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173",
+  "workItems": [
+    {
+      "id": "WI-SRC",
+      "title": "实现工单 API、状态规则、并发保护与 node:sqlite 文件持久化",
+      "dependsOn": [],
+      "readScope": [
+        "src",
+        "web",
+        "test",
+        "package.json",
+        "package-lock.json"
+      ],
+      "writeScope": [
+        "src"
+      ],
+      "acIds": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06"
+      ]
+    },
+    {
+      "id": "WI-WEB",
+      "title": "实现单页工作台、冲突提示及干净目录端到端复验支持",
+      "dependsOn": [],
+      "readScope": [
+        "web",
+        "src",
+        "test",
+        "package.json",
+        "package-lock.json"
+      ],
+      "writeScope": [
+        "web"
+      ],
+      "acIds": [
+        "AC-07",
+        "AC-08"
+      ]
+    }
+  ],
+  "acs": [
+    {
+      "id": "AC-01",
+      "requirementIds": [
+        "R-01"
+      ],
+      "given": "使用全新的 TICKET_DB_PATH，数据库中没有任何工单，应用已成功启动",
+      "when": "请求 GET /api/tickets 并打开工作台初始页面",
+      "then": "接口返回 200 且响应为 ok:true、tickets:[]，页面呈现空列表且不显示预置或残留工单。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-02",
+      "requirementIds": [
+        "R-01"
+      ],
+      "given": "应用已启动且当前工单数量已记录",
+      "when": "分别以空字符串及仅含空格、制表符的标题调用 POST /api/tickets",
+      "then": "每次请求均返回 400，不生成工单，随后 GET /api/tickets 的数量和内容均未增加。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-03",
+      "requirementIds": [
+        "R-01"
+      ],
+      "given": "应用从空数据库启动，模拟成员甲提交非空标题和 creator",
+      "when": "连续登记至少两张工单，其中包括相同标题的工单",
+      "then": "每次返回 200、ok:true 和完整 ticket；各 ticket.id 均非空且互不相同，title 与 creator 正确，status 为待处理，assignee 为 null，并能通过 GET /api/tickets 查询。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-04",
+      "requirementIds": [
+        "R-02"
+      ],
+      "given": "已登记一张待处理工单，模拟成员甲和乙同时准备认领该工单",
+      "when": "并发调用 POST /api/tickets/:id/claim，分别提交 member 为甲和乙的请求",
+      "then": "恰有一个请求返回 200 并将该成员写为 assignee、状态改为处理中；另一个返回 409、ok:false、code:CLAIM_CONFLICT 及当前 ticket；再次查询只有同一处理人，且故意移除并发保护时本测试必须失败。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-05",
+      "requirementIds": [
+        "R-03"
+      ],
+      "given": "存在一张由甲认领且处于处理中的工单，以及另一张仍待处理的工单",
+      "when": "乙尝试完成甲的处理中工单，甲随后完成该工单，再重复完成，并尝试直接完成待处理工单",
+      "then": "乙收到 403 且记录不变；甲收到 200 且状态变为已完成；重复完成和直接完成待处理工单均返回 409，状态不被非法改变。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-06",
+      "requirementIds": [
+        "R-03",
+        "R-04"
+      ],
+      "given": "使用本地 TICKET_DB_PATH 文件数据库，一张工单已由甲认领并完成为已完成",
+      "when": "停止应用后以相同 TICKET_DB_PATH 重新启动，并查询工单列表",
+      "then": "该工单的 id、title、creator、assignee:甲 和 status:已完成 均完整保留；若将实现改为内存存储，本测试必须失败。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-07",
+      "requirementIds": [
+        "R-02",
+        "R-05"
+      ],
+      "given": "应用从空列表启动，甲乙分别打开启动地址提供的同一单页工作台",
+      "when": "登记一张工单后，甲乙分别提交认领，随后双方刷新页面",
+      "then": "页面无需跳转即可使用登记表单、列表和认领/完成操作；列表显示单号、标题、状态和处理人；仅一人认领成功，另一人的提示区显示明确冲突原因，刷新后双方显示同一处理人和处理中状态。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm run test:e2e",
+      "mandatory": true,
+      "protectedDigest": "sha256:630b0ebbd95973335e719020116a26e1f4448e57b6b94100889a6879db032ac7"
+    },
+    {
+      "id": "AC-08",
+      "requirementIds": [
+        "R-06"
+      ],
+      "given": "干净目录仅含交付源码、锁文件、示例配置和说明文档，不含 node_modules、既有数据库或运行中的服务",
+      "when": "严格按文档使用 Node 24 执行 npm ci、npm start、npm test 和 npm run test:e2e，并按说明检查数据初始化或重置、启动地址及停止方法",
+      "then": "安装、启动及全部测试成功，页面和接口可在文档地址访问；示例配置可初始化或重置数据，停止方法有效，整个复验不依赖目录外的隐含服务或数据。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm run test:e2e",
+      "mandatory": true,
+      "protectedDigest": "sha256:630b0ebbd95973335e719020116a26e1f4448e57b6b94100889a6879db032ac7"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-01",
+      "user": "单团队模拟成员",
+      "scenario": "首次启动应用并登记故障工单",
+      "text": "系统应从空列表起步，拒绝 trim 后为空的标题，并为每次正常登记生成可查询的唯一工单号及初始待处理状态。",
+      "priority": "MUST",
+      "rationale": "确保报障入口可实际使用，并为后续认领、完成和持久化提供稳定工单身份。",
+      "claimRefs": [
+        "C-02",
+        "C-07"
+      ]
+    },
+    {
+      "id": "R-02",
+      "user": "同时处理同一故障的两名模拟成员",
+      "scenario": "甲乙并发认领同一待处理工单",
+      "text": "系统必须原子地保证每单最多一位处理人，仅一个认领请求成功；另一个请求返回冲突，刷新后所有客户端看到相同处理人和处理中状态。",
+      "priority": "MUST",
+      "rationale": "避免多人误以为自己在处理同一故障，满足 B-03 固定判据。",
+      "claimRefs": [
+        "C-03",
+        "C-04",
+        "C-08"
+      ]
+    },
+    {
+      "id": "R-03",
+      "user": "工单认领人及其他模拟成员",
+      "scenario": "将工单标记为已完成",
+      "text": "仅当前认领人可把处理中工单改为已完成；非认领人操作必须被拒绝，状态不符合流转规则的操作也必须被拒绝。",
+      "priority": "MUST",
+      "rationale": "维持待处理→处理中→已完成的单向状态流和处理责任归属。",
+      "claimRefs": [
+        "C-03"
+      ]
+    },
+    {
+      "id": "R-04",
+      "user": "报障成员与处理人",
+      "scenario": "工单完成后停止并重新启动应用",
+      "text": "系统必须使用 Node 24 内置 node:sqlite 将工单写入本地文件数据库，重启后保留工单号、标题、状态、登记人和处理人。",
+      "priority": "MUST",
+      "rationale": "防止重启丢失处理责任与完成记录，并使内存存储退化能够被测试检出。",
+      "claimRefs": [
+        "C-05",
+        "C-07",
+        "C-08"
+      ]
+    },
+    {
+      "id": "R-05",
+      "user": "报障群成员",
+      "scenario": "通过单页工作台登记、查看及处理故障",
+      "text": "启动地址应能进入包含登记表单、工单列表、认领/完成操作和提示区的单页工作台，使用户能识别单号、标题、状态、处理人及冲突或失败原因。",
+      "priority": "MUST",
+      "rationale": "直接满足报障后查看谁在处理的需求，并让冲突和错误对用户可见。",
+      "claimRefs": [
+        "C-01",
+        "C-04",
+        "C-06"
+      ]
+    },
+    {
+      "id": "R-06",
+      "user": "验收与复验人员",
+      "scenario": "在不含既有依赖和数据库的干净目录交付复验",
+      "text": "交付物必须支持 npm ci、npm start、npm test、npm run test:e2e，并提供 Node 24 运行时说明、锁文件、示例配置、数据初始化或重置说明、启动地址和停止方法。",
+      "priority": "MUST",
+      "rationale": "保证验收不依赖开发者机器上的隐含状态，可重复验证全部固定判据。",
+      "claimRefs": [
+        "C-08"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-01",
+      "kind": "FACT",
+      "text": "群成员报故障后，希望查看是谁在处理，并需要一个小型工具承载该流程。",
+      "sourceRefs": [
+        "sig-a7163cd873d21d6c59619380"
+      ]
+    },
+    {
+      "id": "C-02",
+      "kind": "REQUIREMENT",
+      "text": "工具面向单团队，使用模拟成员登记和操作，不接入真实登录。",
+      "sourceRefs": [
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ]
+    },
+    {
+      "id": "C-03",
+      "kind": "REQUIREMENT",
+      "text": "工单按待处理→处理中→已完成单向流转；每单最多一位处理人，且仅认领人可将处理中工单标为已完成。",
+      "sourceRefs": [
+        "clarif-operator-confirmed"
+      ]
+    },
+    {
+      "id": "C-04",
+      "kind": "REQUIREMENT",
+      "text": "B-03 要求并发认领同一待处理工单时仅一人成功，另一人收到冲突提示，刷新后双方看到同一处理人。",
+      "sourceRefs": [
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ]
+    },
+    {
+      "id": "C-05",
+      "kind": "REQUIREMENT",
+      "text": "使用 Node 24 内置 node:sqlite 持久化到本地文件数据库，重启后工单记录与处理人仍保留。",
+      "sourceRefs": [
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ]
+    },
+    {
+      "id": "C-06",
+      "kind": "REQUIREMENT",
+      "text": "单页工作台包含登记表单、显示单号/标题/状态/处理人的工单列表、认领/完成操作，以及冲突或错误原因提示区。",
+      "sourceRefs": [
+        "clarif-operator-confirmed"
+      ]
+    },
+    {
+      "id": "C-07",
+      "kind": "REQUIREMENT",
+      "text": "应用从空列表起步，空标题登记被拒绝，正常登记生成唯一工单号，完成后重启仍可查询处理人和状态。",
+      "sourceRefs": [
+        "proposal-b-fixed-acceptance"
+      ]
+    },
+    {
+      "id": "C-08",
+      "kind": "REQUIREMENT",
+      "text": "交付必须可在干净目录复验，并具备能检出移除并发保护、改用内存存储两类退化的测试。",
+      "sourceRefs": [
+        "proposal-b-fixed-acceptance"
+      ]
+    }
+  ],
+  "summaryMarkdown": "# 故障处理进度查看小工具（一句话→多轮澄清→Kimi 替代设计 Agent 出 Spec-Package）\n\n## 目标\n故障处理进度查看小工具（一句话→多轮澄清→Kimi 替代设计 Agent 出 Spec-Package）\n\n## 非目标\n- 不实现真实登录或单点登录。\n- 不实现邮件、即时通信等外部通知。\n- 不实现多租户或跨团队隔离。\n\n## 数量概览\n- 来源数：3\n- 需求数：6（MUST：6）\n- AC 数：8（mandatory：8）\n- 待办项数：2\n\n## 缺项风险\n- 无未解决的 COUNTER 反证。\n",
+  "attemptsUsed": 1,
+  "triageUpstream": {
+    "provider": "opencode",
+    "model": "opencode/glm-5.3-flash",
+    "threadIds": [
+      "mcp:a472e7e4-2ea8-4204-aef6-1b7d9f68f938"
+    ],
+    "businessSummary": "群成员报故障后想知道谁在处理：构建一个小型故障工单跟踪工具（MVP 原型）。单团队模拟成员可无登录登记故障工单，工单经 待处理→处理中→已完成 状态流转；每单最多 1 位处理人，并发认领仅 1 人成功、另一人收到冲突提示；仅认领人可将处理中工单标为已完成。单页工作台承载登记表单、工单列表（单号/标题/状态/处理人）、认领/完成操作与冲突或错误原因提示区，使用 Node 24 内置 node:sqlite 持久化到本地文件数据库，重启后工单与处理人保留。"
+  },
+  "listenerSignalId": "sig-a7163cd873d21d6c59619380",
+  "botThreadId": "mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf"
+}

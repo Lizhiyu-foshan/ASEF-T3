@@ -1,0 +1,44 @@
+[
+  {
+    "id": "WI-SRC",
+    "title": "实现工单 API、状态规则、并发保护与 node:sqlite 文件持久化",
+    "dependsOn": [],
+    "readScope": [
+      "src",
+      "web",
+      "test",
+      "package.json",
+      "package-lock.json"
+    ],
+    "writeScope": [
+      "src"
+    ],
+    "acIds": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-06"
+    ]
+  },
+  {
+    "id": "WI-WEB",
+    "title": "实现单页工作台、冲突提示及干净目录端到端复验支持",
+    "dependsOn": [],
+    "readScope": [
+      "web",
+      "src",
+      "test",
+      "package.json",
+      "package-lock.json"
+    ],
+    "writeScope": [
+      "web"
+    ],
+    "acIds": [
+      "AC-07",
+      "AC-08"
+    ]
+  }
+]

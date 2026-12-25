@@ -1,0 +1,147 @@
+[
+  {
+    "ac_id": "AC-01",
+    "requirement_ids": [
+      "R-01"
+    ],
+    "source_refs": [
+      "clarif-operator-confirmed",
+      "proposal-b-fixed-acceptance"
+    ],
+    "work_items": [
+      "WI-SRC"
+    ],
+    "checks": [
+      "npm test"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-02",
+    "requirement_ids": [
+      "R-01"
+    ],
+    "source_refs": [
+      "clarif-operator-confirmed",
+      "proposal-b-fixed-acceptance"
+    ],
+    "work_items": [
+      "WI-SRC"
+    ],
+    "checks": [
+      "npm test"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-03",
+    "requirement_ids": [
+      "R-01"
+    ],
+    "source_refs": [
+      "clarif-operator-confirmed",
+      "proposal-b-fixed-acceptance"
+    ],
+    "work_items": [
+      "WI-SRC"
+    ],
+    "checks": [
+      "npm test"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-04",
+    "requirement_ids": [
+      "R-02"
+    ],
+    "source_refs": [
+      "clarif-operator-confirmed",
+      "proposal-b-fixed-acceptance"
+    ],
+    "work_items": [
+      "WI-SRC"
+    ],
+    "checks": [
+      "npm test"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-05",
+    "requirement_ids": [
+      "R-03"
+    ],
+    "source_refs": [
+      "clarif-operator-confirmed"
+    ],
+    "work_items": [
+      "WI-SRC"
+    ],
+    "checks": [
+      "npm test"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-06",
+    "requirement_ids": [
+      "R-03",
+      "R-04"
+    ],
+    "source_refs": [
+      "clarif-operator-confirmed",
+      "proposal-b-fixed-acceptance"
+    ],
+    "work_items": [
+      "WI-SRC"
+    ],
+    "checks": [
+      "npm test"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-07",
+    "requirement_ids": [
+      "R-02",
+      "R-05"
+    ],
+    "source_refs": [
+      "clarif-operator-confirmed",
+      "proposal-b-fixed-acceptance",
+      "sig-a7163cd873d21d6c59619380"
+    ],
+    "work_items": [
+      "WI-WEB"
+    ],
+    "checks": [
+      "npm run test:e2e"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  },
+  {
+    "ac_id": "AC-08",
+    "requirement_ids": [
+      "R-06"
+    ],
+    "source_refs": [
+      "proposal-b-fixed-acceptance"
+    ],
+    "work_items": [
+      "WI-WEB"
+    ],
+    "checks": [
+      "npm run test:e2e"
+    ],
+    "stage": "CANDIDATE",
+    "judge": "RULE"
+  }
+]
