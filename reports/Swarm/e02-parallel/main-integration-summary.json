@@ -1,0 +1,48 @@
+{
+  "guard": {
+    "hashGuardExit": 0,
+    "hashGuardOut": "TEST-INTEGRITY OK: 70 protected test files byte-identical",
+    "sandboxChanged": [
+      "SPEC.md",
+      "packages/runtime/src/parallel.ts"
+    ],
+    "unexpected": [],
+    "hasTarget": true,
+    "mainHead": "b40c7c13e12aa1482b4cb12d2ceef923ebc17091",
+    "expectedHead": "b40c7c13e12aa1482b4cb12d2ceef923ebc17091",
+    "mainClean": true
+  },
+  "results": {
+    "e02-contract": {
+      "exit": 0,
+      "ok": true,
+      "tail": "\n RUN  v2.1.9 D:/ASEF-T3\n\n ✓ scripts/tests/e02-parallel-contract.test.mts (7 tests) 2193ms\n   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 1. 默认不传 mode → 串行执行（maxConcurrentActive=1、overlapMs=0），唯一集成者串行合入两任务产物 379ms\n   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 2. isolated 规格未冻结 / 规格哈希非法 / 缺 H1 批准引用 → 自动回退 serial 并给明确原因码 337ms\n   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 3. isolated 写域重叠（src vs src/sub、共享 package-lock.json）→ WRITE_SCOPE_OVERLAP 回退串行 752ms\n   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 4. isolated 隔离端口/临时目录冲突或任务数超 2 → 回退 serial（ISOLATION_CONFLICT / PARALLEL_LIMIT_EXCEEDED） 432ms\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  00:25:52\n   Duration  3.06s (transform 135ms, setup 0ms, collect 181ms, tests 2.19s, environment 0ms, prepare 220ms)\n\n\u001b[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.\u001b[39m\n"
+    },
+    "runtime-tests": {
+      "exit": 0,
+      "ok": true,
+      "tail": "\n RUN  v2.1.9 D:/ASEF-T3\n\n ✓ packages/runtime/tests/d02-daemon-contract.test.ts (8 tests) 303ms\n ✓ packages/runtime/tests/d02-runner-contract.test.ts (3 tests) 463ms\n ✓ packages/runtime/tests/runtime.test.ts (22 tests) 4097ms\n   ✓ worktree lifecycle > removeWorktree removes it (verified on a throwaway second worktree) 502ms\n   ✓ tool gate (AC-21 内容按数据处理) > runLocal times out -> TOOL_TIMEOUT 1530ms\n\n Test Files  3 passed (3)\n      Tests  33 passed (33)\n   Start at  00:25:56\n   Duration  5.11s (transform 286ms, setup 0ms, collect 717ms, tests 4.86s, environment 1ms, prepare 718ms)\n\n\u001b[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.\u001b[39m\n"
+    },
+    "tsc-runtime": {
+      "exit": 0,
+      "ok": true,
+      "tail": ""
+    },
+    "tsc-scripts": {
+      "exit": 0,
+      "ok": true,
+      "tail": ""
+    },
+    "full-vitest": {
+      "exit": 0,
+      "ok": true,
+      "tail": " ✓ M7-04 CI 与脚本类型检查全量覆盖 > 枚举逻辑实际找到嵌套适配器配置（≥19 个包清单口径） 332ms\n   ✓ M7-04 CI 与脚本类型检查全量覆盖 > 扩展后的脚本类型检查 0 错误（评审 11 条诊断清零） 15974ms\n ✓ scripts/tests/cross-audit-t3.test.mts (3 tests) 11ms\n ↓ packages/adapters/t3/tests/t3adapter.live.test.ts (3 tests | 3 skipped)\n ✓ scripts/tests/cross-audit-prompt.test.mts (10 tests) 44ms\n ✓ scripts/tests/check-ledger-encoding.test.mts (3 tests) 10ms\n ✓ packages/drafting/tests/s01-prompt-semantics.test.ts (1 test) 8ms\n ✓ scripts/tests/d01-config.test.mts (5 tests) 6154ms\n   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 1544ms\n   ✓ D01 配置 Schema 与策略校验 > 未知字段/非法 delivery_cap 拒绝 777ms\n   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 2213ms\n   ✓ D01 配置 Schema 与策略校验 > daemon host 必须回环（0.0.0.0 拒绝） 681ms\n   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 935ms\n\n Test Files  93 passed | 1 skipped (94)\n      Tests  854 passed | 5 skipped (859)\n   Start at  00:26:08\n   Duration  28.60s (transform 10.44s, setup 0ms, collect 26.45s, tests 69.52s, environment 48ms, prepare 27.76s)\n\n\u001b[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.\u001b[39m\n"
+    },
+    "review-gate": {
+      "exit": 0,
+      "ok": true,
+      "tail": "✔ C01 只有一个 PASS 时可以成为候选 (2.1306ms)\n✔ C02 UNKNOWN 阻断候选 (0.2147ms)\n✔ R01 AC-12 显式 NOT_RUN 也要阻断候选 (0.1599ms)\n✔ R02 同一检查相互矛盾且没有生效轮次时保持阻断 (1.7823ms)\n✔ R03 工作区缺失不能借用调用者目录返回 PASS (2.9867ms)\n✔ R04 AC-60/67 标准 v2 信封经 ingest → getCurrent → merge 后保留条款 ID (2.5511ms)\n✔ R05 AC-37/68 退回草稿时必须识别受影响提案 (0.3875ms)\n✔ R06 AC-26 正文相同，仅验收时限变化时也应报告差异 (0.4122ms)\n✔ C03 同一任务不能同时有两个活动 Attempt (3.9093ms)\n✔ R07 AC-07 当前 owner 的 epoch 已更新，旧 epoch 不能开始 Attempt (2.0869ms)\n✔ R08 AC-40 两个独立任务的交接可以在同一时刻各消费一次 (2.308ms)\n✔ C04 正确接收者只能提交一次交接 (1.0433ms)\n✔ R09 AC-40 提交交接时必须与只读接收者一致 (0.4157ms)\n✔ R10 AC-44 PR_ONLY 即使审批和测试通过也不产生合并许可 (0.4039ms)\n✔ R11 AC-41/42 人工明确拒绝时不能因规则通过而 releaseReady (0.6073ms)\n✔ R12 AC-51 UNKNOWN 期间普通解锁必须被拒绝，等待读回对账 (1.1407ms)\n✔ C05 有读回且仅 499/500 样本时保持 HOLD (0.6653ms)\n✔ R13 AC-50 无本批摘要读回，即使采样达标也不能扩量 (0.1683ms)\n✔ R14 AC-30/31 一个任务重复验收三次不满足三任务样本 (0.8066ms)\n✔ R15 AC-29 按 M6 回放调用方式填入的模型等待分钟应单列且不计人工 (0.2021ms)\n✔ R16 AC-22/69 审计元数据不应保留受限消息原文 (0.7023ms)\n✔ C06 M4 归档的清单字节、摘要与 stage3 引用应一致 (22.0164ms)\n✔ R17 拒绝不匹配的新制品后，原制品的磁盘读回必须不变 (323.8356ms)\nℹ tests 23\nℹ suites 0\nℹ pass 23\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 906.7046\n"
+    }
+  },
+  "allOk": true
+}

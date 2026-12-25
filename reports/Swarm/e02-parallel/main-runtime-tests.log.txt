@@ -1,0 +1,15 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/runtime/tests/d02-daemon-contract.test.ts (8 tests) 303ms
+ ✓ packages/runtime/tests/d02-runner-contract.test.ts (3 tests) 463ms
+ ✓ packages/runtime/tests/runtime.test.ts (22 tests) 4097ms
+   ✓ worktree lifecycle > removeWorktree removes it (verified on a throwaway second worktree) 502ms
+   ✓ tool gate (AC-21 内容按数据处理) > runLocal times out -> TOOL_TIMEOUT 1530ms
+
+ Test Files  3 passed (3)
+      Tests  33 passed (33)
+   Start at  00:25:56
+   Duration  5.11s (transform 286ms, setup 0ms, collect 717ms, tests 4.86s, environment 1ms, prepare 718ms)
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m

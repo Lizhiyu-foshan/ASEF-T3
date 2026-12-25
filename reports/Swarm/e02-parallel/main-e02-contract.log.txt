@@ -1,0 +1,15 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/e02-parallel-contract.test.mts (7 tests) 2193ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 1. 默认不传 mode → 串行执行（maxConcurrentActive=1、overlapMs=0），唯一集成者串行合入两任务产物 379ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 2. isolated 规格未冻结 / 规格哈希非法 / 缺 H1 批准引用 → 自动回退 serial 并给明确原因码 337ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 3. isolated 写域重叠（src vs src/sub、共享 package-lock.json）→ WRITE_SCOPE_OVERLAP 回退串行 752ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 4. isolated 隔离端口/临时目录冲突或任务数超 2 → 回退 serial（ISOLATION_CONFLICT / PARALLEL_LIMIT_EXCEEDED） 432ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:25:52
+   Duration  3.06s (transform 135ms, setup 0ms, collect 181ms, tests 2.19s, environment 0ms, prepare 220ms)
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
