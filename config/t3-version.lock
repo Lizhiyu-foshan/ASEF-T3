@@ -11,8 +11,9 @@ capability_matrix_ref: reports/M0/capabilities.md
 harnesses:
   - id: opencode
     kind: native-provider
-    executable: D:\OpenCode\resources\opencode-cli.exe
-    version: 2.5.1
+    # 2026-12-25 重核更新（用户批准「opencode可以更新为实测的版本V2.6.7」，DEV-024 同批）：路径随安装器迁移更新，二进制 sha256:28499b3e75eacb560f2c0ddfa83426a74aa9341b5ee589416adaf69ce6a229bb
+    executable: D:\OpenCode\opencode-cli.exe
+    version: 2.6.7
     model_slug: zai-coding-plan/glm-5.3
     runtime_mode_tested: approval-required
     evidence_ref: reports/M0/M0-04/p0-04-execution.md#m0-04a

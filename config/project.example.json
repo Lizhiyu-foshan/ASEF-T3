@@ -12,6 +12,7 @@
     },
     "paths": {
       "workspace": "D:/projects/my-project",
+      "inbox": "D:/ASEF-T3/swarm-inbox",
       "sandbox": "D:/projects/my-project/.asef-sandbox",
       "delivery": "D:/projects/my-project/.asef-delivery",
       "reports": "D:/projects/my-project/.asef-reports"
@@ -71,16 +72,46 @@
     "fallback": {
       "implementer": {
         "chain": [
-          { "provider": "acpRegistry_kimicode", "model": "kimi-code/k3.1-pro", "reasoningEffort": "high", "triggerOn": ["quota_exhausted"] },
-          { "provider": "opencode", "model": "opencode/glm-5.3-flash", "reasoningEffort": "medium", "triggerOn": ["quota_exhausted", "model_error"] }
+          {
+            "provider": "acpRegistry_kimicode",
+            "model": "kimi-code/k3.1-pro",
+            "reasoningEffort": "high",
+            "triggerOn": [
+              "quota_exhausted"
+            ]
+          },
+          {
+            "provider": "opencode",
+            "model": "opencode/glm-5.3-flash",
+            "reasoningEffort": "medium",
+            "triggerOn": [
+              "quota_exhausted",
+              "model_error"
+            ]
+          }
         ],
         "maxRetries": 2,
         "retryGapMinutes": 20
       },
       "auditor": {
         "chain": [
-          { "provider": "codex", "model": "gpt-6.3-astra", "reasoningEffort": "high", "triggerOn": ["quota_exhausted"] },
-          { "provider": "opencode", "model": "zai-coding-plan/glm-5.3", "reasoningEffort": "high", "triggerOn": ["quota_exhausted", "network_error"] }
+          {
+            "provider": "codex",
+            "model": "gpt-6.3-astra",
+            "reasoningEffort": "high",
+            "triggerOn": [
+              "quota_exhausted"
+            ]
+          },
+          {
+            "provider": "opencode",
+            "model": "zai-coding-plan/glm-5.3",
+            "reasoningEffort": "high",
+            "triggerOn": [
+              "quota_exhausted",
+              "network_error"
+            ]
+          }
         ],
         "maxRetries": 1,
         "retryGapMinutes": 30
@@ -98,7 +129,12 @@
   "delivery": {
     "mode": "EXPORT_ONLY",
     "target": "EXPORT_ONLY",
-    "allowed_targets": ["EXPORT_ONLY", "PR_ONLY", "STAGING", "PRODUCTION"],
+    "allowed_targets": [
+      "EXPORT_ONLY",
+      "PR_ONLY",
+      "STAGING",
+      "PRODUCTION"
+    ],
     "targetEnv": "STAGING",
     "autoRollback": true
   }
