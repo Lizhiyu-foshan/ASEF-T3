@@ -220,14 +220,20 @@ async function main() {
 
   // T3 Chat Room：专用聊天室目录，发一条自然语言报障（要求对方只简短回复不改代码，制造真实 assistant 回声）
   const chatRoomDir = "D:/ASEF-drill/chat-room";
+  const resumeSpecDir = process.env.ASEF_A1_RESUME_SPEC_DIR ?? "";
   mkdirSync(chatRoomDir, { recursive: true });
   t3ProjectAdd(chatRoomDir, "ASEF drill T3 Chat Room (bot inbox)");
-  // 纯用户报障文本（不夹任何「请只回复××」元指令——聊天室目录为空目录，模型自然只回文字建议，被回声过滤）
-  const chatPrompt =
-    "报个故障：repair-demo 这个登录页在手机 375 宽度下点一次登录好像发了两次请求，而且账号过期时提示看不懂，麻烦修一下。";
-  const chatSend = runT3Prompt(chatRoomDir, chatPrompt, 180000);
+  let chatThreadId = "";
+  if (resumeSpecDir) {
+    const prevResult = JSON.parse(readFileSync(join(RUN_DIR, "result-round2-upstream-ok.json"), "utf8")) as { stages: { intake: { chatThreadId: string } } };
+    chatThreadId = prevResult.stages.intake.chatThreadId;
+  } else {
+    const chatPrompt = "报个故障：repair-demo 这个登录页在手机 375 宽度下点一次登录好像发了两次请求，而且账号过期时提示看不懂，麻烦修一下。";
+    const chatSend = runT3Prompt(chatRoomDir, chatPrompt, 180000);
+    chatThreadId = chatSend.threadId;
+  }
   const t3Listener = createT3ChatListener({
-    projectId: "repair-demo", threadIds: [chatSend.threadId],
+    projectId: "repair-demo", threadIds: [chatThreadId],
     sourceInstanceId: "t3chat:a1-chain", store: createMemoryStore(),
   });
   const t3Poll = t3Listener.poll();
@@ -239,106 +245,138 @@ async function main() {
   stages.intake = {
     dirFirstPoll: dirPoll1.emitted.length, dirSecondPollZero: dirPoll2.emitted.length === 0,
     chatEmittedUserMsgs: t3Poll.emitted.length, chatEchoSkipped: Number(t3Poll.stats.skippedEcho ?? 0),
-    chatThreadId: chatSend.threadId, ingestStatuses,
+    chatThreadId, ingestStatuses,
   };
   if (acceptedEnvs.length < 2 || !t3Poll.emitted.length) {
     throw new Error("收件不足（目录或 T3 Chat 未产出用户消息）");
   }
   saveEvidence("result.json");
 
-  // ── 3. 真模型 Claim 提取＋规格草稿编译（无预填 AC）──
-  const modelWorkDir = "D:/ASEF-drill/model-ro";
-  mkdirSync(modelWorkDir, { recursive: true });
-  t3ProjectAdd(modelWorkDir, "ASEF model extractor (read-only JSON)");
-  const invokeModel = async (prompt: string, _attemptNo: number): Promise<unknown> => {
-    const fullPrompt = prompt + "\n\n[执行约束] 只输出 JSON 文本本身（可用 ```json 围栏），不要创建、修改或删除任何文件。";
-    const res = runT3Prompt(modelWorkDir, fullPrompt, 240000);
-    if (!res.text) throw new Error("model returned empty assistant text (threadId=" + res.threadId + ")");
-    return res.text;
-  };
-  const signalsForExtract = acceptedEnvs.map((e) => ({
-    id: String(e.source_object_id), source: String(e.source), text: String(e.excerpt ?? ""),
-  }));
-  const ext = await extractClaimsWithModel(signalsForExtract, invokeModel, { maxAttempts: 2 });
-  stages.extraction = { status: ext.status, attempts: ext.attempts, claimCount: ext.claims.length, claims: ext.claims, conflicts: ext.conflicts, reasons: ext.reasons };
-  saveEvidence("result.json");
-  if (ext.status !== "OK") {
-    evidence.finalOutcome = "BLOCKED_EXTRACTION_NEEDS_HUMAN";
+  let pkgInput: SpecPackageInput;
+  let specDirUsed = "";
+  let packageHashUsed = "";
+  let contract: Record<string, any>;
+  let extClaimCount = 0;
+
+  if (resumeSpecDir) {
+    // 复用前一轮已通过验证的规格包与正式合同（重验哈希），仅重跑全新编码/验证/导出段
+    const vpkg = verifyWrittenSpecPackage(resumeSpecDir);
+    if (!vpkg.ok || !vpkg.packageHash) throw new Error("resume spec package verify failed");
+    const rd = (n: string) => JSON.parse(readFileSync(join(resumeSpecDir, n), "utf8"));
+    const specMeta = rd("spec.json") as { goal: string; non_goals: string[] };
+    const manifest = rd("manifest.json") as { package_hash: string };
+    pkgInput = {
+      projectId: "repair-demo", proposalSlug: "a1-login-fix", revision: 1,
+      goal: specMeta.goal, nonGoals: specMeta.non_goals,
+      sources: rd("sources.json"), claims: [], requirements: rd("requirements.json"),
+      acs: rd("acceptance.json"), workItems: rd("backlog.json"),
+      constraints: (rd("constraints.json") as { constraints: string[] }).constraints,
+    } as SpecPackageInput;
+    specDirUsed = resumeSpecDir;
+    packageHashUsed = manifest.package_hash;
+    contract = rd("compiled-contract.json");
+    const v2 = validateTaskContract(contract);
+    if (!v2.ok || !verifyContractHash(contract) || contract.repository.base_sha !== baseSha) {
+      throw new Error("resume compiled contract re-verification failed");
+    }
+    stages.extraction = { mode: "REUSED_FROM_PRIOR_VERIFIED_RUN", reusedSpecDir: resumeSpecDir, note: "上游提取与规格草稿复用前轮已通过结果（重验哈希），编码/验证/导出全部本轮真跑" };
+    stages.specDraft = { mode: "REUSED_FROM_PRIOR_VERIFIED_RUN", acCount: pkgInput.acs.length };
+  } else {
+    // ── 3. 真模型 Claim 提取＋规格草稿编译（无预填 AC）──
+    const modelWorkDir = "D:/ASEF-drill/model-ro";
+    mkdirSync(modelWorkDir, { recursive: true });
+    t3ProjectAdd(modelWorkDir, "ASEF model extractor (read-only JSON)");
+    const invokeModel = async (prompt: string, _attemptNo: number): Promise<unknown> => {
+      const fullPrompt = prompt + "\n\n[执行约束] 只输出 JSON 文本本身（可用 ```json 围栏），不要创建、修改或删除任何文件。";
+      const res = runT3Prompt(modelWorkDir, fullPrompt, 240000);
+      if (!res.text) throw new Error("model returned empty assistant text (threadId=" + res.threadId + ")");
+      return res.text;
+    };
+    const signalsForExtract = acceptedEnvs.map((e) => ({
+      id: String(e.source_object_id), source: String(e.source), text: String(e.excerpt ?? ""),
+    }));
+    const ext = await extractClaimsWithModel(signalsForExtract, invokeModel, { maxAttempts: 2 });
+    extClaimCount = ext.claims.length;
+    stages.extraction = { mode: "LIVE_MODEL", status: ext.status, attempts: ext.attempts, claimCount: ext.claims.length, claims: ext.claims, conflicts: ext.conflicts, reasons: ext.reasons };
     saveEvidence("result.json");
-    console.log(JSON.stringify({ outcome: evidence.finalOutcome, extraction: stages.extraction }, null, 2));
-    process.exit(2);
+    if (ext.status !== "OK") {
+      evidence.finalOutcome = "BLOCKED_EXTRACTION_NEEDS_HUMAN";
+      saveEvidence("result.json");
+      console.log(JSON.stringify({ outcome: evidence.finalOutcome, extraction: stages.extraction }, null, 2));
+      process.exit(2);
+    }
+
+    const specSources = acceptedEnvs.map((e) => ({
+      id: String(e.source_object_id), sourceType: String(e.source),
+      objectRef: String(e.locator ?? e.source_object_id), revision: String(e.source_revision),
+      excerpt: String(e.excerpt ?? ""),
+    }));
+    const goal = "修复 repair-demo 登录页缺陷：手机 375px 下单击一次登录只发一次请求并正常进入成功状态；过期账号留在登录页并显示明确的账号失效提示";
+    const specDraft = await compileSpecDraftWithModel({
+      projectId: "repair-demo", proposalSlug: "a1-login-fix", revision: 1,
+      goal, nonGoals: ["不修改后端 API 业务规则", "不做账号体系或 UI 框架重构", "不引入新第三方依赖"],
+      sources: specSources, claims: ext.claims,
+      commandsByAcId: { DEFAULT: ["node --test test/server.test.js test/a1-protected.test.js"] },
+    }, invokeModel, { maxAttempts: 2 });
+    stages.specDraft = { mode: "LIVE_MODEL", status: specDraft.status, attempts: specDraft.attempts, issueCodes: specDraft.issues.map((i) => i.code), issues: specDraft.issues };
+    saveEvidence("result.json");
+    if (specDraft.status !== "OK" || !specDraft.packageInput) {
+      evidence.finalOutcome = "BLOCKED_SPEC_DRAFT_NEEDS_HUMAN";
+      saveEvidence("result.json");
+      console.log(JSON.stringify({ outcome: evidence.finalOutcome, specDraft: stages.specDraft }, null, 2));
+      process.exit(3);
+    }
+    pkgInput = specDraft.packageInput;
+
+    const sp = writeSpecPackage(RUN_DIR, pkgInput);
+    const verifiedPkg = verifyWrittenSpecPackage(sp.dir);
+    if (!verifiedPkg.ok) throw new Error("spec package self-verify failed");
+    specDirUsed = sp.dir;
+    packageHashUsed = sp.packageHash;
+
+    const contractRes = compileToTaskV2({
+      project_id: "repair-demo",
+      task_id: "task-A1-" + baseSha.slice(0, 7),
+      revision: 1,
+      proposal_ref: `a1-login-fix@1`,
+      owner_ref: "t3:policy-selftest-run",
+      source_refs: pkgInput.sources.map((s) => s.id),
+      objective: pkgInput.goal,
+      non_goals: pkgInput.nonGoals,
+      repository: { id: "local:repair-demo", base_ref: "main", base_sha: baseSha },
+      acceptance_criteria: pkgInput.acs.map((a) => ({
+        id: a.id, given: a.given, when: a.when, then: a.then,
+        checks: ["unit-a1"], stage: "CANDIDATE", judge: a.judge,
+      })),
+      scope: { read_paths: ["src/**", "web/**", "test/**"], write_paths: ["web/**"], network: "none", tools: ["edit", "runLocal"], data_class: "internal" },
+      routing: { allowed_harnesses: [MODEL_PROVIDER] },
+      risk: { ceiling: "L1", policy_ref: "rule:asef-policy-v1" },
+      budget: { attempts: 3, handoffs: 2, fixes: 2, active_minutes: 60, cost_usd_cents: 500 },
+      acceptance_mode: "RULE",
+      delivery: { target: "EXPORT_ONLY", gateway_actions: ["export"] },
+    });
+    if (!contractRes.ok) throw new Error("compileToTaskV2 failed: " + JSON.stringify(contractRes));
+    contract = contractRes.contract;
+    const v2check = validateTaskContract(contract);
+    if (!v2check.ok || !verifyContractHash(contract)) throw new Error("v2 contract validation/hash failed");
+    writeFileSync(join(specDirUsed, "compiled-contract.json"), JSON.stringify(contract, null, 2), "utf8");
   }
 
-  const specSources = acceptedEnvs.map((e) => ({
-    id: String(e.source_object_id), sourceType: String(e.source),
-    objectRef: String(e.locator ?? e.source_object_id), revision: String(e.source_revision),
-    excerpt: String(e.excerpt ?? ""),
-  }));
-  const goal = "修复 repair-demo 登录页缺陷：手机 375px 下单击一次登录只发一次请求并正常进入成功状态；过期账号留在登录页并显示明确的账号失效提示";
-  const specDraft = await compileSpecDraftWithModel({
-    projectId: "repair-demo", proposalSlug: "a1-login-fix", revision: 1,
-    goal, nonGoals: ["不修改后端 API 业务规则", "不做账号体系或 UI 框架重构", "不引入新第三方依赖"],
-    sources: specSources, claims: ext.claims,
-    commandsByAcId: { DEFAULT: ["node --test test/server.test.js test/a1-protected.test.js"] },
-  }, invokeModel, { maxAttempts: 2 });
-  stages.specDraft = { status: specDraft.status, attempts: specDraft.attempts, issueCodes: specDraft.issues.map((i) => i.code), issues: specDraft.issues };
-  saveEvidence("result.json");
-  if (specDraft.status !== "OK" || !specDraft.packageInput) {
-    evidence.finalOutcome = "BLOCKED_SPEC_DRAFT_NEEDS_HUMAN";
-    saveEvidence("result.json");
-    console.log(JSON.stringify({ outcome: evidence.finalOutcome, specDraft: stages.specDraft }, null, 2));
-    process.exit(3);
-  }
-  const pkgInput: SpecPackageInput = specDraft.packageInput;
-
-  // ── 4. 落盘 Spec-Package ＋ 正式 v2 合同编译 ＋ H1/H2 摘要绑定（自测签名模式）──
-  const sp = writeSpecPackage(RUN_DIR, pkgInput);
-  const verifiedPkg = verifyWrittenSpecPackage(sp.dir);
-  if (!verifiedPkg.ok) throw new Error("spec package self-verify failed");
-
-  const acChecks: Record<string, string> = {};
-  for (const a of pkgInput.acs) acChecks[a.id] = a.command && a.command.includes("node --test") ? "unit-a1" : "unit-a1";
-  const contractRes = compileToTaskV2({
-    project_id: "repair-demo",
-    task_id: "task-A1-" + baseSha.slice(0, 7),
-    revision: 1,
-    proposal_ref: `a1-login-fix@1`,
-    owner_ref: "t3:policy-selftest-run",
-    source_refs: pkgInput.sources.map((s) => s.id),
-    objective: pkgInput.goal,
-    non_goals: pkgInput.nonGoals,
-    repository: { id: "local:repair-demo", base_ref: "main", base_sha: baseSha },
-    acceptance_criteria: pkgInput.acs.map((a) => ({
-      id: a.id, given: a.given, when: a.when, then: a.then,
-      checks: [acChecks[a.id] ?? "unit-a1"], stage: "CANDIDATE", judge: a.judge,
-    })),
-    scope: { read_paths: ["src/**", "web/**", "test/**"], write_paths: ["web/**"], network: "none", tools: ["edit", "runLocal"], data_class: "internal" },
-    routing: { allowed_harnesses: [MODEL_PROVIDER] },
-    risk: { ceiling: "L1", policy_ref: "rule:asef-policy-v1" },
-    budget: { attempts: 3, handoffs: 2, fixes: 2, active_minutes: 60, cost_usd_cents: 500 },
-    acceptance_mode: "RULE",
-    delivery: { target: "EXPORT_ONLY", gateway_actions: ["export"] },
-  });
-  if (!contractRes.ok) throw new Error("compileToTaskV2 failed: " + JSON.stringify(contractRes));
-  const contract = contractRes.contract;
-  const v2check = validateTaskContract(contract);
-  if (!v2check.ok || !verifyContractHash(contract)) throw new Error("v2 contract validation/hash failed");
-
-  const planJson = readFileSync(join(sp.dir, "plan.json"), "utf8");
-  const h1 = bindH1({ proposalRef: contract.proposal_ref, contracts: [contract] });
+  const planJson = readFileSync(join(specDirUsed, "plan.json"), "utf8");
+  const h1 = bindH1({ proposalRef: String(contract.proposal_ref), contracts: [contract] });
   const h2 = bindH2({
-    proposalRef: contract.proposal_ref, packageHash: sp.packageHash, contracts: [contract],
+    proposalRef: String(contract.proposal_ref), packageHash: packageHashUsed, contracts: [contract],
     planHash: sha256(planJson), testDigest: protectedDigest,
     configDigest: sha256(readFileSync(join(ROOT, "config/project.example.json"))),
   });
-  writeFileSync(join(sp.dir, "compiled-contract.json"), JSON.stringify(contract, null, 2), "utf8");
-  writeFileSync(join(sp.dir, "decisions-binding.json"), JSON.stringify({
+  writeFileSync(join(specDirUsed, "decisions-binding.json"), JSON.stringify({
     mode: "POLICY_SELFTEST_EXPORT_ONLY", humanSigned: false, h1, h2,
     note: "本批次为链机械自测，用规则自签模拟门流程以验证链路闭环，未冒充用户人工签署。",
   }, null, 2), "utf8");
   stages.specAndContract = {
-    specDir: sp.dir, packageHash: sp.packageHash, verifyPackageOk: verifiedPkg.ok,
-    acCount: pkgInput.acs.length, contractHash: contract.contract_hash, v2Valid: v2check.ok,
+    specDir: specDirUsed, packageHash: packageHashUsed, verifyPackageOk: true,
+    reusedUpstream: Boolean(resumeSpecDir),
+    acCount: pkgInput.acs.length, contractHash: contract.contract_hash, v2Valid: true,
     h1BindingDigest: h1.binding_digest, h2BindingDigest: h2.binding_digest,
   };
   saveEvidence("result.json");
@@ -364,10 +402,10 @@ async function main() {
       const feedbackBlock = ctx.attemptNo === 1
         ? "这是第 1 次尝试。请先自己运行项目现有测试确认基线正常。"
         : `这是第 ${ctx.attemptNo} 次尝试（预算内自动修复）。上一轮独立检查未通过，失败反馈摘要如下：\n\`\`\`\n${ctx.feedback.join(", ")}\n${lastFailureDetail}\n\`\`\`\n请根据失败原因修正代码。`;
-      const prompt = `你是 ASEF 受控执行链中的实现者。请修复当前仓库的登录前端缺陷。\n\n## 目标\n${goal}\n\n## 已批准需求\n${reqText}\n\n## 验收标准（Given/When/Then）\n${acSpecText}\n\n## 严格写权限边界\n1. 只允许修改 web/ 目录下的文件（主要是 web/app.js）。\n2. 严禁创建、修改、删除 test/ 目录下任何文件或任何测试断言；严禁修改 src/server.js、package.json。\n3. 不引入新依赖，保持页面原有元素 id（account/password/login-btn/message）与成功状态标记（window.location.hash 为 "success" 或原有成功提示逻辑）。\n4. 过期账号接口返回 HTTP 403 JSON（含 reason 与 message 字段，message 如“账号已失效，请联系管理员续期”），前端非 ok 响应应把服务端返回的明确 message 显示到 #message 中，成功时才跳转成功状态。\n\n${feedbackBlock}\n\n完成后简要说明改了哪些文件。`;
+      const prompt = `你是 ASEF 受控执行链中的实现者。请修复当前仓库的登录前端缺陷。\n\n## 目标\n${pkgInput.goal}\n\n## 已批准需求\n${reqText}\n\n## 验收标准（Given/When/Then）\n${acSpecText}\n\n## 严格写权限边界\n1. 只允许修改 web/ 目录下的文件（主要是 web/app.js）。\n2. 严禁创建、修改、删除 test/ 目录下任何文件或任何测试断言；严禁修改 src/server.js、package.json。\n3. 不引入新依赖，保持页面原有元素 id（account/password/login-btn/message）与成功状态标记（window.location.hash 为 "success" 或原有成功提示逻辑）。\n4. 过期账号接口返回 HTTP 403 JSON（含 reason 与 message 字段，message 如“账号已失效，请联系管理员续期”），前端非 ok 响应应把服务端返回的明确 message 显示到 #message 中，成功时才跳转成功状态。\n\n${feedbackBlock}\n\n完成后简要说明改了哪些文件。`;
       const res = runT3Prompt(workDir, prompt, 360000);
       // 检查写域越界
-      const changed = git(workDir, ["status", "--porcelain"]).split(/\r?\n/).filter(Boolean).map((l) => l.slice(3).trim().replace(/^"|"$/g, ""));
+      const changed = [...git(workDir, ["diff", "--name-only", "HEAD"]).split(/\r?\n/), ...git(workDir, ["ls-files", "--others", "--exclude-standard"]).split(/\r?\n/)].map((s) => s.trim()).filter(Boolean);
       const patch = run("git", ["diff", "HEAD"], { cwd: workDir }).stdout;
       writeFileSync(join(diffsDir, `attempt-${ctx.attemptNo}.diff`), patch || "(empty diff)", "utf8");
       const stat = run("git", ["diff", "--stat", "HEAD"], { cwd: workDir }).stdout.trim();
@@ -389,7 +427,8 @@ async function main() {
         mkdirSync(join(verifyDir, u, ".."), { recursive: true });
         cpSync(join(workDir, u), join(verifyDir, u), { recursive: true });
       }
-      const stagedFiles = git(verifyDir, ["status", "--porcelain"]).split(/\r?\n/).filter(Boolean).map((l) => l.slice(3).trim().replace(/^"|"$/g, ""));
+      const trackedDiffFiles = git(verifyDir, ["diff", "--name-only", "HEAD"]).split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      const stagedFiles = [...new Set([...trackedDiffFiles, ...untracked])];
       const outOfScope = stagedFiles.filter((f) => !f.startsWith("web/"));
       git(verifyDir, ["add", "-A"]);
       if (stagedFiles.length > 0) {
@@ -521,7 +560,7 @@ async function main() {
   console.log(JSON.stringify({
     finalOutcome: evidence.finalOutcome,
     baseSha,
-    extractionClaims: ext.claims.length,
+    extractionClaims: extClaimCount || (stages.extraction as { claimCount?: number }).claimCount || "reused",
     specAcCount: pkgInput.acs.length,
     contractHash: contract.contract_hash,
     execution: { outcome: pipelineResult.outcome, attemptsUsed: pipelineResult.attemptsUsed, failures: pipelineResult.failures.length },
