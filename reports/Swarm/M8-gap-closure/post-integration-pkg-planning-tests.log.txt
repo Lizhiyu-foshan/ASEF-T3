@@ -1,0 +1,13 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/planning/tests/i03-impact-contract.test.ts (11 tests) 24ms
+ ✓ packages/planning/tests/m904-contract.test.ts (4 tests) 15ms
+ ✓ packages/planning/tests/m804-contract.test.ts (15 tests) 37ms
+
+ Test Files  3 passed (3)
+      Tests  30 passed (30)
+   Start at  00:07:22
+   Duration  1.51s (transform 556ms, setup 0ms, collect 950ms, tests 76ms, environment 2ms, prepare 900ms)
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m

@@ -1,0 +1,13 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/m8-gap-propagation-contract.test.mts (7 tests) 25ms
+ ✓ scripts/tests/m8-gap-intake-contract.test.mts (7 tests) 111ms
+ ✓ scripts/tests/m8-gap-freeze-v2-contract.test.mts (7 tests) 40ms
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  00:07:14
+   Duration  2.13s (transform 858ms, setup 0ms, collect 2.25s, tests 176ms, environment 1ms, prepare 927ms)
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m

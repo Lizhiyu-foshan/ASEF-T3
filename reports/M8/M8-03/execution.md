@@ -39,3 +39,14 @@
 
 - 真实 LLM 提取与双 Harness 实评随 M8-06 集成验收（本任务交付结构层：提取/评审/冻结契约）
 - ledger DecisionRecord 绑定（H1 决定版本化）随集成 E2E；本任务授权门为声明式角色校验
+
+---
+
+## 补记（2026-12-26 UTC 2026-12-25T16:11:12.986Z）：freeze 输出升级为完整 TaskContract v2（DEV-026，旧函数保持兼容）
+
+- **缺口**：旧 `freezeDraft`（上文）产出的 `FrozenContract` 为 `asef.task/v2` 名义 schema_version 但仅含子集字段（`contract_id`/`contract_digest`/`ac_id`），缺 17 个 v2 必填字段中的 14 个，且 AC 键名非 v2 的 `id`。M8-06 归档冻结件亦属该历史形态（归档证据不改写）。
+- **修复（M8-GAP-FREEZE，KimiCode 线程 `mcp:a2dc24b5…`）**：新建 `packages/drafting/src/freeze-v2.ts` 导出 `freezeTaskContractV2`（旧 `freeze.ts` 一行未改，`m803` 14 例原样全绿）：
+  - 先原序执行 `freezeDraft` 全部门（NO_REVIEW/FINDING_DRAFT_MISMATCH/REVIEW_DIGEST_MISMATCH/CONFLICT/AMBIGUITY_UNRESOLVED/UNAUTHORIZED_SIGNATORY）；
+  - 再执行 AC claim 追溯（AC_WITHOUT_CLAIM/UNKNOWN_CLAIM_REF）、v2 字段格式（INVALID_V2_FIELD）与每 AC 检查非空（CHECKS_REQUIRED）；
+  - 显式挑选 schema 允许键（根与 AC 均满足 `additionalProperties: false`），以 JCS canonical JSON 计算 `contract_hash`；评审摘要/旧冻结摘要/决议存于 `trace` 伴随返回。
+- **验证**：新契约测试 7/7，其中直接调用 `packages/contracts` 真 Ajv `validateTaskContract` 与真 `verifyContractHash` 均返回通过；drafting 包 35 例全绿；drafting tsc 0。后续正式 v2 冻结统一使用 `freezeTaskContractV2`（或 I02 `compileToTaskV2`）；旧 `freezeDraft` 仅作历史兼容保留。

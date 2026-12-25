@@ -86,7 +86,7 @@ export interface ChannelRoutingDecision {
   - `schema_version: "asef.signal/v2"`、`source: "IM"`、`operation: "UPSERT"`、`project_id: entry.projectId ?? meta.projectId`、`source_instance: sourceInstance`、`source_object_id: entry.messageId`、`source_revision: String(version)`（`version = entry.version ?? 1`）。
   - 所有字段对同输入确定（**不含任何 `Date.now()` / 当前时钟**）：
     - `content_hash = "sha256:" + createHash("sha256").update(entry.text, "utf8").digest("hex")`
-    - `delivery_id = "delivery-im-" + sha256Hex(sourceInstance + "\0" + entry.messageId + "\0" + String(version)).slice(0, 24)`（同一 sourceInstance+messageId+version 重复投递 → 同 delivery_id 且信封字节完全一致 → 真实 intake 判 `DUPLICATE`；同 messageId 同 version 不同 text → `intake` 因同投递键不同内容或同 revision 不同 content_hash 判 `QUARANTINED`）。
+    - `const projectId = entry.projectId ?? meta.projectId`，`identity = [projectId, sourceInstance, entry.messageId, String(version)].join("\0")`，`delivery_id = "delivery-im-" + sha256Hex(identity).slice(0, 24)`（【2026-12-26 协调者 SPEC 公式修订裁决，Kimi 线程 mcp:63238b51 指出原公式漏 projectId 与跨项目测试冲突】：真实 `intake` 投递去重键是 `[source_instance, delivery_id]`，不含 project_id；若哈希不含 projectId，不同项目共用 sourceInstance+messageId 会撞投递键误隔离。纳入有效 projectId 后：同一项目+sourceInstance+messageId+version 重投信封字节完全一致 → `DUPLICATE`；同项目同版本异文 → `QUARANTINED`；跨项目同 messageId → delivery_id 不同各自 `ACCEPTED`，互不合并且不互相隔离）。
     - `signal_id = "sig-im-" + sha256Hex(sourceInstance + "\0" + entry.messageId + "\0" + String(version)).slice(0, 24)`（与 delivery 键确定关联）。
     - `occurred_at = new Date(entry.at).toISOString()`、`received_at = occurred_at`。
     - `excerpt = entry.text`、`actor_ref = "im:" + entry.authorId`、`classification = entry.scope === "PRIVATE_DM" ? "restricted" : "internal"`、`locator = sourceInstance + "#" + entry.messageId`。

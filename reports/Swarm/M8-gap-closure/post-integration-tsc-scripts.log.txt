@@ -1,0 +1,10 @@
+scripts/tests/m8-gap-intake-contract.test.mts(174,38): error TS2345: Argument of type '{ document: { title: string; status: string; snapshot_ref: string; snapshot_sha256: string; locator: string; }; schema_version: "asef.signal/v2"; signal_id: string; project_id: string; source: SignalSource; ... 14 more ...; prototype?: SignalPrototype; }' is not assignable to parameter of type 'SignalV2Envelope'.
+  The types of 'document.status' are incompatible between these types.
+    Type 'string' is not assignable to type '"APPROVED" | "DRAFT" | "SUPERSEDED"'.
+scripts/tests/m8-gap-intake-contract.test.mts(182,40): error TS2345: Argument of type 'SignalV2Envelope | { document: { title: string; status: string; snapshot_ref: string; snapshot_sha256: string; locator: string; }; schema_version: "asef.signal/v2"; signal_id: string; ... 16 more ...; prototype?: SignalPrototype | undefined; }' is not assignable to parameter of type 'SignalV2Envelope'.
+  Type '{ document: { title: string; status: string; snapshot_ref: string; snapshot_sha256: string; locator: string; }; schema_version: "asef.signal/v2"; signal_id: string; project_id: string; source: SignalSource; ... 14 more ...; prototype?: SignalPrototype; }' is not assignable to type 'SignalV2Envelope'.
+    The types of 'document.status' are incompatible between these types.
+      Type 'string' is not assignable to type '"APPROVED" | "DRAFT" | "SUPERSEDED"'.
+scripts/tests/m8-gap-propagation-contract.test.mts(83,16): error TS2339: Property 'push' does not exist on type 'readonly PropagationAsset[]'.
+scripts/tests/m8-gap-propagation-contract.test.mts(122,16): error TS2339: Property 'push' does not exist on type 'readonly PropagationAsset[]'.
+scripts/tests/m8-gap-propagation-contract.test.mts(131,16): error TS2339: Property 'push' does not exist on type 'readonly PropagationAsset[]'.

@@ -38,3 +38,13 @@
 - 真实渠道适配器（IM/纪要/日志/GitHub Issue 推送等）随 M8-03+ 渠道层；本任务交付映射器＋游标＋R04 修复
 - e2e-m4.mts 手工补字段（演练脚本）随 M8-06 重跑时移除——生产链路已不需要
 - 六源真实接入证据沿 M4-05 口径（本机实例形态），云端后延
+
+---
+
+## 补记（2026-12-26 UTC 2026-12-25T16:11:12.986Z）：DEV-026 渠道与幂等剩余缺口关闭（不改写上文 2026-12-23 历史正文）
+
+- **历史边界说明**：上文 §4「真实渠道适配器随 M8-03+ 渠道层」系 2026-12-23 当时记录，后续未同步——12-24 提交 `c7d173e`（M8-02r）已补 5 个文件适配器＋GitHub Issues 适配器与 `replaySixSources`。Codex 2026-12-25 M8 审计据此报告正文判 FAIL（原报告 `cross-audit-M8-20261225T150205.md` 保留不改）。
+- **本轮真修（M8-GAP-INTAKE，KimiCode 线程 `mcp:63238b51…`）**：
+  1. 修复实测确认的 `github-issues.ts` 轮询幂等 bug：原把 `nowUtc()` 写入 `occurred_at/received_at`，同一 Issue 二次轮询因同 `delivery_id` 不同信封被真实 `intake` 判 `QUARANTINED`；改用上游 `updatedAt`（`--json` 增取）作确定时间与毫秒数字 `source_revision`，缺时间戳用固定哨兵。`createGitHubIssuesAdapter` 重投 100% 幂等。
+  2. 新增 `packages/intake/src/im-channel.ts`：IM 消息适配器（Bot 回声 `BOT_ECHO`、自激 `SELF_LOOP`、默认私聊 `PRIVATE_DM_EXCLUDED`、非法记录分流；`delivery_id` 身份含有效 `projectId` 保证跨项目同消息 ID 隔离不合并）；`classifyChannelEnvelope`（LOG/参考原型/DRAFT 纪要/非批准 PRD 不进提案；全部来源 `codeChangePermittedWithoutHumanGate=false`）；`computeChangeAttemptBudget`（AC-35 纯 LOG 输入 `maxAttempts=0`）。
+- **验证**：新契约测试 7/7；intake 包旧测试 81 过 1 跳；intake tsc 0；全量 847 过 5 跳 EXIT=0；**LIVE 真实 GitHub**（`Lizhiyu-foshan/T3-Test`）连续 3 次 fetch ingest：2 ACCEPTED＋4 DUPLICATE＋0 QUARANTINED（`reports/Swarm/M8-gap-closure/live-github-idempotency.json`）。

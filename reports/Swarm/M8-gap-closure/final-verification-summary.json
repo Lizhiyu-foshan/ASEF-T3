@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-25T16:11:12.986Z",
+  "codeCommit": "a8162eaee8e458d29f8a71828c100219df08ceba",
+  "allGreen": true,
+  "newContractTests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "fullVitest": {
+    "passed": 847,
+    "skipped": 5,
+    "failed": 0,
+    "exit": 0,
+    "log": "final-full-vitest.log.txt"
+  },
+  "packageTests": {
+    "intake": "81 passed / 1 skipped",
+    "planning": "30 passed",
+    "drafting": "35 passed"
+  },
+  "tsc": {
+    "intake": 0,
+    "planning": 0,
+    "drafting": 0,
+    "scripts": 0
+  },
+  "reviewGate": {
+    "pass": 23,
+    "fail": 0,
+    "exit": 0
+  },
+  "liveGithubIdempotency": {
+    "issuesPerFetch": 2,
+    "accepted": 2,
+    "duplicate": 4,
+    "quarantined": 0,
+    "pass": true,
+    "sampleSource": "IM",
+    "sampleRevision": "1798036486000"
+  },
+  "noteOnLogs": "post-integration-*.log.txt 与 post-integration-summary.json 记录了首轮合并时协调者测试自身 TS 类型标注（as const 缺失与 readonly 数组 .push）导致的 tsc-scripts 与 m704 失败——当时 21 个新契约测试已 21/21 全过；修正类型标注后 final-full-vitest.log.txt 与 final-review-gate.log.txt 全部 EXIT=0。失败日志按要求原样保留不删除。",
+  "kimiThreads": {
+    "intake": "mcp:63238b51-52ef-48b5-90b9-b4034a9a47f7 (2 rounds: initial + coordinator adjudication follow-up)",
+    "planning": "mcp:5551ede8-959d-4220-8f43-c8bddba14402",
+    "drafting": "mcp:a2dc24b5-19d7-4ae1-93b8-005aff3bdbef"
+  }
+}

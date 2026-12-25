@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-25T16:06:31.863Z",
+  "guards": {
+    "m8-gap-intake": {
+      "hashGuardExit": 0,
+      "hashGuardOut": "TEST-INTEGRITY OK: 70 protected test files byte-identical\n",
+      "gitStatus": "M packages/intake/src/github-issues.ts\n M scripts/tests/m8-gap-intake-contract.test.mts\n?? SPEC.md\n?? packages/intake/src/im-channel.ts",
+      "changedPaths": [
+        "packages/intake/src/github-issues.ts",
+        "scripts/tests/m8-gap-intake-contract.test.mts",
+        "SPEC.md",
+        "packages/intake/src/im-channel.ts"
+      ],
+      "unexpected": [],
+      "missing": []
+    },
+    "m8-gap-planning": {
+      "hashGuardExit": 0,
+      "hashGuardOut": "TEST-INTEGRITY OK: 70 protected test files byte-identical\n",
+      "gitStatus": "?? SPEC.md\n?? packages/planning/src/propagation.ts",
+      "changedPaths": [
+        "SPEC.md",
+        "packages/planning/src/propagation.ts"
+      ],
+      "unexpected": [],
+      "missing": []
+    },
+    "m8-gap-drafting": {
+      "hashGuardExit": 0,
+      "hashGuardOut": "TEST-INTEGRITY OK: 70 protected test files byte-identical\n",
+      "gitStatus": "?? SPEC.md\n?? packages/drafting/src/freeze-v2.ts",
+      "changedPaths": [
+        "SPEC.md",
+        "packages/drafting/src/freeze-v2.ts"
+      ],
+      "unexpected": [],
+      "missing": []
+    },
+    "mainRepoContainment": {
+      "head": "4a9433ad7c500da7ebf800c470491b763941e2b0",
+      "expectedHead": "4a9433ad7c500da7ebf800c470491b763941e2b0",
+      "mainStatusCleanInCodeAndTests": false,
+      "detail": "M scripts/tests/m8-gap-intake-contract.test.mts"
+    }
+  },
+  "integration": {}
+}

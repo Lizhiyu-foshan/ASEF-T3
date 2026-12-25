@@ -35,3 +35,14 @@
 - 计划/快照为值对象（无持久化）；真实 Run 绑定随 M8-05/M8-06 集成（效果账链路承载）
 - 依赖图跨资产传播失效（资产→资产传递失效）未在本层实现（backlog「沿依赖图生成失效清单」的
   传递闭包部分随 M8-05 计划图一并评估）
+
+---
+
+## 补记（2026-12-26 UTC 2026-12-25T16:11:12.986Z）：基线差异与依赖图传递失效闭环（DEV-026）
+
+- **历史边界说明**：上文 §4「传递闭包随 M8-05 评估」系 2026-12-23 原记；12-24 `cb3e017`（M9-04）已在 `dependency.ts` 实现基础 `propagateInvalidation`，但与 `baseline.ts` 源/合同差异比对分离，且无撤回源/撤回资产禁复用/未知引用拒绝/复用依据闭环。Codex 2026-12-25 指出的正文延期与传递完整性问题在此一并关闭。
+- **修复（M8-GAP-PLANNING，KimiCode 线程 `mcp:5551ede8…`）**：新建 `packages/planning/src/propagation.ts` `computeBaselinePropagation`（纯函数，不改旧文件）：
+  - 源 revision/contentHash 比对＋源撤回（旧有新无）＋`contractDigest` 变化（撤销全部 AUTHORIZATION 旧授权并向下游传播）；
+  - Kahn 拓扑排序环检测 `CYCLE_REJECTED`、未知依赖引用拒绝 `UNKNOWN_DEPENDENCY_REF`（不再静默忽略）、重复 ID 拒绝；
+  - 沿依赖图传递闭包输出 `affected`（含 reasons / viaAssetIds / fromSourceIds 证据链）、`invalidated`、`authorizationRevoked`（不得用于新 Attempt）、`reverify`（受影响 ACTIVE TEST 最小重验集合）、`withdrawnExcluded`（全部 WITHDRAWN 永不复用/重验）、`reusable`（未受影响 ACTIVE 资产附 `INPUT_AND_DEPENDENCY_CLOSURE_UNCHANGED` 依据）。
+- **验证**：新契约测试 7/7（含传递 via 链、源撤回、合同撤权传播、WITHDRAWN 双向排除、零变化零失效、未知引用与环拒绝）；planning 包 30/30；planning tsc 0；全量 847 过 5 跳 EXIT=0。

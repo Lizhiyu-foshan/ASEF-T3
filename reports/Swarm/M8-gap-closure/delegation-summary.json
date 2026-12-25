@@ -1,0 +1,23 @@
+{
+  "finishedAt": "2026-12-25T16:03:02.399Z",
+  "results": [
+    {
+      "id": "m8-gap-intake",
+      "exitCode": 0,
+      "threadId": "mcp:63238b51-52ef-48b5-90b9-b4034a9a47f7",
+      "lastReplyLen": 1592
+    },
+    {
+      "id": "m8-gap-planning",
+      "exitCode": 0,
+      "threadId": "mcp:5551ede8-959d-4220-8f43-c8bddba14402",
+      "lastReplyLen": 521
+    },
+    {
+      "id": "m8-gap-drafting",
+      "exitCode": 0,
+      "threadId": "mcp:a2dc24b5-19d7-4ae1-93b8-005aff3bdbef",
+      "lastReplyLen": 549
+    }
+  ]
+}

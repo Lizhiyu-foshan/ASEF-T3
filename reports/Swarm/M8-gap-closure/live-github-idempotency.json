@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-25T16:11:12.986Z",
+  "method": "createGitHubIssuesAdapter('Lizhiyu-foshan/T3-Test') 默认 gh runner 真实只读拉取 Issues 3 次（每次重新 fetch，真实时间流动），全部信封依次 ingest 进同一 createIntake()",
+  "result": {
+    "issuesPerFetch": 2,
+    "accepted": 2,
+    "duplicate": 4,
+    "quarantined": 0,
+    "pass": true,
+    "sampleSource": "IM",
+    "sampleRevision": "1798036486000"
+  },
+  "note": "纯本地/只读 gh 网络调用，不消耗模型或 Codex 额度；修复前第二次 fetch 因 nowUtc 写入 occurred_at/received_at 导致同 delivery_id 不同内容被误 QUARANTINED"
+}

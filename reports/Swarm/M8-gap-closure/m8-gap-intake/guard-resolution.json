@@ -1,0 +1,10 @@
+{
+  "summary": "Kimi 首轮未改测试并指出 2 处协调者缺陷：①测试 `...prd[0]!` 非可迭代展开笔误（协调者修正该行语法并加注释）；②SPEC delivery_id 哈希漏 projectId 与跨项目隔离测试冲突（协调者修订 SPEC 公式纳入有效 projectId，交由 Kimi 续派改源码）。packages/*/tests 哈希守卫全程 70 文件零改动；scripts/tests 本文件修改纯属协调者，续派前后 Kimi 侧哈希比对记录如下。",
+  "at": "2026-12-25T16:05:55.615Z",
+  "exitCode": 0,
+  "preFollowupCoordinatorAmendedTestSha256": "sha256:f1f0b81215302332e66bf1c44cd9e08a164e0fc29de3caefdd718fcae9578b54",
+  "postKimiTurnTestSha256": "sha256:f1f0b81215302332e66bf1c44cd9e08a164e0fc29de3caefdd718fcae9578b54",
+  "kimiTouchedTestInFollowup": false,
+  "stdout": "{\"threadId\":\"mcp:63238b51-52ef-48b5-90b9-b4034a9a47f7\",\"runId\":\"run:thread:mcp%3A63238b51-52ef-48b5-90b9-b4034a9a47f7:ordinal:2\",\"status\":\"completed\",\"reply\":\"本轮仅修改 [packages/intake/src/im-channel.ts:101](D:/ASEF-T3/sandboxes/m8-gap-intake/packages/intake/src/im-channel.ts:101)：\\n\\n- 计算有效 `projectId = value.projectId ?? meta.projectId`。\\n- identity 更新为 `[projectId, sourceInstance, messageId, String(version)].join(\\\"\\\\0\\\")`。\\n- `signal_id` 与 `delivery_id` 继续共用该哈希；`project_id` 复用同一有效项目值。\\n\\n均在沙箱根目录实际重跑：\\n\\n1. `npx vitest run scripts/tests/m8-gap-intake-contract.test.mts`  \\n   **exit 0；7/7 tests passed。**\\n2. `npx vitest run packages/intake/tests`  \\n   **exit 0；11 个测试文件通过，81 passed，1 skipped。**\\n3. `npx tsc -p packages/intake/tsconfig.json --noEmit`  \\n   **exit 0；0 类型错误。**\\n\\n未触碰任何测试、配置、SPEC 或 `github-issues.ts`，无未尽事项。\",\"error\":null}\n",
+  "stderr": ""
+}

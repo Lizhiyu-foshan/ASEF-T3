@@ -141,4 +141,4 @@
 | **B（一句话到可运行 MVP）** | **未开工 / 下一候选主场景** | 提案 §1.1 / S01 四缺口追问、U01、I04 模块已就绪 | 需真模型生成完整原型＋独立测试与真人门签署后方可申请 |
 | **多通道签署框架** | 引擎＋注册表＋适配器＋选项一致性已落码 | `packages/policy/src/signing/`（`createMultiChannelSigner`、CAS 与同步窗异票冲突冻结/仲裁、主控 Harness 自动匹配、bot adapter 可换、选项 parity 硬约束）；契约测试 8＋2＋6 全绿 | A1/A2 实操所用双端桥为 `dual-sign.ts`；后续统一迁移 `createMultiChannelSigner`＋`buildHostQuestionFromRequest` |
 | **Codex 交叉审计** | **配额挂起清零；M3–M9 今日实审全部为 INCONSISTENT** | 用户改令「跑到额度耗尽」后 M3–M9 全部完成，额度未耗尽（`codex-audit-batch-summary.json`）：M3 7/8、M4 7/11、M5 5/7、M6 10/12、M7 11/12、M8 6/11、M9 5/7 | 已修证据卫生与 F03→H4 恢复回归（826 全绿）；历史计数不可回溯项与 M8 backlog 范围缺口保持 INCONSISTENT，按纪律提交用户裁定，不标 CONSISTENT |
-
+| **M8 backlog 缺口补齐（DEV-026）** | **DONE（2026-12-26，先于 B 完成）** | `packages/intake/src/im-channel.ts`＋`github-issues.ts` 幂等修复、`packages/planning/src/propagation.ts`、`packages/drafting/src/freeze-v2.ts`；21 契约＋全量 **847 passed / 5 skipped EXIT=0**、tsc 全 0、评审门 23/23、LIVE GitHub 重投幂等实测 PASS；证据 `reports/Swarm/M8-gap-closure/final-verification-summary.json` | 历史全量计数/留证缺口按 DEV-026 接受为「已披露限制」终态（历史 INCONSISTENT 报告保留不改）；M9 维持 `PROD_VERIFIED=false` 不扩范围；**下一步主线＝B 场景** |
