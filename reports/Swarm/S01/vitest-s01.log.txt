@@ -1,0 +1,13 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/drafting/tests/m803-contract.test.ts (14 tests) 19ms
+ ✓ packages/drafting/tests/s01-spec-package-contract.test.ts (13 tests) 110ms
+
+ Test Files  2 passed (2)
+      Tests  27 passed (27)
+   Start at  18:41:11
+   Duration  924ms (transform 205ms, setup 0ms, collect 325ms, tests 129ms, environment 1ms, prepare 465ms)
+
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
