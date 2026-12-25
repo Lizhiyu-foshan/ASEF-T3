@@ -1,0 +1,13 @@
+{
+  "repoPath": "D:/ASEF-drill/repair-demo",
+  "headSha": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "cleanTree": true,
+  "testCommand": "npm test (node --test test/server.test.js)",
+  "testExitCode": 0,
+  "testSummaryTail": "ℹ tests 3 | ℹ pass 3 | ℹ fail 0",
+  "seededFrontendBugsForA1": [
+    "web/app.js 在 window.innerWidth <= 480（含 375px）绑定两个 click 监听器 → 375px 单击发出 2 次 /api/login 请求",
+    "web/app.js 对非 ok 响应统一显示「操作失败，请稍后重试」，未显示过期账号明确提示"
+  ],
+  "note": "后端 login 与 15min 一次性 reset 基线测试全过；A1 缺陷在前端交互层，供自动流程先写失败测试再修复"
+}
