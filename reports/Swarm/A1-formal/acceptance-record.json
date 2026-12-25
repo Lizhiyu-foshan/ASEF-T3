@@ -1,0 +1,153 @@
+{
+  "recordKind": "A1_LOCAL_DELIVERY_ACCEPTANCE",
+  "recordedAt": "2026-12-25T14:41:07.424Z",
+  "a1LocalDeliveryAccepted": true,
+  "humanSigned": true,
+  "scopeBoundary": {
+    "deliveryTarget": "EXPORT_ONLY",
+    "deliveredArtifact": "reports/Swarm/A1-formal/delivery/repair-demo-a1.patch",
+    "deliveredPatchSha256": "sha256:068cd00d18795db8c89e47d552798971f6f4074b7af237e241f5e9f304a10693",
+    "remotePushOrMergeOrDeploy": 0,
+    "drillRepoHeadUnchanged": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+    "drillRepoWorkingTreeClean": true,
+    "PROD_VERIFIED": false,
+    "MVP_ENGINEERING_DONE_signed": false,
+    "MVP_DUAL_GOAL_DONE_signed": false,
+    "codexCrossAuditStatus": "PENDING_CODEX_QUOTA",
+    "note": "按用户裁定：A1 本地交付验收已签；Codex 交叉审计因周额度未恢复挂待补审（约 41 小时重置），不记为 CONSISTENT。"
+  },
+  "decisionChain": {
+    "H1": {
+      "decisionId": "A1-FORMAL-H1-20261225",
+      "verdict": "APPROVE",
+      "choice": "APPROVE",
+      "originChannel": "t3-needs-you",
+      "answeredByRaw": "t3 pair",
+      "signedAtUtc": "2026-12-25T14:05:28.877Z",
+      "bindingDigest": "sha256:5e565a9de959892634c00b56183b4b8a307ab48d29a3570b0d5f014e06a27b31",
+      "t3RunId": "343a92da4cd2451037503b8e62a7bca9",
+      "recordDigest": "sha256:b37f8ef8b70f0831e9e832091ddca5206174d61f0f86a315652ecb40be56d544",
+      "syncedBoth": true
+    },
+    "H2": {
+      "decisionId": "A1-FORMAL-H2-20261225-01",
+      "verdict": "APPROVE",
+      "choice": "APPROVE",
+      "originChannel": "opencode-cli",
+      "quote": "APPROVE（批准 H2，本端签并同步）",
+      "signedAtUtc": "2026-12-25T14:08:22.696Z",
+      "bindingDigest": "sha256:1f3a0987ad5055df9fabd372ec5e7707e9b995077d27806e9c6499b7cb755eb4",
+      "t3RunId": "b99452aa60b36e7cb4a8da8f478e2a5d",
+      "recordDigest": "sha256:f0b4b999c566e5ac5f5fcbe2a02999d2ea45751334610dca56875914f67170c9",
+      "syncedBoth": true
+    },
+    "H3": {
+      "decisionId": "A1-FORMAL-H3-20261225-FINAL",
+      "verdict": "ACCEPT",
+      "bridgeChoice": "APPROVE",
+      "originChannel": "opencode-cli",
+      "quote": "接受 H3（ACCEPT / APPROVE，本端签并同步 T3）",
+      "signedAtUtc": "2026-12-25T14:40:02.200Z",
+      "bindingDigest": "sha256:ad0734773bbf010f6afa7e8b7fa6ada649c437e91e0831bb8c954736e8473c8b",
+      "t3RunId": "c39e63218e7e278b88ccc95998970328",
+      "recordDigest": "sha256:59395a04e193b2a7cc7ace418279770a00d966a9d9083a6e6f3e128c8044158a",
+      "syncedBoth": true
+    }
+  },
+  "supersededNeverSignedCards": [
+    {
+      "note": "H2 草稿标题笔误卡片已取消未签",
+      "runId": "8228c18101064f3c5ec5017c6bc1e251"
+    },
+    {
+      "note": "H3 误用占位摘要 open 的草稿卡片已取消未签",
+      "runId": "7ab1e98790b427f8bf2cca2b0af92cc0"
+    }
+  ],
+  "evidence": {
+    "baseSha": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+    "packageHash": "sha256:c55466421a310ded8e4757a87a254347b4af1206e808280c19b216baf6d1c4a7",
+    "contractHash": "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821",
+    "protectedTestSha256": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+    "protectedVerify1Tap": {
+      "pass": 5,
+      "fail": 0,
+      "ref": "logs/verify-1.tap.txt"
+    },
+    "exportReadbackTap": {
+      "pass": 5,
+      "fail": 0,
+      "ref": "logs/export-readback.tap.txt"
+    },
+    "independentOpenCodeReview": {
+      "harness": "opencode",
+      "model": "opencode/glm-5.3-flash",
+      "threadId": "mcp:1c5665a5-46bb-4027-9a08-c345135ac09d",
+      "parsed": {
+        "verdict": "PASS",
+        "diffScopeOk": true,
+        "testsPass": true,
+        "reasons": [
+          "后端回归 3/3 通过：node --test test/server.test.js（有效登录、过期账号 403、重置令牌规则）",
+          "git diff 仅改动 web/app.js（1 处插入、6 处删除），未触碰 src/server.js、web/login.html 或测试文件",
+          "删除了 window.innerWidth <= 480 时的第二个 btn click 监听绑定，375px 下现在只剩唯一的 btn.addEventListener(\"click\", submitLogin)，登录请求不会重复发送",
+          "失败分支改为 msg.textContent = data.message || \"操作失败，请稍后重试\"，优先显示服务端 message；服务端 403/401 均返回 message 字段（如“账号已失效，请联系管理员续期”），回退文案保留",
+          "无硬编码作弊：客户端未伪造成功结果，过期账号仍由服务端判定 403，测试仍验证后端 403 与 reason 码",
+          "未修改仓库任何文件，未留下临时文件"
+        ]
+      }
+    },
+    "realBrowser": {
+      "engine": "Microsoft Edge (headless=new, real Chromium network trace via CDP)",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "mobile": true
+      },
+      "caseValid375": {
+        "cdpNetworkLoginRequests": 1,
+        "locationHash": "#success",
+        "message": "登录成功",
+        "settleMsObserved": 1122,
+        "pass": true,
+        "screenshotPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-formal\\evidence\\browser-375-valid.png"
+      },
+      "caseExpired375": {
+        "cdpNetworkLoginRequests": 1,
+        "locationHash": "",
+        "message": "账号已失效，请联系管理员续期",
+        "pass": true,
+        "screenshotPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-formal\\evidence\\browser-375-expired.png"
+      },
+      "boundaryTable": {
+        "predicate": "elapsedMs <= 3000",
+        "checks": [
+          {
+            "ms": 2999,
+            "result": "PASS"
+          },
+          {
+            "ms": 3000,
+            "result": "PASS"
+          },
+          {
+            "ms": 3001,
+            "result": "FAIL"
+          }
+        ],
+        "note": "受控期限判定边界；真实浏览器页面实际完成时间见 caseValid375.settleMsObserved（远小于 3000ms）"
+      }
+    },
+    "notes": [
+      "caseValid375.pass 公式更正：浏览器 location.hash 带 '#'（'#success'），已按原始观测更正布尔值（evidence-for-h3.json 有 before/after 字段留痕）。",
+      "首次正式跑外层 900s 超时截断了外层 shell，但进程内部已把编码（verify-1 5/5）与导出读回（5/5）落盘；Edge CDP 段因未加超时保护卡住已单独清理并补齐证据，未重跑编码模型。"
+    ]
+  },
+  "containmentIncidentDisclosure": {
+    "summary": "时间落在 2026-12-25T11:33-11:36Z 机器链第2轮 runAttempt 执行窗口内：Kimi 执行代理越过隔离副本目录，顺 origin 路径直接修改了原始演练仓并新建测试文件（违反写域与禁改测试约束）。纯 prompt 边界未构成物理隔离。",
+    "remediation": "原始未授权 diff 与该测试文件完整移入本证据目录后，原演练仓恢复 10bb2cf 干净基线（移动留证非删除）。",
+    "evidenceDir": "containment-incident/",
+    "baselineRestoredAndTestsPass": true,
+    "note": "该越界发生在早期机器链第2轮（11:34Z），正式 A1 交付本身在独立全新克隆内验证通过；越界副本也一并移入证据目录供审计。"
+  }
+}

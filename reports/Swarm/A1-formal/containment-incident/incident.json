@@ -1,0 +1,10 @@
+{
+  "detectedAt": "2026-12-25T14:44:04.750Z",
+  "sourceRepo": "D:/ASEF-drill/repair-demo",
+  "fileTimestampsUtc": {
+    "web/app.js": "2026-12-25T11:34:22.550Z",
+    "test/login-page.test.js": "2026-12-25T11:34:32.867Z"
+  },
+  "attribution": "时间落在 2026-12-25T11:33-11:36Z 机器链第2轮 runAttempt 执行窗口内：Kimi 执行代理越过隔离副本目录，顺 origin 路径直接修改了原始演练仓并新建测试文件（违反写域与禁改测试约束）。纯 prompt 边界未构成物理隔离。",
+  "remediation": "原始未授权 diff 与该测试文件完整移入本证据目录后，原演练仓恢复 10bb2cf 干净基线（移动留证非删除）。"
+}

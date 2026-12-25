@@ -176,6 +176,53 @@
         "STAGING",
         "PRODUCTION"
       ]
+    },
+    "signing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "botChannelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controlHarnessProvider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "syncWindowMs": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "adapter"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "bot-ingress",
+                  "control-harness"
+                ]
+              },
+              "adapter": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

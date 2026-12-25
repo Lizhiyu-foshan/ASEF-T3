@@ -1,0 +1,69 @@
+﻿{
+  "patchSha256": "sha256:068cd00d18795db8c89e47d552798971f6f4074b7af237e241f5e9f304a10693",
+  "collectedAt": "2026-12-25T14:34:32.579Z",
+  "note": "缂栫爜涓庝繚鎶ゆ祴璇曢獙璇佸凡鍦ㄦ寮忚繍琛屼腑瀹屾垚锛坴erify-1 TAP 5/5銆乪xport-readback 5/5锛夛紝鏈剼鏈彧琛ョ嫭绔?OpenCode 澶嶉獙涓庢祻瑙堝櫒璇佹嵁",
+  "independentOpenCodeReview": {
+    "harness": "opencode",
+    "model": "opencode/glm-5.3-flash",
+    "threadId": "mcp:1c5665a5-46bb-4027-9a08-c345135ac09d",
+    "parsed": {
+      "verdict": "PASS",
+      "diffScopeOk": true,
+      "testsPass": true,
+      "reasons": [
+        "鍚庣鍥炲綊 3/3 閫氳繃锛歯ode --test test/server.test.js锛堟湁鏁堢櫥褰曘€佽繃鏈熻处鍙?403銆侀噸缃护鐗岃鍒欙級",
+        "git diff 浠呮敼鍔?web/app.js锛? 澶勬彃鍏ャ€? 澶勫垹闄わ級锛屾湭瑙︾ src/server.js銆亀eb/login.html 鎴栨祴璇曟枃浠?,
+        "鍒犻櫎浜?window.innerWidth <= 480 鏃剁殑绗簩涓?btn click 鐩戝惉缁戝畾锛?75px 涓嬬幇鍦ㄥ彧鍓╁敮涓€鐨?btn.addEventListener(\"click\", submitLogin)锛岀櫥褰曡姹備笉浼氶噸澶嶅彂閫?,
+        "澶辫触鍒嗘敮鏀逛负 msg.textContent = data.message || \"鎿嶄綔澶辫触锛岃绋嶅悗閲嶈瘯\"锛屼紭鍏堟樉绀烘湇鍔＄ message锛涙湇鍔＄ 403/401 鍧囪繑鍥?message 瀛楁锛堝鈥滆处鍙峰凡澶辨晥锛岃鑱旂郴绠＄悊鍛樼画鏈熲€濓級锛屽洖閫€鏂囨淇濈暀",
+        "鏃犵‖缂栫爜浣滃紛锛氬鎴风鏈吉閫犳垚鍔熺粨鏋滐紝杩囨湡璐﹀彿浠嶇敱鏈嶅姟绔垽瀹?403锛屾祴璇曚粛楠岃瘉鍚庣 403 涓?reason 鐮?,
+        "鏈慨鏀逛粨搴撲换浣曟枃浠讹紝鏈暀涓嬩复鏃舵枃浠?
+      ]
+    },
+    "rawText": "```json\n{\n  \"verdict\": \"PASS\",\n  \"diffScopeOk\": true,\n  \"testsPass\": true,\n  \"reasons\": [\n    \"鍚庣鍥炲綊 3/3 閫氳繃锛歯ode --test test/server.test.js锛堟湁鏁堢櫥褰曘€佽繃鏈熻处鍙?403銆侀噸缃护鐗岃鍒欙級\",\n    \"git diff 浠呮敼鍔?web/app.js锛? 澶勬彃鍏ャ€? 澶勫垹闄わ級锛屾湭瑙︾ src/server.js銆亀eb/login.html 鎴栨祴璇曟枃浠禱",\n    \"鍒犻櫎浜?window.innerWidth <= 480 鏃剁殑绗簩涓?btn click 鐩戝惉缁戝畾锛?75px 涓嬬幇鍦ㄥ彧鍓╁敮涓€鐨?btn.addEventListener(\\\"click\\\", submitLogin)锛岀櫥褰曡姹備笉浼氶噸澶嶅彂閫乗",\n    \"澶辫触鍒嗘敮鏀逛负 msg.textContent = data.message || \\\"鎿嶄綔澶辫触锛岃绋嶅悗閲嶈瘯\\\"锛屼紭鍏堟樉绀烘湇鍔＄ message锛涙湇鍔＄ 403/401 鍧囪繑鍥?message 瀛楁锛堝鈥滆处鍙峰凡澶辨晥锛岃鑱旂郴绠＄悊鍛樼画鏈熲€濓級锛屽洖閫€鏂囨淇濈暀\",\n    \"鏃犵‖缂栫爜浣滃紛锛氬鎴风鏈吉閫犳垚鍔熺粨鏋滐紝杩囨湡璐﹀彿浠嶇敱鏈嶅姟绔垽瀹?403锛屾祴璇曚粛楠岃瘉鍚庣 403 涓?reason 鐮乗",\n    \"鏈慨鏀逛粨搴撲换浣曟枃浠讹紝鏈暀涓嬩复鏃舵枃浠禱"\n  ]\n}\n```",
+    "diffStat": "web/app.js | 7 +------\n 1 file changed, 1 insertion(+), 6 deletions(-)",
+    "worktreeStatusAfter": "M web/app.js"
+  },
+  "realBrowser": {
+    "engine": "Microsoft Edge (headless=new, real Chromium network trace via CDP)",
+    "viewport": {
+      "width": 375,
+      "height": 812,
+      "mobile": true
+    },
+    "appUrl": "http://127.0.0.1:18920",
+    "caseValid375": {
+      "cdpNetworkLoginRequests": 1,
+      "locationHash": "#success",
+      "message": "鐧诲綍鎴愬姛",
+      "settleMsObserved": 1122,
+      "pass": false,
+      "screenshotPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-formal\\evidence\\browser-375-valid.png"
+    },
+    "caseExpired375": {
+      "cdpNetworkLoginRequests": 1,
+      "locationHash": "",
+      "message": "璐﹀彿宸插け鏁堬紝璇疯仈绯荤鐞嗗憳缁湡",
+      "pass": true,
+      "screenshotPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-formal\\evidence\\browser-375-expired.png"
+    },
+    "deadlineBoundary2999_3000_3001": {
+      "predicate": "elapsedMs <= 3000",
+      "checks": [
+        {
+          "ms": 2999,
+          "result": "PASS"
+        },
+        {
+          "ms": 3000,
+          "result": "PASS"
+        },
+        {
+          "ms": 3001,
+          "result": "FAIL"
+        }
+      ],
+      "note": "鍙楁帶鏈熼檺鍒ゅ畾杈圭晫锛涚湡瀹炴祻瑙堝櫒椤甸潰瀹為檯瀹屾垚鏃堕棿瑙?caseValid375.settleMsObserved锛堣繙灏忎簬 3000ms锛?
+    }
+  }
+}
+

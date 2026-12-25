@@ -7,7 +7,7 @@
   "protectedTestSha256": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
   "h1DecisionId": "A1-FORMAL-H1-20261225",
   "h2DecisionId": "A1-FORMAL-H2-20261225-01",
-  "h3DecisionId": "A1-FORMAL-H3-20261225",
+  "h3DecisionId": "A1-FORMAL-H3-20261225-FINAL",
   "h1Binding": {
     "kind": "H1",
     "proposal_ref": "a1-login-fix@1",
@@ -62,5 +62,20 @@
     "decisionId": "A1-FORMAL-H2-20261225",
     "runId": "8228c18101064f3c5ec5017c6bc1e251",
     "reason": "摘要标题混入草稿字符，未签，已取消留痕后重开干净卡片"
+  },
+  "h3BindingDigest": "sha256:ad0734773bbf010f6afa7e8b7fa6ada649c437e91e0831bb8c954736e8473c8b",
+  "h3BoundPayload": {
+    "kind": "H3",
+    "patchSha256": "sha256:068cd00d18795db8c89e47d552798971f6f4074b7af237e241f5e9f304a10693",
+    "contractHash": "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821",
+    "h1RecordDigest": "sha256:b37f8ef8b70f0831e9e832091ddca5206174d61f0f86a315652ecb40be56d544",
+    "h2RecordDigest": "sha256:f0b4b999c566e5ac5f5fcbe2a02999d2ea45751334610dca56875914f67170c9",
+    "deliveryTarget": "EXPORT_ONLY",
+    "scope": "LOCAL_ONLY"
+  },
+  "supersededDraftH3": {
+    "decisionId": "A1-FORMAL-H3-20261225-01",
+    "reason": "统筹误用占位摘要 open，已取消 T3 Run 留痕，从未签署",
+    "runId": "see dual-sign-state"
   }
 }

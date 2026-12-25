@@ -1,0 +1,23 @@
+diff --git a/web/app.js b/web/app.js
+index a3566d9..5f32f0a 100644
+--- a/web/app.js
++++ b/web/app.js
+@@ -16,17 +16,12 @@
+         msg.textContent = "登录成功";
+         if (window.location) window.location.hash = "success";
+       } else {
+-        // 现行提示未区分过期账号
+-        msg.textContent = "操作失败，请稍后重试";
++        msg.textContent = data.message || "操作失败，请稍后重试";
+       }
+       return data;
+     });
+   }
+ 
+   btn.addEventListener("click", submitLogin);
+-  // 窄屏（<=480px，含 375px）额外绑定了第二个 click 监听器
+-  if (window.innerWidth <= 480) {
+-    btn.addEventListener("click", submitLogin);
+-  }
+   window.__submitLogin = submitLogin;
+ })();

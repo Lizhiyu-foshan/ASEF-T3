@@ -1,0 +1,57 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const source = fs.readFileSync(path.join(__dirname, "..", "web", "app.js"), "utf8");
+
+function createLoginPage(response) {
+  const listeners = [];
+  const elements = {
+    account: { value: "demo@example.com" },
+    password: { value: "Passw0rd!" },
+    message: { textContent: "" },
+    "login-btn": {
+      addEventListener(type, listener) {
+        assert.equal(type, "click");
+        listeners.push(listener);
+      }
+    }
+  };
+  const requests = [];
+  const window = { innerWidth: 375, location: { hash: "" } };
+
+  vm.runInNewContext(source, {
+    window,
+    document: { getElementById: (id) => elements[id] },
+    fetch(url, options) {
+      requests.push({ url, options });
+      return Promise.resolve({ json: () => Promise.resolve(response) });
+    }
+  });
+
+  return {
+    elements,
+    requests,
+    window,
+    async click() {
+      await Promise.all(listeners.map((listener) => listener()));
+    }
+  };
+}
+
+test("375px 宽度下单次点击只发送一个登录请求", async () => {
+  const page = createLoginPage({ ok: true, page: "success" });
+  await page.click();
+  assert.equal(page.requests.length, 1);
+  assert.equal(page.window.__loginRequests.length, 1);
+  assert.equal(page.elements.message.textContent, "登录成功");
+});
+
+test("过期账号展示后端返回的明确提示", async () => {
+  const message = "账号已失效，请联系管理员续期";
+  const page = createLoginPage({ ok: false, reason: "EXPIRED_ACCOUNT", message });
+  await page.click();
+  assert.equal(page.elements.message.textContent, message);
+});

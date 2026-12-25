@@ -126,6 +126,7 @@ npm run typecheck    # contracts schema 包类型检查
 
 - **建设期**：框架开发的范围、方案、阶段验收都在**唯一统筹对话**决定；需要审批时 Agent 给出决策 ID、对象版本、证据、选项、影响、默认动作
 - **运行期（业务任务已被 ASEF 接管后）**：H1 需求冲突／H2 计划授权／H3 验收发布／H4 恢复四类决定走 T3 命令面板 → `Open workflows` → `Needs you` 对应待办；普通聊天回复不构成批准
+- **多通道签署协调（框架内置）**：`packages/policy/src/signing/`（通道接口抽象＋注册表按当前主控 Harness provider 自动匹配；bot 入口配置切换不写死；多通道 CAS 首签、同步窗口异票冲突自动冻结＋冲突仲裁、收敛后迟到票留痕不翻案）
 - **GitHub 原生门**：必需审查进 PR → `Files changed` → Review changes；环境审批进 Actions → Review deployments；T3 只读回原生结果
 - **验收方法**：全部 58 个 AC 的检查方法见 [`docs/04-Testing-and-Acceptance.md`](docs/04-Testing-and-Acceptance.md)；里程碑三腿收口材料见 `reports/audit/`
 

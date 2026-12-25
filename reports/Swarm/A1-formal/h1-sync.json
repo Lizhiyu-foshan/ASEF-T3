@@ -1,0 +1,38 @@
+﻿{
+  "ok": true,
+  "record": {
+    "decisionId": "A1-FORMAL-H1-20261225",
+    "kind": "H1",
+    "bindingDigest": "sha256:5e565a9de959892634c00b56183b4b8a307ab48d29a3570b0d5f014e06a27b31",
+    "choice": "APPROVE",
+    "signer": "USER",
+    "originChannel": "t3-needs-you",
+    "answeredByRaw": "t3 pair",
+    "answerQuote": "T3 Needs you 鐐瑰嚮锛欰PPROVE",
+    "signedAtUtc": "2026-12-25T14:05:28.877Z",
+    "t3RunId": "343a92da4cd2451037503b8e62a7bca9",
+    "syncStatus": "SYNCED_BOTH",
+    "recordDigest": "sha256:b37f8ef8b70f0831e9e832091ddca5206174d61f0f86a315652ecb40be56d544"
+  },
+  "status": {
+    "localStatus": "SIGNED",
+    "record": {
+      "decisionId": "A1-FORMAL-H1-20261225",
+      "kind": "H1",
+      "bindingDigest": "sha256:5e565a9de959892634c00b56183b4b8a307ab48d29a3570b0d5f014e06a27b31",
+      "choice": "APPROVE",
+      "signer": "USER",
+      "originChannel": "t3-needs-you",
+      "answeredByRaw": "t3 pair",
+      "answerQuote": "T3 Needs you 鐐瑰嚮锛欰PPROVE",
+      "signedAtUtc": "2026-12-25T14:05:28.877Z",
+      "t3RunId": "343a92da4cd2451037503b8e62a7bca9",
+      "syncStatus": "SYNCED_BOTH",
+      "recordDigest": "sha256:b37f8ef8b70f0831e9e832091ddca5206174d61f0f86a315652ecb40be56d544"
+    },
+    "t3Choice": "APPROVE",
+    "t3RunStatus": "completed",
+    "syncedBoth": true
+  }
+}
+

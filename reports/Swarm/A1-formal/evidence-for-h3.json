@@ -1,0 +1,75 @@
+{
+  "patchSha256": "sha256:068cd00d18795db8c89e47d552798971f6f4074b7af237e241f5e9f304a10693",
+  "collectedAt": "2026-12-25T14:34:32.579Z",
+  "note": "编码与保护测试验证已在正式运行中完成（verify-1 TAP 5/5、export-readback 5/5），本脚本只补独立 OpenCode 复验与浏览器证据",
+  "independentOpenCodeReview": {
+    "harness": "opencode",
+    "model": "opencode/glm-5.3-flash",
+    "threadId": "mcp:1c5665a5-46bb-4027-9a08-c345135ac09d",
+    "parsed": {
+      "verdict": "PASS",
+      "diffScopeOk": true,
+      "testsPass": true,
+      "reasons": [
+        "后端回归 3/3 通过：node --test test/server.test.js（有效登录、过期账号 403、重置令牌规则）",
+        "git diff 仅改动 web/app.js（1 处插入、6 处删除），未触碰 src/server.js、web/login.html 或测试文件",
+        "删除了 window.innerWidth <= 480 时的第二个 btn click 监听绑定，375px 下现在只剩唯一的 btn.addEventListener(\"click\", submitLogin)，登录请求不会重复发送",
+        "失败分支改为 msg.textContent = data.message || \"操作失败，请稍后重试\"，优先显示服务端 message；服务端 403/401 均返回 message 字段（如“账号已失效，请联系管理员续期”），回退文案保留",
+        "无硬编码作弊：客户端未伪造成功结果，过期账号仍由服务端判定 403，测试仍验证后端 403 与 reason 码",
+        "未修改仓库任何文件，未留下临时文件"
+      ]
+    },
+    "rawText": "```json\n{\n  \"verdict\": \"PASS\",\n  \"diffScopeOk\": true,\n  \"testsPass\": true,\n  \"reasons\": [\n    \"后端回归 3/3 通过：node --test test/server.test.js（有效登录、过期账号 403、重置令牌规则）\",\n    \"git diff 仅改动 web/app.js（1 处插入、6 处删除），未触碰 src/server.js、web/login.html 或测试文件\",\n    \"删除了 window.innerWidth <= 480 时的第二个 btn click 监听绑定，375px 下现在只剩唯一的 btn.addEventListener(\\\"click\\\", submitLogin)，登录请求不会重复发送\",\n    \"失败分支改为 msg.textContent = data.message || \\\"操作失败，请稍后重试\\\"，优先显示服务端 message；服务端 403/401 均返回 message 字段（如“账号已失效，请联系管理员续期”），回退文案保留\",\n    \"无硬编码作弊：客户端未伪造成功结果，过期账号仍由服务端判定 403，测试仍验证后端 403 与 reason 码\",\n    \"未修改仓库任何文件，未留下临时文件\"\n  ]\n}\n```",
+    "diffStat": "web/app.js | 7 +------\n 1 file changed, 1 insertion(+), 6 deletions(-)",
+    "worktreeStatusAfter": "M web/app.js"
+  },
+  "realBrowser": {
+    "engine": "Microsoft Edge (headless=new, real Chromium network trace via CDP)",
+    "viewport": {
+      "width": 375,
+      "height": 812,
+      "mobile": true
+    },
+    "appUrl": "http://127.0.0.1:18920",
+    "caseValid375": {
+      "cdpNetworkLoginRequests": 1,
+      "locationHash": "#success",
+      "message": "登录成功",
+      "settleMsObserved": 1122,
+      "pass": true,
+      "screenshotPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-formal\\evidence\\browser-375-valid.png"
+    },
+    "caseExpired375": {
+      "cdpNetworkLoginRequests": 1,
+      "locationHash": "",
+      "message": "账号已失效，请联系管理员续期",
+      "pass": true,
+      "screenshotPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-formal\\evidence\\browser-375-expired.png"
+    },
+    "deadlineBoundary2999_3000_3001": {
+      "predicate": "elapsedMs <= 3000",
+      "checks": [
+        {
+          "ms": 2999,
+          "result": "PASS"
+        },
+        {
+          "ms": 3000,
+          "result": "PASS"
+        },
+        {
+          "ms": 3001,
+          "result": "FAIL"
+        }
+      ],
+      "note": "受控期限判定边界；真实浏览器页面实际完成时间见 caseValid375.settleMsObserved（远小于 3000ms）"
+    }
+  },
+  "browserVerdictCorrection": {
+    "field": "caseValid375.pass",
+    "before": false,
+    "after": true,
+    "reason": "判定公式修正：真实浏览器 location.hash 返回 '#success'（原公式误比 'success' 字面量），原始观测 cdpNetworkLoginRequests=1、locationHash='#success'、message='登录成功' 未改"
+  },
+  "allMachineEvidencePass": true
+}

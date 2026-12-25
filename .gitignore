@@ -29,3 +29,11 @@ swarm-inbox/
 # E2E run scratch clones (keep on disk for audit, never commit)
 reports/Swarm/**/work/
 reports/Swarm/**/verify/
+
+reports/Swarm/A1-formal/verify-*/
+reports/Swarm/A1-formal/export-readback/
+reports/Swarm/A1-formal/review-clone/
+reports/Swarm/A1-formal/review-opencode-final/
+reports/Swarm/A1-formal/browser-candidate/
+reports/Swarm/A1-formal/browser-candidate-clean/
+reports/Swarm/A1-formal/evidence/edge-prof/
