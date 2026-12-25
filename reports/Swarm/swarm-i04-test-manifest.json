@@ -1,0 +1,10 @@
+{
+  "createdAt": "2026-12-25T11:01:05.808Z",
+  "sandboxRoot": "sandboxes/swarm-i04",
+  "files": {
+    "packages/checkrunner/tests/candidate.test.ts": "f16fd9b0382129749a1e1874fc0e60d6afaa13fda2b795376fa340d00b806c8b",
+    "packages/checkrunner/tests/checkrunner.test.ts": "36faf249d0e252e65b1d7ce8a89df3bdb691b6d45d23ea7d141c53a1c4b4ee9d",
+    "packages/checkrunner/tests/f02-quality-contract.test.ts": "ae66978ba8e5debd63640b617f5780fde99a26d4cfcd2ff571ddd77ec54b79bb",
+    "packages/checkrunner/tests/i04-pipeline-contract.test.ts": "4d68a39cd99d68e7c85e25c01026f37fa1c271d4fba4c59a5dd716fb8491965a"
+  }
+}

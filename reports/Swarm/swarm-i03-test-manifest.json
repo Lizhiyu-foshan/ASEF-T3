@@ -1,0 +1,9 @@
+{
+  "createdAt": "2026-12-25T11:00:57.036Z",
+  "sandboxRoot": "sandboxes/swarm-i03",
+  "files": {
+    "packages/planning/tests/i03-impact-contract.test.ts": "598d9bad77944d29befb1d615fc19e7181554ff5f0b9b6df5da9e47ebbfd1faa",
+    "packages/planning/tests/m804-contract.test.ts": "dfe76c5a84f3143998f3feae5e6bc45508bfd763ce3ad1a7c043fd2834b6f0b9",
+    "packages/planning/tests/m904-contract.test.ts": "507eee7e001b6b0756cb2439b59c44a2c89e9c4e0a0cf645458d86841b834e70"
+  }
+}
