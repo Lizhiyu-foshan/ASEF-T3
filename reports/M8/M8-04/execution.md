@@ -38,7 +38,7 @@
 
 ---
 
-## 补记（2026-12-26 UTC 2026-12-25T16:11:12.986Z）：基线差异与依赖图传递失效闭环（DEV-026）
+## 补记（2026-12-25 UTC 2026-12-25T16:11:12.986Z）：基线差异与依赖图传递失效闭环（DEV-026）
 
 - **历史边界说明**：上文 §4「传递闭包随 M8-05 评估」系 2026-12-23 原记；12-24 `cb3e017`（M9-04）已在 `dependency.ts` 实现基础 `propagateInvalidation`，但与 `baseline.ts` 源/合同差异比对分离，且无撤回源/撤回资产禁复用/未知引用拒绝/复用依据闭环。Codex 2026-12-25 指出的正文延期与传递完整性问题在此一并关闭。
 - **修复（M8-GAP-PLANNING，KimiCode 线程 `mcp:5551ede8…`）**：新建 `packages/planning/src/propagation.ts` `computeBaselinePropagation`（纯函数，不改旧文件）：

@@ -42,7 +42,7 @@
 
 ---
 
-## 补记（2026-12-26 UTC 2026-12-25T16:11:12.986Z）：freeze 输出升级为完整 TaskContract v2（DEV-026，旧函数保持兼容）
+## 补记（2026-12-25 UTC 2026-12-25T16:11:12.986Z）：freeze 输出升级为完整 TaskContract v2（DEV-026，旧函数保持兼容）
 
 - **缺口**：旧 `freezeDraft`（上文）产出的 `FrozenContract` 为 `asef.task/v2` 名义 schema_version 但仅含子集字段（`contract_id`/`contract_digest`/`ac_id`），缺 17 个 v2 必填字段中的 14 个，且 AC 键名非 v2 的 `id`。M8-06 归档冻结件亦属该历史形态（归档证据不改写）。
 - **修复（M8-GAP-FREEZE，KimiCode 线程 `mcp:a2dc24b5…`）**：新建 `packages/drafting/src/freeze-v2.ts` 导出 `freezeTaskContractV2`（旧 `freeze.ts` 一行未改，`m803` 14 例原样全绿）：
