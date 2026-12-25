@@ -1,4 +1,5 @@
 export type RiskLevel = "L0" | "L1" | "L2" | "L3" | "L4";
+export type DeliveryCap = "EXPORT_ONLY" | "PR_ONLY" | "STAGING" | "PRODUCTION";
 
 const ACTION_LEVELS: Readonly<Record<string, RiskLevel>> = {
   query: "L0",
@@ -72,6 +73,7 @@ export interface PolicyRequest {
   budgetUsage: BudgetUsage;
   budget: Budget;
   riskCeiling: RiskLevel;
+  deliveryCap?: DeliveryCap;
   authorization?: { level: RiskLevel; expiresUtc: string; nowUtc: string };
   unknownSideEffects?: boolean;
   ownershipUnknown?: boolean;
@@ -116,19 +118,40 @@ function isAuthorizationValid(
   );
 }
 
+function checkDeliveryCap(
+  actionType: string,
+  actualLevel: RiskLevel,
+  deliveryCap: DeliveryCap | undefined,
+): PolicyDecision | null {
+  if (deliveryCap === undefined || deliveryCap === "PRODUCTION") return null;
+
+  const isRemoteWrite = levelRank(actualLevel) >= levelRank("L2");
+  const denied =
+    (deliveryCap === "EXPORT_ONLY" && isRemoteWrite) ||
+    (deliveryCap === "PR_ONLY" && isRemoteWrite && actionType !== "push" && actionType !== "create_pr") ||
+    (deliveryCap === "STAGING" && actionType === "deploy_production");
+
+  return denied
+    ? { decision: "DENY", reason: `DELIVERY_CAP ${deliveryCap} forbids ${actionType}` }
+    : null;
+}
+
 export function evaluate(request: PolicyRequest): PolicyDecision {
   const classifiedLevel = classifyAction(request.actionType);
-
-  // L4 永远拒绝——即使调用方试图用 actionLevel 降级也不能绕过
-  if (classifiedLevel === "L4") {
-    return { decision: "DENY", reason: "L4 forbidden action" };
-  }
 
   // actionLevel 只能升级（≥分类级别），不能降级（防止调用方绕过 L2/L3 检查）
   const actualLevel =
     request.actionLevel !== undefined && levelRank(request.actionLevel) >= levelRank(classifiedLevel)
       ? request.actionLevel
       : classifiedLevel;
+
+  const deliveryCapDecision = checkDeliveryCap(request.actionType, actualLevel, request.deliveryCap);
+  if (deliveryCapDecision !== null) return deliveryCapDecision;
+
+  // L4 永远拒绝——即使调用方试图用 actionLevel 降级也不能绕过
+  if (classifiedLevel === "L4") {
+    return { decision: "DENY", reason: "L4 forbidden action" };
+  }
 
   // L4 在 classifiedLevel 和 actualLevel 两条路径均拒绝（AC-10 加固：升级路径也不放过）
   if (actualLevel === "L4") {

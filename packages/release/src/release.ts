@@ -88,6 +88,22 @@ interface EnvironmentRecord {
 const ISO_Z = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const SHA256 = /^sha256:[0-9a-f]{64}$/;
 
+function isValidIsoZ(value: string): boolean {
+  if (!ISO_Z.test(value)) return false;
+  const timestamp = Date.parse(value);
+  if (!Number.isFinite(timestamp)) return false;
+
+  const parsed = new Date(timestamp);
+  return (
+    parsed.getUTCFullYear() === Number(value.slice(0, 4)) &&
+    parsed.getUTCMonth() + 1 === Number(value.slice(5, 7)) &&
+    parsed.getUTCDate() === Number(value.slice(8, 10)) &&
+    parsed.getUTCHours() === Number(value.slice(11, 13)) &&
+    parsed.getUTCMinutes() === Number(value.slice(14, 16)) &&
+    parsed.getUTCSeconds() === Number(value.slice(17, 19))
+  );
+}
+
 export function createProductionGate(): ProductionGate {
   const environments = new Map<string, EnvironmentRecord>();
   const artifacts = new Map<string, ArtifactBinding>();
@@ -153,9 +169,14 @@ export function createProductionGate(): ProductionGate {
       ) {
         return { ok: false, code: "INVALID_INPUT" };
       }
+      if (!isValidIsoZ(d.at) || !isValidIsoZ(d.expiresAt)) {
+        return { ok: false, code: "INVALID_INPUT" };
+      }
       if (!environments.has(d.envId)) return { ok: false, code: "UNKNOWN_ENV" };
       if (decisions.has(d.decisionId)) return { ok: false, code: "DUPLICATE_DECISION" };
-      if (d.expiresAt <= d.at) return { ok: false, code: "INVALID_INPUT" };
+      if (Date.parse(d.expiresAt) <= Date.parse(d.at)) {
+        return { ok: false, code: "INVALID_INPUT" };
+      }
 
       decisions.set(d.decisionId, { ...d, revoked: false });
       return { ok: true };
@@ -173,7 +194,9 @@ export function createProductionGate(): ProductionGate {
     },
 
     requestRelease(releaseId, envId, digest, at) {
-      if (!releaseId || !envId || !digest) return { ok: false, code: "INVALID_INPUT" };
+      if (!releaseId || !envId || !digest || !isValidIsoZ(at)) {
+        return { ok: false, code: "INVALID_INPUT" };
+      }
       const env = environments.get(envId);
       if (env === undefined) return { ok: false, code: "UNREGISTERED_ENV" };
       if (env.protection === "NONE") return { ok: false, code: "PROTECTION_MISSING" };
@@ -189,20 +212,31 @@ export function createProductionGate(): ProductionGate {
       }
 
       const matching = [...decisions.values()].filter(
-        (decision) => decision.envId === envId && decision.digest === digest,
+        (decision) =>
+          decision.kind === "H3" && decision.envId === envId && decision.digest === digest,
       );
       if (matching.length === 0) return { ok: false, code: "NO_VALID_DECISION" };
 
+      const requestTime = Date.parse(at);
       const unrevoked = matching.filter((decision) => !decision.revoked);
-      const usable = unrevoked.filter((decision) => decision.expiresAt >= at);
+      const usable = unrevoked.filter(
+        (decision) =>
+          Date.parse(decision.at) <= requestTime && Date.parse(decision.expiresAt) >= requestTime,
+      );
       if (usable.length === 0) {
+        const hasStartedDecision = unrevoked.some((decision) => Date.parse(decision.at) <= requestTime);
         return {
           ok: false,
-          code: unrevoked.length > 0 ? "DECISION_EXPIRED" : "DECISION_REVOKED",
+          code:
+            unrevoked.length === 0
+              ? "DECISION_REVOKED"
+              : hasStartedDecision
+                ? "DECISION_EXPIRED"
+                : "NO_VALID_DECISION",
         };
       }
       const selected = usable.reduce((latest, decision) =>
-        decision.expiresAt > latest.expiresAt ? decision : latest,
+        Date.parse(decision.expiresAt) > Date.parse(latest.expiresAt) ? decision : latest,
       );
 
       if (env.active !== undefined) {

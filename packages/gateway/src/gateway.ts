@@ -69,7 +69,40 @@ interface KeyRecord {
   result?: string;
 }
 
-export function createGateway(): Gateway {
+const EXPORT_ONLY_DENIED_ACTIONS: ReadonlySet<string> = new Set([
+  "push",
+  "merge",
+  "deploy_production",
+  "deploy",
+  "release",
+  "promote",
+  "create_pr",
+  "comment_issue",
+  "update_issue",
+  "publish",
+]);
+
+const PR_ONLY_DENIED_ACTIONS: ReadonlySet<string> = new Set([
+  "merge",
+  "deploy_production",
+  "deploy",
+  "release",
+  "promote",
+  "publish",
+]);
+
+function deniedByDeliveryCap(
+  action: string,
+  deliveryCap: "EXPORT_ONLY" | "PR_ONLY" | "STAGING" | "PRODUCTION" | undefined,
+): boolean {
+  if (deliveryCap === "EXPORT_ONLY") return EXPORT_ONLY_DENIED_ACTIONS.has(action);
+  if (deliveryCap === "PR_ONLY") return PR_ONLY_DENIED_ACTIONS.has(action);
+  return false;
+}
+
+export function createGateway(options?: {
+  deliveryCap?: "EXPORT_ONLY" | "PR_ONLY" | "STAGING" | "PRODUCTION";
+}): Gateway {
   const records = new Map<string, KeyRecord>();
 
   const stateOf = (key: string): GatewayState =>
@@ -91,11 +124,14 @@ export function createGateway(): Gateway {
   };
 
   const dispatch = (
-    _spec: OperationSpec,
+    spec: OperationSpec,
     key: string,
     policyVerdict: PolicyVerdict,
     outcome: ExecutionOutcome,
   ): DispatchResult => {
+    if (deniedByDeliveryCap(spec.action, options?.deliveryCap)) {
+      return { ok: false, state: stateOf(key), code: "DELIVERY_CAP_DENIED" };
+    }
     if (policyVerdict !== "ALLOW") {
       return { ok: false, state: stateOf(key), code: "REJECTED_BY_POLICY" };
     }
