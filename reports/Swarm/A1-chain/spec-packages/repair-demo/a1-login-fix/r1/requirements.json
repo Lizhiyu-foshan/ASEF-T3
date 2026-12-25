@@ -1,0 +1,30 @@
+[
+  {
+    "id": "req-mobile-login-single-request",
+    "user": "使用手机访问 repair-demo 登录页的用户",
+    "scenario": "在 375px 宽度下单击一次登录",
+    "text": "375px 宽度下单击一次登录应只发送 1 次登录请求，并正常进入成功状态。",
+    "priority": "MUST",
+    "rationale": "用户报告单击一次登录似乎会发送两次请求，且基线代码未通过对应的受保护测试断言。",
+    "claimRefs": [
+      "claim-1",
+      "claim-2",
+      "claim-4",
+      "claim-6"
+    ]
+  },
+  {
+    "id": "req-expired-account-feedback",
+    "user": "使用过期账号登录 repair-demo 的用户",
+    "scenario": "账号已过期并尝试登录",
+    "text": "账号过期时应留在登录页，并显示包含“失效”或“过期”的明确提示。",
+    "priority": "MUST",
+    "rationale": "用户反馈过期账号提示难以理解；基线实际提示为“操作失败，请稍后重试”，未满足明确提示要求。",
+    "claimRefs": [
+      "claim-1",
+      "claim-3",
+      "claim-5",
+      "claim-7"
+    ]
+  }
+]

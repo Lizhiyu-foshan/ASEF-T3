@@ -1,0 +1,38 @@
+{
+  "finalOutcome": "MACHINE_VERIFICATION_PARTIAL_FAIL",
+  "baseSha": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "extractionClaims": "reused",
+  "specAcCount": 2,
+  "contractHash": "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821",
+  "execution": {
+    "outcome": "CANDIDATE",
+    "attemptsUsed": 1,
+    "failures": 0
+  },
+  "exportAndAcceptance": {
+    "gateOk": true,
+    "patchPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-chain\\delivery\\repair-demo-a1.patch",
+    "patchDigest": "sha256:ecca03a4c68ded7ee533b9e34f30e50e6479b38abe7abff675e7785197ba18e2",
+    "patchBytes": 1256,
+    "readback": {
+      "exitCode": 0,
+      "pass": 5,
+      "fail": 0,
+      "passed": true
+    },
+    "mutation1_doubleRequest": {
+      "caught": true,
+      "pass": 1,
+      "fail": 1,
+      "modifiedSource": true
+    },
+    "mutation2_lostExpiredMessage": {
+      "caught": false,
+      "pass": 2,
+      "fail": 0,
+      "modifiedSource": true
+    }
+  }
+}
+
+--- stderr ---

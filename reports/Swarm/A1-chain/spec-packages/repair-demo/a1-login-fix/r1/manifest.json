@@ -1,0 +1,20 @@
+{
+  "format_version": "asef.spec-manifest/v1",
+  "project_id": "repair-demo",
+  "proposal_ref": "a1-login-fix@1",
+  "revision": 1,
+  "files": {
+    "acceptance.json": "sha256:ab183ebe499f1da9c1de530efeb84ae7b7aacb441e71054b76a3e296617231d8",
+    "backlog.json": "sha256:8768c2f08f9ee33ccbb64ea02c602798e45c9e788155a866eb76c969e504e269",
+    "baseline.json": "sha256:f340d43d9cd49950e08075d7c45712c665214b3204ce970e7fe75d646cc33ca7",
+    "constraints.json": "sha256:2bb6818ed470a2771829c90eb63c409d0920c057999b037183231999f778920a",
+    "plan.json": "sha256:52517dfb2e8f4255164007f3b9d2a5df3c61645321d68eb25ce13983b5f6878e",
+    "requirements.json": "sha256:b3ba9b8bcdbe9f77114f6589949db0f5588ca115a7cf20e82aa3d7ade133a922",
+    "review.json": "sha256:4e38349ebafeb265b552b598100f7ca17b2c7443bbb9ea57e14ce3f882bc7d02",
+    "sources.json": "sha256:02822c9c0c24e72bd0e3255b1241221d36e7f2cf529ad324d74706ac6b9a5bd7",
+    "spec.json": "sha256:99353894d148f6830fab7724458a9c5cd5bebf37409bdcad01eb7c98e8187f6d",
+    "summary.md": "sha256:514bbef1fc9309de31e3677d7d67abd92d58eb23ff08271ef42ffd7a40ab6f1e",
+    "trace.json": "sha256:f607d77df8b53adbcbe9efc0e7f1e8775c19d0a37a3b043277c274bb0cfbef52"
+  },
+  "package_hash": "sha256:c55466421a310ded8e4757a87a254347b4af1206e808280c19b216baf6d1c4a7"
+}

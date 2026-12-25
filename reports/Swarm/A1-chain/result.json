@@ -1,0 +1,100 @@
+{
+  "kind": "E01_CHAIN_INTEGRATION_SELFTEST",
+  "startedAt": "2026-12-25T11:46:26.231Z",
+  "humanSigned": false,
+  "signerMode": "POLICY_SELFTEST_EXPORT_ONLY",
+  "drillRepo": "D:/ASEF-drill/repair-demo",
+  "baseSha": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "protectedTestDigest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+  "stages": {
+    "baselineRepro": {
+      "exitCode": 1,
+      "pass": 3,
+      "fail": 2,
+      "logFile": "logs/baseline-protected-test.tap.txt"
+    },
+    "intake": {
+      "dirFirstPoll": 1,
+      "dirSecondPollZero": true,
+      "chatEmittedUserMsgs": 1,
+      "chatEchoSkipped": 4,
+      "chatThreadId": "mcp:df7c8220-09cb-471b-bf70-40f208ccc7b4",
+      "ingestStatuses": [
+        "ACCEPTED",
+        "ACCEPTED"
+      ]
+    },
+    "extraction": {
+      "mode": "REUSED_FROM_PRIOR_VERIFIED_RUN",
+      "reusedSpecDir": "D:/ASEF-T3/reports/Swarm/A1-chain/reused-spec-r1",
+      "note": "上游提取与规格草稿复用前轮已通过结果（重验哈希），编码/验证/导出全部本轮真跑"
+    },
+    "specDraft": {
+      "mode": "REUSED_FROM_PRIOR_VERIFIED_RUN",
+      "acCount": 2
+    },
+    "specAndContract": {
+      "specDir": "D:/ASEF-T3/reports/Swarm/A1-chain/reused-spec-r1",
+      "packageHash": "sha256:c55466421a310ded8e4757a87a254347b4af1206e808280c19b216baf6d1c4a7",
+      "verifyPackageOk": true,
+      "reusedUpstream": true,
+      "acCount": 2,
+      "contractHash": "sha256:adff578acfec8e49e162a91d06f9e4ad7ac4497be8240325f1a4033444a4d821",
+      "v2Valid": true,
+      "h1BindingDigest": "sha256:5e565a9de959892634c00b56183b4b8a307ab48d29a3570b0d5f014e06a27b31",
+      "h2BindingDigest": "sha256:1f3a0987ad5055df9fabd372ec5e7707e9b995077d27806e9c6499b7cb755eb4"
+    },
+    "execution": {
+      "outcome": "CANDIDATE",
+      "attemptsUsed": 1,
+      "fixCyclesUsed": 0,
+      "failuresCount": 0,
+      "candidateDecision": {
+        "candidate": true,
+        "reason": "all required checks passed",
+        "missing": [],
+        "failed": []
+      },
+      "attemptNotes": [
+        {
+          "attemptNo": 1,
+          "threadId": "mcp:509d5a1b-e0c1-4b96-9b9a-5d8aa3a898ac",
+          "diffStat": "web/app.js | 23 ++++++++++-------------\n 1 file changed, 10 insertions(+), 13 deletions(-)",
+          "changedFiles": [
+            "web/app.js"
+          ]
+        }
+      ],
+      "lastFailureDetail": ""
+    },
+    "exportAndAcceptanceMachine": {
+      "gateOk": true,
+      "patchPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-chain\\delivery\\repair-demo-a1.patch",
+      "patchDigest": "sha256:ecca03a4c68ded7ee533b9e34f30e50e6479b38abe7abff675e7785197ba18e2",
+      "patchBytes": 1256,
+      "readback": {
+        "exitCode": 0,
+        "pass": 5,
+        "fail": 0,
+        "passed": true
+      },
+      "mutation1_doubleRequest": {
+        "caught": true,
+        "pass": 1,
+        "fail": 1,
+        "modifiedSource": true
+      },
+      "mutation2_lostExpiredMessage": {
+        "caught": true,
+        "pass": 1,
+        "fail": 1,
+        "modifiedSource": true,
+        "method": "replaced all <var>.message refs with generic literal (reverified offline on exact same exported patch; no model rerun)",
+        "failureSummary": "not ok 2 - PROTECTED-A1-2: 过期账号留在登录页并显示明确失效提示\n  error: 'expected clear expired-account message (含失效/过期), got: \"操作失败\"'"
+      }
+    }
+  },
+  "finalOutcome": "MACHINE_CANDIDATE_VERIFIED_AWAITING_HUMAN_H3",
+  "finishedAt": "2026-12-25T11:47:48.540Z",
+  "mutation2ReverifiedAt": "2026-12-25T11:48:53.825Z"
+}

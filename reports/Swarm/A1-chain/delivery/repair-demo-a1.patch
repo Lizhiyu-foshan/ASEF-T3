@@ -1,0 +1,37 @@
+diff --git a/web/app.js b/web/app.js
+index a3566d9..c9423a2 100644
+--- a/web/app.js
++++ b/web/app.js
+@@ -11,22 +11,19 @@
+       method: "POST",
+       headers: { "content-type": "application/json" },
+       body: JSON.stringify({ account: account, password: password })
+-    }).then(function (r) { return r.json(); }).then(function (data) {
+-      if (data.ok) {
+-        msg.textContent = "登录成功";
+-        if (window.location) window.location.hash = "success";
+-      } else {
+-        // 现行提示未区分过期账号
+-        msg.textContent = "操作失败，请稍后重试";
+-      }
+-      return data;
++    }).then(function (r) {
++      return r.json().then(function (data) {
++        if (r.ok && data.ok) {
++          msg.textContent = "登录成功";
++          if (window.location) window.location.hash = "success";
++        } else {
++          msg.textContent = data.message || "操作失败，请稍后重试";
++        }
++        return data;
++      });
+     });
+   }
+ 
+   btn.addEventListener("click", submitLogin);
+-  // 窄屏（<=480px，含 375px）额外绑定了第二个 click 监听器
+-  if (window.innerWidth <= 480) {
+-    btn.addEventListener("click", submitLogin);
+-  }
+   window.__submitLogin = submitLogin;
+ })();

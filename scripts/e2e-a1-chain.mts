@@ -531,12 +531,10 @@ async function main() {
   git(mutant2Dir, ["apply", "--whitespace=nowarn", patchPath]);
   const m2AppPath = join(mutant2Dir, "web", "app.js");
   const m2Orig = readFileSync(m2AppPath, "utf8");
-  const m2Mut = m2Orig.replace(/textContent\s*=\s*[^;]*data\.message[^;]*;/g, 'textContent = "操作失败，请稍后重试";');
-  writeFileSync(m2AppPath, m2Mut !== m2Orig ? m2Mut : m2Orig, "utf8");
-  // 若变量名正则没匹配到，用通用 fetch 包装强制抹掉响应里的「失效」字样（保证构造真实行为退化）
-  if (readFileSync(m2AppPath, "utf8") === m2Orig || !readFileSync(m2AppPath, "utf8").includes("data.message")) {
-    writeFileSync(m2AppPath, m2Orig + "\n;window.fetch = (function(orig){ return async function(u, i){ const r = await orig(u, i); return { json: async function(){ const j = await r.json(); return Object.assign({}, j, { message: '网络错误' }); } }; }; })(window.fetch || fetch);\n", "utf8");
-  }
+  // 直接把所有 xxx.message 引用替换为不含「失效/过期」字样的字面量——与变量命名无关，必定改变业务分支输出
+  const m2Mut = m2Orig.replace(/[\w$]+\.message\b/g, '"操作失败"');
+  if (m2Mut === m2Orig) throw new Error("mutation2 failed to transform any .message reference in candidate app.js");
+  writeFileSync(m2AppPath, m2Mut, "utf8");
   cpSync(protectedTestPath, join(mutant2Dir, "test", "a1-protected.test.js"));
   const m2Run = run(process.execPath, ["--test", "--test-reporter=tap", "test/a1-protected.test.js"], { cwd: mutant2Dir, timeoutMs: 60000 });
   const m2FailCounts = parseTapCounts(m2Run.stdout + m2Run.stderr);

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: PROTECTED-A1-1: 375px 单击一次只发送 1 次登录请求且进入成功状态
+ok 1 - PROTECTED-A1-1: 375px 单击一次只发送 1 次登录请求且进入成功状态
+  ---
+  duration_ms: 835.4849
+  type: 'test'
+  ...
+# Subtest: PROTECTED-A1-2: 过期账号留在登录页并显示明确失效提示
+ok 2 - PROTECTED-A1-2: 过期账号留在登录页并显示明确失效提示
+  ---
+  duration_ms: 881.549
+  type: 'test'
+  ...
+# Subtest: 有效账号登录返回成功页标记
+ok 3 - 有效账号登录返回成功页标记
+  ---
+  duration_ms: 367.4174
+  type: 'test'
+  ...
+# Subtest: 过期账号后端返回 403 与明确原因码
+ok 4 - 过期账号后端返回 403 与明确原因码
+  ---
+  duration_ms: 257.3465
+  type: 'test'
+  ...
+# Subtest: 重置令牌 15 分钟规则与一次性规则现行基线
+ok 5 - 重置令牌 15 分钟规则与一次性规则现行基线
+  ---
+  duration_ms: 399.3943
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1874.232
