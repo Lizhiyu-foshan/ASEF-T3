@@ -3,7 +3,9 @@
   "compilerOptions": {
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "scripts/lib/**/*.mts",
@@ -19,6 +21,7 @@
     "scripts/asefd.mts",
     "scripts/d01-t3-probe.mts",
     "scripts/e2e-a1-chain.mts",
-    "scripts/tests/**/*.test.mts"
+    "scripts/tests/**/*.test.mts",
+    "scripts/dual-sign-cli.mts"
   ]
 }
