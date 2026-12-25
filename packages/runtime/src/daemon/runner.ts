@@ -43,9 +43,28 @@ export interface DaemonRunLoopOptions {
 
 function atomicWriteJson(filePath: string, value: unknown): void {
   mkdirSync(dirname(filePath), { recursive: true });
+  const payload = JSON.stringify(value, null, 2);
   const tmp = `${filePath}.${process.pid}.${randomUUID().slice(0, 6)}.tmp`;
-  writeFileSync(tmp, JSON.stringify(value, null, 2), "utf8");
-  renameSync(tmp, filePath);
+  writeFileSync(tmp, payload, "utf8");
+  // Windows 下并发读取目标文件时 rename 覆盖可能瞬态 EPERM/EBUSY：短退避重试，最后直写兜底并清理临时文件
+  for (let attempt = 0; attempt < 15; attempt++) {
+    try {
+      renameSync(tmp, filePath);
+      return;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code === "EPERM" || code === "EBUSY" || code === "EACCES") {
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20 * (attempt + 1));
+        continue;
+      }
+      throw e;
+    }
+  }
+  try {
+    writeFileSync(filePath, payload, "utf8");
+  } finally {
+    try { unlinkSync(tmp); } catch { /* ignore */ }
+  }
 }
 
 function readJsonSafe(filePath: string): Record<string, unknown> | null {
@@ -155,7 +174,8 @@ export async function runDaemonLoop(opts: DaemonRunLoopOptions): Promise<{ stopp
       }
 
       pollsCompleted += 1;
-      writeStatus("running");
+      // 状态投影是可重建派生物：写投影异常绝不导致主账本循环退出
+      try { writeStatus("running"); } catch { /* ignore transient projection write failure */ }
 
       if (opts.maxPolls !== undefined && pollsCompleted >= opts.maxPolls) {
         stoppedBy = "max_polls";
