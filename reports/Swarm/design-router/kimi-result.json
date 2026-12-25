@@ -1,0 +1,7 @@
+{
+  "startedAt": "2026-12-25T16:50:15.368Z",
+  "finishedAt": "2026-12-25T16:53:03.006Z",
+  "exitCode": 0,
+  "threadId": "mcp:f079c34a-d90f-4fff-8554-034a90dddd20",
+  "lastReply": "已完成，本轮仅新增 1 个文件，未修改测试、配置或任何既有文件：\n\n- [packages/drafting/src/design-router.ts](D:/ASEF-T3/sandboxes/design-router/packages/drafting/src/design-router.ts)\n\n实现包含默认错误分类优先级（额度超额 → 429/限流 → 模型不可用 → 普通错误）、连续第 2 次空响应立即回退、普通错误仅重试主用，以及 fallback 最多 2 次尝试和完整调用日志。\n\n真实验证结果：\n\n| 命令 | 结果 |\n|---|---|\n| `npx vitest run scripts/tests/design-router-contract.test.mts` | **exit 0**，1 个文件、6/6 测试通过 |\n| `npx vitest run packages/drafting/tests` | **exit 0**，4 个文件、35/35 测试通过 |\n| `npx tsc -p packages/drafting/tsconfig.json --noEmit` | **exit 0**，无类型错误 |"
+}

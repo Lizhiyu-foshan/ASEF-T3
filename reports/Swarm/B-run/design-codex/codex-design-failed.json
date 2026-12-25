@@ -1,0 +1,64 @@
+{
+  "designAgentRole": "设计 Agent（Codex chat / Codex provider）",
+  "provider": "codex",
+  "model": "gpt-6.3-astra",
+  "codexThreads": [
+    {
+      "threadId": "mcp:d94f7c2a-7675-4391-adca-5ce0b59d2e81",
+      "attemptKind": "design-call-attempt-1"
+    },
+    {
+      "threadId": "mcp:6fca4eb7-fc0b-428a-aa9f-a3af509a64dc",
+      "attemptKind": "design-call-attempt-1"
+    },
+    {
+      "threadId": "mcp:1ecc6a4d-28d1-4d4d-89d4-ac4c7b6a362a",
+      "attemptKind": "design-call-attempt-2"
+    },
+    {
+      "threadId": "mcp:c4781ac9-1040-4872-9b50-25ce1354508a",
+      "attemptKind": "design-call-attempt-3"
+    },
+    {
+      "threadId": "mcp:495cba9f-991e-4815-8269-3d9c7513849a",
+      "attemptKind": "design-call-attempt-1"
+    },
+    {
+      "threadId": "mcp:aedaa647-3994-4fdf-8903-61d725a04a56",
+      "attemptKind": "design-call-attempt-2"
+    },
+    {
+      "threadId": "mcp:01108127-1f5b-464c-8692-45a5f921eed6",
+      "attemptKind": "design-call-attempt-3"
+    }
+  ],
+  "triageUpstream": {
+    "provider": "opencode",
+    "model": "opencode/glm-5.3-flash",
+    "threadIds": [
+      "mcp:a472e7e4-2ea8-4204-aef6-1b7d9f68f938"
+    ]
+  },
+  "extraction": {
+    "status": "OK",
+    "attempts": 1,
+    "claimsCount": 34
+  },
+  "specDraftStatus": "NEEDS_HUMAN",
+  "specDraftAttempts": 3,
+  "specDraftIssues": [
+    {
+      "code": "INVALID_DRAFT",
+      "path": "draft",
+      "message": "payload is not valid JSON: Unexpected end of JSON input"
+    }
+  ],
+  "extErrors": [],
+  "specIssues": [
+    {
+      "code": "INVALID_DRAFT",
+      "path": "draft",
+      "message": "payload is not valid JSON: Unexpected end of JSON input"
+    }
+  ]
+}
