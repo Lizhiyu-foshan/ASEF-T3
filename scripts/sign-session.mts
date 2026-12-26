@@ -60,9 +60,10 @@ async function main() {
   const channels = makeChannels(opt("--labels") ? JSON.parse(opt("--labels")!) : undefined);
 
   if (cmd === "open") {
+    // DEV-032：决策项统一为 approve / reject（小写 canonical，T3 与主控两端严格一致）
     const s = await coord.open({
       decisionId: opt("--id")!, kind: opt("--kind")!, title: opt("--title")!, body: opt("--body")!,
-      options: ["APPROVE", "REJECT"], bindingDigest: opt("--digest")!,
+      options: ["approve", "reject"], bindingDigest: opt("--digest")!,
       timeoutMs: 30 * 60 * 1000,
     }, channels);
     const parity = coord.assertOptionParity();
@@ -92,7 +93,42 @@ async function main() {
       st = (await coord.convergePending(channels)) ?? coord.get()!;
     }
     const s2 = await coord.pollOnce(channels);
-    console.log(JSON.stringify({ status: s2?.status, executionHold: s2?.executionHold, finalChoice: s2?.finalChoice, votes: s2?.votes.map((v) => ({ channelId: v.channelId, choice: v.choice, classification: v.classification, quote: v.quote })), conflicts: s2?.conflicts.length, parity: coord.assertOptionParity(), t3RunId: s2?.channelRefs.find((r) => r.channelId === "t3-gate")?.externalRef }, null, 2));
+    // DEV-032：reject 后需要提示输入修改项；由外层卡片收集，无输入则调 suspend 落挂起状态
+    const isReject = s2?.finalChoice === "reject";
+    const outObj = {
+      status: s2?.status, executionHold: s2?.executionHold, finalChoice: s2?.finalChoice,
+      approvedToProceed: s2?.finalChoice === "approve" && s2?.status === "DECIDED_SYNCED" && s2?.executionHold === false,
+      requiresRevisionNotes: isReject, // true 时外层必须提示用户输入修改项
+      nextAction: isReject ? "PROMPT_REVISION_NOTES_OR_SUSPEND" : (s2?.status === "CONFLICT_REVIEW" ? "CONFLICT_ARBITRATION" : "PROCEED_PER_CHOICE"),
+      votes: s2?.votes.map((v) => ({ channelId: v.channelId, choice: v.choice, classification: v.classification, quote: v.quote })),
+      conflicts: s2?.conflicts.length, parity: coord.assertOptionParity(), t3RunId: s2?.channelRefs.find((r) => r.channelId === "t3-gate")?.externalRef,
+    };
+    writeFileSync(join(dir, "last-submit-result.json"), JSON.stringify(outObj, null, 2), "utf8");
+    console.log(JSON.stringify(outObj, null, 2));
+    return;
+  }
+
+  if (cmd === "suspend") {
+    // 用户 reject 后未提供修改项 → 显式暂时挂起，不推进任何后续开发/门
+    const s = coord.get();
+    const rec = {
+      status: "SUSPENDED_AWAITING_REVISION_NOTES",
+      decisionId: s?.decisionId, kind: s?.kind, finalChoice: s?.finalChoice,
+      suspendedAtUtc: new Date().toISOString(),
+      executionAllowed: false,
+      resumeCondition: "用户提供具体修改项后交设计 Agent 修订 Spec-Package 并重新发起 approve/reject 决策",
+    };
+    writeFileSync(join(dir, "suspension-record.json"), JSON.stringify(rec, null, 2), "utf8");
+    console.log(JSON.stringify(rec, null, 2));
+    return;
+  }
+
+  if (cmd === "revision-notes") {
+    const notes = opt("--text") ?? "";
+    if (!notes.trim()) { throw new Error("revision-notes requires non-blank --text; use suspend when no notes"); }
+    const rec = { status: "REVISION_NOTES_RECEIVED", decisionId: coord.get()?.decisionId, notes, recordedAtUtc: new Date().toISOString(), nextAction: "DESIGN_AGENT_REVISE_SPEC_AND_REOPEN_H1" };
+    writeFileSync(join(dir, "revision-notes.json"), JSON.stringify(rec, null, 2), "utf8");
+    console.log(JSON.stringify(rec, null, 2));
     return;
   }
 
@@ -105,6 +141,10 @@ async function main() {
   }
 
   const s = coord.get();
+  if (existsSync(join(dir, "suspension-record.json"))) {
+    console.log(JSON.stringify({ status: "SUSPENDED_AWAITING_REVISION_NOTES", executionHold: true, executionAllowed: false, finalChoice: s?.finalChoice ?? null }, null, 2));
+    return;
+  }
   console.log(JSON.stringify(s ? { status: s.status, executionHold: s.executionHold, finalChoice: s.finalChoice, parity: coord.assertOptionParity(), t3RunId: s.channelRefs.find((r) => r.channelId === "t3-gate")?.externalRef } : { status: "NONE" }, null, 2));
 }
 
