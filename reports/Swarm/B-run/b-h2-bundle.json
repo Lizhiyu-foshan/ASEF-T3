@@ -1,0 +1,280 @@
+{
+  "scaffoldSha": "47d2d3662d9f72b4c870737fdc2ed6657b12e36d",
+  "contracts": [
+    {
+      "schema_version": "asef.task/v2",
+      "project_id": "b-ticket-mvp",
+      "task_id": "task-B-API",
+      "revision": 1,
+      "proposal_ref": "ticket-progress-mvp@1",
+      "owner_ref": "user:operator",
+      "objective": "实现故障工单进度小工具 MVP（登记/并发认领唯一/状态流/持久化/单页）",
+      "non_goals": [
+        "不做真实单点登录",
+        "不做外部通知",
+        "不做多租户"
+      ],
+      "repository": {
+        "id": "b-ticket-mvp-local",
+        "base_ref": "main",
+        "base_sha": "47d2d3662d9f72b4c870737fdc2ed6657b12e36d"
+      },
+      "acceptance_criteria": [
+        {
+          "id": "AC-01",
+          "given": "应用使用全新数据库启动。",
+          "when": "请求 GET /api/tickets。",
+          "then": "返回 200、ok 为 true 且 tickets 为空数组。",
+          "checks": [
+            "b-protected"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-02",
+          "given": "模拟成员准备登记故障。",
+          "when": "向 POST /api/tickets 提交空字符串或纯空白标题。",
+          "then": "返回 400 且工单数量不变。",
+          "checks": [
+            "b-protected"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-03",
+          "given": "模拟成员持有两个有效登记请求。",
+          "when": "连续两次调用 POST /api/tickets。",
+          "then": "均返回 200 且工单号不同，标题和创建人正确，状态为待处理且 assignee 为 null。",
+          "checks": [
+            "b-protected"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-04",
+          "given": "B-03 中甲乙同时打开同一待处理工单。",
+          "when": "甲乙并发提交 POST /api/tickets/:id/claim 并分别刷新列表。",
+          "then": "仅一方返回 200，另一方返回 409 CLAIM_CONFLICT，双方均看到处理中及同一胜出处理人，移除并发保护时测试失败。",
+          "checks": [
+            "b-protected"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-05",
+          "given": "甲已认领工单且状态为处理中。",
+          "when": "乙、甲、甲依次调用 POST /api/tickets/:id/complete。",
+          "then": "依次返回 403、200、409，仅第二次改变状态为已完成且处理人仍为甲。",
+          "checks": [
+            "b-protected"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-06",
+          "given": "甲登记、认领并完成工单且数据已写入 node:sqlite 文件。",
+          "when": "停止服务后使用相同 TICKET_DB_PATH 重启并查询列表。",
+          "then": "原工单号、标题、创建人、已完成状态和处理人均保留，改用内存存储时测试失败。",
+          "checks": [
+            "b-protected"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-08",
+          "given": "干净目录包含 Node 24 版本说明、锁文件、示例配置及数据初始化或重置和启停说明。",
+          "when": "依次执行 npm ci、npm start，验证启动地址并停止服务后执行 npm test 和 npm run test:e2e。",
+          "then": "安装成功、应用可访问并可正常停止，两个测试命令均通过。",
+          "checks": [
+            "b-protected"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        }
+      ],
+      "scope": {
+        "read_paths": [
+          "src/**",
+          "web/**",
+          "package.json",
+          "config.example.json"
+        ],
+        "write_paths": [
+          "src/**"
+        ],
+        "network": "none",
+        "tools": [
+          "edit",
+          "runLocal"
+        ],
+        "data_class": "internal"
+      },
+      "routing": {
+        "allowed_harnesses": [
+          "acpRegistry_kimicode"
+        ]
+      },
+      "risk": {
+        "ceiling": "L1",
+        "policy_ref": "rule:asef-policy-v1"
+      },
+      "budget": {
+        "attempts": 3,
+        "handoffs": 2,
+        "fixes": 2,
+        "active_minutes": 45,
+        "cost_usd_cents": 500
+      },
+      "acceptance_mode": "RULE",
+      "delivery": {
+        "target": "EXPORT_ONLY",
+        "gateway_actions": [
+          "export"
+        ]
+      },
+      "source_refs": [
+        "sig-a7163cd873d21d6c59619380",
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ],
+      "contract_hash": "sha256:53ad0948fb8806661e3c788e9a0e859587bd060cacf700f35b53918c8d4ccc97"
+    },
+    {
+      "schema_version": "asef.task/v2",
+      "project_id": "b-ticket-mvp",
+      "task_id": "task-B-WEB",
+      "revision": 1,
+      "proposal_ref": "ticket-progress-mvp@1",
+      "owner_ref": "user:operator",
+      "objective": "实现故障工单进度小工具 MVP（登记/并发认领唯一/状态流/持久化/单页）",
+      "non_goals": [
+        "不做真实单点登录",
+        "不做外部通知",
+        "不做多租户"
+      ],
+      "repository": {
+        "id": "b-ticket-mvp-local",
+        "base_ref": "main",
+        "base_sha": "47d2d3662d9f72b4c870737fdc2ed6657b12e36d"
+      },
+      "acceptance_criteria": [
+        {
+          "id": "AC-04",
+          "given": "B-03 中甲乙同时打开同一待处理工单。",
+          "when": "甲乙并发提交 POST /api/tickets/:id/claim 并分别刷新列表。",
+          "then": "仅一方返回 200，另一方返回 409 CLAIM_CONFLICT，双方均看到处理中及同一胜出处理人，移除并发保护时测试失败。",
+          "checks": [
+            "b-e2e"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-07",
+          "given": "甲乙在浏览器中打开单页工作台。",
+          "when": "两人执行登记、认领、冲突认领及完成操作。",
+          "then": "页面可辨识成员与操作入口，列表展示单号、标题、状态和处理人，失败时显示具体原因。",
+          "checks": [
+            "b-e2e"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        },
+        {
+          "id": "AC-08",
+          "given": "干净目录包含 Node 24 版本说明、锁文件、示例配置及数据初始化或重置和启停说明。",
+          "when": "依次执行 npm ci、npm start，验证启动地址并停止服务后执行 npm test 和 npm run test:e2e。",
+          "then": "安装成功、应用可访问并可正常停止，两个测试命令均通过。",
+          "checks": [
+            "b-e2e"
+          ],
+          "stage": "CANDIDATE",
+          "judge": "RULE"
+        }
+      ],
+      "scope": {
+        "read_paths": [
+          "web/**",
+          "src/**",
+          "package.json",
+          "config.example.json"
+        ],
+        "write_paths": [
+          "web/**"
+        ],
+        "network": "none",
+        "tools": [
+          "edit",
+          "runLocal"
+        ],
+        "data_class": "internal"
+      },
+      "routing": {
+        "allowed_harnesses": [
+          "acpRegistry_kimicode"
+        ]
+      },
+      "risk": {
+        "ceiling": "L1",
+        "policy_ref": "rule:asef-policy-v1"
+      },
+      "budget": {
+        "attempts": 3,
+        "handoffs": 2,
+        "fixes": 2,
+        "active_minutes": 45,
+        "cost_usd_cents": 500
+      },
+      "acceptance_mode": "RULE",
+      "delivery": {
+        "target": "EXPORT_ONLY",
+        "gateway_actions": [
+          "export"
+        ]
+      },
+      "source_refs": [
+        "sig-a7163cd873d21d6c59619380",
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ],
+      "contract_hash": "sha256:5153f6b4248b0a8bae95e7f49b3d380236037a1b2d4916137e076979459894d7"
+    }
+  ],
+  "plan": {
+    "mode": "isolated (E02 runParallelOrSerial)",
+    "h1_baseline_approval_ref": "DEV-024",
+    "specPackageHash": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+    "frozenSpecPackage": true,
+    "devHarness": "Kimi Code (acpRegistry_kimicode / kimi-code/k3.1-pro,thinking)",
+    "tasks": [
+      {
+        "taskId": "task-B-API",
+        "workItemId": "WI-01",
+        "writePaths": [
+          "src"
+        ],
+        "port": 52201
+      },
+      {
+        "taskId": "task-B-WEB",
+        "workItemId": "WI-02",
+        "writePaths": [
+          "web"
+        ],
+        "port": 52202
+      }
+    ],
+    "integrator": "唯一串行集成者（E02 integrate 串行合并后统一验证）"
+  },
+  "planHash": "sha256:5ac5bfff8befe497d93150b634ae9858acc9a09b5163decb3fbc8bc8d1f3a53c",
+  "testBundleDigest": "sha256:d42ff1eaa6882bdebea447733a20c9196fda32ebc4255d2c0f394092fa863d03",
+  "apiTestSha256": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1",
+  "e2eTestSha256": "sha256:630b0ebbd95973335e719020116a26e1f4448e57b6b94100889a6879db032ac7",
+  "h2Digest": "sha256:e5ecba87286697e607d065ac85f552aeb5d3a692b20391979136b5f355dcd092"
+}

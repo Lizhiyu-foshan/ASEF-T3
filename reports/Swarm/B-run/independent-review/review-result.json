@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-26T06:51:57.834Z",
+  "reviewerHarness": "OpenCode (opencode/glm-5.3-flash)",
+  "threadId": "mcp:f089c08e-579d-4d49-8668-0b80bd3b5564",
+  "independentOf": [
+    "Codex (design)",
+    "Kimi Code (implementer)"
+  ],
+  "verdictPass": true,
+  "reviewText": "## 独立复验报告（OpenCode，独立复验方）\n\n**① 后端逻辑核对（src/server.js、src/reset-data.js、README）**\n- 初始空列表：`openDatabase` 建库建表，`GET /api/tickets` 直接查询，新库为空 ✅\n- 空标题拒绝 400：`isNonEmptyString(body.title)` 失败返回 `400 TITLE_REQUIRED`，不落库 ✅\n- 登记唯一 ID：`crypto.randomUUID()` 生成，`id TEXT PRIMARY KEY` ✅\n- 并发认领原子性：`UPDATE ... SET assignee=?, status='处理中' WHERE id=? AND status='待处理' AND assignee IS NULL`，用 `info.changes===1` 判定，失败返回 `409 CLAIM_CONFLICT`——单条条件 UPDATE 是真正的原子竞争，不是先查后改的假实现 ✅\n- 仅认领人可完成：先条件判断 `status==='处理中'`、`assignee===member`，且 UPDATE 再次带 `AND assignee = ?` 条件兜底（防 TOCTOU），非认领人 403 `NOT_ASSIGNEE` ✅\n- node:sqlite 持久化：`DatabaseSync` 文件库（默认 `data/tickets.db`），`reset-data.js` 用 `DELETE FROM tickets` 清空而非删表结构，与 README 描述一致 ✅\n\n**② 前端 DOM 核对（web/index.html）**\n- `#member-select`、`#title-input`、`#create-btn`、`#notice`、`#ticket-list` 全部真实存在并被 JS 引用 ✅\n- 动态渲染的每个工单含 `data-role=\"status\"`、`data-role=\"assignee\"`，按钮带 `data-action=\"claim\"/\"complete\"`，由 `createTicketElement` 真实生成（非静态摆设）✅\n- 真实 `fetch` 调用：列表 GET、创建 POST、认领/完成 POST 均走 `request()`；XSS 安全——标题经 `textContent` 插入，innerHTML 模板为静态内容 ✅\n\n**③ 实际运行 `npm test`**\n6 项受保护测试（空列表/空标题/唯一ID、并发认领 B-03、状态流、重启持久化、正常路径对照、异常目标防护）全部真实执行，**pass 6 / fail 0**，总时长约 5.1s。测试使用临时 SQLite 文件，未污染仓库；`git status` 确认工作区干净，未修改任何源码。\n\n**④ 严重业务缺陷评估**\n未发现严重缺陷。两条非阻塞观察项：`readJsonBody` 无请求体大小上限（恶意超大 body 可占内存）；接口无鉴权/CORS——两者均在 MVP 原型合理范围内，不影响验收。\n\n---\n\nREVIEW VERDICT: PASS\nVERIFIED TESTS: 6 pass / 0 fail\n\n核实依据与观察：\n1. 并发认领为单条条件 UPDATE（`WHERE status='待处理' AND assignee IS NULL`）+ `changes` 判定，测试 B-P2 用 `Promise.all` 真实并发验证恰好一 200 一 409，且第三人后续认领也被 409。\n2. B-P4 用同一 SQLite 文件先后启动两个服务实例（不同端口），重启后工单状态/处理人完整保留，证明非内存假持久化。\n3. 前端五类 DOM 元素与 data-role/data-action 属性均为运行时真实渲染，fetch 调用覆盖创建/列表/认领/完成四条路径，错误码（TITLE_REQUIRED、CLAIM_CONFLICT、NOT_ASSIGNEE、INVALID_STATE）逐条映射到用户提示。\n4. 完成操作双重防护（前置状态/身份检查 + UPDATE 内联条件），未认领直接完成 409、非认领人 403、完成后不可再认领或重复完成（B-P3 全部验证）。\n5. B-P5 防伪造对照通过：正常串行认领均成功，说明并发保护非“一律拒绝”。\n6. 非阻塞观察：请求体无大小上限、无鉴权（MVP 可接受）；另注 PowerShell 环境需经 `cmd /c npm test` 运行（npm.ps1 受执行策略限制），与交付物本身无关。"
+}

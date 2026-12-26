@@ -1,0 +1,994 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..088844e
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,23 @@
++# 故障处理小工具 MVP（B 场景交付原型）
++
++## 运行时与依赖
++- Node.js >= 24.0.0（本次验收实测版本：`v24.15.0`），内置 node:http 与 node:sqlite，零外部 npm 依赖。
++- 浏览器测试 `npm run test:e2e` 使用本机 Microsoft Edge（headless 自动驱动）。
++
++## 安装与启动
++```bash
++npm ci
++npm start
++```
++- 启动地址：`http://127.0.0.1:4173`（页面 `/`，接口 `/api/tickets`）。可用环境变量 `PORT`、`TICKET_DB_PATH` 覆盖（见 `config.example.json`）。
++
++## 停止方法
++- 前台按 `Ctrl+C` 结束；或结束对应 `node src/server.js` 进程。数据已落盘不会丢。
++
++## 数据初始化与重置
++- 首次启动自动建库建表（初始空列表）。
++- 重置为空：执行 `npm run reset:data`；或停止服务后删除 `data/tickets.db` 再启动。
++
++## 测试
++- `npm test`：接口/并发/状态流/重启持久化测试。
++- `npm run test:e2e`：真实浏览器端到端测试。
+diff --git a/src/reset-data.js b/src/reset-data.js
+new file mode 100644
+index 0000000..b049ce9
+--- /dev/null
++++ b/src/reset-data.js
+@@ -0,0 +1,24 @@
++'use strict';
++
++const fs = require('node:fs');
++const path = require('node:path');
++const { DatabaseSync } = require('node:sqlite');
++
++const dbPath = process.env.TICKET_DB_PATH || path.join(process.cwd(), 'data', 'tickets.db');
++fs.mkdirSync(path.dirname(dbPath), { recursive: true });
++
++const db = new DatabaseSync(dbPath);
++try {
++  db.exec(`
++    CREATE TABLE IF NOT EXISTS tickets (
++      id TEXT PRIMARY KEY,
++      title TEXT NOT NULL,
++      status TEXT NOT NULL,
++      creator TEXT NOT NULL,
++      assignee TEXT
++    )
++  `);
++  db.exec('DELETE FROM tickets');
++} finally {
++  db.close();
++}
+diff --git a/src/server.js b/src/server.js
+new file mode 100644
+index 0000000..e61647b
+--- /dev/null
++++ b/src/server.js
+@@ -0,0 +1,245 @@
++'use strict';
++
++const http = require('node:http');
++const fs = require('node:fs');
++const path = require('node:path');
++const crypto = require('node:crypto');
++const { DatabaseSync } = require('node:sqlite');
++
++const STATIC_CONTENT_TYPES = {
++  '.css': 'text/css; charset=utf-8',
++  '.gif': 'image/gif',
++  '.html': 'text/html; charset=utf-8',
++  '.ico': 'image/x-icon',
++  '.jpeg': 'image/jpeg',
++  '.jpg': 'image/jpeg',
++  '.js': 'text/javascript; charset=utf-8',
++  '.json': 'application/json',
++  '.mjs': 'text/javascript; charset=utf-8',
++  '.png': 'image/png',
++  '.svg': 'image/svg+xml',
++  '.woff': 'font/woff',
++  '.woff2': 'font/woff2',
++};
++
++function openDatabase(dbPath) {
++  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
++  const db = new DatabaseSync(dbPath);
++  db.exec(`
++    CREATE TABLE IF NOT EXISTS tickets (
++      id TEXT PRIMARY KEY,
++      title TEXT NOT NULL,
++      status TEXT NOT NULL,
++      creator TEXT NOT NULL,
++      assignee TEXT
++    )
++  `);
++  return db;
++}
++
++function sendJson(res, statusCode, payload) {
++  res.writeHead(statusCode, { 'Content-Type': 'application/json' });
++  res.end(JSON.stringify(payload));
++}
++
++function readJsonBody(req) {
++  return new Promise((resolve) => {
++    let raw = '';
++    req.setEncoding('utf8');
++    req.on('data', (chunk) => {
++      raw += chunk;
++    });
++    req.on('end', () => {
++      if (raw.trim() === '') {
++        resolve({});
++        return;
++      }
++      try {
++        const parsed = JSON.parse(raw);
++        resolve(parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {});
++      } catch {
++        resolve({});
++      }
++    });
++    req.on('error', () => resolve({}));
++  });
++}
++
++function getTicket(db, id) {
++  return db.prepare(
++    'SELECT id, title, status, creator, assignee FROM tickets WHERE id = ?'
++  ).get(id);
++}
++
++function sendIndex(res) {
++  const indexPath = path.join(__dirname, '..', 'web', 'index.html');
++  let html;
++  try {
++    html = fs.readFileSync(indexPath, 'utf8');
++  } catch {
++    html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>工单系统</title></head><body><h1>工单系统</h1><p>前端页面尚未就绪，后端接口可正常使用。</p></body></html>';
++  }
++  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
++  res.end(html);
++}
++
++function sendStaticAsset(res, pathname) {
++  let decodedPathname;
++  try {
++    decodedPathname = decodeURIComponent(pathname);
++  } catch {
++    sendJson(res, 400, { ok: false, code: 'INVALID_PATH' });
++    return;
++  }
++
++  const webRoot = path.resolve(__dirname, '..', 'web');
++  const filePath = path.resolve(webRoot, `.${decodedPathname}`);
++  if (!filePath.startsWith(`${webRoot}${path.sep}`)) {
++    sendJson(res, 403, { ok: false, code: 'FORBIDDEN' });
++    return;
++  }
++
++  let content;
++  try {
++    content = fs.readFileSync(filePath);
++  } catch {
++    sendJson(res, 404, { ok: false, code: 'NOT_FOUND' });
++    return;
++  }
++  const contentType = STATIC_CONTENT_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
++  res.writeHead(200, { 'Content-Type': contentType });
++  res.end(content);
++}
++
++function isNonEmptyString(value) {
++  return typeof value === 'string' && value.trim() !== '';
++}
++
++async function handleRequest(req, res, db) {
++  const pathname = new URL(req.url || '/', 'http://127.0.0.1').pathname;
++
++  if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
++    sendIndex(res);
++    return;
++  }
++
++  if (req.method === 'GET' && pathname === '/api/tickets') {
++    const tickets = db.prepare(
++      'SELECT id, title, status, creator, assignee FROM tickets ORDER BY rowid ASC'
++    ).all();
++    sendJson(res, 200, { ok: true, tickets });
++    return;
++  }
++
++  if (req.method === 'POST' && pathname === '/api/tickets') {
++    const body = await readJsonBody(req);
++    if (!isNonEmptyString(body.title)) {
++      sendJson(res, 400, { ok: false, code: 'TITLE_REQUIRED' });
++      return;
++    }
++
++    const creator = isNonEmptyString(body.creator) ? body.creator : '甲';
++    const ticket = {
++      id: crypto.randomUUID(),
++      title: body.title,
++      status: '待处理',
++      creator,
++      assignee: null,
++    };
++    db.prepare(
++      'INSERT INTO tickets (id, title, status, creator, assignee) VALUES (?, ?, ?, ?, ?)'
++    ).run(ticket.id, ticket.title, ticket.status, ticket.creator, ticket.assignee);
++    sendJson(res, 200, { ok: true, ticket });
++    return;
++  }
++
++  const actionMatch = pathname.match(/^\/api\/tickets\/([^/]+)\/(claim|complete)$/);
++  if (req.method === 'POST' && actionMatch) {
++    let id;
++    try {
++      id = decodeURIComponent(actionMatch[1]);
++    } catch {
++      sendJson(res, 400, { ok: false, code: 'INVALID_ID' });
++      return;
++    }
++
++    const body = await readJsonBody(req);
++    if (!isNonEmptyString(body.member)) {
++      sendJson(res, 400, { ok: false, code: 'MEMBER_REQUIRED' });
++      return;
++    }
++
++    const ticket = getTicket(db, id);
++    if (!ticket) {
++      sendJson(res, 404, { ok: false, code: 'NOT_FOUND' });
++      return;
++    }
++
++    if (actionMatch[2] === 'claim') {
++      const info = db.prepare(
++        "UPDATE tickets SET assignee = ?, status = '处理中' WHERE id = ? AND status = '待处理' AND assignee IS NULL"
++      ).run(body.member, id);
++      const currentTicket = getTicket(db, id);
++      if (info.changes === 1) {
++        sendJson(res, 200, { ok: true, ticket: currentTicket });
++      } else {
++        sendJson(res, 409, { ok: false, code: 'CLAIM_CONFLICT', ticket: currentTicket });
++      }
++      return;
++    }
++
++    if (ticket.status !== '处理中') {
++      sendJson(res, 409, { ok: false, code: 'INVALID_STATE' });
++      return;
++    }
++    if (ticket.assignee !== body.member) {
++      sendJson(res, 403, { ok: false, code: 'NOT_ASSIGNEE' });
++      return;
++    }
++
++    const info = db.prepare(
++      "UPDATE tickets SET status = '已完成' WHERE id = ? AND status = '处理中' AND assignee = ?"
++    ).run(id, body.member);
++    if (info.changes === 1) {
++      sendJson(res, 200, { ok: true, ticket: getTicket(db, id) });
++    } else {
++      sendJson(res, 409, { ok: false, code: 'INVALID_STATE' });
++    }
++    return;
++  }
++
++  if (req.method === 'GET' && !pathname.startsWith('/api/')) {
++    sendStaticAsset(res, pathname);
++    return;
++  }
++
++  sendJson(res, 404, { ok: false, code: 'NOT_FOUND' });
++}
++
++function createApp(options = {}) {
++  const dbPath = options.dbPath || process.env.TICKET_DB_PATH || path.join(process.cwd(), 'data', 'tickets.db');
++  const db = openDatabase(dbPath);
++  const server = http.createServer((req, res) => {
++    handleRequest(req, res, db).catch(() => {
++      if (!res.headersSent) {
++        sendJson(res, 500, { ok: false, code: 'INTERNAL_ERROR' });
++      } else {
++        res.end();
++      }
++    });
++  });
++  server.on('close', () => {
++    db.close();
++  });
++  return server;
++}
++
++if (require.main === module) {
++  const app = createApp();
++  const port = Number(process.env.PORT || 4173);
++  app.listen(port, '127.0.0.1', () => {
++    console.log(`Ticket API listening on http://127.0.0.1:${port}`);
++  });
++}
++
++module.exports = { createApp };
+diff --git a/test/b-protected.test.js b/test/b-protected.test.js
+new file mode 100644
+index 0000000..6931c85
+--- /dev/null
++++ b/test/b-protected.test.js
+@@ -0,0 +1,190 @@
++'use strict';
++// B 受保护测试（统筹独立编写与保管，实现方不可见且禁改 test/）——API 契约、并发认领 B-03、状态流、重启持久化。
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const path = require('node:path');
++const fs = require('node:fs');
++const os = require('node:os');
++
++function makeTempDb(tag) {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `asef-b-${tag}-`));
++  return { dir, dbPath: path.join(dir, 'tickets.db') };
++}
++
++async function startServer(dbPath) {
++  const mod = require(path.resolve(__dirname, '..', 'src', 'server.js'));
++  assert.equal(typeof mod.createApp, 'function', 'src/server.js 必须导出 createApp({ dbPath })');
++  const server = mod.createApp({ dbPath });
++  await new Promise((resolve, reject) => {
++    server.once('error', reject);
++    server.listen(0, '127.0.0.1', () => resolve());
++  });
++  const base = 'http://127.0.0.1:' + server.address().port;
++  const close = () => new Promise((resolve) => {
++    const timer = setTimeout(resolve, 2000);
++    server.close(() => { clearTimeout(timer); resolve(); });
++    if (typeof server.closeAllConnections === 'function') server.closeAllConnections();
++  });
++  return { server, base, close };
++}
++
++async function api(base, method, p, body) {
++  const opts = { method, headers: { 'content-type': 'application/json' } };
++  if (body !== undefined) opts.body = JSON.stringify(body);
++  const r = await fetch(base + p, opts);
++  let json = null;
++  try { json = await r.json(); } catch { json = null; }
++  return { status: r.status, body: json };
++}
++
++test('B-P1 初始空列表、空标题拒绝且不产生脏数据、正常登记生成唯一工单号与待处理状态', async () => {
++  const { dir, dbPath } = makeTempDb('p1');
++  const s = await startServer(dbPath);
++  try {
++    const empty = await api(s.base, 'GET', '/api/tickets');
++    assert.equal(empty.status, 200);
++    assert.ok(empty.body && Array.isArray(empty.body.tickets), '返回含 tickets 数组');
++    assert.equal(empty.body.tickets.length, 0, '初始列表应为空');
++
++    for (const bad of [{ title: '', creator: '甲' }, { title: '   ', creator: '甲' }, { creator: '甲' }]) {
++      const r = await api(s.base, 'POST', '/api/tickets', bad);
++      assert.equal(r.status, 400, '空/缺标题必须返回 400，实得 ' + r.status);
++    }
++    const afterBad = await api(s.base, 'GET', '/api/tickets');
++    assert.equal(afterBad.body.tickets.length, 0, '拒绝后列表不得新增工单');
++
++    const c1 = await api(s.base, 'POST', '/api/tickets', { title: '打印机故障A', creator: '甲' });
++    assert.equal(c1.status, 200);
++    assert.ok(c1.body.ok && c1.body.ticket, '成功响应含 ticket');
++    assert.equal(c1.body.ticket.title, '打印机故障A');
++    assert.equal(c1.body.ticket.status, '待处理');
++    assert.equal(c1.body.ticket.assignee, null);
++    assert.ok(c1.body.ticket.id, '工单须有唯一 id');
++
++    const c2 = await api(s.base, 'POST', '/api/tickets', { title: '网络故障B', creator: '乙' });
++    assert.equal(c2.status, 200);
++    assert.notEqual(c2.body.ticket.id, c1.body.ticket.id, '两次登记生成不同工单号');
++  } finally {
++    await s.close();
++    try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
++  }
++});
++
++test('B-P2 B-03 并发认领：两个成员同时认领仅 1 人成功另一人 409 冲突，刷新后双方看到同一处理人，第三人不能抢占', async () => {
++  const { dir, dbPath } = makeTempDb('p2');
++  const s = await startServer(dbPath);
++  try {
++    const c = await api(s.base, 'POST', '/api/tickets', { title: '系统卡顿', creator: '甲' });
++    const id = encodeURIComponent(c.body.ticket.id);
++
++    const [r1, r2] = await Promise.all([
++      api(s.base, 'POST', `/api/tickets/${id}/claim`, { member: '甲' }),
++      api(s.base, 'POST', `/api/tickets/${id}/claim`, { member: '乙' }),
++    ]);
++    const codes = [r1.status, r2.status].sort((a, b) => a - b);
++    assert.deepEqual(codes, [200, 409], '并发认领必须恰好一个 200 一个 409，实得 ' + JSON.stringify([r1.status, r2.status, r1.body, r2.body]));
++    const loser = r1.status === 409 ? r1 : r2;
++    assert.equal(loser.body.code, 'CLAIM_CONFLICT', '失败者须返回 CLAIM_CONFLICT');
++
++    const list = await api(s.base, 'GET', '/api/tickets');
++    const t = list.body.tickets.find((x) => String(x.id) === String(c.body.ticket.id));
++    assert.ok(t, '列表能查到该工单');
++    assert.equal(t.status, '处理中');
++    assert.ok(t.assignee === '甲' || t.assignee === '乙', '处理人必须是认领成功者之一');
++    assert.equal(t.assignee, r1.status === 200 ? '甲' : '乙', '读回处理人必须与成功响应一致');
++
++    const r3 = await api(s.base, 'POST', `/api/tickets/${id}/claim`, { member: '丙' });
++    assert.equal(r3.status, 409, '已被认领工单第三人认领必须拒绝');
++  } finally {
++    await s.close();
++    try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
++  }
++});
++
++test('B-P3 状态流：未认领不能直接完成、非认领人完成 403、仅认领人完成转已完成且不可再认领或重复完成', async () => {
++  const { dir, dbPath } = makeTempDb('p3');
++  const s = await startServer(dbPath);
++  try {
++    const c = await api(s.base, 'POST', '/api/tickets', { title: '登录缓慢', creator: '甲' });
++    const id = encodeURIComponent(c.body.ticket.id);
++
++    const early = await api(s.base, 'POST', `/api/tickets/${id}/complete`, { member: '甲' });
++    assert.equal(early.status, 409, '待处理状态不可直接完成');
++
++    assert.equal((await api(s.base, 'POST', `/api/tickets/${id}/claim`, { member: '甲' })).status, 200);
++    const other = await api(s.base, 'POST', `/api/tickets/${id}/complete`, { member: '乙' });
++    assert.equal(other.status, 403, '非认领人完成须 403，实得 ' + other.status);
++
++    const done = await api(s.base, 'POST', `/api/tickets/${id}/complete`, { member: '甲' });
++    assert.equal(done.status, 200);
++    assert.equal(done.body.ticket.status, '已完成');
++
++    assert.equal((await api(s.base, 'POST', `/api/tickets/${id}/claim`, { member: '乙' })).status, 409);
++    assert.equal((await api(s.base, 'POST', `/api/tickets/${id}/complete`, { member: '甲' })).status, 409);
++  } finally {
++    await s.close();
++    try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
++  }
++});
++
++test('B-P4 重启持久化：彻底关闭服务实例后，用同一 SQLite 文件新建服务实例，已完成工单与处理人仍在', async () => {
++  const { dir, dbPath } = makeTempDb('p4');
++  let id = '';
++  {
++    const s1 = await startServer(dbPath);
++    try {
++      const c = await api(s1.base, 'POST', '/api/tickets', { title: '持久化验证故障', creator: '乙' });
++      id = String(c.body.ticket.id);
++      await api(s1.base, 'POST', `/api/tickets/${encodeURIComponent(id)}/claim`, { member: '乙' });
++      await api(s1.base, 'POST', `/api/tickets/${encodeURIComponent(id)}/complete`, { member: '乙' });
++    } finally {
++      await s1.close();
++    }
++  }
++  // 新建全新服务实例（不同端口、全新 require 调用 createApp）模拟重启
++  const s2 = await startServer(dbPath);
++  try {
++    const list = await api(s2.base, 'GET', '/api/tickets');
++    assert.equal(list.status, 200);
++    const t = list.body.tickets.find((x) => String(x.id) === id);
++    assert.ok(t, '重启后工单必须仍在（内存存储将在此失败）');
++    assert.equal(t.title, '持久化验证故障');
++    assert.equal(t.status, '已完成');
++    assert.equal(t.assignee, '乙');
++  } finally {
++    await s2.close();
++    try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
++  }
++});
++
++test('B-P5 正常路径对照：多张独立工单各自串行认领均成功（防实现用一律拒绝伪造并发保护）', async () => {
++  const { dir, dbPath } = makeTempDb('p5');
++  const s = await startServer(dbPath);
++  try {
++    for (const member of ['甲', '乙', '丙']) {
++      const c = await api(s.base, 'POST', '/api/tickets', { title: '工单-' + member, creator: member });
++      assert.equal(c.status, 200);
++      const cl = await api(s.base, 'POST', `/api/tickets/${encodeURIComponent(c.body.ticket.id)}/claim`, { member });
++      assert.equal(cl.status, 200, member + ' 正常认领新工单应成功');
++      assert.equal(cl.body.ticket.assignee, member);
++      assert.equal(cl.body.ticket.status, '处理中');
++    }
++  } finally {
++    await s.close();
++    try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
++  }
++});
++
++test('B-P6 异常目标防护：不存在工单认领/完成返回 4xx 而非 200', async () => {
++  const { dir, dbPath } = makeTempDb('p6');
++  const s = await startServer(dbPath);
++  try {
++    const c1 = await api(s.base, 'POST', '/api/tickets/nonexistent-999/claim', { member: '甲' });
++    assert.ok(c1.status >= 400 && c1.status < 500, '不存在工单认领应 4xx');
++    const c2 = await api(s.base, 'POST', '/api/tickets/nonexistent-999/complete', { member: '甲' });
++    assert.ok(c2.status >= 400 && c2.status < 500, '不存在工单完成应 4xx');
++  } finally {
++    await s.close();
++    try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
++  }
++});
+diff --git a/test/e2e-browser.mjs b/test/e2e-browser.mjs
+new file mode 100644
+index 0000000..006d1a6
+--- /dev/null
++++ b/test/e2e-browser.mjs
+@@ -0,0 +1,189 @@
++// B 浏览器受保护 E2E（统筹独立编写；真实 src/server.js 子进程 + 真实 Edge headless CDP 操作 + 服务重启落库验证）。
++import { spawn, spawnSync } from 'node:child_process';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import net from 'node:net';
++import { createRequire } from 'node:module';
++
++const require = createRequire(import.meta.url);
++const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
++const serverJs = path.join(rootDir, 'src', 'server.js');
++
++function findEdge() {
++  const cands = [
++    process.env.EDGE_EXE,
++    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
++    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
++  ].filter(Boolean);
++  for (const c of cands) if (fs.existsSync(c)) return c;
++  throw new Error('Edge executable not found');
++}
++
++const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
++async function freePort() {
++  return new Promise((res) => {
++    const s = net.createServer();
++    s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); });
++  });
++}
++
++async function startChild(port, dbPath) {
++  const child = spawn(process.execPath, [serverJs], {
++    cwd: rootDir,
++    env: { ...process.env, PORT: String(port), TICKET_DB_PATH: dbPath },
++    stdio: ['ignore', 'pipe', 'pipe'],
++    windowsHide: true,
++  });
++  let errLog = '';
++  child.stderr.on('data', (d) => { errLog += d.toString('utf8'); });
++  const base = `http://127.0.0.1:${port}`;
++  for (let i = 0; i < 60; i++) {
++    if (child.exitCode !== null) throw new Error('server child exited early code=' + child.exitCode + ' stderr=' + errLog.slice(0, 400));
++    try {
++      const r = await fetch(base + '/api/tickets');
++      if (r.status === 200) return { child, base };
++    } catch { /* retry */ }
++    await sleep(150);
++  }
++  throw new Error('server child did not become ready: ' + errLog.slice(0, 400));
++}
++
++async function stopChild(child) {
++  if (!child || child.exitCode !== null) return;
++  try { child.kill('SIGTERM'); } catch {}
++  for (let i = 0; i < 20 && child.exitCode === null; i++) await sleep(100);
++  if (child.exitCode === null && child.pid) {
++    try { spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch {}
++  }
++}
++
++const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'asef-b-e2e-'));
++const dbPath = path.join(tmp, 'e2e-tickets.db');
++const profile = path.join(tmp, 'edge-profile');
++const shotDir = process.env.B_E2E_SHOT_DIR || '';
++if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
++
++let srv = null, edge = null, ws = null;
++try {
++  const appPort = await freePort();
++  const cdpPort = await freePort();
++  srv = await startChild(appPort, dbPath);
++
++  edge = spawn(findEdge(), [
++    '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run',
++    '--remote-allow-origins=*', `--remote-debugging-port=${cdpPort}`, `--user-data-dir=${profile}`, 'about:blank',
++  ], { stdio: 'ignore', windowsHide: true });
++
++  let wsUrl = '';
++  for (let i = 0; i < 40; i++) {
++    try {
++      const r = await fetch(`http://127.0.0.1:${cdpPort}/json/list`);
++      const arr = await r.json();
++      const page = arr.find((x) => x.type === 'page');
++      if (page?.webSocketDebuggerUrl) { wsUrl = page.webSocketDebuggerUrl; break; }
++    } catch {}
++    await sleep(200);
++  }
++  if (!wsUrl) throw new Error('CDP websocket not found');
++  ws = new WebSocket(wsUrl);
++  await new Promise((res, rej) => {
++    ws.addEventListener('open', () => res(), { once: true });
++    ws.addEventListener('error', rej, { once: true });
++  });
++  let idSeq = 0;
++  const pending = new Map();
++  ws.addEventListener('message', (ev) => {
++    const m = JSON.parse(String(ev.data));
++    if (m.id !== undefined && pending.has(m.id)) {
++      const p = pending.get(m.id);
++      clearTimeout(p.timer);
++      pending.delete(m.id);
++      if (m.error) p.rej(new Error(m.error.message)); else p.res(m.result ?? {});
++    }
++  });
++  const call = (method, params = {}) => new Promise((res, rej) => {
++    const id = ++idSeq;
++    const timer = setTimeout(() => { pending.delete(id); rej(new Error('cdp timeout ' + method)); }, 10000);
++    pending.set(id, { res, rej, timer });
++    ws.send(JSON.stringify({ id, method, params }));
++  });
++  const evalJs = async (expr) => {
++    const r = await call('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
++    if (r.exceptionDetails) throw new Error('page JS error: ' + JSON.stringify(r.exceptionDetails).slice(0, 300));
++    return r.result?.value;
++  };
++  async function waitFor(condExpr, label, timeoutMs = 6000) {
++    const t0 = Date.now();
++    while (Date.now() - t0 < timeoutMs) {
++      try { if (await evalJs(`Boolean(${condExpr})`)) return; } catch {}
++      await sleep(150);
++    }
++    const dbg = await evalJs(`JSON.stringify({ notice: document.getElementById('notice')?.textContent, body: document.body?.innerText?.slice(0,400) })`).catch(() => 'n/a');
++    throw new Error(`E2E timeout waiting: ${label}; page=${dbg}`);
++  }
++
++  await call('Page.enable');
++  await call('Runtime.enable');
++  await call('Page.navigate', { url: srv.base + '/' });
++
++  await waitFor(`document.getElementById('ticket-list') && document.getElementById('create-btn') && document.getElementById('member-select') && document.getElementById('title-input') && document.getElementById('notice')`, '页面核心 DOM 就绪');
++  await waitFor(`Array.isArray` , 'noop');
++  // 1. 初始空列表
++  await waitFor(`document.querySelectorAll('[data-ticket-id]').length === 0 && document.querySelectorAll('[data-ticket-id]').length === 0`, '初始空列表');
++  const initialCount = await evalJs(`document.querySelectorAll('[data-ticket-id]').length`);
++  if (initialCount !== 0) throw new Error('初始工单数非 0: ' + initialCount);
++
++  // 2. 空标题被拒且有提示
++  await evalJs(`document.getElementById('title-input').value='   '; document.getElementById('notice').textContent=''; document.getElementById('create-btn').click(); 'ok'`);
++  await waitFor(`document.getElementById('notice').textContent.trim().length > 0`, '空标题拒绝提示显示在 #notice');
++  const afterEmptyCount = await evalJs(`document.querySelectorAll('[data-ticket-id]').length`);
++  if (afterEmptyCount !== 0) throw new Error('空标题被拒绝后列表仍新增了工单');
++  if (shotDir) {
++    const s = await call('Page.captureScreenshot', { format: 'png' });
++    fs.writeFileSync(path.join(shotDir, 'b-e2e-1-empty-title-rejected.png'), Buffer.from(String(s.data), 'base64'));
++  }
++
++  // 3. 正常登记
++  await evalJs(`(() => { const inp = document.getElementById('title-input'); inp.value='浏览器E2E故障单'; inp.dispatchEvent(new Event('input',{bubbles:true})); document.getElementById('member-select').value='甲'; document.getElementById('member-select').dispatchEvent(new Event('change',{bubbles:true})); document.getElementById('create-btn').click(); return 'ok'; })()`);
++  await waitFor(`document.querySelectorAll('[data-ticket-id]').length === 1 && document.querySelector('[data-ticket-id]').textContent.includes('浏览器E2E故障单')`, '登记后列表出现该工单');
++
++  // 4. 甲认领
++  await evalJs(`(() => { const ms=document.getElementById('member-select'); ms.value='甲'; ms.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-ticket-id] [data-action="claim"]').click(); return 'ok'; })()`);
++  await waitFor(`document.querySelector('[data-role="status"]').textContent.includes('处理中') && document.querySelector('[data-role="assignee"]').textContent.includes('甲')`, '甲认领后状态=处理中且处理人=甲');
++
++  // 5. 乙抢认领 → 冲突提示且处理人不变
++  await evalJs(`(() => { const ms=document.getElementById('member-select'); ms.value='乙'; ms.dispatchEvent(new Event('change',{bubbles:true})); document.getElementById('notice').textContent=''; document.querySelector('[data-ticket-id] [data-action="claim"]').click(); return 'ok'; })()`);
++  await waitFor(`document.getElementById('notice').textContent.trim().length > 0`, '乙重复认领出现冲突提示');
++  if (shotDir) {
++    const s = await call('Page.captureScreenshot', { format: 'png' });
++    fs.writeFileSync(path.join(shotDir, 'b-e2e-2-claim-conflict.png'), Buffer.from(String(s.data), 'base64'));
++  }
++
++  // 6. 乙尝试完成被拒 → 再切回甲完成
++  await evalJs(`(() => { document.getElementById('notice').textContent=''; document.querySelector('[data-ticket-id] [data-action="complete"]').click(); return 'ok'; })()`);
++  await waitFor(`document.getElementById('notice').textContent.trim().length > 0`, '非认领人完成出现失败原因提示');
++  await evalJs(`(() => { const ms=document.getElementById('member-select'); ms.value='甲'; ms.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-ticket-id] [data-action="complete"]').click(); return 'ok'; })()`);
++  await waitFor(`document.querySelector('[data-role="status"]').textContent.includes('已完成')`, '甲完成后状态=已完成');
++
++  // 7. 重启后端服务进程 → 页面重新加载 → 数据仍在且状态/处理人保留
++  await stopChild(srv.child);
++  srv = await startChild(appPort, dbPath);
++  await call('Page.navigate', { url: srv.base + '/?afterRestart=1' });
++  await waitFor(`document.querySelectorAll('[data-ticket-id]').length === 1 && document.querySelector('[data-role="status"]') && document.querySelector('[data-role="status"]').textContent.includes('已完成') && document.querySelector('[data-role="assignee"]').textContent.includes('甲')`, '服务重启后页面刷新工单仍在且状态/处理人保留');
++  if (shotDir) {
++    const s = await call('Page.captureScreenshot', { format: 'png' });
++    fs.writeFileSync(path.join(shotDir, 'b-e2e-3-after-restart.png'), Buffer.from(String(s.data), 'base64'));
++  }
++
++  console.log(JSON.stringify({ ok: true, passedSteps: ['初始空列表', '空标题拒绝并提示', '正常登记', '甲认领处理中', '乙认领冲突提示且处理人不变', '非认领人完成被拒提示', '认领人完成', '重启服务后浏览器刷新仍保留已完成与处理人甲'] }));
++  process.exitCode = 0;
++} catch (e) {
++  console.error('E2E FAILED:', e && e.message ? e.message : String(e));
++  process.exitCode = 1;
++} finally {
++  try { if (ws) ws.close(); } catch {}
++  if (edge && edge.pid) { try { spawnSync('taskkill', ['/PID', String(edge.pid), '/T', '/F'], { stdio: 'ignore' }); } catch {} }
++  if (srv && srv.child) await stopChild(srv.child);
++  try { fs.rmSync(tmp, { recursive: true, force: true }); } catch {}
++}
+diff --git a/web/index.html b/web/index.html
+new file mode 100644
+index 0000000..2d5782a
+--- /dev/null
++++ b/web/index.html
+@@ -0,0 +1,287 @@
++<!DOCTYPE html>
++<html lang="zh-CN">
++<head>
++  <meta charset="UTF-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1.0">
++  <title>工单协作台</title>
++  <style>
++    :root {
++      color-scheme: light;
++      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
++      color: #172033;
++      background: #f4f7fb;
++    }
++    * { box-sizing: border-box; }
++    body { margin: 0; }
++    button, input, select { font: inherit; }
++    .app { width: min(960px, calc(100% - 32px)); margin: 40px auto; }
++    .app-header { margin-bottom: 24px; }
++    .app-header h1 { margin: 0 0 8px; font-size: 30px; }
++    .app-header p { margin: 0; color: #5c667a; }
++    .panel {
++      padding: 22px;
++      border: 1px solid #dfe5ef;
++      border-radius: 14px;
++      background: #fff;
++      box-shadow: 0 8px 24px rgba(28, 45, 74, 0.06);
++    }
++    .panel h2 { margin: 0 0 18px; font-size: 20px; }
++    .form-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
++    .field { display: grid; gap: 7px; }
++    .field-title { flex: 1 1 300px; }
++    .field label { color: #4b566b; font-size: 14px; font-weight: 600; }
++    .field input, .field select {
++      min-height: 42px;
++      padding: 9px 12px;
++      border: 1px solid #bdc8d8;
++      border-radius: 8px;
++      background: #fff;
++      color: #172033;
++    }
++    .field input:focus, .field select:focus {
++      outline: 3px solid rgba(37, 99, 235, 0.18);
++      border-color: #2563eb;
++    }
++    button {
++      min-height: 40px;
++      padding: 8px 16px;
++      border: 1px solid transparent;
++      border-radius: 8px;
++      cursor: pointer;
++      font-weight: 600;
++    }
++    button:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.25); }
++    #create-btn { background: #2563eb; color: #fff; }
++    #create-btn:hover { background: #1d4ed8; }
++    .notice { min-height: 24px; margin: 14px 2px; color: #334155; font-weight: 600; }
++    .list-header { margin-bottom: 14px; }
++    .list-header h2 { margin: 0; font-size: 22px; }
++    #ticket-list { display: grid; gap: 12px; }
++    .ticket {
++      display: flex;
++      justify-content: space-between;
++      gap: 18px;
++      align-items: center;
++      padding: 18px 20px;
++      border: 1px solid #dfe5ef;
++      border-radius: 12px;
++      background: #fff;
++    }
++    .ticket-main { min-width: 0; }
++    .ticket-title { margin: 0 0 10px; font-size: 17px; overflow-wrap: anywhere; }
++    .ticket-meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; color: #5c667a; }
++    [data-role="status"] {
++      display: inline-block;
++      padding: 3px 9px;
++      border-radius: 999px;
++      background: #eaf0ff;
++      color: #1e40af;
++      font-size: 13px;
++      font-weight: 700;
++    }
++    [data-role="assignee"] { color: #172033; font-weight: 600; }
++    .ticket-actions { display: flex; flex: none; gap: 8px; }
++    [data-action="claim"] { border-color: #2563eb; background: #fff; color: #1d4ed8; }
++    [data-action="complete"] { background: #16794a; color: #fff; }
++    [data-action="claim"]:hover { background: #eff6ff; }
++    [data-action="complete"]:hover { background: #11633c; }
++    .empty { margin: 0; padding: 28px; text-align: center; color: #64748b; }
++    @media (max-width: 640px) {
++      .app { margin: 24px auto; }
++      .ticket { align-items: stretch; flex-direction: column; }
++      .ticket-actions { justify-content: flex-end; }
++    }
++  </style>
++</head>
++<body>
++  <main class="app">
++    <header class="app-header">
++      <h1>工单协作台</h1>
++      <p>登记故障、认领任务并跟进处理状态</p>
++    </header>
++
++    <section class="panel" aria-labelledby="create-heading">
++      <h2 id="create-heading">登记新工单</h2>
++      <div class="form-row">
++        <div class="field">
++          <label for="member-select">当前成员</label>
++          <select id="member-select">
++            <option value="甲" selected>甲</option>
++            <option value="乙">乙</option>
++            <option value="丙">丙</option>
++          </select>
++        </div>
++        <div class="field field-title">
++          <label for="title-input">故障标题</label>
++          <input id="title-input" type="text" placeholder="请输入故障标题">
++        </div>
++        <button id="create-btn" type="button">登记工单</button>
++      </div>
++    </section>
++
++    <div id="notice" class="notice" role="status" aria-live="polite"></div>
++
++    <section aria-labelledby="list-heading">
++      <div class="list-header"><h2 id="list-heading">工单列表</h2></div>
++      <div id="ticket-list"></div>
++    </section>
++  </main>
++
++  <script>
++    (() => {
++      'use strict';
++
++      const memberSelect = document.getElementById('member-select');
++      const titleInput = document.getElementById('title-input');
++      const createButton = document.getElementById('create-btn');
++      const notice = document.getElementById('notice');
++      const ticketList = document.getElementById('ticket-list');
++
++      async function request(url, options = {}) {
++        const response = await fetch(url, options);
++        let data = null;
++        try {
++          data = await response.json();
++        } catch (_) {
++          // 非 JSON 响应仍按 HTTP 状态处理。
++        }
++        return { response, data };
++      }
++
++      async function loadTickets() {
++        const { response, data } = await request('/api/tickets');
++        if (!response.ok || !data || !data.ok || !Array.isArray(data.tickets)) {
++          throw new Error('LIST_LOAD_FAILED');
++        }
++        renderTickets(data.tickets);
++      }
++
++      function renderTickets(tickets) {
++        ticketList.replaceChildren();
++        if (tickets.length === 0) {
++          const empty = document.createElement('p');
++          empty.className = 'empty panel';
++          empty.textContent = '暂无工单';
++          ticketList.appendChild(empty);
++          return;
++        }
++        const fragment = document.createDocumentFragment();
++        tickets.forEach((ticket) => fragment.appendChild(createTicketElement(ticket)));
++        ticketList.appendChild(fragment);
++      }
++
++      function createTicketElement(ticket) {
++        const item = document.createElement('article');
++        item.className = 'ticket';
++        item.dataset.ticketId = String(ticket.id);
++        item.innerHTML = `
++          <div class="ticket-main">
++            <h3 class="ticket-title"></h3>
++            <div class="ticket-meta">
++              <span data-role="status"></span>
++              <span>处理人：<span data-role="assignee"></span></span>
++            </div>
++          </div>
++          <div class="ticket-actions">
++            <button type="button" data-action="claim">认领</button>
++            <button type="button" data-action="complete">完成</button>
++          </div>`;
++        item.querySelector('.ticket-title').textContent = String(ticket.title);
++        item.querySelector('[data-role="status"]').textContent = ticket.status;
++        item.querySelector('[data-role="assignee"]').textContent =
++          ticket.assignee == null ? '未认领' : String(ticket.assignee);
++        return item;
++      }
++
++      function codeSuffix(data) {
++        return data && data.code ? `（${data.code}）` : '';
++      }
++
++      async function refreshThenNotify(message) {
++        try {
++          await loadTickets();
++          notice.textContent = message;
++        } catch (_) {
++          notice.textContent = `${message}；工单列表刷新失败，请稍后重试`;
++        }
++      }
++
++      createButton.addEventListener('click', async () => {
++        const title = titleInput.value;
++        const creator = memberSelect.value;
++        try {
++          const { response, data } = await request('/api/tickets', {
++            method: 'POST',
++            headers: { 'Content-Type': 'application/json' },
++            body: JSON.stringify({ title, creator })
++          });
++          if (!response.ok) {
++            notice.textContent = data && data.code === 'TITLE_REQUIRED'
++              ? '标题不能为空，请填写故障标题（TITLE_REQUIRED）'
++              : `登记失败：标题或工单信息不符合要求${codeSuffix(data)}`;
++            return;
++          }
++          await refreshThenNotify(`登记成功：工单「${title}」已创建`);
++        } catch (_) {
++          notice.textContent = '登记失败：网络异常，请检查标题后重试';
++        }
++      });
++
++      ticketList.addEventListener('click', async (event) => {
++        if (!(event.target instanceof Element)) return;
++        const button = event.target.closest('button[data-action]');
++        if (!button || !ticketList.contains(button)) return;
++        const item = button.closest('[data-ticket-id]');
++        if (!item) return;
++
++        const action = button.dataset.action;
++        if (action !== 'claim' && action !== 'complete') return;
++        const id = item.dataset.ticketId;
++        const member = memberSelect.value;
++        let message;
++
++        try {
++          const { response, data } = await request(
++            `/api/tickets/${encodeURIComponent(id)}/${action}`,
++            {
++              method: 'POST',
++              headers: { 'Content-Type': 'application/json' },
++              body: JSON.stringify({ member })
++            }
++          );
++
++          if (action === 'claim') {
++            if (response.ok) {
++              message = `认领成功：工单已由 ${member} 认领`;
++            } else if (data && data.code === 'CLAIM_CONFLICT') {
++              message = '认领冲突：该工单已被他人认领（CLAIM_CONFLICT）';
++            } else {
++              message = `认领冲突或请求失败${codeSuffix(data)}`;
++            }
++          } else if (response.ok) {
++            message = '完成成功：工单已标记为已完成';
++          } else if (data && data.code === 'NOT_ASSIGNEE') {
++            message = '失败：只有认领人才能完成此工单（NOT_ASSIGNEE）';
++          } else if (data && data.code === 'INVALID_STATE') {
++            message = '失败：当前工单状态不允许完成（INVALID_STATE）';
++          } else {
++            message = `完成失败：请求未被接受${codeSuffix(data)}`;
++          }
++        } catch (_) {
++          message = action === 'claim'
++            ? '认领失败：网络异常，请稍后重试'
++            : '完成失败：网络异常，请稍后重试';
++        }
++
++        await refreshThenNotify(message);
++      });
++
++      document.addEventListener('DOMContentLoaded', () => {
++        loadTickets().catch(() => {
++          notice.textContent = '工单列表加载失败，请稍后重试';
++        });
++      });
++    })();
++  </script>
++</body>
++</html>

@@ -1,0 +1,115 @@
+{
+  "at": "2026-12-26T06:49:09.115Z",
+  "scenario": "B",
+  "deliveryTarget": "EXPORT_ONLY",
+  "specPackageHash": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+  "designAgent": {
+    "role": "设计 Agent（Codex 正式设计）",
+    "actual": "codex (gpt-6.3-astra via T3 codex provider)",
+    "usedAgentFromRouter": "codex",
+    "fallbackTriggered": false,
+    "primaryUsedAttemptsTotal": 1,
+    "threads": [
+      {
+        "agent": "codex",
+        "threadId": "mcp:11071a8e-0b95-4faa-9779-9e8c5893c890",
+        "status": "completed"
+      }
+    ]
+  },
+  "scaffoldSha": "47d2d3662d9f72b4c870737fdc2ed6657b12e36d",
+  "finalCandidateSha": "8124160ee950b0aed39083284735535c8e281849",
+  "deliverRepo": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\delivery\\b-ticket-mvp-repo",
+  "bundlePath": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\delivery\\b-ticket-mvp.bundle",
+  "bundleSha256": "sha256:e08ed3b73b4b7fc56ac9acd1971e87449aecb31b655a203637c187833d542693",
+  "patchPath": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\delivery\\b-from-scaffold.patch",
+  "sourceTreeSha256": "sha256:52d342442673201899629b6a9d8fc837f9c4ac86c3d7f3bc7a1eee0b60df502f",
+  "devHarness": "Kimi Code (acpRegistry_kimicode / kimi-code/k3.1-pro,thinking)",
+  "parallelProof": {
+    "modeUsed": "isolated",
+    "maxConcurrentActive": 2,
+    "overlapMs": 207294,
+    "overlapProven": true,
+    "integratorCount": 1,
+    "h1BaselineApprovalRef": "DEV-024",
+    "tasks": [
+      {
+        "taskId": "task-B-API",
+        "filesChanged": [
+          "src/reset-data.js",
+          "src/server.js"
+        ],
+        "durationMs": 481762,
+        "scopeOk": true
+      },
+      {
+        "taskId": "task-B-WEB",
+        "filesChanged": [
+          "web/index.html"
+        ],
+        "durationMs": 207303,
+        "scopeOk": true
+      }
+    ]
+  },
+  "budgetTransparencyNote": "第 1 次 Kimi 并发开发即通过全部 6 项 API 测试；第 2/3 轮系协调者验证脚本误把 Node 24 spec 报告的 ℹ pass 当 0 计数误判失败而触发的无效重试（已在脚本与账本如实披露并修正解析，未删减历史日志）。",
+  "candidateProtectedVerification": {
+    "npmTestPass": 6,
+    "npmTestFail": 0,
+    "npmTestExit": 0,
+    "npmRunTestE2eExit": 0,
+    "passed": true,
+    "e2eShotsDir": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\e2e-shots\\candidate"
+  },
+  "mutants": {
+    "mutant1RemoveConcurrencyGuard": {
+      "transform": "src/server.js: removed 'AND status = \\'待处理\\' AND assignee IS NULL' from claim UPDATE → unconditional UPDATE WHERE id = ?",
+      "exitCode": 1,
+      "caught": true,
+      "pass": 4,
+      "fail": 2,
+      "failedLines": [
+        "✖ B-P2 B-03 并发认领：两个成员同时认领仅 1 人成功另一人 409 冲突，刷新后双方看到同一处理人，第三人不能抢占 (679.2927ms)",
+        "✖ B-P3 状态流：未认领不能直接完成、非认领人完成 403、仅认领人完成转已完成且不可再认领或重复完成 (666.1911ms)",
+        "✖ failing tests:",
+        "✖ B-P2 B-03 并发认领：两个成员同时认领仅 1 人成功另一人 409 冲突，刷新后双方看到同一处理人，第三人不能抢占 (679.2927ms)"
+      ],
+      "concurrencyTestCaught": true
+    },
+    "mutant2InMemoryStorage": {
+      "transform": "src/server.js: new DatabaseSync(dbPath) → new DatabaseSync(\":memory:\")（仅服务本体换内存存储，重置脚本不动）",
+      "exitCode": 1,
+      "caught": true,
+      "pass": 5,
+      "fail": 1,
+      "failedLines": [
+        "✖ B-P4 重启持久化：彻底关闭服务实例后，用同一 SQLite 文件新建服务实例，已完成工单与处理人仍在 (1334.6341ms)",
+        "✖ failing tests:",
+        "✖ B-P4 重启持久化：彻底关闭服务实例后，用同一 SQLite 文件新建服务实例，已完成工单与处理人仍在 (1334.6341ms)"
+      ],
+      "persistenceTestFailed": true
+    }
+  },
+  "cleanUnpackVerification": {
+    "npmCiExit": 0,
+    "npmTestExit": 0,
+    "npmTestPass": 6,
+    "npmTestFail": 0,
+    "npmStartProbe": {
+      "passed": true,
+      "httpApiStatus": 200,
+      "pageStatus": 200,
+      "detail": "npm start HTTP /api/tickets=200 page=200"
+    },
+    "npmRunTestE2eExit": 0,
+    "passed": true
+  },
+  "boundaries": {
+    "prodVerified": false,
+    "remoteBusinessPush": 0,
+    "mergeToRemote": 0,
+    "deploy": 0
+  },
+  "allMachineChecksPass": true,
+  "mutantInjectionNote": "首轮泛化注入脚本误伤过宽/错文件（M1 只删 assignee IS NULL 留 status='待处理' 守卫仍防住并发；M2 只改了 reset-data.js），两退化均 exit=0 未检出（证据改名 *-first-ineffective-attempt.tap.txt 保留）。改为精确变异后两退化均被目标测试抓红。"
+}

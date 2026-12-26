@@ -1,0 +1,22 @@
+{
+  "header": "H1 签署",
+  "question": "[H1] B MVP 规格审批\n决定ID: B-FORMAL-H1-24H-20261226\n绑定摘要: sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa\nWiki查看：D:\\ASEF-T3\\specs\\b-ticket-mvp\\wiki\\index.md\n决策点：是否批准「故障处理小工具」最小原型范围——登记故障（空标题不收）、同时认领只一人成功（另一人见冲突提示）、可看处理人并标完成、重启保留；不做账号登录/外部通知/多租户。拆为后端(src/)与单页(web/)两个不重叠任务并行开发。\n（多通道同步：任一通道签署即生效并自动同步收敛到其余通道，无需重复签署）",
+  "options": [
+    {
+      "label": "approve",
+      "description": "规范选项：approve"
+    },
+    {
+      "label": "reject",
+      "description": "规范选项：reject"
+    }
+  ],
+  "canonicalValues": [
+    "approve",
+    "reject"
+  ],
+  "labels": {
+    "approve": "approve",
+    "reject": "reject"
+  }
+}

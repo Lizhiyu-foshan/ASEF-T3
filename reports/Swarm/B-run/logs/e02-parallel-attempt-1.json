@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "modeUsed": "isolated",
+  "fallbackReason": null,
+  "h1BaselineApprovalRef": "DEV-024",
+  "overlapMs": 207294,
+  "overlapProven": true,
+  "maxConcurrentActive": 2,
+  "integratorCount": 1,
+  "tasks": [
+    {
+      "taskId": "task-B-API",
+      "startMs": 1798266734443,
+      "endMs": 1798267216205,
+      "filesChanged": [
+        "src/reset-data.js",
+        "src/server.js"
+      ],
+      "outOfScopeFiles": [],
+      "scopeOk": true,
+      "integrated": true,
+      "patchSha256": "sha256:54f691eb1d7b04c980167d2e1cc37da4b5dd8a2196b4b55d4fd90397a99ed2be"
+    },
+    {
+      "taskId": "task-B-WEB",
+      "startMs": 1798267008911,
+      "endMs": 1798267216214,
+      "filesChanged": [
+        "web/index.html"
+      ],
+      "outOfScopeFiles": [],
+      "scopeOk": true,
+      "integrated": true,
+      "patchSha256": "sha256:75173095b7ac556d2a231edaf15ab4015a950cfa29735320ad552d191e6e453c"
+    }
+  ],
+  "integrationLog": [
+    {
+      "taskId": "task-B-API",
+      "patchSha256": "sha256:54f691eb1d7b04c980167d2e1cc37da4b5dd8a2196b4b55d4fd90397a99ed2be",
+      "ok": true,
+      "atMs": 1798267216236
+    },
+    {
+      "taskId": "task-B-WEB",
+      "patchSha256": "sha256:75173095b7ac556d2a231edaf15ab4015a950cfa29735320ad552d191e6e453c",
+      "ok": true,
+      "atMs": 1798267216242
+    }
+  ]
+}

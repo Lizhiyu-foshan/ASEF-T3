@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "modeUsed": "serial",
+  "fallbackReason": null,
+  "h1BaselineApprovalRef": null,
+  "overlapMs": 0,
+  "overlapProven": false,
+  "maxConcurrentActive": 1,
+  "integratorCount": 1,
+  "tasks": [
+    {
+      "taskId": "task-B-API",
+      "startMs": 1798267397228,
+      "endMs": 1798267587135,
+      "filesChanged": [
+        "src/server.js"
+      ],
+      "outOfScopeFiles": [],
+      "scopeOk": true,
+      "integrated": true,
+      "patchSha256": "sha256:d9b93f50a14dd25f34f1b714eb1debf6dd1ea684c0c166f5c3877f6bd8ca07bf"
+    }
+  ],
+  "integrationLog": [
+    {
+      "taskId": "task-B-API",
+      "patchSha256": "sha256:d9b93f50a14dd25f34f1b714eb1debf6dd1ea684c0c166f5c3877f6bd8ca07bf",
+      "ok": true,
+      "atMs": 1798267587150
+    }
+  ]
+}

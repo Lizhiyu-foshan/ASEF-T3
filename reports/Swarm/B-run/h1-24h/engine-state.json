@@ -1,0 +1,130 @@
+{
+  "decisionId": "B-FORMAL-H1-24H-20261226",
+  "kind": "H1",
+  "bindingDigest": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+  "options": [
+    "approve",
+    "reject"
+  ],
+  "expiresAtMs": 1798352527112,
+  "timeoutMs": 86400000,
+  "version": 4,
+  "status": "DECIDED_SYNCED",
+  "executionHold": false,
+  "finalChoice": "approve",
+  "channelRefs": [
+    {
+      "channelId": "t3-gate",
+      "role": "bot-ingress",
+      "externalRef": "7506b7bc8084023d0142f8ad8fcb1ea8",
+      "presentedAtUtc": "2026-12-27T06:22:07.112Z",
+      "presentedOptions": [
+        "approve",
+        "reject"
+      ]
+    },
+    {
+      "channelId": "opencode-host",
+      "role": "control-harness",
+      "externalRef": "opencode-B-FORMAL-H1-24H-20261226",
+      "presentedAtUtc": "2026-12-27T06:22:07.112Z",
+      "presentedOptions": [
+        "approve",
+        "reject"
+      ]
+    }
+  ],
+  "channelConverged": {
+    "opencode-host": true,
+    "t3-gate": true
+  },
+  "votes": [
+    {
+      "channelId": "opencode-host",
+      "choice": "approve",
+      "actorRef": "user:operator",
+      "answeredAtUtc": "2026-12-26T06:23:17.891Z",
+      "rawReceiptRef": "oc-answer-1798266197951",
+      "quote": "approve（用户在 OpenCode 点击 approve）",
+      "channelRole": "control-harness",
+      "classification": "COMMITTED_FIRST",
+      "sequence": 1,
+      "voteId": "vote-1-b1f828",
+      "receivedAtUtc": "2026-12-26T06:23:17.958Z",
+      "receivedAtMs": 1798266197958
+    },
+    {
+      "channelId": "t3-gate",
+      "choice": "approve",
+      "actorRef": "t3 workflow signal",
+      "answeredAtUtc": "2026-12-26T06:23:30.195Z",
+      "rawReceiptRef": "7506b7bc8084023d0142f8ad8fcb1ea8:gate:approve:t3 workflow signal",
+      "quote": "approve",
+      "channelRole": "bot-ingress",
+      "classification": "REJECTED_ROLE",
+      "sequence": 2,
+      "voteId": "vote-2-33ea2b",
+      "receivedAtUtc": "2026-12-26T06:23:30.196Z",
+      "receivedAtMs": 1798266210196
+    }
+  ],
+  "conflicts": [],
+  "arbitrationHistory": [],
+  "syncWindowMs": 15000,
+  "events": [
+    {
+      "seq": 1,
+      "atUtc": "2026-12-26T06:22:08.557Z",
+      "type": "GATE_OPENED",
+      "detail": {
+        "channels": [
+          "t3-gate",
+          "opencode-host"
+        ],
+        "failedChannels": [],
+        "bindingDigest": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+        "strictOptionParity": true
+      }
+    },
+    {
+      "seq": 2,
+      "atUtc": "2026-12-26T06:23:17.958Z",
+      "type": "VOTE_RECORDED",
+      "detail": {
+        "voteId": "vote-1-b1f828",
+        "channelId": "opencode-host",
+        "choice": "approve",
+        "classification": "COMMITTED_FIRST"
+      }
+    },
+    {
+      "seq": 3,
+      "atUtc": "2026-12-26T06:23:17.958Z",
+      "type": "FIRST_VOTE_COMMITTED",
+      "detail": {
+        "choice": "approve",
+        "by": "user:operator",
+        "channelId": "opencode-host"
+      }
+    },
+    {
+      "seq": 4,
+      "atUtc": "2026-12-26T06:23:26.585Z",
+      "type": "CONVERGENCE_COMPLETE",
+      "detail": {
+        "choice": "approve"
+      }
+    },
+    {
+      "seq": 5,
+      "atUtc": "2026-12-26T06:23:30.196Z",
+      "type": "VOTE_RECORDED",
+      "detail": {
+        "voteId": "vote-2-33ea2b",
+        "channelId": "t3-gate",
+        "choice": "approve",
+        "classification": "REJECTED_ROLE"
+      }
+    }
+  ]
+}

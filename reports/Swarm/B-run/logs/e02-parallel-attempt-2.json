@@ -1,0 +1,23 @@
+{
+  "ok": false,
+  "modeUsed": "serial",
+  "fallbackReason": null,
+  "h1BaselineApprovalRef": null,
+  "overlapMs": 0,
+  "overlapProven": false,
+  "maxConcurrentActive": 1,
+  "integratorCount": 1,
+  "tasks": [
+    {
+      "taskId": "task-B-API",
+      "startMs": 1798267224536,
+      "endMs": 1798267389031,
+      "filesChanged": [],
+      "outOfScopeFiles": [],
+      "scopeOk": false,
+      "integrated": false,
+      "patchSha256": ""
+    }
+  ],
+  "integrationLog": []
+}
