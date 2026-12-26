@@ -45,3 +45,7 @@ reports/Swarm/A1-formal/evidence/edge-prof/
 
 reports/Swarm/A1-formal/evidence/edge-profile-tmp/
 
+# B run scratch clones (keep on disk for audit, never commit)
+reports/Swarm/B-run/mutants/
+reports/Swarm/B-run/independent-review/review-clone/
+reports/Swarm/B-run/delivery/b-ticket-mvp-repo/
