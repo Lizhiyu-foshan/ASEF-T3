@@ -1,0 +1,336 @@
+{
+  "designAgent": {
+    "role": "设计 Agent（Codex 正式设计）",
+    "actual": "codex (gpt-6.3-astra via T3 codex provider)",
+    "usedAgentFromRouter": "codex",
+    "fallbackTriggered": false,
+    "primaryUsedAttemptsTotal": 1,
+    "threads": [
+      {
+        "agent": "codex",
+        "threadId": "mcp:11071a8e-0b95-4faa-9779-9e8c5893c890",
+        "status": "completed"
+      }
+    ]
+  },
+  "packageDir": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\spec-package-codex-final\\spec-packages\\spec-packages\\b-ticket-mvp\\ticket-progress-mvp\\r1",
+  "packageHash": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+  "workItems": [
+    {
+      "id": "WI-01",
+      "title": "实现工单 HTTP 接口、原子认领、完成校验、SQLite 持久化及运行说明",
+      "dependsOn": [],
+      "readScope": [
+        "src",
+        "package.json",
+        "package-lock.json",
+        "test"
+      ],
+      "writeScope": [
+        "src"
+      ],
+      "acIds": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-08"
+      ]
+    },
+    {
+      "id": "WI-02",
+      "title": "实现单页工单工作台、模拟成员操作、状态刷新和失败原因提示",
+      "dependsOn": [],
+      "readScope": [
+        "web",
+        "src",
+        "package.json",
+        "test"
+      ],
+      "writeScope": [
+        "web"
+      ],
+      "acIds": [
+        "AC-04",
+        "AC-07",
+        "AC-08"
+      ]
+    }
+  ],
+  "acs": [
+    {
+      "id": "AC-01",
+      "requirementIds": [
+        "R-01"
+      ],
+      "given": "应用使用全新数据库启动。",
+      "when": "请求 GET /api/tickets。",
+      "then": "返回 200、ok 为 true 且 tickets 为空数组。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-02",
+      "requirementIds": [
+        "R-01"
+      ],
+      "given": "模拟成员准备登记故障。",
+      "when": "向 POST /api/tickets 提交空字符串或纯空白标题。",
+      "then": "返回 400 且工单数量不变。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-03",
+      "requirementIds": [
+        "R-01"
+      ],
+      "given": "模拟成员持有两个有效登记请求。",
+      "when": "连续两次调用 POST /api/tickets。",
+      "then": "均返回 200 且工单号不同，标题和创建人正确，状态为待处理且 assignee 为 null。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-04",
+      "requirementIds": [
+        "R-02",
+        "R-06"
+      ],
+      "given": "B-03 中甲乙同时打开同一待处理工单。",
+      "when": "甲乙并发提交 POST /api/tickets/:id/claim 并分别刷新列表。",
+      "then": "仅一方返回 200，另一方返回 409 CLAIM_CONFLICT，双方均看到处理中及同一胜出处理人，移除并发保护时测试失败。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-05",
+      "requirementIds": [
+        "R-03"
+      ],
+      "given": "甲已认领工单且状态为处理中。",
+      "when": "乙、甲、甲依次调用 POST /api/tickets/:id/complete。",
+      "then": "依次返回 403、200、409，仅第二次改变状态为已完成且处理人仍为甲。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-06",
+      "requirementIds": [
+        "R-04",
+        "R-06"
+      ],
+      "given": "甲登记、认领并完成工单且数据已写入 node:sqlite 文件。",
+      "when": "停止服务后使用相同 TICKET_DB_PATH 重启并查询列表。",
+      "then": "原工单号、标题、创建人、已完成状态和处理人均保留，改用内存存储时测试失败。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm test",
+      "mandatory": true,
+      "protectedDigest": "sha256:0c515b7b2b6337441a45452247105c7f2b011f23d78a1f84b32ad350634bb8b1"
+    },
+    {
+      "id": "AC-07",
+      "requirementIds": [
+        "R-05",
+        "R-02",
+        "R-03"
+      ],
+      "given": "甲乙在浏览器中打开单页工作台。",
+      "when": "两人执行登记、认领、冲突认领及完成操作。",
+      "then": "页面可辨识成员与操作入口，列表展示单号、标题、状态和处理人，失败时显示具体原因。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm run test:e2e",
+      "mandatory": true,
+      "protectedDigest": "sha256:630b0ebbd95973335e719020116a26e1f4448e57b6b94100889a6879db032ac7"
+    },
+    {
+      "id": "AC-08",
+      "requirementIds": [
+        "R-06"
+      ],
+      "given": "干净目录包含 Node 24 版本说明、锁文件、示例配置及数据初始化或重置和启停说明。",
+      "when": "依次执行 npm ci、npm start，验证启动地址并停止服务后执行 npm test 和 npm run test:e2e。",
+      "then": "安装成功、应用可访问并可正常停止，两个测试命令均通过。",
+      "stage": "CANDIDATE",
+      "judge": "RULE",
+      "command": "npm run test:e2e",
+      "mandatory": true,
+      "protectedDigest": "sha256:630b0ebbd95973335e719020116a26e1f4448e57b6b94100889a6879db032ac7"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-01",
+      "user": "模拟团队成员",
+      "scenario": "首次打开应用并登记故障",
+      "text": "新数据库从空列表开始，拒绝去除首尾空白后为空的标题，正常登记生成唯一工单号、待处理状态及空处理人。",
+      "priority": "MUST",
+      "rationale": "确保故障记录有效且可唯一追踪。",
+      "claimRefs": [
+        "C-01",
+        "C-02",
+        "C-03"
+      ]
+    },
+    {
+      "id": "R-02",
+      "user": "模拟团队成员",
+      "scenario": "多人同时认领同一待处理工单",
+      "text": "原子地认领工单并进入处理中状态，仅一人成功，其他认领请求返回冲突及当前工单，刷新后处理人一致。",
+      "priority": "MUST",
+      "rationale": "避免重复处理和负责人信息不一致。",
+      "claimRefs": [
+        "C-03",
+        "C-04"
+      ]
+    },
+    {
+      "id": "R-03",
+      "user": "工单认领人",
+      "scenario": "处理故障后提交完成操作",
+      "text": "仅允许处理人工单处于处理中且提交成员为认领人时完成工单，拒绝其他请求并保持原记录不变。",
+      "priority": "MUST",
+      "rationale": "保证状态流转和处理责任一致。",
+      "claimRefs": [
+        "C-03",
+        "C-05"
+      ]
+    },
+    {
+      "id": "R-04",
+      "user": "模拟团队成员",
+      "scenario": "应用重启后查询历史工单",
+      "text": "通过 Node 24 内置 node:sqlite 将工单写入本地文件数据库，重启后恢复完整记录。",
+      "priority": "MUST",
+      "rationale": "持续保留故障处理信息。",
+      "claimRefs": [
+        "C-06"
+      ]
+    },
+    {
+      "id": "R-05",
+      "user": "模拟团队成员",
+      "scenario": "在同一页面登记、查询和处理故障",
+      "text": "单页工作台提供可辨识的模拟成员选择、登记表单、单号、标题、状态、处理人、认领和完成操作，并显示冲突或错误原因。",
+      "priority": "MUST",
+      "rationale": "让成员直接了解故障进度、负责人及操作失败原因。",
+      "claimRefs": [
+        "C-01",
+        "C-04",
+        "C-07"
+      ]
+    },
+    {
+      "id": "R-06",
+      "user": "复验人员",
+      "scenario": "在干净目录安装、启动和执行测试",
+      "text": "支持规定的 npm 命令，提供运行版本、锁文件、示例配置、数据初始化或重置说明、启动地址及停止方法，并确保测试可检出两种指定退化。",
+      "priority": "MUST",
+      "rationale": "保证原型可重复运行和验证。",
+      "claimRefs": [
+        "C-08"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-01",
+      "kind": "FACT",
+      "text": "群成员希望登记故障后能够查看谁在处理。",
+      "sourceRefs": [
+        "sig-a7163cd873d21d6c59619380"
+      ]
+    },
+    {
+      "id": "C-02",
+      "kind": "REQUIREMENT",
+      "text": "单团队模拟成员无需真实登录即可登记工单，初始列表为空，标题不能为空，工单号唯一。",
+      "sourceRefs": [
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ]
+    },
+    {
+      "id": "C-03",
+      "kind": "REQUIREMENT",
+      "text": "工单按待处理、处理中、已完成的顺序流转，每单最多一位处理人。",
+      "sourceRefs": [
+        "clarif-operator-confirmed"
+      ]
+    },
+    {
+      "id": "C-04",
+      "kind": "REQUIREMENT",
+      "text": "B-03 要求并发认领仅一人成功，另一人收到冲突提示，刷新后双方看到同一处理人。",
+      "sourceRefs": [
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ]
+    },
+    {
+      "id": "C-05",
+      "kind": "REQUIREMENT",
+      "text": "仅认领人可将处理中的工单标为已完成。",
+      "sourceRefs": [
+        "clarif-operator-confirmed"
+      ]
+    },
+    {
+      "id": "C-06",
+      "kind": "REQUIREMENT",
+      "text": "使用 Node 24 内置 node:sqlite 和本地文件数据库，重启后保留工单、状态与处理人。",
+      "sourceRefs": [
+        "clarif-operator-confirmed",
+        "proposal-b-fixed-acceptance"
+      ]
+    },
+    {
+      "id": "C-07",
+      "kind": "REQUIREMENT",
+      "text": "单页工作台提供登记表单、工单列表、认领与完成操作及失败原因提示。",
+      "sourceRefs": [
+        "clarif-operator-confirmed"
+      ]
+    },
+    {
+      "id": "C-08",
+      "kind": "REQUIREMENT",
+      "text": "干净目录可通过规定的 npm 命令复验，测试必须检出并发保护移除和存储退化为内存两种缺陷。",
+      "sourceRefs": [
+        "proposal-b-fixed-acceptance"
+      ]
+    }
+  ],
+  "summaryMarkdown": "# 故障处理进度查看小工具 MVP（Codex 正式设计 Agent 生成）\n\n## 目标\n故障处理进度查看小工具 MVP（Codex 正式设计 Agent 生成）\n\n## 非目标\n- 真实登录或单点登录\n- 外部通知\n- 多租户或跨团队管理\n- 工单转派、撤销认领及重新打开\n\n## 数量概览\n- 来源数：3\n- 需求数：6（MUST：6）\n- AC 数：8（mandatory：8）\n- 待办项数：2\n\n## 缺项风险\n- 无未解决的 COUNTER 反证。\n",
+  "attemptsUsed": 1,
+  "triageUpstream": {
+    "provider": "opencode",
+    "model": "opencode/glm-5.3-flash",
+    "threadIds": [
+      "mcp:a472e7e4-2ea8-4204-aef6-1b7d9f68f938"
+    ],
+    "businessSummary": "群成员报故障后想知道谁在处理：构建一个小型故障工单跟踪工具（MVP 原型）。单团队模拟成员可无登录登记故障工单，工单经 待处理→处理中→已完成 状态流转；每单最多 1 位处理人，并发认领仅 1 人成功、另一人收到冲突提示；仅认领人可将处理中工单标为已完成。单页工作台承载登记表单、工单列表（单号/标题/状态/处理人）、认领/完成操作与冲突或错误原因提示区，使用 Node 24 内置 node:sqlite 持久化到本地文件数据库，重启后工单与处理人保留。"
+  },
+  "listenerSignalId": "sig-a7163cd873d21d6c59619380",
+  "botThreadId": "mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf",
+  "supersedesKimiSubstitutePackageHash": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173"
+}

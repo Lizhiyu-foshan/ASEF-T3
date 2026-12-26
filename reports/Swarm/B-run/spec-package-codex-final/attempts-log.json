@@ -1,0 +1,21 @@
+{
+  "attemptsLog": [
+    {
+      "outerAttempt": 1,
+      "issues": [],
+      "route": {
+        "usedAgent": "codex",
+        "fallbackTriggered": false,
+        "primaryUsedAttempts": 1,
+        "fallbackUsedAttempts": 0
+      }
+    }
+  ],
+  "allThreads": [
+    {
+      "agent": "codex",
+      "threadId": "mcp:11071a8e-0b95-4faa-9779-9e8c5893c890",
+      "status": "completed"
+    }
+  ]
+}

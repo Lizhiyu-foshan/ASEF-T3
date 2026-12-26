@@ -1,0 +1,19 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/spec-wiki-contract.test.mts (0 test)
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  09:55:48
+   Duration  931ms (transform 101ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 324ms)
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/spec-wiki-contract.test.mts [ scripts/tests/spec-wiki-contract.test.mts ]
+Error: Failed to load url ../../packages/drafting/src/spec-wiki (resolved id: ../../packages/drafting/src/spec-wiki) in D:/ASEF-T3/scripts/tests/spec-wiki-contract.test.mts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
