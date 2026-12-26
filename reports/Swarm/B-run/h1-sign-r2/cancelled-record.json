@@ -1,0 +1,6 @@
+{
+  "t3RunId": "2ab655f35527e15d90f4f2b1c3619ab4",
+  "cancelledAtUtc": "2026-12-26T01:38:49.761Z",
+  "reason": "用户未签，给出卡片风格与 Codex 恢复指令，主动取消未签卡防误点；本地引擎 finalChoice 仍为 null",
+  "localFinalChoice": null
+}

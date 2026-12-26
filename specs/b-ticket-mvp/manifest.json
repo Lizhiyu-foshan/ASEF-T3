@@ -1,0 +1,20 @@
+{
+  "format_version": "asef.spec-manifest/v1",
+  "project_id": "b-ticket-mvp",
+  "proposal_ref": "ticket-progress-mvp@1",
+  "revision": 1,
+  "files": {
+    "acceptance.json": "sha256:9d6f6928db1a18a9abfa391a40249b8f06bcaf399929bb5bdaae479db88fb6b6",
+    "backlog.json": "sha256:51d79129454e45166f12b6ed4d66d57ed08da1c9dd3eb0b13cf35df9c07ce40a",
+    "baseline.json": "sha256:f340d43d9cd49950e08075d7c45712c665214b3204ce970e7fe75d646cc33ca7",
+    "constraints.json": "sha256:d2c43e00c87f46459ec9ea798a91b176e4c30e59020a7001c7d84fafeca8b462",
+    "plan.json": "sha256:71b3714e1eaffb1805b9290d63bd7d46587f3cd72af582d0d4c93da2decd1825",
+    "requirements.json": "sha256:5c4a402cadcf6f351f799930d35a92f5b3331026ec6055b73b41bd5f2e708d29",
+    "review.json": "sha256:4e38349ebafeb265b552b598100f7ca17b2c7443bbb9ea57e14ce3f882bc7d02",
+    "sources.json": "sha256:940e4fd282cfe04364baae42f07296337cb94898745e41ac02668ee080a3b986",
+    "spec.json": "sha256:1b6461145379c4eca1c51dd9b98207352fe2042a65c270008b3b30d39ce369ff",
+    "summary.md": "sha256:bf59d9aa1500e0b9608781df076bfa1e3b2b8fe9e8955ad04d8e53c38ae49cea",
+    "trace.json": "sha256:a6f418a1c2bd07c126a086bcb1e8ea95bd686e67629f09b6a6b370288cb76c5e"
+  },
+  "package_hash": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa"
+}

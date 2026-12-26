@@ -332,5 +332,6 @@
   },
   "listenerSignalId": "sig-a7163cd873d21d6c59619380",
   "botThreadId": "mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf",
-  "supersedesKimiSubstitutePackageHash": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173"
+  "supersedesKimiSubstitutePackageHash": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173",
+  "shortSpecDir": "D:/ASEF-T3/specs/b-ticket-mvp"
 }

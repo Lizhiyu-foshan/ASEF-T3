@@ -1,0 +1,11 @@
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/spec-wiki-contract.test.mts (6 tests) 101ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  10:01:26
+   Duration  884ms (transform 82ms, setup 0ms, collect 118ms, tests 101ms, environment 0ms, prepare 217ms)
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m

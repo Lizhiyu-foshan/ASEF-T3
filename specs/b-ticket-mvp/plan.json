@@ -1,0 +1,46 @@
+{
+  "work_items": [
+    {
+      "id": "WI-01",
+      "title": "实现工单 HTTP 接口、原子认领、完成校验、SQLite 持久化及运行说明",
+      "dependsOn": [],
+      "readScope": [
+        "src",
+        "package.json",
+        "package-lock.json",
+        "test"
+      ],
+      "writeScope": [
+        "src"
+      ],
+      "acIds": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-08"
+      ]
+    },
+    {
+      "id": "WI-02",
+      "title": "实现单页工单工作台、模拟成员操作、状态刷新和失败原因提示",
+      "dependsOn": [],
+      "readScope": [
+        "web",
+        "src",
+        "package.json",
+        "test"
+      ],
+      "writeScope": [
+        "web"
+      ],
+      "acIds": [
+        "AC-04",
+        "AC-07",
+        "AC-08"
+      ]
+    }
+  ]
+}
