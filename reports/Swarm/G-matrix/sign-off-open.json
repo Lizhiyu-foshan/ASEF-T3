@@ -1,0 +1,46 @@
+{
+  "status": "PENDING",
+  "executionHold": true,
+  "parity": {
+    "ok": true,
+    "mismatches": [],
+    "unverified": []
+  },
+  "t3RunId": "f21196199467c9e78ba9cc3344c7f0f4",
+  "channelsPresented": [
+    {
+      "channelId": "t3-gate",
+      "presentedOptions": [
+        "approve",
+        "reject"
+      ],
+      "ref": "f21196199467c9e78ba9cc3344c7f0f4"
+    },
+    {
+      "channelId": "opencode-host",
+      "presentedOptions": [
+        "approve",
+        "reject"
+      ],
+      "ref": "opencode-LOCAL-TRIAL-G01-G09-20261227"
+    }
+  ],
+  "questionView": {
+    "question": "[H3] 本地试用验收（按 G01–G09）\n决定ID: LOCAL-TRIAL-G01-G09-20261227\n绑定摘要: sha256:38b644106a23b3ac8f3fa09ea7ad0cda8db54f08fa64e5b48a449ba2eccd0125\n矩阵报告：D:\\ASEF-T3\\specs\\G01-G09.md\n决策点：是否按提案 §8.2 签署「本地试用验收」？（仅本地试用范围：G01–G09 当前实测 9/9 PASS；不代表云端/生产可用，PROD_VERIFIED 保持 false，也不签 MVP_ENGINEERING_DONE / MVP_DUAL_GOAL_DONE）\n实测要点：CI 4/4 与 23 项评审过；三路监听器、100 次重放只 1 次效果、24/720 排列、追溯率 100%、6 个当场退化全抓、并发交叠与唯一集成者、隔离 T3 物理停机恢复零丢零重（已现场恢复仓库归档）、远端写 0、三场景均有你签的 H3 与独立复验。\n（多通道同步：任一通道签署即生效并自动同步收敛到其余通道，无需重复签署）",
+    "options": [
+      {
+        "label": "approve",
+        "description": "规范选项：approve"
+      },
+      {
+        "label": "reject",
+        "description": "规范选项：reject"
+      }
+    ],
+    "canonicalValues": [
+      "approve",
+      "reject"
+    ]
+  },
+  "failedEvents": []
+}

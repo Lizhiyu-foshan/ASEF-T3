@@ -1,0 +1,105 @@
+{
+  "decisionId": "LOCAL-TRIAL-G01-G09-20261227",
+  "kind": "H3",
+  "bindingDigest": "sha256:38b644106a23b3ac8f3fa09ea7ad0cda8db54f08fa64e5b48a449ba2eccd0125",
+  "options": [
+    "approve",
+    "reject"
+  ],
+  "expiresAtMs": 1798642785851,
+  "timeoutMs": 259200000,
+  "version": 3,
+  "status": "DECIDED_SYNCED",
+  "executionHold": false,
+  "finalChoice": "approve",
+  "channelRefs": [
+    {
+      "channelId": "t3-gate",
+      "role": "bot-ingress",
+      "externalRef": "f21196199467c9e78ba9cc3344c7f0f4",
+      "presentedAtUtc": "2026-12-30T14:59:45.851Z",
+      "presentedOptions": [
+        "approve",
+        "reject"
+      ]
+    },
+    {
+      "channelId": "opencode-host",
+      "role": "control-harness",
+      "externalRef": "opencode-LOCAL-TRIAL-G01-G09-20261227",
+      "presentedAtUtc": "2026-12-30T14:59:45.851Z",
+      "presentedOptions": [
+        "approve",
+        "reject"
+      ]
+    }
+  ],
+  "channelConverged": {
+    "opencode-host": true,
+    "t3-gate": true
+  },
+  "votes": [
+    {
+      "channelId": "opencode-host",
+      "choice": "approve",
+      "actorRef": "user:operator",
+      "answeredAtUtc": "2026-12-27T16:02:10.898Z",
+      "rawReceiptRef": "oc-answer-1798387330912",
+      "quote": "approve（用户在 OpenCode 点击 approve）",
+      "channelRole": "control-harness",
+      "classification": "COMMITTED_FIRST",
+      "sequence": 1,
+      "voteId": "vote-1-86110b",
+      "receivedAtUtc": "2026-12-27T16:02:10.916Z",
+      "receivedAtMs": 1798387330916
+    }
+  ],
+  "conflicts": [],
+  "arbitrationHistory": [],
+  "syncWindowMs": 15000,
+  "events": [
+    {
+      "seq": 1,
+      "atUtc": "2026-12-27T14:59:47.546Z",
+      "type": "GATE_OPENED",
+      "detail": {
+        "channels": [
+          "t3-gate",
+          "opencode-host"
+        ],
+        "failedChannels": [],
+        "bindingDigest": "sha256:38b644106a23b3ac8f3fa09ea7ad0cda8db54f08fa64e5b48a449ba2eccd0125",
+        "strictOptionParity": true
+      }
+    },
+    {
+      "seq": 2,
+      "atUtc": "2026-12-27T16:02:10.916Z",
+      "type": "VOTE_RECORDED",
+      "detail": {
+        "voteId": "vote-1-86110b",
+        "channelId": "opencode-host",
+        "choice": "approve",
+        "classification": "COMMITTED_FIRST"
+      }
+    },
+    {
+      "seq": 3,
+      "atUtc": "2026-12-27T16:02:10.916Z",
+      "type": "FIRST_VOTE_COMMITTED",
+      "detail": {
+        "choice": "approve",
+        "by": "user:operator",
+        "channelId": "opencode-host"
+      }
+    },
+    {
+      "seq": 4,
+      "atUtc": "2026-12-27T16:02:17.591Z",
+      "type": "CONVERGENCE_COMPLETE",
+      "detail": {
+        "choice": "approve"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "recordKind": "SWARM_LOCAL_TRIAL_ACCEPTANCE_G01_G09",
+  "scopeName": "本地试用验收（按 Agentic Swarm 提案 §8.2 G01–G09）",
+  "signedAtUtc": "2026-12-27T16:02:10.916Z",
+  "recordedAtUtc": "2026-12-27T16:03:05.065Z",
+  "decision": {
+    "decisionId": "LOCAL-TRIAL-G01-G09-20261227",
+    "kind": "H3",
+    "choice": "approve",
+    "status": "DECIDED_SYNCED",
+    "executionHold": false,
+    "bindingDigest": "sha256:38b644106a23b3ac8f3fa09ea7ad0cda8db54f08fa64e5b48a449ba2eccd0125",
+    "matrixFileSha256": "sha256:38b644106a23b3ac8f3fa09ea7ad0cda8db54f08fa64e5b48a449ba2eccd0125",
+    "t3RunId": "f21196199467c9e78ba9cc3344c7f0f4",
+    "t3RunStatusReadback": "completed",
+    "t3ChoiceReadback": "approve",
+    "originChannel": "opencode-host (COMMITTED_FIRST)，引擎自动 converge 到 T3 并读回一致",
+    "engine": "packages/policy/src/signing createMultiChannelSigner (strictOptionParity=true)",
+    "signerRole": "项目负责人 / 主控 Harness 操作人（用户本人）"
+  },
+  "gMatrixSummary": {
+    "total": 9,
+    "pass": 9,
+    "fail": 0,
+    "notRun": 0,
+    "overallStatusBeforeSign": "ALL_G_PASS_READY_FOR_PROJECT_OWNER_SIGN"
+  },
+  "gMatrixReportPaths": {
+    "markdownForHuman": "D:/ASEF-T3/specs/G01-G09.md",
+    "markdownRepoCopy": "reports/Swarm/G-matrix/G01-G09-REPORT.md",
+    "machineJson": "reports/Swarm/G-matrix/g01-g09-matrix.json"
+  },
+  "scopeBoundary": {
+    "deliveryCap": "EXPORT_ONLY（仅限本地试用与本机演示）",
+    "localTrialAccepted": true,
+    "PROD_VERIFIED": false,
+    "MVP_ENGINEERING_DONE_signed": false,
+    "MVP_DUAL_GOAL_DONE_signed": false,
+    "remoteBusinessPushMergeDeployAuthorized": false,
+    "note": "按用户卡片明示与提案 §1.1/§8.2：本次签署仅针对本地试用验收，不等于生产验证或部署授权，也不签署框架自身分层完成定义中的 MVP_ENGINEERING_DONE / MVP_DUAL_GOAL_DONE。"
+  },
+  "relatedUserSignedScenarios": {
+    "A1": "reports/Swarm/A1-formal/acceptance-record.json",
+    "A2": "reports/Swarm/A2-run/acceptance-record.json",
+    "B": "reports/Swarm/B-run/acceptance-record.json"
+  }
+}
