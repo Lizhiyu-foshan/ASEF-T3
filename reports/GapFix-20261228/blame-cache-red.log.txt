@@ -1,0 +1,52 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r3-blame-cache.test.mts (2 tests | 2 failed) 31ms
+   × R3 blameLines 按提交哈希缓存 committer-time（真实 porcelain 省略重复头块） > 同一提交的多行分散出现且后续不重复输出 committer-time 时，后续行仍携带正确 committedIso（不静默跳过 time.future） 25ms
+     → expected '2026-12-27T11:00:00.000Z' to be '2026-12-27T10:00:00.000Z' // Object.is equality
+   × R3 blameLines 按提交哈希缓存 committer-time（真实 porcelain 省略重复头块） > 全零哈希（未提交行）committedIso 为 null，正常按 maxUtcInstant 判 3ms
+     → expected '2027-01-15T07:59:59.000Z' to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r3-blame-cache.test.mts > R3 blameLines 按提交哈希缓存 committer-time（真实 porcelain 省略重复头块） > 同一提交的多行分散出现且后续不重复输出 committer-time 时，后续行仍携带正确 committedIso（不静默跳过 time.future）
+AssertionError: expected '2026-12-27T11:00:00.000Z' to be '2026-12-27T10:00:00.000Z' // Object.is equality
+
+Expected: "2026-12-27T10:00:00.000Z"
+Received: "2026-12-27T11:00:00.000Z"
+
+ ❯ scripts/tests/r3-blame-cache.test.mts:26:36
+     24|     expect(lines[0]!.committedIso).toBe("2026-12-27T10:00:00.000Z");
+     25|     expect(lines[1]!.committedIso).toBe("2026-12-27T11:00:00.000Z");
+     26|     expect(lines[2]!.committedIso).toBe("2026-12-27T10:00:00.000Z"); /…
+       |                                    ^
+     27|     // 且第三行若含未来时间，必须能被 futureTimestampOffenders 抓到
+     28|     const off = futureTimestampOffenders([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  scripts/tests/r3-blame-cache.test.mts > R3 blameLines 按提交哈希缓存 committer-time（真实 porcelain 省略重复头块） > 全零哈希（未提交行）committedIso 为 null，正常按 maxUtcInstant 判
+AssertionError: expected '2027-01-15T07:59:59.000Z' to be null
+
+- Expected: 
+null
+
++ Received: 
+"2027-01-15T07:59:59.000Z"
+
+ ❯ scripts/tests/r3-blame-cache.test.mts:38:36
+     36|     const porcelain = `${ZERO} 1 1 1\ncommitter-time 1799999999\nfilen…
+     37|     const lines = blameLines(porcelain, "f.md");
+     38|     expect(lines[0]!.committedIso).toBeNull();
+       |                                    ^
+     39|     expect(maxUtcInstant("| 2026-12-27T13:00Z |")).toBe(Date.parse("20…
+     40|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  01:55:26
+   Duration  1.41s (transform 247ms, setup 0ms, collect 311ms, tests 31ms, environment 1ms, prepare 314ms)
+

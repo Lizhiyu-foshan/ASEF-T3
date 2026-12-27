@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r3-blame-cache.test.mts (2 tests) 11ms
+ ✓ scripts/tests/ledger.test.mts (19 tests) 26ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  01:56:24
+   Duration  940ms (transform 160ms, setup 0ms, collect 316ms, tests 37ms, environment 1ms, prepare 488ms)
+

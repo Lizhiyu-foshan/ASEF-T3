@@ -1,0 +1,150 @@
+{
+  "capturedAtUtc": "2026-12-27T17:59:11.782Z",
+  "rootCauseOfPastBlindness": "旧 blameLines 只匹配不存在的 'hash ' 字面行前缀且不按提交哈希缓存 committer-time，真实 porcelain 大量行 committedIso 滞留/错误，跳过或错配核对。现修复并按哈希缓存，同时给 audit-stage 增加 blame 失败/0 有效行拒绝假绿。",
+  "entries": [
+    {
+      "lineNumberAtCapture": 287,
+      "textSha256": "24718d2ae6d85530331844e7935b4675891e96fdfe450e61b2d7be1daf5ae059",
+      "originalFirstCell": "2026-12-25T10:40Z",
+      "originalCommitSha": "85c33af53cec5fc54cf13398c649389f08bc0950",
+      "originalCommitUtc": "2026-12-25T10:32:45.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 288,
+      "textSha256": "087125bc3f5ef85411131600ed108e13565e9f1ca2c905c2f6cdacb82ea1966d",
+      "originalFirstCell": "2026-12-25T11:00Z",
+      "originalCommitSha": "1afe4fd71f2a2e0527b3c011e714fad12db44722",
+      "originalCommitUtc": "2026-12-25T10:36:47.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 289,
+      "textSha256": "ea471a48e141300e58faaded66a17e9da892e23cf8efb27ba08f587de758d407",
+      "originalFirstCell": "2026-12-25T11:30Z",
+      "originalCommitSha": "6bb288eb3b49a55d345ccac59cecc824bdc1738a",
+      "originalCommitUtc": "2026-12-25T10:42:48.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 290,
+      "textSha256": "c131e5b6882bccde30f3afea7fca685ed047f963ed87bee2d68766a252ba059a",
+      "originalFirstCell": "2026-12-25T12:00Z",
+      "originalCommitSha": "3b82928033921d5f808644b152c13810e372e124",
+      "originalCommitUtc": "2026-12-25T10:50:07.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 291,
+      "textSha256": "4741e0b3e159cd5066588c4de44c5b6d88649245b2ba12df8944b0c5ef304a23",
+      "originalFirstCell": "2026-12-25T12:35Z",
+      "originalCommitSha": "71cdedc9a716a4568bcf58fd3073e968f30ae691",
+      "originalCommitUtc": "2026-12-25T10:54:11.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 292,
+      "textSha256": "fda84d1d308ed9f866f98cfe7a4aad46682e6a7c3cb68179c97c6ebd7198cc62",
+      "originalFirstCell": "2026-12-25T12:50Z",
+      "originalCommitSha": "b90b4d0a148080f5e584485723d2f55c0908c80c",
+      "originalCommitUtc": "2026-12-25T10:57:18.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 293,
+      "textSha256": "97e8df10349041e949b3b62b5b75606e86dfccf5b77903032d9002f6837aaecf",
+      "originalFirstCell": "2026-12-25T13:00Z",
+      "originalCommitSha": "3f26906680ce71b9d1804483b74ebb30581d915b",
+      "originalCommitUtc": "2026-12-25T10:59:01.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 294,
+      "textSha256": "1c1f38c32263e20a8215eefa49e6eea066ce839fad7f208e4da65fff6fc4c8fc",
+      "originalFirstCell": "2026-12-25T13:10Z",
+      "originalCommitSha": "8fb7f9192737cb95c6621bba207dca317b0f6b7f",
+      "originalCommitUtc": "2026-12-25T11:01:39.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 295,
+      "textSha256": "d951ece46b2c84db7fb9a27b64aa0b63e79316ebe723aed0ea1ff06993cfdf31",
+      "originalFirstCell": "2026-12-25T13:35Z",
+      "originalCommitSha": "785c771d27f6a0ba5442aaffc4e46f6cc0d1071f",
+      "originalCommitUtc": "2026-12-25T11:08:32.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 296,
+      "textSha256": "383a0825bb8401174d6f2198e8c8251d4e92e0d2920f5adef89fa6bf41ce17ee",
+      "originalFirstCell": "2026-12-25T13:50Z",
+      "originalCommitSha": "f1e18a1290f490cea519102f2fab77ead7ccbce7",
+      "originalCommitUtc": "2026-12-25T11:12:18.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 297,
+      "textSha256": "563915916219fed5d466caa07cceb22dbc6308e57844e73d92bd8f6a8c40847d",
+      "originalFirstCell": "2026-12-25T14:10Z",
+      "originalCommitSha": "f3b43f18bd97fa17acf1291b1fae52d1ac9ed729",
+      "originalCommitUtc": "2026-12-25T11:17:48.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 298,
+      "textSha256": "73a19ef837e11e772fdf0695ca65411ab5f0ccc140e4d6cd7cec0a7ac87c750b",
+      "originalFirstCell": "2026-12-25T15:00Z",
+      "originalCommitSha": "c5daaf5cc0ed4f2cebf9f7a2b936b1b053acd23d",
+      "originalCommitUtc": "2026-12-25T11:51:14.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 299,
+      "textSha256": "9db6eb21f6a9efd20325308559c13ff0be6be2ef4479bc6912c167de5cbf1b7e",
+      "originalFirstCell": "2026-12-25T15:20Z",
+      "originalCommitSha": "d5c07068dbd3ad97e5d7c7179d6b200c6d4aab5d",
+      "originalCommitUtc": "2026-12-25T13:42:51.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 300,
+      "textSha256": "762a89da35042bd5787c4d7810cce4678f670f9ed99946f9ae4937679de0c9fb",
+      "originalFirstCell": "2026-12-25T15:00Z",
+      "originalCommitSha": "6b393134187f98aa60efdfb9d23be3d0b3e68f66",
+      "originalCommitUtc": "2026-12-25T14:45:55.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 301,
+      "textSha256": "7aa37ad8f6526b720d15219ad64a0d302311e62dbdac8217236c9c67fd1079a2",
+      "originalFirstCell": "2026-12-25T15:10Z",
+      "originalCommitSha": "6b393134187f98aa60efdfb9d23be3d0b3e68f66",
+      "originalCommitUtc": "2026-12-25T14:45:55.000Z",
+      "issueType": "HISTORICAL_ROUNDED_FUTURE_FIRST_CELL",
+      "fixAction": "set first cell to original commit UTC and append dated erratum with short-format original"
+    },
+    {
+      "lineNumberAtCapture": 330,
+      "textSha256": "6665818508c7c35740701d588261ef08833801d080583a0e7472a58fe23393be",
+      "originalFirstCell": "2026-12-27T16:03:05.065Z",
+      "originalCommitSha": "8e9d156ce3b9cebccfcdd499185c7d95ed61869c",
+      "originalCommitUtc": "2026-12-27T16:03:06.000Z",
+      "issueType": "BODY_QUOTED_FUTURE_DEADLINE",
+      "fixAction": "rewrite body future expiry ISO literal to plain UTC+8 notation without Z suffix"
+    }
+  ]
+}

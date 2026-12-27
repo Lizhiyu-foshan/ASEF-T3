@@ -78,9 +78,16 @@ export interface BlamedLine {
   committedIso: string | null;
 }
 
-/** 解析 `git blame --line-porcelain -- <file>` 的输出。 */
+/**
+ * 解析 `git blame --line-porcelain -- <file>` 的真实输出（同时兼容历史单测夹具的 `hash <sha>` 行）。
+ * 真实 porcelain 格式：每条文件行前都有 `<40hex sha> <origLine> <finalLine>` 头行；
+ * 完整元数据块（author/committer/committer-time）只在某 sha 首次出现时输出，后续同 sha 行不带 committer-time！
+ * DEV-033 修复：旧实现只认字面 "hash " 前缀（真实输出没有该前缀），导致 committedIso 串用上一个块的时间或滞留；
+ * 现按 sha 缓存 committer-time，重复 sha 无头块时查缓存，全零哈希（Not Committed Yet）一律 committedIso=null。
+ */
 export function blameLines(porcelain: string, file: string): BlamedLine[] {
   const out: BlamedLine[] = [];
+  const cacheByHash = new Map<string, string>();
   let hash = "";
   let committedIso: string | null = null;
   let n = 0;
@@ -89,12 +96,23 @@ export function blameLines(porcelain: string, file: string): BlamedLine[] {
       out.push({ file, line: ++n, text: raw.slice(1).replace(/\r$/, ""), committedIso });
       continue;
     }
-    if (raw.startsWith("hash ")) hash = raw.slice(5).trim();
-    else if (raw.startsWith("committer-time ")) {
+    const m = /^([0-9a-f]{40})(?:\s+\d+\s+\d+.*)?$/.exec(raw);
+    if (m) {
+      hash = m[1] ?? "";
+    } else if (raw.startsWith("hash ")) {
+      hash = raw.slice(5).trim();
+    } else if (raw.startsWith("committer-time ")) {
       const sec = Number(raw.slice(15).trim());
-      // 全零哈希 = "Not Committed Yet"
-      committedIso = /^0+$/.test(hash) || !Number.isFinite(sec) ? null : new Date(sec * 1000).toISOString();
+      const iso = /^0+$/.test(hash) || !Number.isFinite(sec) ? null : new Date(sec * 1000).toISOString();
+      committedIso = iso;
+      if (iso !== null && /^[0-9a-f]{40}$/.test(hash)) cacheByHash.set(hash, iso);
+      continue;
+    } else {
+      continue;
     }
+    // 命中哈希头行（真实或夹具格式）：先取缓存（同 sha 再次出现时无 committer-time 头块，随后若有也会覆写为同值）
+    if (/^0+$/.test(hash)) committedIso = null;
+    else committedIso = cacheByHash.get(hash) ?? null;
   }
   return out;
 }

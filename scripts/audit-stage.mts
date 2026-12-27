@@ -96,10 +96,18 @@ if (cardHead) {
 const FUTURE_SLACK_MS = 5 * 60_000;
 const trackedReports = (sh("git", ["ls-files", "reports"]).stdout ?? "").split(/\r?\n/).filter((f) => f.endsWith(".md"));
 const timeOffenders: string[] = [];
+const blameErrors: string[] = [];
+let checkedBearingLinesWithCommitTime = 0;
 for (const file of [LEDGER_PATH, ...trackedReports]) {
   const isLedger = file === LEDGER_PATH;
-  const lines = blameLines(sh("git", ["blame", "--line-porcelain", "--", file]).stdout ?? "", file)
+  const br = spawnSync("git", ["blame", "--line-porcelain", "--", file], { encoding: "utf8", timeout: 60000, maxBuffer: 64 * 1024 * 1024 });
+  if (br.status !== 0 || br.error) {
+    blameErrors.push(`${file}: git blame failed (${(br.error as NodeJS.ErrnoException | undefined)?.code ?? br.error?.message ?? br.status})`);
+    continue;
+  }
+  const lines = blameLines(br.stdout ?? "", file)
     .filter((l) => (isLedger ? isTimeBearingLedgerLine(l.text) : isTimeBearingReportLine(l.text)));
+  checkedBearingLinesWithCommitTime += lines.filter((l) => l.committedIso !== null).length;
   for (const o of futureTimestampOffenders(lines, FUTURE_SLACK_MS)) {
     const declared = maxUtcInstant(o.text);
     const declaredIso = declared === null ? "?" : new Date(declared).toISOString().replace(".000Z", "Z");
@@ -108,9 +116,11 @@ for (const file of [LEDGER_PATH, ...trackedReports]) {
 }
 check(
   "time.future",
-  "账本与报告中的 UTC 时间不晚于写入它的提交（防本地时间误标 UTC）",
-  timeOffenders.length === 0,
-  timeOffenders.length ? `${timeOffenders.length} 处: ${head(timeOffenders, 3)}` : `核对 ${trackedReports.length + 1} 个文件，0 处`,
+  "账本与报告中的 UTC 时间不晚于写入它的提交（防本地时间误标 UTC；blame 解析须覆盖全量行）",
+  timeOffenders.length === 0 && blameErrors.length === 0 && checkedBearingLinesWithCommitTime > 0,
+  timeOffenders.length || blameErrors.length
+    ? `${[...timeOffenders, ...blameErrors].length} 处: ${head([...timeOffenders, ...blameErrors], 3)}`
+    : `核对 ${trackedReports.length + 1} 个文件共 ${checkedBearingLinesWithCommitTime} 个带提交时间的时间行，0 处`,
   "git blame --line-porcelain -- <file>",
 );
 
