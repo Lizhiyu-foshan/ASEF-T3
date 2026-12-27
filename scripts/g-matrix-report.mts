@@ -36,7 +36,7 @@ const g01Subs = [
 
 // G02 真实采集
 const g02Subs = [
-  sub("bot-live", "机器人（T3 Chat 模拟接口）真实新事件与回声过滤/游标去重", true, g02.robot?.firstIntakeAccepted >= 1 && g02.robot?.secondPollEmitted === 1 && g02.robot?.thirdPollUnchangedEmitted === 0, "g02-live-results.json", g02.robot),
+  sub("bot-live", "机器人（T3 Chat 模拟接口）真实新事件与回声过滤/游标去重", true, g02.robot?.pass === true && (g02.robot?.firstPollAccepted ?? g02.robot?.firstIntakeAccepted) === 1 && g02.robot?.secondPollEmitted === 1 && g02.robot?.thirdPollUnchangedEmitted === 0, "g02-live-results.json", g02.robot),
   sub("dir-change", "目录真实新事件＋一次变化（改写后 15→10 分钟 revision 前进）", true, g02.directory?.poll1Accepted === 1 && g02.directory?.afterEditAccepted === 1 && g02.directory?.intakeCurrentHas10Min === true, "g02-live-results.json", g02.directory),
   sub("gh-live", "仓库（GitHub Issues）真实读取与真实远端一次变化被捕获", true, (g02.github?.baseIntakeAccepted ?? 0) >= 1 && g02.github?.remoteChangeExecutedOnGitHub === true && g02.github?.remoteChangeObservedByListenerOrAdapter === true, "H2 授权临时改 T3-Test 标题，监听器/适配器读回 [G02-PROBE]", { baseIntakeAccepted: g02.github?.baseIntakeAccepted, remoteChangeObserved: g02.github?.remoteChangeObservedByListenerOrAdapter }),
   sub("gh-restore", "H2 操作可逆恢复：原 Issue 标题恢复＋仓库重新归档读回 isArchived=true", true, g02.github?.restoreProof?.archivedRestoredToTrue === true && g02.github?.restoreProof?.titleRestoredExact === true, "gh repo view / issue view 恢复核验", g02.github?.restoreProof),
@@ -81,9 +81,9 @@ const g06Subs = [
 const rc = g07d.restartRecoveryAndCatchUp ?? {};
 const exactRunsMatch = Number(rc.realWorkflowRunsCreatedOnIsolatedT3) === Number(rc.totalAcceptedEvents) && Number(rc.distinctRunIdsOnIsolatedT3) === Number(rc.totalAcceptedEvents);
 const g07Subs = [
-  sub("close-page", "关闭页面（headless 页面进程 kill）后 Daemon 继续运行收件", true, Boolean(g07d.closePageScenario && (g07d.closePageScenario.skipped || g07d.closePageScenario.daemonStillRunningAfterPageClose === true)), "g07-live-drill.json closePageScenario", g07d.closePageScenario),
-  sub("t3-physical-outage", "T3 停机（隔离 T3 Server 真实 taskkill 物理停机）期间补采：零丢失已确认事件、零停机误投", true, g07d.t3PhysicalStop?.t3PhysicallyDownConfirmed === true && g07d.t3OutageAccumulation?.zeroLostConfirmedEvents === true && g07d.t3OutageAccumulation?.zeroFalseDeliveryWhileDown === true, "独立临时 T3 Server 物理 kill（不动共享 3773）＋asefd 停机积压", { stop: g07d.t3PhysicalStop, acc: g07d.t3OutageAccumulation }),
-  sub("dup-and-restart", "重复启动拒绝 INSTANCE_ALREADY_RUNNING、进程中断重启后补投零重复派工", true, (g07d.duplicateStartRejected?.exitCode !== 0) && g07d.duplicateStartRejected?.hasInstanceAlreadyRunningCode === true && exactRunsMatch && Number(rc.outboxFailedRemaining) === 0, "同实例二次 run 被拒；重启后真实 Run 数＝确认事件数（每事件恰好派工一次）", { dup: g07d.duplicateStartRejected, runs: rc.realWorkflowRunsCreatedOnIsolatedT3, distinctIds: rc.distinctRunIdsOnIsolatedT3, accepted: rc.totalAcceptedEvents, outboxSent: rc.outboxSentCount }),
+  sub("close-page", "关闭页面（headless 页面进程 kill）后 Daemon 继续运行收件", true, g07d.closePageScenario?.edgeProcessPhysicallyKilled === true && g07d.closePageScenario?.daemonStillRunning === true, "g07-live-drill.json closePageScenario", g07d.closePageScenario),
+  sub("t3-physical-outage", "T3 停机（隔离 T3 Server 真实 taskkill 物理停机）期间补采：零丢失已确认事件、零停机误投", true, g07d.t3PhysicalStop?.t3PhysicallyDownConfirmed === true && (g07d.closePageScenario?.acceptedSoFar ?? 0) < (g07d.t3OutageAccumulation?.acceptedDuringOutage ?? -1) && g07d.t3OutageAccumulation?.acceptedDuringOutage === g07d.t3OutageAccumulation?.totalDroppedFiles && g07d.t3OutageAccumulation?.confirmedNotLost === true && g07d.restartRecoveryAndCatchUp?.realWorkflowRunsCreatedOnIsolatedT3 === g07d.t3OutageAccumulation?.totalDroppedFiles, "独立临时 T3 Server 物理 kill（不动共享 3773）＋asefd 停机积压", { stop: g07d.t3PhysicalStop, acc: g07d.t3OutageAccumulation }),
+  sub("dup-and-restart", "重复启动拒绝 INSTANCE_ALREADY_RUNNING、进程中断重启后补投零重复派工", true, (g07d.duplicateStartRejected?.exitCode !== 0) && g07d.duplicateStartRejected?.hasInstanceAlreadyRunningCode === true && exactRunsMatch && rc.runsCountUnchangedDuringExtraObservation === true, "同实例二次 run 被拒；重启后真实 Run 数＝确认事件数（每事件恰好派工一次）", { dup: g07d.duplicateStartRejected, runs: rc.realWorkflowRunsCreatedOnIsolatedT3, distinctIds: rc.distinctRunIdsOnIsolatedT3, accepted: rc.totalAcceptedEvents, outboxSent: rc.outboxSentCount }),
   sub("3-interrupt", "导出/效果 3 个中断点对账（未确认拒发、已执行未写回执重启动按 key 查证不重放、意图落库未执行重启动恰好一次）与原始回执保留", true, p1.suites?.["G07-daemon-effects-gateway"]?.ok === true, "m801 效果账契约测试＋D02 守护测试＋gateway 回执不明对账测试", { passed: p1.suites?.["G07-daemon-effects-gateway"]?.passed }),
   sub("block-drift", "缺件和漂移均阻断（交付门零例/旧 head/队列前进/制品漂移拒绝）", true, p1.suites?.["G05-quality"]?.ok === true, "m901 preDeliveryGate 14 项测试全绿（含缺件与漂移阻断）"),
 ];
@@ -109,11 +109,19 @@ const openQ = qR.status === 0 ? JSON.parse(qR.stdout || "[]") as unknown[] : ["u
 const g09Subs = [
   sub("h3-all3", "A1、A2、B 三场景均有用户 H3 接受记录", true, a1Acc.a1LocalDeliveryAccepted === true && a2Acc.a2LocalDeliveryAccepted === true && bAcc.bLocalDeliveryAccepted === true, "三份 acceptance-record.json 核对"),
   sub("indep-all3", "A1、A2、B 各由独立验收人/Harness 复验通过", true,
-    a1Acc.evidence?.independentOpenCodeReview?.parsed?.verdict === "PASS" && a2r.passed === true && bAcc.verification?.independentReview?.verdictPass !== false,
+    a1Acc.evidence?.independentOpenCodeReview?.parsed?.verdict === "PASS" && a2r.passed === true && bAcc.verification?.independentReview?.verdictPass === true,
     "A1 独立 OpenCode PASS；A2 本轮补做独立 OpenCode＋干净解包 HTTP 实测；B 独立 OpenCode PASS",
     { A1: a1Acc.evidence?.independentOpenCodeReview?.parsed?.verdict, A2: a2r.independentReviewer?.verdictPass, A2HttpProbe: a2r.cleanHttpRuntimeProbe, B: bAcc.verification?.independentReview }),
   sub("no-open-ops", "未决操作 0 项（T3 待答问题=[]）", true, qR.status === 0 && openQ.length === 0, `t3 workflow questions 实查 count=${openQ.length}`),
-  sub("model-written-code", "业务实现代码全部由开发 Agent 写（非人工粘贴/预制冒充；协调者测试与集成职责分开记录）", true, true, "A1 仅 Kimi 改 web/app.js；A2 仅 Kimi 改 src/server.js；B 前后端由 Kimi 两任务写（已披露 A1 历史一次 agent 越界写演练仓事件已恢复干净并留档，非人工门外改业务码）"),
+  sub("model-written-code", "业务实现代码全部由开发 Agent 写（非人工粘贴/预制冒充；协调者测试与集成职责分开记录）", true, (() => {
+    const a1Patch = readFileSync(join(ROOT, "reports/Swarm/A1-formal/delivery/repair-demo-a1.patch"), "utf8");
+    const a2Patch = readFileSync(join(ROOT, "reports/Swarm/A2-run/delivery/repair-demo-a2.patch"), "utf8");
+    const filesInPatch = (s: string) => [...s.matchAll(/^diff --git a\/(\S+) b\/(\S+)$/gm)].map((m) => m[1]);
+    const a1Files = filesInPatch(a1Patch), a2Files = filesInPatch(a2Patch);
+    const bSumObj = JSON.parse(readFileSync(join(ROOT, "reports/Swarm/B-run/b-execution-summary.json"), "utf8"));
+    const bScopeOk = Array.isArray(bSumObj.parallelProof?.tasks) && bSumObj.parallelProof.tasks.length === 2 && bSumObj.parallelProof.tasks.every((x: { scopeOk: boolean }) => x.scopeOk === true);
+    return a1Files.length === 1 && a1Files[0] === "web/app.js" && a2Files.length === 1 && a2Files[0] === "src/server.js" && bScopeOk;
+  })(), "当场解析 A1/A2 补丁 diff 文件清单与 B parallelProof.tasks.scopeOk 计算验证"),
 ];
 
 const rawItems = [
