@@ -1,0 +1,22 @@
+{
+  "h3Digest": "sha256:b05ce5ac666b752484f285e1b50c8d6bc316e4dfd658d78384fa59c5d386a7b5",
+  "payload": {
+    "scenario": "B",
+    "kind": "H3",
+    "commit": "085f5e7fddaccf8b954be1749194ba8f25254c8d",
+    "finalCandidateSha": "8124160ee950b0aed39083284735535c8e281849",
+    "sourceTreeSha256": "sha256:52d342442673201899629b6a9d8fc837f9c4ac86c3d7f3bc7a1eee0b60df502f",
+    "bundleSha256": "sha256:e08ed3b73b4b7fc56ac9acd1971e87449aecb31b655a203637c187833d542693",
+    "specPackageHash": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+    "h1Choice": "approve",
+    "h2Choice": "approve",
+    "protectedTestsPassed": true,
+    "e2ePassed": true,
+    "bothMutantsCaught": true,
+    "cleanUnpackPassed": true,
+    "independentReviewPass": true,
+    "deliveryTarget": "EXPORT_ONLY",
+    "prodVerified": false
+  },
+  "canonical": "{\"bothMutantsCaught\":true,\"bundleSha256\":\"sha256:e08ed3b73b4b7fc56ac9acd1971e87449aecb31b655a203637c187833d542693\",\"cleanUnpackPassed\":true,\"commit\":\"085f5e7fddaccf8b954be1749194ba8f25254c8d\",\"deliveryTarget\":\"EXPORT_ONLY\",\"e2ePassed\":true,\"finalCandidateSha\":\"8124160ee950b0aed39083284735535c8e281849\",\"h1Choice\":\"approve\",\"h2Choice\":\"approve\",\"independentReviewPass\":true,\"kind\":\"H3\",\"prodVerified\":false,\"protectedTestsPassed\":true,\"scenario\":\"B\",\"sourceTreeSha256\":\"sha256:52d342442673201899629b6a9d8fc837f9c4ac86c3d7f3bc7a1eee0b60df502f\",\"specPackageHash\":\"sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa\"}"
+}

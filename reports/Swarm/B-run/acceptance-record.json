@@ -1,0 +1,246 @@
+{
+  "scenario": "B",
+  "title": "B 场景（一句话 → 故障处理小工具 MVP）正式本地交付验收记录",
+  "acceptedAtUtc": "2026-12-27T13:56:03.536Z",
+  "codeCommit": "70764d30c056d447187fe69e70a5cc115f8c3555",
+  "scopeBoundary": {
+    "deliveryTarget": "EXPORT_ONLY",
+    "prodVerified": false,
+    "mvpEngineeringDoneClaimed": false,
+    "mvpDualGoalDoneClaimed": false,
+    "deliverRepo": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\delivery\\b-ticket-mvp-repo",
+    "bundlePath": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\delivery\\b-ticket-mvp.bundle",
+    "bundleSha256": "sha256:e08ed3b73b4b7fc56ac9acd1971e87449aecb31b655a203637c187833d542693",
+    "sourceTreeSha256": "sha256:52d342442673201899629b6a9d8fc837f9c4ac86c3d7f3bc7a1eee0b60df502f",
+    "finalCandidateSha": "8124160ee950b0aed39083284735535c8e281849",
+    "scaffoldSha": "47d2d3662d9f72b4c870737fdc2ed6657b12e36d",
+    "runAndVerifyReadme": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\delivery\\b-ticket-mvp-repo\\README.md",
+    "cleanUnpackVerified": true
+  },
+  "pipelineAgents": {
+    "entryChannel": {
+      "kind": "T3 Chat 模拟入口机器人（DEV-027/028：真实世界与框架的信息接口）",
+      "botThreadId": "mcp:136a1394-5fae-4a1e-aca3-a67a1a7d0aaf",
+      "listenerEnvelopeSignalId": "sig-a7163cd873d21d6c59619380"
+    },
+    "triageAgent": {
+      "provider": "opencode",
+      "model": "opencode/glm-5.3-flash",
+      "threadIds": [
+        "mcp:a472e7e4-2ea8-4204-aef6-1b7d9f68f938"
+      ]
+    },
+    "designAgent": {
+      "agent": "Codex（DEV-031 额度重置后恢复正式设计）",
+      "actual": "codex (gpt-6.3-astra via T3 codex provider)",
+      "usedAgent": "codex",
+      "fallbackTriggered": false,
+      "threads": [
+        {
+          "agent": "codex",
+          "threadId": "mcp:11071a8e-0b95-4faa-9779-9e8c5893c890",
+          "status": "completed"
+        }
+      ],
+      "specPackageHash": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa"
+    },
+    "developerAgents": "Kimi Code (acpRegistry_kimicode / kimi-code/k3.1-pro,thinking) 两个隔离任务并行",
+    "independentReviewer": {
+      "harness": "OpenCode (opencode/glm-5.3-flash)",
+      "threadId": "mcp:f089c08e-579d-4d49-8668-0b80bd3b5564",
+      "verdict": "PASS",
+      "verifiedTests": "6 pass / 0 fail"
+    }
+  },
+  "userSignatures": {
+    "engine": "packages/policy/src/signing createMultiChannelSigner (strictOptionParity=true)",
+    "H1": {
+      "decisionId": "B-FORMAL-H1-24H-20261226",
+      "choice": "approve",
+      "status": "DECIDED_SYNCED",
+      "executionHold": false,
+      "bindingDigest": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+      "t3RunId": "7506b7bc8084023d0142f8ad8fcb1ea8",
+      "channelRefs": [
+        {
+          "id": "t3-gate",
+          "presentedOptions": [
+            "approve",
+            "reject"
+          ]
+        },
+        {
+          "id": "opencode-host",
+          "presentedOptions": [
+            "approve",
+            "reject"
+          ]
+        }
+      ]
+    },
+    "H2": {
+      "decisionId": "B-FORMAL-H2-24H-20261226",
+      "choice": "approve",
+      "status": "DECIDED_SYNCED",
+      "executionHold": false,
+      "bindingDigest": "sha256:e5ecba87286697e607d065ac85f552aeb5d3a692b20391979136b5f355dcd092",
+      "t3RunId": "c8a9a65dc1d5dbae8ed24bd10f4378e9",
+      "channelRefs": [
+        {
+          "id": "t3-gate",
+          "presentedOptions": [
+            "approve",
+            "reject"
+          ]
+        },
+        {
+          "id": "opencode-host",
+          "presentedOptions": [
+            "approve",
+            "reject"
+          ]
+        }
+      ]
+    },
+    "H3": {
+      "decisionId": "B-FORMAL-H3-72H-20261227",
+      "choice": "approve",
+      "choiceSemantic": "ACCEPT",
+      "status": "DECIDED_SYNCED",
+      "executionHold": false,
+      "bindingDigest": "sha256:b05ce5ac666b752484f285e1b50c8d6bc316e4dfd658d78384fa59c5d386a7b5",
+      "boundCommit": "085f5e7fddaccf8b954be1749194ba8f25254c8d",
+      "t3RunId": "712a64ba2e02ba6f9f9d777c8c0abb52",
+      "channelRefs": [
+        {
+          "id": "t3-gate",
+          "presentedOptions": [
+            "approve",
+            "reject"
+          ]
+        },
+        {
+          "id": "opencode-host",
+          "presentedOptions": [
+            "approve",
+            "reject"
+          ]
+        }
+      ]
+    },
+    "expiredUnsignedPriorCards": [
+      {
+        "id": "B-FORMAL-H1-20261225",
+        "reason": "8.4h 后作答超 30min 有效期，REJECTED_EXPIRED 未放行"
+      },
+      {
+        "id": "B-FORMAL-H1-20261226-R2",
+        "reason": "未签，用户提卡片改进建议后主动取消"
+      },
+      {
+        "id": "B-FORMAL-H1-CODEX-20261226",
+        "reason": "未签，用户提短路径/Wiki/选项改进后主动取消"
+      },
+      {
+        "id": "B-FORMAL-H1-WIKI-20261226",
+        "reason": "4.3h 后作答超 24h 有效期，REJECTED_EXPIRED 未放行"
+      },
+      {
+        "id": "B-FORMAL-H3-20261226 (run 1b3ef348…)",
+        "reason": "31 小时后作答超 24h 有效期，REJECTED_EXPIRED 未放行；重开 72h 卡后签署"
+      }
+    ],
+    "decisionWindowHistory": "30 分钟 → 24 小时（因多卡隔 4~8 小时作答过期）→ 72 小时（用户跨天集中处理任务，绑定精确摘要，过期仍硬拒签）"
+  },
+  "verification": {
+    "parallel": {
+      "modeUsed": "isolated",
+      "maxConcurrentActive": 2,
+      "overlapMs": 207294,
+      "overlapProven": true,
+      "integratorCount": 1,
+      "h1BaselineApprovalRef": "DEV-024",
+      "tasks": [
+        {
+          "taskId": "task-B-API",
+          "filesChanged": [
+            "src/reset-data.js",
+            "src/server.js"
+          ],
+          "durationMs": 481762,
+          "scopeOk": true
+        },
+        {
+          "taskId": "task-B-WEB",
+          "filesChanged": [
+            "web/index.html"
+          ],
+          "durationMs": 207303,
+          "scopeOk": true
+        }
+      ]
+    },
+    "candidateProtected": {
+      "npmTestPass": 6,
+      "npmTestFail": 0,
+      "npmTestExit": 0,
+      "npmRunTestE2eExit": 0,
+      "passed": true,
+      "e2eShotsDir": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\e2e-shots\\candidate"
+    },
+    "mutants": {
+      "mutant1RemoveConcurrencyGuard": {
+        "transform": "src/server.js: removed 'AND status = \\'待处理\\' AND assignee IS NULL' from claim UPDATE → unconditional UPDATE WHERE id = ?",
+        "exitCode": 1,
+        "caught": true,
+        "pass": 4,
+        "fail": 2,
+        "failedLines": [
+          "✖ B-P2 B-03 并发认领：两个成员同时认领仅 1 人成功另一人 409 冲突，刷新后双方看到同一处理人，第三人不能抢占 (679.2927ms)",
+          "✖ B-P3 状态流：未认领不能直接完成、非认领人完成 403、仅认领人完成转已完成且不可再认领或重复完成 (666.1911ms)",
+          "✖ failing tests:",
+          "✖ B-P2 B-03 并发认领：两个成员同时认领仅 1 人成功另一人 409 冲突，刷新后双方看到同一处理人，第三人不能抢占 (679.2927ms)"
+        ],
+        "concurrencyTestCaught": true
+      },
+      "mutant2InMemoryStorage": {
+        "transform": "src/server.js: new DatabaseSync(dbPath) → new DatabaseSync(\":memory:\")（仅服务本体换内存存储，重置脚本不动）",
+        "exitCode": 1,
+        "caught": true,
+        "pass": 5,
+        "fail": 1,
+        "failedLines": [
+          "✖ B-P4 重启持久化：彻底关闭服务实例后，用同一 SQLite 文件新建服务实例，已完成工单与处理人仍在 (1334.6341ms)",
+          "✖ failing tests:",
+          "✖ B-P4 重启持久化：彻底关闭服务实例后，用同一 SQLite 文件新建服务实例，已完成工单与处理人仍在 (1334.6341ms)"
+        ],
+        "persistenceTestFailed": true
+      }
+    },
+    "cleanUnpack": {
+      "npmCiExit": 0,
+      "npmTestExit": 0,
+      "npmTestPass": 6,
+      "npmTestFail": 0,
+      "npmStartProbe": {
+        "passed": true,
+        "httpApiStatus": 200,
+        "pageStatus": 200,
+        "detail": "npm start HTTP /api/tickets=200 page=200"
+      },
+      "npmRunTestE2eExit": 0,
+      "passed": true
+    },
+    "independentReview": {
+      "verdictPass": true,
+      "threadId": "mcp:f089c08e-579d-4d49-8668-0b80bd3b5564",
+      "notesNonBlocking": "请求体无大小上限、无鉴权（MVP 非目标范围）"
+    },
+    "disclosures": [
+      "第 1 次 Kimi 并发开发即通过全部 6 项 API 测试；第 2/3 轮系协调者验证脚本误把 Node 24 spec 报告的 ℹ pass 当 0 计数误判失败而触发的无效重试（已在脚本与账本如实披露并修正解析，未删减历史日志）。",
+      "首轮泛化注入脚本误伤过宽/错文件（M1 只删 assignee IS NULL 留 status='待处理' 守卫仍防住并发；M2 只改了 reset-data.js），两退化均 exit=0 未检出（证据改名 *-first-ineffective-attempt.tap.txt 保留）。改为精确变异后两退化均被目标测试抓红。",
+      "converge 后桥回执曾被旧 pollOnce 多记一张 REJECTED_ROLE 票（不改变 DECIDED_SYNCED 结果）；已修 pollOnce 跳过已收敛通道并加契约测试"
+    ]
+  },
+  "bLocalDeliveryAccepted": true
+}

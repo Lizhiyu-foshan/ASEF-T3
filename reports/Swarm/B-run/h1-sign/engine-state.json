@@ -1,0 +1,98 @@
+{
+  "decisionId": "B-FORMAL-H1-20261225",
+  "kind": "H1",
+  "bindingDigest": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173",
+  "options": [
+    "APPROVE",
+    "REJECT"
+  ],
+  "expiresAtMs": 1798220323650,
+  "timeoutMs": 1800000,
+  "version": 3,
+  "status": "EXPIRED",
+  "executionHold": true,
+  "finalChoice": null,
+  "channelRefs": [
+    {
+      "channelId": "t3-gate",
+      "role": "bot-ingress",
+      "externalRef": "7f2dfc9c6304b8778ee50fa2d8208d70",
+      "presentedAtUtc": "2026-12-25T17:38:43.650Z",
+      "presentedOptions": [
+        "APPROVE",
+        "REJECT"
+      ]
+    },
+    {
+      "channelId": "opencode-host",
+      "role": "control-harness",
+      "externalRef": "opencode-B-FORMAL-H1-20261225",
+      "presentedAtUtc": "2026-12-25T17:38:43.650Z",
+      "presentedOptions": [
+        "APPROVE",
+        "REJECT"
+      ]
+    }
+  ],
+  "channelConverged": {},
+  "votes": [
+    {
+      "channelId": "opencode-host",
+      "choice": "APPROVE",
+      "actorRef": "user:operator",
+      "answeredAtUtc": "2026-12-26T01:33:09.514Z",
+      "rawReceiptRef": "oc-answer-1798248789514",
+      "quote": "批准 B H1（按此 Spec-Package 范围推进）",
+      "channelRole": "control-harness",
+      "classification": "REJECTED_EXPIRED",
+      "sequence": 1,
+      "voteId": "vote-1-feeed3",
+      "receivedAtUtc": "2026-12-26T01:33:09.530Z",
+      "receivedAtMs": 1798248789530
+    }
+  ],
+  "conflicts": [],
+  "arbitrationHistory": [],
+  "syncWindowMs": 15000,
+  "events": [
+    {
+      "seq": 1,
+      "atUtc": "2026-12-25T17:08:44.876Z",
+      "type": "GATE_OPENED",
+      "detail": {
+        "channels": [
+          "t3-gate",
+          "opencode-host"
+        ],
+        "failedChannels": [],
+        "bindingDigest": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173",
+        "strictOptionParity": true
+      }
+    },
+    {
+      "seq": 2,
+      "atUtc": "2026-12-26T01:33:09.490Z",
+      "type": "DECISION_EXPIRED_TICK",
+      "detail": {}
+    },
+    {
+      "seq": 3,
+      "atUtc": "2026-12-26T01:33:09.530Z",
+      "type": "VOTE_RECORDED",
+      "detail": {
+        "voteId": "vote-1-feeed3",
+        "channelId": "opencode-host",
+        "choice": "APPROVE",
+        "classification": "REJECTED_EXPIRED"
+      }
+    },
+    {
+      "seq": 4,
+      "atUtc": "2026-12-26T01:33:09.530Z",
+      "type": "DECISION_EXPIRED",
+      "detail": {
+        "voteChannel": "opencode-host"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "decisionId": "B-FORMAL-H1-20261226-R2",
+  "kind": "H1",
+  "bindingDigest": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173",
+  "options": [
+    "APPROVE",
+    "REJECT"
+  ],
+  "expiresAtMs": 1798250652738,
+  "timeoutMs": 1800000,
+  "version": 1,
+  "status": "PENDING",
+  "executionHold": true,
+  "finalChoice": null,
+  "channelRefs": [
+    {
+      "channelId": "t3-gate",
+      "role": "bot-ingress",
+      "externalRef": "2ab655f35527e15d90f4f2b1c3619ab4",
+      "presentedAtUtc": "2026-12-26T02:04:12.738Z",
+      "presentedOptions": [
+        "APPROVE",
+        "REJECT"
+      ]
+    },
+    {
+      "channelId": "opencode-host",
+      "role": "control-harness",
+      "externalRef": "opencode-B-FORMAL-H1-20261226-R2",
+      "presentedAtUtc": "2026-12-26T02:04:12.738Z",
+      "presentedOptions": [
+        "APPROVE",
+        "REJECT"
+      ]
+    }
+  ],
+  "channelConverged": {},
+  "votes": [],
+  "conflicts": [],
+  "arbitrationHistory": [],
+  "syncWindowMs": 15000,
+  "events": [
+    {
+      "seq": 1,
+      "atUtc": "2026-12-26T01:34:16.407Z",
+      "type": "GATE_OPENED",
+      "detail": {
+        "channels": [
+          "t3-gate",
+          "opencode-host"
+        ],
+        "failedChannels": [],
+        "bindingDigest": "sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173",
+        "strictOptionParity": true
+      }
+    }
+  ]
+}
