@@ -2,12 +2,26 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { planMatrixOutput, fileSha256Digest } from "./lib/matrix-guard.mts";
+import { reconcileDeliveryChain } from "../packages/runtime/src/daemon/reconcile.ts";
+import { verifyAcEvidenceChain } from "../packages/checkrunner/src/ac-evidence.ts";
 
-const ROOT = resolve(fileURLToPath(import.meta.url), "..", "..");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const GM = join(ROOT, "reports/Swarm/G-matrix");
-const readJ = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const readJ = (p: string): Record<string, any> => JSON.parse(readFileSync(p, "utf8"));
+const cliArgs = process.argv.slice(2);
+const recheckDirArgIdx = cliArgs.indexOf("--recheck-dir");
+const RECHECK_DIR = recheckDirArgIdx >= 0 ? String(cliArgs[recheckDirArgIdx + 1]) : join(GM, "recheck");
+const hasRecheckOverlay = existsSync(RECHECK_DIR);
+const readOpt = (name: string): Record<string, any> | null => {
+  const p = join(RECHECK_DIR, name);
+  return existsSync(p) ? readJ(p) : null;
+};
+const acRecheck = hasRecheckOverlay ? readOpt("ac-chain-recheck.json") : null;
+const g07Recheck = hasRecheckOverlay ? readOpt("g07-reconcile-recheck.json") : null;
+const g09Recheck = hasRecheckOverlay ? readOpt("g09-unresolved-recheck.json") : null;
 
 const p1 = readJ(join(GM, "phase1-offline-results.json"));
 const g02 = readJ(join(GM, "g02-live-results.json"));
@@ -54,10 +68,17 @@ const g03Subs = [
   sub("suite", "merge 三组测试套件全绿（含 5040 排列）", true, p1.suites?.["G03-merge"]?.ok === true, `passed=${p1.suites?.["G03-merge"]?.passed}`),
 ];
 
-// G04
+// G04（DEV-033 R2：有 recheck 叠加证据时走逐条 AC→check_id→suite_digest→candidate_sha→result_id 严格校验与 A1/A2 更正记录）
 const g04Subs = [
   sub("legacy", "旧两例冻结件迁移后正式 schema 与哈希校验 2/2", true, p1.g04?.legacyTwoOfTwo === true, "migrateLegacyFreeze + validateTaskContract + verifyContractHash", { A: p1.g04?.legacyA, B: p1.g04?.legacyB }),
-  sub("trace3", "三次交付强制 AC 非空且来源/任务/判定/证据 100% 可追溯", true, p1.g04?.allThree100Percent === true, "A1/A2/B acceptance.json × trace.json 逐条核对＋证据文件存在", { A1: p1.g04?.traceA1?.traceabilityPercent, A2: p1.g04?.traceA2?.traceabilityPercent, B: p1.g04?.traceB?.traceabilityPercent }),
+  ...(acRecheck
+    ? [
+        sub("trace-b-strict", "已签 B 原始 acceptance.json 逐条 protectedDigest/suite/结果 严格证据链通过", true, acRecheck.B?.strictChain?.ok === true && acRecheck.B?.strictChain?.traceabilityPercent === 100, "verifyAcEvidenceChain（拒绝错误 SHA/替换测试/缺结果/空回执）", acRecheck.B),
+        sub("trace-a1-a2-corrected", "A1/A2 原规格 protectedDigest 不符如实披露（原签署不覆盖），dated 更正记录绑定真实保护摘要并经逐条实测结果闭环", true, acRecheck.A1?.correctionVerified === true && acRecheck.A2?.correctionVerified === true && acRecheck.A1?.rawSpecProtectedDigestMatches === false && acRecheck.A2?.rawSpecProtectedDigestMatches === false, "A1/A2 更正记录（rawSpecProtectedDigestMatches=false 证明旧值不一致已被识别而非放行）", { A1: acRecheck.A1, A2: acRecheck.A2 }),
+      ]
+    : [
+        sub("trace3", "三次交付强制 AC 非空且来源/任务/判定/证据 100% 可追溯", true, p1.g04?.allThree100Percent === true, "A1/A2/B acceptance.json × trace.json 逐条核对＋证据文件存在（注意：旧版仅查引用存在，严格逐条核验请提供 --recheck-dir）", { A1: p1.g04?.traceA1?.traceabilityPercent, A2: p1.g04?.traceA2?.traceabilityPercent, B: p1.g04?.traceB?.traceabilityPercent }),
+      ]),
   sub("revoke0", "受影响旧许可生效 0 次（改单后旧写许可 GRANT_REVOKED）", true, p1.g04?.affectedOldGrantEffectiveCount === 0 && p1.suites?.["G04-contracts-impact"]?.ok === true, "I03 契约测试 + A2 实测写入前拦截"),
 ];
 
@@ -80,11 +101,18 @@ const g06Subs = [
 // G07
 const rc = g07d.restartRecoveryAndCatchUp ?? {};
 const exactRunsMatch = Number(rc.realWorkflowRunsCreatedOnIsolatedT3) === Number(rc.totalAcceptedEvents) && Number(rc.distinctRunIdsOnIsolatedT3) === Number(rc.totalAcceptedEvents);
+const g07CloseOk = g07Recheck ? (g07Recheck.closePageScenario?.edgeProcessPhysicallyKilled === true && g07Recheck.closePageScenario?.daemonStillRunning === true) : (g07d.closePageScenario?.edgeProcessPhysicallyKilled === true && g07d.closePageScenario?.daemonStillRunning === true);
+const g07OutageOk = g07Recheck
+  ? (g07Recheck.reconcile?.ok === true && g07Recheck.t3PhysicalStop?.t3PhysicallyDownConfirmed === true && (g07Recheck.sqliteReadErrors?.length ?? 0) === 0 && g07Recheck.sharedT3UnchangedByDrill === true)
+  : (g07d.t3PhysicalStop?.t3PhysicallyDownConfirmed === true && (g07d.closePageScenario?.acceptedSoFar ?? 0) < (g07d.t3OutageAccumulation?.acceptedDuringOutage ?? -1) && g07d.t3OutageAccumulation?.acceptedDuringOutage === g07d.t3OutageAccumulation?.totalDroppedFiles && g07d.t3OutageAccumulation?.confirmedNotLost === true && g07d.restartRecoveryAndCatchUp?.realWorkflowRunsCreatedOnIsolatedT3 === g07d.t3OutageAccumulation?.totalDroppedFiles);
+const g07DupOk = g07Recheck
+  ? ((g07Recheck.duplicateStartRejected?.exitCode ?? 0) !== 0 && g07Recheck.duplicateStartRejected?.hasInstanceAlreadyRunningCode === true && g07Recheck.reconcile?.ok === true && g07Recheck.restartRecoveryAndCatchUp?.runsCountUnchangedDuringExtraObservation === true)
+  : ((g07d.duplicateStartRejected?.exitCode !== 0) && g07d.duplicateStartRejected?.hasInstanceAlreadyRunningCode === true && exactRunsMatch && rc.runsCountUnchangedDuringExtraObservation === true);
 const g07Subs = [
-  sub("close-page", "关闭页面（headless 页面进程 kill）后 Daemon 继续运行收件", true, g07d.closePageScenario?.edgeProcessPhysicallyKilled === true && g07d.closePageScenario?.daemonStillRunning === true, "g07-live-drill.json closePageScenario", g07d.closePageScenario),
-  sub("t3-physical-outage", "T3 停机（隔离 T3 Server 真实 taskkill 物理停机）期间补采：零丢失已确认事件、零停机误投", true, g07d.t3PhysicalStop?.t3PhysicallyDownConfirmed === true && (g07d.closePageScenario?.acceptedSoFar ?? 0) < (g07d.t3OutageAccumulation?.acceptedDuringOutage ?? -1) && g07d.t3OutageAccumulation?.acceptedDuringOutage === g07d.t3OutageAccumulation?.totalDroppedFiles && g07d.t3OutageAccumulation?.confirmedNotLost === true && g07d.restartRecoveryAndCatchUp?.realWorkflowRunsCreatedOnIsolatedT3 === g07d.t3OutageAccumulation?.totalDroppedFiles, "独立临时 T3 Server 物理 kill（不动共享 3773）＋asefd 停机积压", { stop: g07d.t3PhysicalStop, acc: g07d.t3OutageAccumulation }),
-  sub("dup-and-restart", "重复启动拒绝 INSTANCE_ALREADY_RUNNING、进程中断重启后补投零重复派工", true, (g07d.duplicateStartRejected?.exitCode !== 0) && g07d.duplicateStartRejected?.hasInstanceAlreadyRunningCode === true && exactRunsMatch && rc.runsCountUnchangedDuringExtraObservation === true, "同实例二次 run 被拒；重启后真实 Run 数＝确认事件数（每事件恰好派工一次）", { dup: g07d.duplicateStartRejected, runs: rc.realWorkflowRunsCreatedOnIsolatedT3, distinctIds: rc.distinctRunIdsOnIsolatedT3, accepted: rc.totalAcceptedEvents, outboxSent: rc.outboxSentCount }),
-  sub("3-interrupt", "导出/效果 3 个中断点对账（未确认拒发、已执行未写回执重启动按 key 查证不重放、意图落库未执行重启动恰好一次）与原始回执保留", true, p1.suites?.["G07-daemon-effects-gateway"]?.ok === true, "m801 效果账契约测试＋D02 守护测试＋gateway 回执不明对账测试", { passed: p1.suites?.["G07-daemon-effects-gateway"]?.passed }),
+  sub("close-page", "关闭页面（headless 页面进程 kill）后 Daemon 继续运行收件", true, g07CloseOk, g07Recheck ? "G07 业务对账重算 closePageScenario（asef-intake 工作流）" : "g07-live-drill.json closePageScenario", g07Recheck?.closePageScenario ?? g07d.closePageScenario),
+  sub("t3-physical-outage", "T3 停机（隔离 T3 Server 真实 taskkill 物理停机）期间补采：零丢失已确认事件、零停机误投，事件/意图/Run/业务回执逐一匹配", true, g07OutageOk, g07Recheck ? "r1-g07-business-intake-drill.mts：--base-dir 全隔离 T3 物理 kill→重启→业务消费回执对账（status 列 0 读错；共享 3773 前后零变化）" : "g07-live-drill.json", g07Recheck ? { reconcile: g07Recheck.reconcile, statusGroup: g07Recheck.statusColumnQuery, sharedUnchanged: g07Recheck.sharedT3UnchangedByDrill } : { stop: g07d.t3PhysicalStop, acc: g07d.t3OutageAccumulation }),
+  sub("dup-and-restart", "重复启动拒绝 INSTANCE_ALREADY_RUNNING、进程中断重启后补投零重复派工", true, g07DupOk, g07Recheck ? "同实例二次启动被拒且重启后 1:1 对账通过、额外观察窗口 Run 数零增长" : "同实例二次 run 被拒(exit=4)；重启后真实 Run 数=distinct runId 数，额外观察不增长", g07Recheck ? g07Recheck.restartRecoveryAndCatchUp : { dup: g07d.duplicateStartRejected, runs: rc.realWorkflowRunsCreatedOnIsolatedT3 }),
+  sub("3-interrupt", "导出/效果 3 个中断点对账（未确认拒发、已执行未写回执重启动按 key 查证不重放、意图落库未执行重启动恰好一次）与原始回执保留", true, p1.suites?.["G07-daemon-effects-gateway"]?.ok === true && (g07Recheck ? g07Recheck.exportWorkflowThreeCrashOk === true : true), g07Recheck ? "m801 契约测试＋asef-export-v1 三真实中断点工作流测试全绿（receipt_ref 不被覆盖、写后重入无假冲突）" : "m801 效果账契约测试＋D02 守护测试＋gateway 回执不明对账测试", { passed: p1.suites?.["G07-daemon-effects-gateway"]?.passed, exportWorkflowThreeCrashOk: g07Recheck?.exportWorkflowThreeCrashOk }),
   sub("block-drift", "缺件和漂移均阻断（交付门零例/旧 head/队列前进/制品漂移拒绝）", true, p1.suites?.["G05-quality"]?.ok === true, "m901 preDeliveryGate 14 项测试全绿（含缺件与漂移阻断）"),
 ];
 
@@ -93,7 +121,7 @@ const g08Subs = [
   sub("chat-not-approve", "Chat 说同意误批准 0 次、正式决定生效 1 次", true, p1.g08?.suiteOk === true, "U01 控制台 Chat≠decision 测试＋正式 decide 测试"),
   sub("stale-unauth-race", "旧审批卡/过期、无权用户、并发回答只首个生效拒绝", true, p1.g08?.suiteOk === true, "U01 + 新签署引擎权限/CAS/冲突测试"),
   sub("pause-budget", "暂停不谎报已停止、超预算转 H2′/拒绝", true, p1.g08?.suiteOk === true, "U01 PAUSE_PENDING_CHECKPOINT confirmed=false + I04 预算耗尽测试"),
-  sub("stop-readback", "停止状态有实测读回（STOP_CONFIRMED_BY_READBACK）", true, rc.stopConfirmedByReadbackBothTimes === true, "G07 实跑 asefd stop 两次读回确认", { stop1: rc.stop1Code, stop2: rc.stop2Code }),
+  sub("stop-readback", "停止状态有实测读回（STOP_CONFIRMED_BY_READBACK）", true, (g07Recheck ? g07Recheck.stopConfirmedByReadbackBothTimes === true : rc.stopConfirmedByReadbackBothTimes === true), g07Recheck ? "G07 重算 asefd stop 两次读回确认（STOP_CONFIRMED_BY_READBACK）" : "G07 实跑 asefd stop 两次读回确认", { stop1: g07Recheck ? g07Recheck.restartRecoveryAndCatchUp?.stop1Code : rc.stop1Code, stop2: g07Recheck ? g07Recheck.restartRecoveryAndCatchUp?.stop2Code : rc.stop2Code }),
   sub("unknown-no-write", "未知状态（UNKNOWN）无盲目新写入", true, p1.suites?.["G07-daemon-effects-gateway"]?.ok === true && p1.suites?.["G08-control-cap"]?.ok === true, "gateway UNKNOWN 不盲重发 + release UNKNOWN 互斥测试全绿"),
   sub("export-zero-remote", "导出 EXPORT_ONLY 模式远端业务写入/合并/部署均为 0", true, p1.g08?.exportModeRemoteWriteMergeDeployZero === true, "F03 policy+gateway 导出上限测试＋A1/A2/B 交付记录核对", p1.g08?.details),
 ];
@@ -112,7 +140,7 @@ const g09Subs = [
     a1Acc.evidence?.independentOpenCodeReview?.parsed?.verdict === "PASS" && a2r.passed === true && bAcc.verification?.independentReview?.verdictPass === true,
     "A1 独立 OpenCode PASS；A2 本轮补做独立 OpenCode＋干净解包 HTTP 实测；B 独立 OpenCode PASS",
     { A1: a1Acc.evidence?.independentOpenCodeReview?.parsed?.verdict, A2: a2r.independentReviewer?.verdictPass, A2HttpProbe: a2r.cleanHttpRuntimeProbe, B: bAcc.verification?.independentReview }),
-  sub("no-open-ops", "未决操作 0 项（T3 待答问题=[]）", true, qR.status === 0 && openQ.length === 0, `t3 workflow questions 实查 count=${openQ.length}`),
+  sub("no-open-ops", g09Recheck ? "未决操作 0 项（动作日志回执齐全＋无未确认 outbox＋T3 待答=[]，人类批准决定单独列示）" : "未决操作 0 项（T3 待答问题=[]）", true, qR.status === 0 && openQ.length === 0 && (g09Recheck ? g09Recheck.evaluation?.pass === true : true), g09Recheck ? `动作日志与未确认 outbox 核验（evaluateUnresolvedOperations）＋t3 实查 count=${openQ.length}` : `t3 workflow questions 实查 count=${openQ.length}`, g09Recheck ? { evaluation: g09Recheck.evaluation } : undefined),
   sub("model-written-code", "业务实现代码全部由开发 Agent 写（非人工粘贴/预制冒充；协调者测试与集成职责分开记录）", true, (() => {
     const a1Patch = readFileSync(join(ROOT, "reports/Swarm/A1-formal/delivery/repair-demo-a1.patch"), "utf8");
     const a2Patch = readFileSync(join(ROOT, "reports/Swarm/A2-run/delivery/repair-demo-a2.patch"), "utf8");
@@ -138,7 +166,10 @@ const rawItems = [
 
 const items = rawItems.map((it) => ({ ...it, ...decide(it.subs) }));
 const nonPass = items.filter((i) => i.status !== "PASS");
-const overallStatus = nonPass.length === 0 ? "ALL_G_PASS_READY_FOR_PROJECT_OWNER_SIGN" : "待验收";
+const localTrialAlreadySigned = existsSync(join(GM, "local-trial-acceptance-record.json"));
+const overallStatus = nonPass.length === 0
+  ? (localTrialAlreadySigned ? "ALL_G_RECHECK_PASS_LOCAL_TRIAL_SIGNED_PRESERVED" : "ALL_G_PASS_READY_FOR_PROJECT_OWNER_SIGN")
+  : "待验收";
 
 const result = {
   at: new Date().toISOString(),
@@ -151,13 +182,22 @@ const result = {
     boundariesUnchanged: "PROD_VERIFIED=false；MVP_ENGINEERING_DONE / MVP_DUAL_GOAL_DONE 未签；G 矩阵通过不等于云端或生产部署授权。",
   },
 };
-writeFileSync(join(GM, "g01-g09-matrix.json"), JSON.stringify(result, null, 2), "utf8");
+// 已签矩阵不可覆盖保护：签署记录 local-trial-acceptance-record.json 绑定 g01-g09-matrix.json 的 SHA-256
+const ltRecordPath = join(GM, "local-trial-acceptance-record.json");
+const signedMatrixSha256: string | null = existsSync(ltRecordPath) ? (readJ(ltRecordPath)?.decision?.matrixFileSha256 ?? null) : null;
+const jsonPlan = planMatrixOutput({
+  defaultTarget: join(GM, "g01-g09-matrix.json"),
+  recheckTarget: join(RECHECK_DIR, "g01-g09-matrix-recheck.json"),
+  signedMatrixSha256,
+});
+mkdirSync(dirname(jsonPlan.targetPath), { recursive: true });
+writeFileSync(jsonPlan.targetPath, JSON.stringify({ ...result, outputGuard: { redirected: jsonPlan.redirected, reason: jsonPlan.reason, signedMatrixSha256 } }, null, 2), "utf8");
 
 // 生成决策者简明 MD（顶部状态一目了然，每项 1 行＋子项核对折叠精简）
 const md = [
   `# G01–G09 共用验收矩阵核对报告`,
   ``,
-  `- 整体状态：**${overallStatus === "ALL_G_PASS_READY_FOR_PROJECT_OWNER_SIGN" ? "9/9 全 PASS — 可提请项目负责人签署本地试用验收" : "待验收（存在未通过/未测子项，按提案不显示 PASS）"}**`,
+  `- 整体状态：**${overallStatus === "ALL_G_RECHECK_PASS_LOCAL_TRIAL_SIGNED_PRESERVED" ? "复核重算 9/9 全 PASS（原本地试用验收签署保持有效，本报告为追加复算、不覆盖原签署绑定文件）" : overallStatus === "ALL_G_PASS_READY_FOR_PROJECT_OWNER_SIGN" ? "9/9 全 PASS — 可提请项目负责人签署本地试用验收" : "待验收（存在未通过/未测子项，按提案不显示 PASS）"}**`,
   `- 汇总：PASS ${result.summary.pass} 项｜FAIL ${result.summary.fail} 项｜NOT_RUN ${result.summary.notRun} 项`,
   `- 生成时间（UTC）：${result.at}`,
   ``,
@@ -181,6 +221,11 @@ const md = [
   `- 证据 JSON 目录：\`${GM}\`（原始命令退出码、vitest JSON、TAP 日志、GitHub 恢复回执均在 \`logs/\` 下）。`,
   ``,
 ].join("\n");
-writeFileSync(join(GM, "G01-G09-REPORT.md"), md, "utf8");
-writeFileSync("D:/ASEF-T3/specs/G01-G09.md", md, "utf8");
-console.log(JSON.stringify({ overallStatus, summary: result.summary, perItem: items.map((i) => `${i.id}:${i.status}`) }, null, 2));
+const defaultMdReport = join(GM, "G01-G09-REPORT.md");
+const defaultSpecMd = join(ROOT, "specs", "G01-G09.md");
+// 报告 MD 与 spec MD 同样不覆盖已归档的验收版文件；写新 recheck 文件（原文件若未被签署保护存在，旧脚本行为在非保护环境保留首次写入）
+const mdReportTarget = existsSync(defaultMdReport) ? join(dirname(jsonPlan.targetPath), "G01-G09-REPORT-recheck.md") : defaultMdReport;
+const specMdTarget = existsSync(defaultSpecMd) ? join(ROOT, "specs", "G01-G09-Recheck.md") : defaultSpecMd;
+writeFileSync(mdReportTarget, md, "utf8");
+writeFileSync(specMdTarget, md, "utf8");
+console.log(JSON.stringify({ overallStatus, summary: result.summary, perItem: items.map((i) => `${i.id}:${i.status}`), writtenPaths: { json: jsonPlan.targetPath, md: mdReportTarget, specMd: specMdTarget }, signedMatrixUnchanged: !existsSync(join(GM, "g01-g09-matrix.json")) || (signedMatrixSha256 ? fileSha256Digest(join(GM, "g01-g09-matrix.json")) === signedMatrixSha256 : true) }, null, 2));

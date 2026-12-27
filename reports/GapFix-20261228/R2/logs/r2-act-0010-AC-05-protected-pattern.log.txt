@@ -1,0 +1,25 @@
+$ D:\nodejs\node.exe --test --test-reporter=tap --test-name-pattern=B-P3 test/b-protected.test.js
+[cwd] C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\b-unpack
+[exit] 0
+[durationMs] 959
+
+--- STDOUT ---
+TAP version 13
+# Subtest: B-P3 状态流：未认领不能直接完成、非认领人完成 403、仅认领人完成转已完成且不可再认领或重复完成
+ok 1 - B-P3 状态流：未认领不能直接完成、非认领人完成 403、仅认领人完成转已完成且不可再认领或重复完成
+  ---
+  duration_ms: 605.5811
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 781.8301
+
+--- STDERR ---
+

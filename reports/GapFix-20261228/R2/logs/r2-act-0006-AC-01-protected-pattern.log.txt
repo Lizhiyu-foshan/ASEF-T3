@@ -1,0 +1,25 @@
+$ D:\nodejs\node.exe --test --test-reporter=tap --test-name-pattern=B-P1 test/b-protected.test.js
+[cwd] C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\b-unpack
+[exit] 0
+[durationMs] 984
+
+--- STDOUT ---
+TAP version 13
+# Subtest: B-P1 初始空列表、空标题拒绝且不产生脏数据、正常登记生成唯一工单号与待处理状态
+ok 1 - B-P1 初始空列表、空标题拒绝且不产生脏数据、正常登记生成唯一工单号与待处理状态
+  ---
+  duration_ms: 619.8064
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 805.1117
+
+--- STDERR ---
+

@@ -134,6 +134,8 @@
 
 ## 7. 场景交付与复审进展（2026-12-25 更新）
 
+> **2026-12-28 追记（快照说明，不抹改下方历史行）**：下方表格为 **2026-12-25 当时快照**——其中 B 当时记为「未开工 / 下一候选主场景」，此后 B 已完成设计、双任务隔离并行开发、验证与导出，并于 2026-12-27 获项目负责人 H3 `approve`（见 `reports/Swarm/B-run/ACCEPTANCE.md`）。同日 G01–G09 本地试用验收由项目负责人签署通过（`reports/Swarm/G-matrix/LOCAL-TRIAL-ACCEPTANCE.md`，限 EXPORT_ONLY；`PROD_VERIFIED=false`、MVP_ENGINEERING_DONE/MVP_DUAL_GOAL_DONE 仍未签）。当前正在执行用户 DEV-033 授权的差距复核修复（复核报告 `docs/13-Implementation-Gap-Review-2026-12-28.md`）。
+
 | 项 | 状态 | 可核实证据 | 边界 |
 |---|---|---|---|
 | **A1（存量登录 bug 修复）** | **DONE（USER 双通道 H1/H2/H3 签署）** | `reports/Swarm/A1-formal/ACCEPTANCE.md`、`acceptance-record.json`（补丁 `sha256:068cd00d…`，Edge 375px 实测，OpenCode 独立复验） | EXPORT_ONLY 本地验收；M3–M9 Codex 今日重审与 A1 本身无冲突声明 |

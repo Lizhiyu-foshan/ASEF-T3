@@ -1,0 +1,11 @@
+$ D:\nodejs\node.exe D:\nodejs\node_modules\npm\bin\npm-cli.js ci --ignore-scripts --no-audit --no-fund
+[cwd] C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\b-unpack
+[exit] 0
+[durationMs] 1271
+
+--- STDOUT ---
+
+up to date in 966ms
+
+--- STDERR ---
+

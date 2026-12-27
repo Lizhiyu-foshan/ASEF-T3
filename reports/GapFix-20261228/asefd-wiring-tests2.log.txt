@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/intake/tests/r1-listener-lifecycle.test.ts (8 tests) 109ms
+ ✓ scripts/tests/d01-config.test.mts (5 tests) 2904ms
+   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 714ms
+   ✓ D01 配置 Schema 与策略校验 > 未知字段/非法 delivery_cap 拒绝 361ms
+   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 886ms
+   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 649ms
+ ✓ scripts/tests/asefd-process-contract.test.mts (2 tests | 1 skipped) 4063ms
+   ✓ D02 进程级端到端：离线收件、互斥、停止读回 > T3 不可达时 asefd 子进程仍收件入库（outbox 保持 PENDING），单实例互斥，stop 真实读回 4055ms
+ ✓ scripts/tests/r1-asefd-wiring.test.mts (1 test) 5197ms
+   ✓ R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止 > 端到端真实子进程验证 R1 接线 5195ms
+
+ Test Files  4 passed (4)
+      Tests  15 passed | 1 skipped (16)
+   Start at  01:37:18
+   Duration  6.15s (transform 446ms, setup 0ms, collect 1.14s, tests 12.27s, environment 1ms, prepare 870ms)
+

@@ -1,0 +1,6 @@
+{
+  "recordedAtUtc": "2026-12-27T16:55:06.605Z",
+  "exitCode": 1,
+  "note": "Corrected test file ROOT paths and dynamic import paths; true behavioral red baseline before implementation",
+  "logFile": "baseline-red-tests-v2.log.txt"
+}

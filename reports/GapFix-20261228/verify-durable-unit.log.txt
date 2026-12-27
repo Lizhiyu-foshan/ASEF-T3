@@ -1,0 +1,11 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/runtime/tests/r1-inbox-business-version.test.ts (7 tests) 289ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  01:18:34
+   Duration  1.10s (transform 116ms, setup 0ms, collect 167ms, tests 289ms, environment 0ms, prepare 208ms)
+

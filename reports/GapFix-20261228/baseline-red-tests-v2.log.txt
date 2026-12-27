@@ -1,0 +1,667 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts (11 tests | 11 failed) 150ms
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 基线正常导出 + 完成后重跑：重跑返回同一张真实 sha256 回执（非字符串 already-executed），文件字节与回执不被覆盖 18ms
+     → Failed to load url ../../../workflows/asef-export-v1.ts?case=1-1798390497576 (resolved id: ../../../workflows/asef-export-v1.ts?case=1-1798390497576). Does the file exist?
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 1：意图落库后、写文件前掉电 → 重启重入成功导出恰好一次并落真实回执 43ms
+     → expected Error: Failed to load url ../../../workfl… to be an instance of SimulatedPowerLoss
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 2：写完文件、写回执前掉电 → 重启重入不抛 EXPORT_CONFLICT，保留原 exported_at 与原文件字节，补写同一份真实回执 22ms
+     → expected Error: Failed to load url ../../../workfl… to be an instance of SimulatedPowerLoss
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 3：回执已提交 EXECUTED 后、返回前掉电 → 重入不重写文件、不覆盖 receipt_ref，仍返回首张真实回执 9ms
+     → expected Error: Failed to load url ../../../workfl… to be an instance of SimulatedPowerLoss
+   × R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > SQLite 读错（如旧脚本的 no such column: state）一律 FAIL，绝不靠 T3 有 4 个 Run 放行 6ms
+     → Failed to load url ../../packages/runtime/src/daemon/reconcile.ts (resolved id: ../../packages/runtime/src/daemon/reconcile.ts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+   × R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 缺事件对应 outbox、outbox 未 SENT、runId 不存在/未完成/错配、或重复 Run 对应同一意图均 FAIL 6ms
+     → Failed to load url ../../packages/runtime/src/daemon/reconcile.ts (resolved id: ../../packages/runtime/src/daemon/reconcile.ts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+   × R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 要求业务消费回执时：缺业务回执或回执 runId 与 outbox runId 不一致即 FAIL 6ms
+     → Failed to load url ../../packages/runtime/src/daemon/reconcile.ts (resolved id: ../../packages/runtime/src/daemon/reconcile.ts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+   × R2-C G09 动作/触发/授权/回执日志与未决项核对（不以 T3 待答为空冒充零未决） > 未完结 INTENT / UNKNOWN、CONFIRMED 但空回执、outbox 未投递、脚本发起缺授权均阻断；人类批准决定单独列示 6ms
+     → Failed to load url ../../packages/ledger/src/action-journal.ts (resolved id: ../../packages/ledger/src/action-journal.ts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+   × R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > A1 判定纯函数：location.hash='#success' 正确识别；过期案例绝不被 '#success'!=='success' 恒真漏洞放行；超时/双请求拒绝 5ms
+     → Failed to load url ../lib/a1-timing.mts (resolved id: ../lib/a1-timing.mts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+   × R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # 错配和固定 2999<=3000 常量比较冒充实测 9ms
+     → expected true to be false // Object.is equality
+   × R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > 已签 g01-g09-matrix.json 受保护：写入计划自动改道 recheck 路径，绝不覆盖签署绑定文件 16ms
+     → Failed to load url ../lib/matrix-guard.mts (resolved id: ../lib/matrix-guard.mts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+ ❯ packages/checkrunner/tests/r2-ac-evidence.test.ts (0 test)
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts (7 tests | 7 failed) 336ms
+   × R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 报告序列 v2/d1、v2/d1、v2/d2、v1/d3：发件箱通知恒为 1（而非 1,1,2,3），旧版与副本可审计且当前版本不回退 89ms
+     → expected [ 1, 1, 2, 3 ] to deeply equal [ 1, 1, 1, 1 ]
+   × R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 同一业务版本号但内容不同：判为 CONFLICT_REVISION 隔离，不覆盖当前版本、不发普通变更 outbox 42ms
+     → expected 1 to be +0 // Object.is equality
+   × R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 撤回（DELETE）：更新当前撤回状态并发一次 WITHDRAW 意图（同撤回版本换投递不重复发） 37ms
+     → expected undefined to be 'WITHDRAW' // Object.is equality
+   × R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 补证（supplement）：追加证据但不回退/冒充新需求修订，outbox 标记 intentKind=SUPPLEMENT 供追加到活动任务 41ms
+     → expected { Object (extraEvidence, text) } to deeply equal { text: '正式需求v5' }
+   × R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > outbox 载荷为已持久化事件引用（含 inboxDbPath、outboxId、deliveryId、businessKey），非裸信封直传 38ms
+     → expected 'undefined' to be 'string' // Object.is equality
+   × R1-B 业务消费回执与活动任务映射（持久化在 SQLite，跨进程可读） > 活动任务映射、消费阶段回执与在途/未决对账可跨重开读取 38ms
+     → expected 'undefined' to be 'function' // Object.is equality
+     → EPERM, Permission denied: \\?\C:\Users\home\AppData\Local\Temp\r1-inbox-tsM9K6 '\\?\C:\Users\home\AppData\Local\Temp\r1-inbox-tsM9K6'
+   × R1-C 游标 KV 与收件同事务原子落库 > cursorKv 随 receiveBatch 提交持久化，批次非法回滚时 listener_kv 也不偷跑 47ms
+     → expected 'undefined' to be 'function' // Object.is equality
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts (8 tests | 8 failed) 1653ms
+   × R1-1 PRD 权威状态统一：未指定 status 时默认 DRAFT（与目录监听一致），显式 APPROVED 不变 > createPrdAdapter 省略 status 默认 DRAFT；显式 APPROVED 仍为 APPROVED 51ms
+     → expected 'APPROVED' to be 'DRAFT' // Object.is equality
+   × R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 开放列表依次有该项→消失→重现：分别产生创建、关闭、重开 3 个递增修订事件（不再是 1,0,0） 6ms
+     → expected +0 to be 1 // Object.is equality
+   × R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 分页拉取超过单页大小的 Issue（fetchIssuesPage 分页直到短页） 1561ms
+     → expected [] to have a length of 5 but got +0
+   × R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > labels / comments / updatedAt 变化也触发新版本（不只是 number/title/body/state） 3ms
+     → expected [] to have a length of 1 but got +0
+   × R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > intake_label 与 branch 在轮询入口生效：信封带 intake_label 路由标记，branch HEAD 基线变化产生基线事件 3ms
+     → expected false to be true // Object.is equality
+   × R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 默认 gh 参数构造器：--state all、富字段（labels/comments/updatedAt）与合理 limit（非 50） 3ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × R1-3 授权撤回停用来源与源轮询周期实际生效 > isRevoked 后目录与 GitHub 监听器均停止发出且不改游标，不混入离线删除 18ms
+     → expected [ { …(17) } ] to have a length of +0 but got 1
+   × R1-3 授权撤回停用来源与源轮询周期实际生效 > 源轮询周期解析与门控：per-source poll_ms 覆盖 poll_defaults，respect directory_rescan_ms / github_poll_ms / bot_poll_ms 4ms
+     → Failed to load url ../../../scripts/lib/poll-schedule.mts (resolved id: ../../../scripts/lib/poll-schedule.mts) in D:/ASEF-T3/packages/intake/tests/r1-listener-lifecycle.test.ts. Does the file exist?
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts (5 tests | 5 failed) 2102ms
+   × R1-A StagedCursorStore：poll 只写暂存层，flush 才落 backing，discard 不留痕 > 扫描后模拟崩溃 discard，重建监听器仍能发出同一文件（不丢事件） 23ms
+     → expected 'undefined' to be 'function' // Object.is equality
+   × R1-B runDaemonLoop 游标确认钩子与提交原子绑定 > receiveBatch 成功才调用 commitCursor；批次非法回滚时调用 rollbackCursor 不调用 commitCursor，下轮重采不漏 159ms
+     → expected +0 to be 1 // Object.is equality
+   × R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 1（扫描后、提交前硬退出）：事件不丢，恢复后恰好 1 次有效入库与 1 次派单 806ms
+     → expected 1 to be 42 // Object.is equality
+   × R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 2（Inbox 已提交、文件游标未写前硬退出）：从 SQLite listener_kv 恢复游标不重发，积压 outbox 补投恰好 1 次 539ms
+     → expected 1 to be 42 // Object.is equality
+   × R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 3（已通知 T3 拿到 runId、标记 SENT 前硬退出）：同 intentKey 补投不新建第 2 个 Run 561ms
+     → expected 1 to be 42 // Object.is equality
+ ❯ scripts/tests/r3-engineering-gates.test.mts (9 tests | 9 failed) 7440ms
+   × R3 tsconfig.scripts.json 自动覆盖与诊断清零 > 所有 scripts/**/*.mts|.ts 均在 tsc 工程内，无被排除的 TS 脚本 115ms
+     → expected [ …(23) ] to deeply equal []
+   × R3 tsconfig.scripts.json 自动覆盖与诊断清零 > 全量脚本在 tsconfig.scripts.json 选项下 tsc 语义诊断为 0（含 32 条旧诊断清零） 7305ms
+     → expected [ …(15) ] to deeply equal []
+   × R3 评审独立用例门：23 个指定 ID 严格核验 > 模块导出必需 ID 清单与纯判定函数 5ms
+     → Failed to load url ../lib/review-gate.mts (resolved id: ../lib/review-gate.mts) in D:/ASEF-T3/scripts/tests/r3-engineering-gates.test.mts. Does the file exist?
+   × R3 评审独立用例门：23 个指定 ID 严格核验 > 23 项全 ok、0 跳过、0 失败、exit=0 才 PASS（含缩进 TAP 行） 2ms
+     → Failed to load url ../lib/review-gate.mts (resolved id: ../lib/review-gate.mts) in D:/ASEF-T3/scripts/tests/r3-engineering-gates.test.mts. Does the file exist?
+   × R3 评审独立用例门：23 个指定 ID 严格核验 > 仅 20 项通过、其余 3 项失败（即便恰好是 R04/R05/R06）也不得判绿 2ms
+     → Failed to load url ../lib/review-gate.mts (resolved id: ../lib/review-gate.mts) in D:/ASEF-T3/scripts/tests/r3-engineering-gates.test.mts. Does the file exist?
+   × R3 评审独立用例门：23 个指定 ID 严格核验 > 必需项被跳过（# SKIP 或 summary skipped>0，即便 pass=23）也不得判绿 2ms
+     → Failed to load url ../lib/review-gate.mts (resolved id: ../lib/review-gate.mts) in D:/ASEF-T3/scripts/tests/r3-engineering-gates.test.mts. Does the file exist?
+   × R3 评审独立用例门：23 个指定 ID 严格核验 > C 系列失败或未知测试 not ok 均判 FAIL 2ms
+     → Failed to load url ../lib/review-gate.mts (resolved id: ../lib/review-gate.mts) in D:/ASEF-T3/scripts/tests/r3-engineering-gates.test.mts. Does the file exist?
+   × R3 多位里程碑与脚本静态接线 > parseMilestoneStage 支持 M0..M999 多位数，拒绝非法输入 2ms
+     → Failed to load url ../lib/review-gate.mts (resolved id: ../lib/review-gate.mts) in D:/ASEF-T3/scripts/tests/r3-engineering-gates.test.mts. Does the file exist?
+   × R3 多位里程碑与脚本静态接线 > audit-stage / stage-close / cross-audit 统一使用多位数里程碑解析且 audit-stage 不用字符串比较或 pass>=20 3ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/checkrunner/tests/r2-ac-evidence.test.ts [ packages/checkrunner/tests/r2-ac-evidence.test.ts ]
+Error: Failed to load url ../src/ac-evidence (resolved id: ../src/ac-evidence) in D:/ASEF-T3/packages/checkrunner/tests/r2-ac-evidence.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/42]⎯
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 40 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-1 PRD 权威状态统一：未指定 status 时默认 DRAFT（与目录监听一致），显式 APPROVED 不变 > createPrdAdapter 省略 status 默认 DRAFT；显式 APPROVED 仍为 APPROVED
+AssertionError: expected 'APPROVED' to be 'DRAFT' // Object.is equality
+
+Expected: "DRAFT"
+Received: "APPROVED"
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:22:38
+     20|     writeFileSync(fp, "# PRD\n\n## 登录\n单击登录成功\n", "utf8");
+     21|     const def = createPrdAdapter(fp, { projectId: "p" });
+     22|     expect(def[0]!.document?.status).toBe("DRAFT");
+       |                                      ^
+     23|     const app = createPrdAdapter(fp, { projectId: "p", status: "APPROV…
+     24|     expect(app[0]!.document?.status).toBe("APPROVED");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/42]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 开放列表依次有该项→消失→重现：分别产生创建、关闭、重开 3 个递增修订事件（不再是 1,0,0）
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:42:31
+     40|     current = []; // 从开放列表消失（拉取成功，非 offline）
+     41|     const r2 = l.poll();
+     42|     expect(r2.emitted.length).toBe(1); // 旧实现为 0！
+       |                               ^
+     43| 
+     44|     current = [item]; // 原样重现
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/42]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 分页拉取超过单页大小的 Issue（fetchIssuesPage 分页直到短页）
+AssertionError: expected [] to have a length of 5 but got +0
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:74:23
+     72|     } as never);
+     73|     const r = l.poll();
+     74|     expect(r.emitted).toHaveLength(5);
+       |                       ^
+     75|     expect(pagesAsked).toEqual([1, 2, 3]);
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/42]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > labels / comments / updatedAt 变化也触发新版本（不只是 number/title/body/state）
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:86:30
+     84|     expect(l.poll().emitted).toHaveLength(1);
+     85|     issue = { ...issue, labels: ["bug", "p0"] };
+     86|     expect(l.poll().emitted).toHaveLength(1); // 标签变化
+       |                              ^
+     87|     issue = { ...issue, comments: [{ body: "补充复现步骤", author: "u1…
+     88|     expect(l.poll().emitted).toHaveLength(1); // 新增评论
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/42]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > intake_label 与 branch 在轮询入口生效：信封带 intake_label 路由标记，branch HEAD 基线变化产生基线事件
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:103:79
+    101|     const r1 = l.poll();
+    102|     expect(r1.emitted.length).toBeGreaterThanOrEqual(1);
+    103|     expect(r1.emitted.some((e) => JSON.stringify(e).includes("asef-int…
+       |                                                                               ^
+    104|     const issueEvt = r1.emitted.find((e) => String(e.source_object_id)…
+    105|     expect(issueEvt).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/42]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 默认 gh 参数构造器：--state all、富字段（labels/comments/updatedAt）与合理 limit（非 50）
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:116:30
+    114|     const mod = await import("../src/listeners/github-poll");
+    115|     const buildArgs = (mod as any).buildGhIssueListArgs;
+    116|     expect(typeof buildArgs).toBe("function");
+       |                              ^
+    117|     const args: string[] = buildArgs("o/r", {});
+    118|     expect(args.join(" ")).toContain("--state all");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/42]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-3 授权撤回停用来源与源轮询周期实际生效 > isRevoked 后目录与 GitHub 监听器均停止发出且不改游标，不混入离线删除
+AssertionError: expected [ { …(17) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:142:25
+    140|     for (let i = 0; i < 3; i++) {
+    141|       const r = dl.poll();
+    142|       expect(r.emitted).toHaveLength(0);
+       |                         ^
+    143|       expect(r.stats.revoked).toBe(true);
+    144|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/42]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-3 授权撤回停用来源与源轮询周期实际生效 > 源轮询周期解析与门控：per-source poll_ms 覆盖 poll_defaults，respect directory_rescan_ms / github_poll_ms / bot_poll_ms
+Error: Failed to load url ../../../scripts/lib/poll-schedule.mts (resolved id: ../../../scripts/lib/poll-schedule.mts) in D:/ASEF-T3/packages/intake/tests/r1-listener-lifecycle.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/42]⎯
+
+ FAIL  packages/runtime/tests/r1-cursor-crash-recovery.test.ts > R1-A StagedCursorStore：poll 只写暂存层，flush 才落 backing，discard 不留痕 > 扫描后模拟崩溃 discard，重建监听器仍能发出同一文件（不丢事件）
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts:24:33
+     22|   it("扫描后模拟崩溃 discard，重建监听器仍能发出同一文件（不丢事件）",…
+     23|     const createStaged = (storeMod as any).createStagedCursorStore;
+     24|     expect(typeof createStaged).toBe("function");
+       |                                 ^
+     25|     const dir = tempDir();
+     26|     const root = join(dir, "src");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/42]⎯
+
+ FAIL  packages/runtime/tests/r1-cursor-crash-recovery.test.ts > R1-B runDaemonLoop 游标确认钩子与提交原子绑定 > receiveBatch 成功才调用 commitCursor；批次非法回滚时调用 rollbackCursor 不调用 commitCursor，下轮重采不漏
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts:72:23
+     70|     });
+     71|     expect(res.stoppedBy).toBe("max_polls");
+     72|     expect(committed).toBe(1);
+       |                       ^
+     73|     expect(rolledBack).toBe(1);
+     74|     expect(deliveredForEvent).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/42]⎯
+
+ FAIL  packages/runtime/tests/r1-cursor-crash-recovery.test.ts > R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 1（扫描后、提交前硬退出）：事件不丢，恢复后恰好 1 次有效入库与 1 次派单
+AssertionError: expected 1 to be 42 // Object.is equality
+
+- Expected
++ Received
+
+- 42
++ 1
+
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts:154:22
+    152|     const base = tempDir();
+    153|     const w = runWorker("scan", base);
+    154|     expect(w.status).toBe(42);
+       |                      ^
+    155|     const marker = JSON.parse(readFileSync(join(base, "worker-marker.j…
+    156|     expect(marker.emitted).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/42]⎯
+
+ FAIL  packages/runtime/tests/r1-cursor-crash-recovery.test.ts > R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 2（Inbox 已提交、文件游标未写前硬退出）：从 SQLite listener_kv 恢复游标不重发，积压 outbox 补投恰好 1 次
+AssertionError: expected 1 to be 42 // Object.is equality
+
+- Expected
++ Received
+
+- 42
++ 1
+
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts:170:22
+    168|     const base = tempDir();
+    169|     const w = runWorker("commit-no-flush", base);
+    170|     expect(w.status).toBe(42);
+       |                      ^
+    171| 
+    172|     const rec = await recover(base);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/42]⎯
+
+ FAIL  packages/runtime/tests/r1-cursor-crash-recovery.test.ts > R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 3（已通知 T3 拿到 runId、标记 SENT 前硬退出）：同 intentKey 补投不新建第 2 个 Run
+AssertionError: expected 1 to be 42 // Object.is equality
+
+- Expected
++ Received
+
+- 42
++ 1
+
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts:213:22
+    211|     writeFileSync(tmpScript, script, "utf8");
+    212|     const w = spawnSync(process.execPath, ["--import", "tsx", tmpScrip…
+    213|     expect(w.status).toBe(42);
+       |                      ^
+    214|     const beforeMap = JSON.parse(readFileSync(join(base, "fake-t3-runs…
+    215|     expect(beforeMap.allRuns).toHaveLength(1); // 崩溃前真实已创建 1 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 报告序列 v2/d1、v2/d1、v2/d2、v1/d3：发件箱通知恒为 1（而非 1,1,2,3），旧版与副本可审计且当前版本不回退
+AssertionError: expected [ 1, 1, 2, 3 ] to deeply equal [ 1, 1, 1, 1 ]
+
+- Expected
++ Received
+
+  Array [
+    1,
+    1,
+-   1,
+-   1,
++   2,
++   3,
+  ]
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:48:20
+     46|     counts.push(db.countOutbox());
+     47| 
+     48|     expect(counts).toEqual([1, 1, 1, 1]);
+       |                    ^
+     49|     expect(db.getObject("p1", src, "obj-1")!.revision).toBe("2");
+     50| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 同一业务版本号但内容不同：判为 CONFLICT_REVISION 隔离，不覆盖当前版本、不发普通变更 outbox
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:66:29
+     64|     db.receiveBatch(batch(src, "c1", [it1("d1", "2", { v: "orig" })]));
+     65|     const r = db.receiveBatch(batch(src, "c2", [it1("d2", "2", { v: "t…
+     66|     expect(r.outboxCreated).toBe(0);
+       |                             ^
+     67|     expect(db.countOutbox()).toBe(1);
+     68|     expect(db.getQuarantineCount()).toBeGreaterThanOrEqual(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 撤回（DELETE）：更新当前撤回状态并发一次 WITHDRAW 意图（同撤回版本换投递不重复发）
+AssertionError: expected undefined to be 'WITHDRAW' // Object.is equality
+
+- Expected: 
+"WITHDRAW"
+
++ Received: 
+undefined
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:83:29
+     81|     const pending = db.listPendingOutbox();
+     82|     const last = pending[pending.length - 1]!.payload as Record<string…
+     83|     expect(last.intentKind).toBe("WITHDRAW");
+       |                             ^
+     84|     expect(typeof last.businessKey).toBe("string");
+     85| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 补证（supplement）：追加证据但不回退/冒充新需求修订，outbox 标记 intentKind=SUPPLEMENT 供追加到活动任务
+AssertionError: expected { Object (extraEvidence, text) } to deeply equal { text: '正式需求v5' }
+
+- Expected
++ Received
+
+  Object {
+-   "text": "正式需求v5",
++   "extraEvidence": true,
++   "text": "补充截图与日志",
+  }
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:97:55
+     95|     db.receiveBatch(batch(src, "c2", [it1("s2", "5", { text: "补充截图…
+     96|     expect(db.getObject("p1", src, "obj-1")!.revision).toBe("5");
+     97|     expect(db.getObject("p1", src, "obj-1")!.payload).toEqual({ text: …
+       |                                                       ^
+     98|     const rows = (db as any).listInboxEvents({ objectId: "obj-1" });
+     99|     expect(rows.find((x: { deliveryId: string }) => x.deliveryId === "…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > outbox 载荷为已持久化事件引用（含 inboxDbPath、outboxId、deliveryId、businessKey），非裸信封直传
+AssertionError: expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:112:40
+    110|     expect(p).toHaveLength(1);
+    111|     const payload = p[0]!.payload as Record<string, unknown>;
+    112|     expect(typeof payload.inboxDbPath).toBe("string");
+       |                                        ^
+    113|     expect(String(payload.inboxDbPath).endsWith("inbox.db")).toBe(true…
+    114|     expect(payload.outboxId).toBe(p[0]!.outboxId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-B 业务消费回执与活动任务映射（持久化在 SQLite，跨进程可读） > 活动任务映射、消费阶段回执与在途/未决对账可跨重开读取
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:132:45
+    130| 
+    131|     const anyDb1 = db1 as any;
+    132|     expect(typeof anyDb1.markBusinessStage).toBe("function");
+       |                                             ^
+    133|     expect(typeof anyDb1.upsertActiveTask).toBe("function");
+    134|     expect(typeof anyDb1.getActiveTaskByBusinessKey).toBe("function");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-B 业务消费回执与活动任务映射（持久化在 SQLite，跨进程可读） > 活动任务映射、消费阶段回执与在途/未决对账可跨重开读取
+Error: EPERM, Permission denied: \\?\C:\Users\home\AppData\Local\Temp\r1-inbox-tsM9K6 '\\?\C:\Users\home\AppData\Local\Temp\r1-inbox-tsM9K6'
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:12:23
+     10| afterEach(() => {
+     11|   while (dbs.length) { try { dbs.pop()!.close(); } catch { /* ignore *…
+     12|   while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: tr…
+       |                       ^
+     13| });
+     14| function tempDir() { const d = mkdtempSync(join(tmpdir(), "r1-inbox-")…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/42]⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-C 游标 KV 与收件同事务原子落库 > cursorKv 随 receiveBatch 提交持久化，批次非法回滚时 listener_kv 也不偷跑
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:162:50
+    160|     const open1 = openInboxDb(fp);
+    161|     dbs.push(open1);
+    162|     expect(typeof (open1 as any).listListenerKv).toBe("function");
+       |                                                  ^
+    163|     open1.receiveBatch(batch("src-kv", "c-1", [it1("k1", "1", { a: 1 }…
+    164|     expect((open1 as any).getListenerKv("dir:obj:src-kv:obj-1")).toEqu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 基线正常导出 + 完成后重跑：重跑返回同一张真实 sha256 回执（非字符串 already-executed），文件字节与回执不被覆盖
+Error: Failed to load url ../../../workflows/asef-export-v1.ts?case=1-1798390497576 (resolved id: ../../../workflows/asef-export-v1.ts?case=1-1798390497576). Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 1：意图落库后、写文件前掉电 → 重启重入成功导出恰好一次并落真实回执
+AssertionError: expected Error: Failed to load url ../../../workfl… to be an instance of SimulatedPowerLoss
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:121:29
+    119|       });
+    120|       throw new Error("expected crash");
+    121|     } catch (e) { expect(e).toBeInstanceOf(SimulatedPowerLoss); }
+       |                             ^
+    122| 
+    123|     const r = drive((await loadExportWorkflow()).default, payload);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 2：写完文件、写回执前掉电 → 重启重入不抛 EXPORT_CONFLICT，保留原 exported_at 与原文件字节，补写同一份真实回执
+AssertionError: expected Error: Failed to load url ../../../workfl… to be an instance of SimulatedPowerLoss
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:143:29
+    141|       });
+    142|       throw new Error("expected crash");
+    143|     } catch (e) { expect(e).toBeInstanceOf(SimulatedPowerLoss); }
+       |                             ^
+    144| 
+    145|     const file = join(payload.exportDir, `${payload.contractId}.export…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 3：回执已提交 EXECUTED 后、返回前掉电 → 重入不重写文件、不覆盖 receipt_ref，仍返回首张真实回执
+AssertionError: expected Error: Failed to load url ../../../workfl… to be an instance of SimulatedPowerLoss
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:173:29
+    171|       });
+    172|       throw new Error("expected crash");
+    173|     } catch (e) { expect(e).toBeInstanceOf(SimulatedPowerLoss); }
+       |                             ^
+    174| 
+    175|     const file = join(payload.exportDir, `${payload.contractId}.export…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > SQLite 读错（如旧脚本的 no such column: state）一律 FAIL，绝不靠 T3 有 4 个 Run 放行
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 缺事件对应 outbox、outbox 未 SENT、runId 不存在/未完成/错配、或重复 Run 对应同一意图均 FAIL
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 要求业务消费回执时：缺业务回执或回执 runId 与 outbox runId 不一致即 FAIL
+Error: Failed to load url ../../packages/runtime/src/daemon/reconcile.ts (resolved id: ../../packages/runtime/src/daemon/reconcile.ts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-C G09 动作/触发/授权/回执日志与未决项核对（不以 T3 待答为空冒充零未决） > 未完结 INTENT / UNKNOWN、CONFIRMED 但空回执、outbox 未投递、脚本发起缺授权均阻断；人类批准决定单独列示
+Error: Failed to load url ../../packages/ledger/src/action-journal.ts (resolved id: ../../packages/ledger/src/action-journal.ts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > A1 判定纯函数：location.hash='#success' 正确识别；过期案例绝不被 '#success'!=='success' 恒真漏洞放行；超时/双请求拒绝
+Error: Failed to load url ../lib/a1-timing.mts (resolved id: ../lib/a1-timing.mts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # 错配和固定 2999<=3000 常量比较冒充实测
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:320:53
+    318|   it("a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # …
+    319|     const src = readFileSync(join(ROOT, "scripts/a1-final-evidence.mts…
+    320|     expect(src.includes('val1.hash === "success"')).toBe(false);
+       |                                                     ^
+    321|     expect(src.includes('val2.hash !== "success"')).toBe(false);
+    322|     expect(src.includes("2999 <= 3000")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/42]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > 已签 g01-g09-matrix.json 受保护：写入计划自动改道 recheck 路径，绝不覆盖签署绑定文件
+Error: Failed to load url ../lib/matrix-guard.mts (resolved id: ../lib/matrix-guard.mts) in D:/ASEF-T3/scripts/tests/r2-export-reconcile-journal-a1.test.mts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/42]⎯
+
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 tsconfig.scripts.json 自动覆盖与诊断清零 > 所有 scripts/**/*.mts|.ts 均在 tsc 工程内，无被排除的 TS 脚本
+AssertionError: expected [ …(23) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "scripts\\a1-final-evidence.mts",
++   "scripts\\a2-execute-verify.mts",
++   "scripts\\a2-handover-drill.mts",
++   "scripts\\a2-prepare-sign.mts",
++   "scripts\\b-design-codex-final.mts",
++   "scripts\\b-design-codex-spec.mts",
++   "scripts\\b-design-kimi-substitute.mts",
++   "scripts\\b-execute-verify.mts",
++   "scripts\\b-intake-and-triage.mts",
++   "scripts\\b-verify-continue.mts",
++   "scripts\\bake-hash.ts",
++   "scripts\\check-ledger-encoding.mts",
++   "scripts\\g-matrix-report.mts",
++   "scripts\\g-offline-and-scenario-matrix.mts",
++   "scripts\\g01-live-and-ci.mts",
++   "scripts\\g02-g07-live-drills.mts",
++   "scripts\\g02-g07-topup.mts",
++   "scripts\\g09-a2-independent-recheck.mts",
++   "scripts\\probe-m86-quarantine.mts",
++   "scripts\\probe-m86-transport.mts",
++   "scripts\\probe-m86-workflow.mts",
++   "scripts\\sign-session.mts",
++   "scripts\\staging-service.mts",
++ ]
+
+ ❯ scripts/tests/r3-engineering-gates.test.mts:55:21
+     53|     expect(actual.length).toBeGreaterThanOrEqual(66);
+     54|     const missing = actual.filter((f) => !inProj.has(f)).map((f) => re…
+     55|     expect(missing).toEqual([]);
+       |                     ^
+     56|     // 明示例外检查：exclude 不得把任何实际存在的脚本文件排除掉
+     57|     const excludedActual = actual.filter((f) => (parsed.exclude ?? [])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/42]⎯
+
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 tsconfig.scripts.json 自动覆盖与诊断清零 > 全量脚本在 tsconfig.scripts.json 选项下 tsc 语义诊断为 0（含 32 条旧诊断清零）
+AssertionError: expected [ …(15) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "scripts/tests/r2-export-reconcile-journal-a1.test.mts:38 TS7057 'yield' expression implicitly results in an 'any' type because its containing generator lacks a return-type annotation.",
++   "scripts/tests/r2-export-reconcile-journal-a1.test.mts:194 TS2307 Cannot find module '../../packages/runtime/src/daemon/reconcile.ts' or its corresponding type declarations.",
++   "scripts/tests/r2-export-reconcile-journal-a1.test.mts:207 TS2307 Cannot find module '../../packages/runtime/src/daemon/reconcile.ts' or its corresponding type declarations.",
++   "scripts/tests/r2-export-reconcile-journal-a1.test.mts:236 TS2307 Cannot find module '../../packages/runtime/src/daemon/reconcile.ts' or its corresponding type declarations.",
++   "scripts/tests/r2-export-reconcile-journal-a1.test.mts:252 TS2307 Cannot find module '../../packages/ledger/src/action-journal.ts' or its corresponding type declarations.",
++   "scripts/tests/r2-export-reconcile-journal-a1.test.mts:301 TS2307 Cannot find module '../lib/a1-timing.mts' or its corresponding type declarations.",
++   "scripts/tests/r2-export-reconcile-journal-a1.test.mts:327 TS2307 Cannot find module '../lib/matrix-guard.mts' or its corresponding type declarations.",
++   "scripts/tests/r3-engineering-gates.test.mts:57 TS2339 Property 'exclude' does not exist on type 'ParsedCommandLine'.",
++   "scripts/tests/r3-engineering-gates.test.mts:57 TS7006 Parameter 'ex' implicitly has an 'any' type.",
++   "scripts/tests/r3-engineering-gates.test.mts:75 TS2307 Cannot find module '../lib/review-gate.mts' or its corresponding type declarations.",
++   "scripts/tests/r3-engineering-gates.test.mts:81 TS2307 Cannot find module '../lib/review-gate.mts' or its corresponding type declarations.",
++   "scripts/tests/r3-engineering-gates.test.mts:90 TS2307 Cannot find module '../lib/review-gate.mts' or its corresponding type declarations.",
++   "scripts/tests/r3-engineering-gates.test.mts:98 TS2307 Cannot find module '../lib/review-gate.mts' or its corresponding type declarations.",
++   "scripts/tests/r3-engineering-gates.test.mts:109 TS2307 Cannot find module '../lib/review-gate.mts' or its corresponding type declarations.",
++   "scripts/tests/r3-engineering-gates.test.mts:119 TS2307 Cannot find module '../lib/review-gate.mts' or its corresponding type declarations.",
++ ]
+
+ ❯ scripts/tests/r3-engineering-gates.test.mts:69:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/42]⎯
+
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 评审独立用例门：23 个指定 ID 严格核验 > 模块导出必需 ID 清单与纯判定函数
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 评审独立用例门：23 个指定 ID 严格核验 > 23 项全 ok、0 跳过、0 失败、exit=0 才 PASS（含缩进 TAP 行）
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 评审独立用例门：23 个指定 ID 严格核验 > 仅 20 项通过、其余 3 项失败（即便恰好是 R04/R05/R06）也不得判绿
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 评审独立用例门：23 个指定 ID 严格核验 > 必需项被跳过（# SKIP 或 summary skipped>0，即便 pass=23）也不得判绿
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 评审独立用例门：23 个指定 ID 严格核验 > C 系列失败或未知测试 not ok 均判 FAIL
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 多位里程碑与脚本静态接线 > parseMilestoneStage 支持 M0..M999 多位数，拒绝非法输入
+Error: Failed to load url ../lib/review-gate.mts (resolved id: ../lib/review-gate.mts) in D:/ASEF-T3/scripts/tests/r3-engineering-gates.test.mts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/42]⎯
+
+ FAIL  scripts/tests/r3-engineering-gates.test.mts > R3 多位里程碑与脚本静态接线 > audit-stage / stage-close / cross-audit 统一使用多位数里程碑解析且 audit-stage 不用字符串比较或 pass>=20
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ scripts/tests/r3-engineering-gates.test.mts:129:43
+    127|     for (const f of ["audit-stage.mts", "stage-close.mts", "cross-audi…
+    128|       const text = readFileSync(join(ROOT, "scripts", f), "utf8");
+    129|       expect(text.includes("/^M[0-9]$/")).toBe(false);
+       |                                           ^
+    130|     }
+    131|     const a = readFileSync(join(ROOT, "scripts", "audit-stage.mts"), "…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/42]⎯
+
+ Test Files  6 failed (6)
+      Tests  40 failed (40)
+   Start at  00:54:56
+   Duration  9.65s (transform 1.17s, setup 0ms, collect 3.71s, tests 11.68s, environment 3ms, prepare 1.61s)
+

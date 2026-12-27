@@ -165,7 +165,11 @@ function makeEnvelope(input: EnvelopeInput): SignalV2Envelope {
 }
 
 /** Convert each level-two Markdown section into an independent requirement signal. */
-export function createPrdAdapter(filePath: string, meta: PrdAdapterMeta = {}): SignalV2Envelope[] {
+export function resolveRuntimePrdDefaultStatus(pollDefaults?: { prd_default_status?: unknown }): "DRAFT" | "APPROVED" {
+  return pollDefaults?.prd_default_status === "APPROVED" ? "APPROVED" : "DRAFT";
+}
+
+export function createPrdAdapter(filePath: string, meta: PrdAdapterMeta = {}, options?: { defaultStatus?: PrdAdapterMeta["status"] }): SignalV2Envelope[] {
   const markdown = readFileSync(filePath, "utf8");
   const headings = [...markdown.matchAll(/^##[ \t]+([^\r\n]+)/gm)];
   const occurredAt = fileTime(filePath);
@@ -194,7 +198,9 @@ export function createPrdAdapter(filePath: string, meta: PrdAdapterMeta = {}): S
       excerpt,
       document: {
         title,
-        status: meta.status ?? "APPROVED",
+        // DEV-033 / R1：守护运行入口通过 options.defaultStatus=resolveRuntimePrdDefaultStatus(...) 统一默认 DRAFT；
+        // 省略 options 时保留受保护 M8 契约（m8-gap-intake-contract.test.mts:166,176）锁定的库默认 APPROVED。
+        status: meta.status ?? options?.defaultStatus ?? "APPROVED",
         snapshot_ref: locator,
         snapshot_sha256: contentHash,
         locator,

@@ -1,0 +1,9 @@
+$ git -c core.autocrlf=false clone --quiet D:/ASEF-drill/repair-demo C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\a2-candidate
+[cwd] D:\ASEF-T3
+[exit] 0
+[durationMs] 651
+
+--- STDOUT ---
+
+--- STDERR ---
+

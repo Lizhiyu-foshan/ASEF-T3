@@ -1,0 +1,194 @@
+[01:18:41.642] INFO (#29): Running database migrations
+[01:18:42.594] INFO (#29): Migrations ran successfully
+  migrations: [
+    '1_OrchestrationEvents',
+    '2_OrchestrationCommandReceipts',
+    '3_CheckpointDiffBlobs',
+    '4_ProviderSessionRuntime',
+    '5_Projections',
+    '6_ProjectionThreadSessionRuntimeModeColumns',
+    '7_ProjectionThreadMessageAttachments',
+    '8_ProjectionThreadActivitySequence',
+    '9_ProviderSessionRuntimeMode',
+    '10_ProjectionThreadsRuntimeMode',
+    '11_OrchestrationThreadCreatedRuntimeMode',
+    '12_ProjectionThreadsInteractionMode',
+    '13_ProjectionThreadProposedPlans',
+    '14_ProjectionThreadProposedPlanImplementation',
+    '15_ProjectionTurnsSourceProposedPlan',
+    '16_CanonicalizeModelSelections',
+    '17_ProjectionThreadsArchivedAt',
+    '18_ProjectionThreadsArchivedAtIndex',
+    '19_ProjectionSnapshotLookupIndexes',
+    '20_AuthAccessManagement',
+    '21_AuthSessionClientMetadata',
+    '22_AuthSessionLastConnectedAt',
+    '23_ProjectionThreadShellSummary',
+    '24_BackfillProjectionThreadShellSummary',
+    '25_CleanupInvalidProjectionPendingApprovals',
+    '26_CanonicalizeModelSelectionOptions',
+    '27_ProviderSessionRuntimeInstanceId',
+    '28_ProjectionThreadSessionInstanceId',
+    '29_ProjectionThreadDetailOrderingIndexes',
+    '30_ProjectionThreadShellArchiveIndexes',
+    '31_AuthAuthorizationScopes',
+    '32_AuthPairingProofKeyThumbprint',
+    '33_ProjectionThreadsSettled',
+    '34_ProjectionThreadsSnoozed',
+    '35_ProjectionThreadTitleRegeneration',
+    '36_ProjectionThreadsPinned',
+    '37_ProjectionTurnsKeysetIndex',
+    '38_ProjectionThreadsPinOrderKey',
+    '39_ProjectionProjectsDefaultThreadEnvMode',
+    '40_ProjectionProjectFaviconPath',
+    '41_AuthSessionClientConnection',
+    '42_ProjectionThreadLinkedPullRequest',
+    '43_ProjectionThreadsUnsettledAt',
+    '44_ClearAutomaticProjectModelDefaults',
+    '45_ProjectionProjectsAutoPull',
+    '46_RepairAutomaticSettlementTimestamps',
+    '47_ProjectionProjectIcon',
+    '48_ProjectionThreadBranchPullRequest',
+    '49_ProjectionThreadsActiveOrderKey',
+    '50_ProjectionThreadPullRequests',
+    '51_ProjectionThreadMessageContext',
+    '52_ProjectionThreadTitleState',
+    '53_PullRequestFilesViewed',
+    '54_ProjectionThreadsAutoSettleDisabledAt',
+    '55_OrchestrationV2',
+    '56_RemoveRedundantProjectionIndexes',
+    '57_ScheduledTaskWebhooks',
+    '58_WebhookRelayDeliveries',
+    '59_McpAppModelContext',
+    '60_ThreadSnapshotWindowIndexes',
+    '61_PullRequestReviewGuides',
+    '62_ThreadFailureLookupIndex',
+    '63_DropUnusedV1Projections',
+    '64_CanonicalizeThreadPullRequestLinks',
+    '65_CodexUsageNativeTurnIndex',
+    '66_RepairClientSettlementTimestamps',
+    '67_WebhookDedupe',
+    '68_ShellStopRequestIndex',
+    '69_ThreadMessageSearch',
+    '70_PeerLinks',
+    '71_PeerLinkFence',
+    '72_WaitingLinkRequestIndex',
+    '73_ActiveTurnItemIndexes',
+    '74_ExcludeAttachmentPlaceholdersFromSearch',
+    '75_SubagentDeliveryState',
+    '76_ProjectionProjectsPinArchive',
+    '77_RepairBooleanSettledOverride',
+    '78_DropOrchestrationEventCorrelationIndex',
+    '79_DelegatedRecoveryIndexes',
+    '80_ScheduledTaskThreadMode',
+    '81_ProjectionMessageSearchText',
+    '82_TurnItemConversationIndex',
+    '83_CommandReadIndexes',
+    '84_LastExecutedRunIndex',
+    '85_TurnItemCounts',
+    '86_QueuedTurnInputIndex',
+    '87_ProjectionProjectsCustomTitle',
+    '88_TurnItemTypeStatusIndex',
+    '89_ShellThreadReadIndexes',
+    '90_AuthConnectDevices',
+    '91_AuthConnectDeniedRequests',
+    '92_QueuedTurnInputIndexJsonValid',
+    '93_ProviderTurnAttemptIndex',
+    '94_TurnItemMessageOrdinalIndex',
+    '95_TurnItemInlineWorkOutput',
+    '96_RepairStaleTitleRegeneration',
+    '97_IssueTrackerBindings',
+    '98_ActiveShellIndexIndexes',
+    '99_BackgroundRecoveryIndexes',
+    '100_TurnStartReadIndexes',
+    ... 64 more items
+  ]
+[01:18:43.757] INFO (#541): Workflows registered
+  {
+    directory: 'C:\\Users\\home\\AppData\\Local\\Temp\\r1-g07-iso-W56LeT\\t3home\\workflows',
+    workflows: [ 'asef-intake@1' ]
+  }
+[01:18:43.758] INFO (#541): Workflows are on
+[01:18:44.183] INFO (#695): Listening on http://127.0.0.1:35495
+[01:18:44.255] INFO (#690): agent activity publishing standby; waiting for T3 Connect link reconciliation
+[01:18:44.256] INFO (#690): V2 orchestration recovery completed
+  {
+    terminalizedRuns: 0,
+    stoppedSessions: 0,
+    closedRequests: 0,
+    retiredEffects: 0,
+    requeuedEffects: 0
+  }
+T3 Code server is ready.
+Connection string: http://127.0.0.1:35495
+Token: TVB2CQ9WYSMU
+Pairing URL: http://127.0.0.1:35495/pair#token=TVB2CQ9WYSMU
+App link: t3code://pair?pairingUrl=http%3A%2F%2F127.0.0.1%3A35495%2Fpair%23token%3DTVB2CQ9WYSMU
+
+                                     
+  █▀▀▀▀▀█ ▄▄   ▄▄▄ █▄▀ █▀█▀ █▀▀▀▀▀█  
+  █ ███ █ ▀▄▀▄ ▄▀ █ ▀█  ▀██ █ ███ █  
+  █ ▀▀▀ █   ▄▄▀ ▄▄ ▀█▄▄ █▀▀ █ ▀▀▀ █  
+  ▀▀▀▀▀▀▀ ▀ ▀▄█▄█ ▀▄█▄█ ▀ █ ▀▀▀▀▀▀▀  
+  ▄█▀▀ ▀▀ ▄▄▀  ███ ▀▄█▀█▀▄▄▄▄▄ ▄█▀▄  
+   ▄█▀█▀▀▄▀▀  ▄▀▄█ ▀█▄█▀▄▀  ▄█▀█ ▀▀  
+  ▀█ ▄  ▀███ ▄▀ ▀▄ ▄▀ ▀█▀▄▄▀ █▀█▄▄   
+  █ ▀  ▄▀██▀█▀█ ▀   █▀▀█   █ ▀▄█▄    
+  ██▀▀▀█▀▀▄█▀ ▀██▄ █▄▀ ▀ █▀ █ █▄▀▄▄  
+   █   █▀█▄██▄▄█▄▀ █  ▀ ▄ ██▄▄█ ▀▀▄  
+  █ ▀███▀  █▄ ▄█▀▄▄▀▄▀█▄▄▀▀ ▄  ▀█▀▄  
+   ▄ ▄▄▀▀  ▀  ██  ▀▄▀ ▄  ▀█▄█▄▄▀▀██  
+  ▀ ▀▀  ▀▀███▀▀ ▄▄ █ ▄█ ▄██▀▀▀█▄ █▀  
+  █▀▀▀▀▀█ ▄ █  ▄█▀ ▄ █▀▄█▀█ ▀ █ ▄▄▄  
+  █ ███ █ ▄ ▀ ▀▄▀ █ ▀▄▄█ ███▀▀▀ ▀█▄  
+  █ ▀▀▀ █ █▄▀█▄▀█▀ ▄  █  ▀██▀▀▄▀  ▄  
+  ▀▀▀▀▀▀▀  ▀▀  ▀ ▀▀▀▀ ▀▀▀  ▀▀  ▀▀    
+                                     
+
+[01:18:44.665] WARN (#202): Claude Agent CLI health check failed.
+  { errorTag: 'PlatformError' }
+[01:19:16.644] INFO (#512): Workflows registered
+  {
+    directory: 'C:\\Users\\home\\AppData\\Local\\Temp\\r1-g07-iso-W56LeT\\t3home\\workflows',
+    workflows: [ 'asef-intake@1' ]
+  }
+[01:19:16.647] INFO (#512): Workflows are on
+[01:19:16.965] INFO (#675): Listening on http://127.0.0.1:35495
+[01:19:16.995] INFO (#670): agent activity publishing standby; waiting for T3 Connect link reconciliation
+[01:19:16.996] INFO (#670): V2 orchestration recovery completed
+  {
+    terminalizedRuns: 0,
+    stoppedSessions: 0,
+    closedRequests: 0,
+    retiredEffects: 0,
+    requeuedEffects: 0
+  }
+T3 Code server is ready.
+Connection string: http://127.0.0.1:35495
+Token: 3KL92VGBMZ93
+Pairing URL: http://127.0.0.1:35495/pair#token=3KL92VGBMZ93
+App link: t3code://pair?pairingUrl=http%3A%2F%2F127.0.0.1%3A35495%2Fpair%23token%3D3KL92VGBMZ93
+
+                                     
+  █▀▀▀▀▀█ ██▀█▄█▀▄▀ ▄ █ ▄ █ █▀▀▀▀▀█  
+  █ ███ █  ▄▄▄█▀▀█▄▄▄▄ █▄█▄ █ ███ █  
+  █ ▀▀▀ █  ▀▀█▀▄█▄▄  ▀ ▀▀   █ ▀▀▀ █  
+  ▀▀▀▀▀▀▀ ▀ ▀▄▀▄▀▄█ ▀▄▀ ▀▄█ ▀▀▀▀▀▀▀  
+  ▄█▄▄  ▀▀▀▀▄ ▀ ▀▀█▀███▄▄███  ▄▄▄▀▀  
+   ▄▄ ██▀  █▀▀▀ ▀▄▄▀▀ ▄▀▄ █▄█▄█▄██   
+  █▄█▄▀▀▀▄ ▄█▀▄▀█▄▄▀█▀▄▄█▀▀ ██   ██  
+  ▄▀█▀█▄▀█▀▄  █▀█▀█ ▄ ▀ █▄▄▄▄▄▀██▀▄  
+  ▄▀  ▀▄▀▄█▄█▀▄█▄▄▄▄▀█▀ ▄▄▄▄▄▀▀█▄ █  
+  █▄█ ▄▄▀▄▀ █▀ ▀ ▀▀ █▀▄ ▀█▀▄▀▄▄██ ▀  
+  ▄▀▀ ▀█▀▀█▀▀ ██▀▀█▀█  ▀▀█▄▀ ██▀▄    
+  █  ▀  ▀█  ▄█ ▀▀▄██▄▄ ▀▄   ▄█  ▄▀▄  
+  ▀▀ ▀▀▀▀ ▄▀▄███▀▄▀▄▄█  █ █▀▀▀█▀▄▄▄  
+  █▀▀▀▀▀█ ▀██ ▀▀█▄█▄▀▄█ █▀█ ▀ █ ██   
+  █ ███ █  ▀▀▀█▀▄█▀ ▄ ▄█▀▄▀▀▀▀█▀▄▀█  
+  █ ▀▀▀ █ ▄▄  ▄  ▀▄▀▄█▄ ▀▄▀▄▄▀█▄▄▀▀  
+  ▀▀▀▀▀▀▀    ▀▀  ▀ ▀  ▀   ▀ ▀▀▀▀ ▀   
+                                     
+
+[01:19:17.400] WARN (#182): Claude Agent CLI health check failed.
+  { errorTag: 'PlatformError' }
+[01:19:23.275] WARN (#1748): Codex did not refresh its model catalog in time; using the cached catalog.

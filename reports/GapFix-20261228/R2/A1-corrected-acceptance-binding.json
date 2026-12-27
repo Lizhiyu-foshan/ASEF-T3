@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ac-mobile-login-single-request",
+    "requirementIds": [
+      "req-mobile-login-single-request"
+    ],
+    "given": "repair-demo 登录页已加载，视口宽度为 375px，且登录操作可正常成功",
+    "when": "用户单击一次登录",
+    "then": "只发送 1 次登录请求，并进入成功状态",
+    "stage": "受保护验收测试",
+    "judge": "RULE",
+    "command": "node --test test/server.test.js test/a1-protected.test.js",
+    "protectedDigest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+    "mandatory": true,
+    "checkIds": [
+      "check-ac-mobile-login-single-request"
+    ]
+  },
+  {
+    "id": "ac-expired-account-feedback",
+    "requirementIds": [
+      "req-expired-account-feedback"
+    ],
+    "given": "repair-demo 登录页已加载，且用于登录的账号已过期",
+    "when": "用户提交登录",
+    "then": "用户留在登录页，并看到包含“失效”或“过期”的明确账号失效提示",
+    "stage": "受保护验收测试",
+    "judge": "RULE",
+    "command": "node --test test/server.test.js test/a1-protected.test.js",
+    "protectedDigest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+    "mandatory": true,
+    "checkIds": [
+      "check-ac-expired-account-feedback"
+    ]
+  }
+]

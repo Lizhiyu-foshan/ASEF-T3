@@ -143,13 +143,13 @@ async function partG02() {
   try {
     op("unarchive", ["repo", "unarchive", REPO, "-y"]);
     const un = gh(["repo", "view", REPO, "--json", "isArchived"]);
-    opsLog.push({ op: "verify-unarchived", exit: un.status });
+    opsLog.push({ op: "verify-unarchived", exit: un.status ?? -1 });
     const isUnarchived = JSON.parse(un.stdout).isArchived === false;
 
     if (isUnarchived) {
       op("edit-title", ["issue", "edit", String(orig.number), "-R", REPO, "--title", probeTitle]);
       const viewChanged = gh(["issue", "view", String(orig.number), "-R", REPO, "--json", "title,updatedAt"]);
-      opsLog.push({ op: "verify-changed", exit: viewChanged.status });
+      opsLog.push({ op: "verify-changed", exit: viewChanged.status ?? -1 });
       await sleep(1000);
 
       // 用真实 GitHub 监听器抓变化
@@ -218,7 +218,7 @@ async function partG02() {
   const v2 = adaptImMessages([{ messageId: "ord-1", at: "2026-12-27T01:05:00Z", authorId: "u", authorType: "USER", text: "版本2", scope: "PROJECT_CHANNEL", version: 2 }], imMeta).envelopes[0]!;
   intake.ingest(v2); // 新版先到
   intake.ingest(v1); // 旧版迟到
-  const curOoo = intake.getCurrent(projectIdOf(v2), String(v2.source_instance), "ord-1");
+  const curOoo = intake.getCurrent(projectIdOf(v2 as unknown as Record<string, unknown>), String(v2.source_instance), "ord-1");
 
   const projA = uniq("proj-A"), projB = uniq("proj-B");
   const eA = adaptImMessages([{ messageId: "same-id", at: "2026-12-27T01:00:00Z", authorId: "u", authorType: "USER", text: "不同项目的同ID消息A", scope: "PROJECT_CHANNEL" }], { projectId: projA }).envelopes[0]!;

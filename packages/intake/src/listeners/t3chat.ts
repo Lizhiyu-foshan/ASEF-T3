@@ -17,6 +17,7 @@ export interface T3ChatListenerOptions {
   };
   nowUtc?: () => string;
   store: CursorStore;
+  isRevoked?: () => boolean;
 }
 
 export interface ListenerPollResult {
@@ -71,6 +72,9 @@ export function createT3ChatListener(options: T3ChatListenerOptions): { poll(): 
   const trigger = options.triggerKeyword?.toLowerCase() || undefined;
 
   function poll(): ListenerPollResult {
+    if (options.isRevoked?.()) {
+      return { emitted: [], stats: { offline: false, revoked: true, errors: [], skippedEcho: 0, skippedTrigger: 0, unchanged: 0, emittedCount: 0 } };
+    }
     const emitted: Array<Record<string, any>> = [];
     const errors: string[] = [];
     let skippedEcho = 0;

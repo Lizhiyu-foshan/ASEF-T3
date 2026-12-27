@@ -1,0 +1,7 @@
+Error: PROTECTED_DIGEST_MISMATCH: AC AC-01 protectedDigest does not match any provided protected test file digest
+    at assertProtectedDigestsMatchFiles (D:\ASEF-T3\packages\checkrunner\src\ac-evidence.ts:224:13)
+    at main (D:\ASEF-T3\scripts\r2-remediate-evidence.mts:159:5)
+    at <anonymous> (D:\ASEF-T3\scripts\r2-remediate-evidence.mts:529:1)
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

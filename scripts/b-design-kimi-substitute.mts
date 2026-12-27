@@ -134,7 +134,7 @@ async function main() {
       // protectedDigest 属统筹可信测试角色注入字段（与 extract.ts 强制覆盖 sources/claims 同理）：绑定统筹真实受保护测试文件 sha256，绝不取模型自报或留空
       const apiTestSha = "sha256:" + createHash("sha256").update(readFileSync(join(ROOT, "reports/Swarm/B-run/protected-tests/b-protected.test.js"))).digest("hex");
       const e2eTestSha = "sha256:" + createHash("sha256").update(readFileSync(join(ROOT, "reports/Swarm/B-run/protected-tests/e2e-browser.mjs"))).digest("hex");
-      for (const ac of candidate.acs as Array<Record<string, unknown>>) {
+      for (const ac of candidate.acs as unknown as Array<Record<string, unknown>>) {
         const cmd = typeof ac["command"] === "string" ? ac["command"] : "npm test";
         ac["protectedDigest"] = cmd.includes("test:e2e") ? e2eTestSha : apiTestSha;
       }

@@ -1,0 +1,125 @@
+{
+  "at": "2026-12-27T17:19:46.631Z",
+  "workflowUsed": "asef-intake (versioned persisted-reference intake workflow; not m0_counter probe)",
+  "sqliteReadErrors": [],
+  "statusColumnQuery": {
+    "rows": [
+      {
+        "status": "SENT",
+        "count": 6
+      }
+    ],
+    "readError": null
+  },
+  "requireBusinessReceipt": true,
+  "reconcile": {
+    "ok": true,
+    "errors": [],
+    "matched": 6,
+    "summary": {
+      "events": 6,
+      "outboxRows": 6,
+      "t3RunsProvided": 6,
+      "distinctOutboxRunIds": 6,
+      "matched": 6
+    }
+  },
+  "exportWorkflowThreeCrashOk": true,
+  "stopConfirmedByReadbackBothTimes": true,
+  "closePageScenario": {
+    "edgeProcessPhysicallyKilled": true,
+    "daemonStillRunning": true,
+    "postCloseBusinessConsumedCount": 3
+  },
+  "t3PhysicalStop": {
+    "t3PhysicallyDownConfirmed": true,
+    "shared3773UpDuringOutage": true
+  },
+  "t3OutageAccumulation": {
+    "totalDroppedFiles": 5,
+    "confirmedInboxEventsDuringOutage": 6,
+    "confirmedNotLost": true
+  },
+  "duplicateStartRejected": {
+    "exitCode": 4,
+    "hasInstanceAlreadyRunningCode": true
+  },
+  "restartRecoveryAndCatchUp": {
+    "totalAcceptedEvents": 6,
+    "realWorkflowRunsCreatedOnIsolatedT3": 6,
+    "runsCreatedAtTargetCount": 6,
+    "distinctRunIdsOnIsolatedT3": 6,
+    "runsCountUnchangedDuringExtraObservation": true,
+    "stop1Code": "STOP_CONFIRMED_BY_READBACK",
+    "stop2Code": "STOP_CONFIRMED_BY_READBACK",
+    "stopConfirmedByReadbackBothTimes": true,
+    "baselineIsoRunsBeforeOutage": 4,
+    "outboxRowsBeforeOutage": 4,
+    "outboxStatusGroupFinalByStatusColumn": {
+      "rows": [
+        {
+          "status": "SENT",
+          "count": 6
+        }
+      ],
+      "readError": null
+    },
+    "reconcileChainOk": true
+  },
+  "t3RunEchoSample": [
+    {
+      "runId": "92bf67629cb7da42d315f8be777bc785",
+      "result": {
+        "ok": true,
+        "outboxId": "notify:e304c8e8b2c1398b2c538e5f94efa19622976569f70354350d68ee69a917ffca",
+        "deliveryId": "del-140a0af3ab8637e193d3eeeb",
+        "inboxEventId": 6,
+        "businessKey": "[\"r1-g07-proj\",\"dir:dir1\",\"dir:outage-2.md\"]",
+        "intentKind": "NEW_VERSION",
+        "action": "NEW_TASK_CLAIMED",
+        "taskId": "task-86c23d5456846bdd",
+        "businessConsumed": true,
+        "dispatchedNewWork": true,
+        "stage": "BUSINESS_CONSUMED"
+      }
+    },
+    {
+      "runId": "b41c03ca7b53987f57b0cd75b72dddaf",
+      "result": {
+        "ok": true,
+        "outboxId": "notify:24fe04f616fc4626feb660ce8edd565ae933173f6844eb1dba335249de922ad7",
+        "deliveryId": "del-3d2a32ab74098324ca393630",
+        "inboxEventId": 5,
+        "businessKey": "[\"r1-g07-proj\",\"dir:dir1\",\"dir:outage-1.md\"]",
+        "intentKind": "NEW_VERSION",
+        "action": "NEW_TASK_CLAIMED",
+        "taskId": "task-6a1477f741badc28",
+        "businessConsumed": true,
+        "dispatchedNewWork": true,
+        "stage": "BUSINESS_CONSUMED"
+      }
+    },
+    {
+      "runId": "53cddf696793139c18f1b2a7bbdf6187",
+      "result": {
+        "ok": true,
+        "outboxId": "notify:036fea076041e2e2ffd5a362df8aa3ce24f1c31e900589d44523128a0e9f9755",
+        "deliveryId": "del-d53c71c773ce1f7a28667562",
+        "inboxEventId": 4,
+        "businessKey": "[\"r1-g07-proj\",\"dir:dir1\",\"dir:req-after-page-closed.md\"]",
+        "intentKind": "NEW_VERSION",
+        "action": "NEW_TASK_CLAIMED",
+        "taskId": "task-42d2544a4aa9f2ad",
+        "businessConsumed": true,
+        "dispatchedNewWork": true,
+        "stage": "BUSINESS_CONSUMED"
+      }
+    }
+  ],
+  "sharedT3After": {
+    "runCount": 97,
+    "openQuestions": 0
+  },
+  "sharedT3UnchangedByDrill": true,
+  "exportWorkflowUnitVitestLog": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\logs\\r2-act-0001-r2-unit-tests.log.txt"
+}

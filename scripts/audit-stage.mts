@@ -5,10 +5,12 @@
 // 判定逻辑是 scripts/lib 下的纯函数（受控回归见 scripts/tests/）；本文件只负责取数与输出。
 // 2026-12-16 增补（Round 6 审计后）：限定说明的 DONE 行也核对证据；工作树干净；卡片不滞后；
 // 账本/报告时间不得晚于写入它的提交。此前这些情形都能 ALL PASS。
-import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import net from "node:net";
 import path from "node:path";
+import { evaluateReviewGate, parseMilestoneStage } from "./lib/review-gate.mts";
 import {
   LEDGER_PATH,
   findDoneRows,
@@ -21,8 +23,11 @@ import {
   isTimeBearingReportLine,
 } from "./lib/ledger.mts";
 
-const stage = (process.argv[2] ?? "M1").toUpperCase();
-if (!/^M[0-9]$/.test(stage)) throw new Error("Invalid milestone");
+const stageInput = (process.argv[2] ?? "M1").toUpperCase();
+const parsedStage = parseMilestoneStage(stageInput);
+if (!parsedStage.ok) throw new Error("Invalid milestone");
+const stage = parsedStage.stage;
+const stageNum = parsedStage.num;
 const items: Array<{ id: string; name: string; pass: boolean; detail: string; cmd: string }> = [];
 function check(id: string, name: string, ok: boolean, detail: string, cmd: string): void {
   items.push({ id, name, pass: !!ok, detail, cmd });
@@ -109,20 +114,34 @@ check(
   "git blame --line-porcelain -- <file>",
 );
 
-// ---- 4. 测试全绿且数量与卡片声明一致 ----
-const vit = sh("npx", ["vitest", "run", "--reporter=basic"], undefined, 300000);
-const clean = (vit.stdout ?? "").replace(/\x1b\[[0-9;]*m/g, ""); // 剥离 ANSI 色码
-const mTests = clean.match(/Tests\s+(\d+) passed\s*\|\s*(\d+) skipped/);
-const actualPassed = mTests?.[1];
-const actualSkipped = mTests?.[2];
-const cardClaimPassed = (doc05.match(/(\d+) passed/) ?? [])[1];
-check("tests.green", "全量测试退出码 0", vit.status === 0, `exit=${vit.status}`, "npx vitest run");
+// ---- 4. 测试全绿且数量与跳过数与卡片「测试基线」声明一致 ----
+const vitTmpDir = mkdtempSync(path.join(tmpdir(), "asef-audit-vitest-"));
+let actualPassed: string | undefined;
+let actualSkipped: string | undefined;
+let vitExit = 1;
+try {
+  const vitJsonPath = path.join(vitTmpDir, "vitest-results.json");
+  const vit = sh("npx", ["vitest", "run", "--reporter=json", `--outputFile=${vitJsonPath}`], undefined, 300000);
+  vitExit = vit.status ?? 1;
+  if (existsSync(vitJsonPath)) {
+    const j = JSON.parse(readFileSync(vitJsonPath, "utf8")) as { numPassedTests?: number; numPendingTests?: number; numFailedTests?: number };
+    if (typeof j.numPassedTests === "number") actualPassed = String(j.numPassedTests);
+    if (typeof j.numPendingTests === "number") actualSkipped = String(j.numPendingTests);
+    if (typeof j.numFailedTests === "number" && j.numFailedTests > 0) vitExit = 1;
+  }
+} finally {
+  try { rmSync(vitTmpDir, { recursive: true, force: true }); } catch { /* ignore */ }
+}
+const baselineLine = (doc05.match(/^\|\s*测试基线\s*\|\s*([^\n]+)$/m)?.[1] ?? "");
+const cardClaimPassed = (baselineLine.match(/(\d+)\s+passed/) ?? [])[1];
+const cardClaimSkipped = (baselineLine.match(/(\d+)\s+skipped/) ?? [])[1];
+check("tests.green", "全量测试退出码 0", vitExit === 0, `exit=${vitExit}`, "npx vitest run --reporter=json");
 check(
   "tests.count",
-  "测试通过数与卡片声明一致",
-  !!actualPassed && actualPassed === cardClaimPassed,
-  `actual=${actualPassed ?? "?"} passed, skipped=${actualSkipped ?? "?"}; card claims=${cardClaimPassed ?? "?"}`,
-  "npx vitest run ＋ 查 05 卡片「已完成」行",
+  "测试通过数与跳过数与卡片「测试基线」声明一致",
+  Boolean(actualPassed) && actualPassed === cardClaimPassed && (!cardClaimSkipped || actualSkipped === cardClaimSkipped),
+  `actual=${actualPassed ?? "?"} passed, skipped=${actualSkipped ?? "?"}; card claims=${cardClaimPassed ?? "?"} passed, ${cardClaimSkipped ?? "?"} skipped`,
+  "npx vitest run --reporter=json ＋ 查 05 卡片「测试基线」行",
 );
 
 // ---- 5. 版本锁与实际 T3 版本一致 ----
@@ -149,25 +168,17 @@ const summaryPath = path.join("reports", stage, "summary.md");
 check(`${stage}.summary`, "阶段汇总报告存在", existsSync(summaryPath), summaryPath, "查 reports/" + stage + "/summary.md");
 
 // ---- 8. E2E 全绿（真实链路）----
-// M7 起（评审驱动阶段）：E2E 门等价替换为独立评审用例门——R01–R03、R07–R17 必须 14/14 绿，
-// 余红仅允许 M8 范围（R04–R06）。评审 §8「M7 退出条件」原文如此；同时修复评审 §4 第 6 条
-// 指出的「audit-stage 端到端项固定执行 M1」问题（M7+ 不再重跑 M1）。
+// M7 起统一要求全部 23 个指定 ID（C01–C06＋R01–R17）实测 PASS、0 SKIP、0 FAIL、exit=0（DEV-033 R3 收紧统一旧 M7 规则）。
 const reviewTestPath = "scripts/review/asef-review.test.mjs";
-if (stage >= "M7" && existsSync(reviewTestPath)) {
+if (stageNum >= 7 && existsSync(reviewTestPath)) {
   const rev = sh("node", ["--import", "tsx", "--test", "--test-reporter=tap", reviewTestPath], undefined, 300000);
-  const tap = (rev.stdout ?? "");
-  const pass = Number(tap.match(/^# pass (\d+)/m)?.[1] ?? -1);
-  const fail = Number(tap.match(/^# fail (\d+)/m)?.[1] ?? -1);
-  const failedIds = [...tap.matchAll(/^not ok \d+ - (R\d+)/gm)].map((m) => m[1]!);
-  const allowedRed = ["R04", "R05", "R06"]; // M8 范围（backlog 拓扑：M8-02 R04、M8-04 R05/R06）
-  const inRange = [...tap.matchAll(/^ok \d+ - (R\d+)/gm)].map((m) => m[1]!);
-  const green = pass >= 20 && failedIds.length === fail && failedIds.every((id) => allowedRed.includes(id));
+  const gate = evaluateReviewGate(rev.stdout ?? "", rev.status);
   check(
     "review.gate",
-    "评审独立用例门：R01–R03＋R07–R17 全绿（14/14），余红仅 M8 范围（R04–R06）",
-    green,
-    `pass=${pass} fail=${fail}; 绿=${inRange.length}项 红=${failedIds.join(",") || "无"}`,
-    `node --import tsx --test ${reviewTestPath}`,
+    "评审独立用例门：23 个指定 ID（C01–C06＋R01–R17）全 PASS、0 跳过、0 失败",
+    gate.pass,
+    `pass=${gate.passCount} fail=${gate.failCount} skipped=${gate.skipCount}; ${gate.reason}`,
+    `node --import tsx --test --test-reporter=tap ${reviewTestPath}`,
   );
 } else if (existsSync("scripts/e2e-m1.ts")) {
   const e2e = sh("npx", ["tsx", "scripts/e2e-m1.ts"], undefined, 300000);

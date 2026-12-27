@@ -1,0 +1,26 @@
+{
+  "reconcileOk": true,
+  "reconcileErrors": [],
+  "matched": 6,
+  "runsStable": true,
+  "sharedBefore": {
+    "runCount": 97,
+    "openQuestions": 0
+  },
+  "sharedAfter": {
+    "runCount": 97,
+    "openQuestions": 0
+  },
+  "closePage": {
+    "edgeProcessPhysicallyKilled": true,
+    "daemonStillRunning": true,
+    "postCloseBusinessConsumedCount": 3
+  },
+  "changeState": {
+    "activeTasksStillTwo": false,
+    "permitRevocationRows": 1,
+    "awaitingDecisionCount": 1,
+    "dispatchedNewIndependentTask": false
+  }
+}
+SHARED T3 UNCHANGED BY DRILL: true {"runCount":97,"openQuestions":0}

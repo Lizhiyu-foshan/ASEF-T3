@@ -1,0 +1,14 @@
+$ D:\nodejs\node.exe D:\nodejs\node_modules\npm\bin\npm-cli.js run test:e2e
+[cwd] C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\b-unpack
+[exit] 0
+[durationMs] 11793
+
+--- STDOUT ---
+
+> b-ticket-mvp@0.1.0 test:e2e
+> node test/e2e-browser.mjs
+
+{"ok":true,"passedSteps":["初始空列表","空标题拒绝并提示","正常登记","甲认领处理中","乙认领冲突提示且处理人不变","非认领人完成被拒提示","认领人完成","重启服务后浏览器刷新仍保留已完成与处理人甲"]}
+
+--- STDERR ---
+

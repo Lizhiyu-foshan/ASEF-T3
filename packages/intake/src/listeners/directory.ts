@@ -15,6 +15,10 @@ export interface DirectoryListenerOptions {
   nowMs?: () => number;
   nowUtc?: () => string;
   store: CursorStore;
+  /** 授权撤回检查：返回 true 时本轮不发出事件也不推进游标。 */
+  isRevoked?: () => boolean;
+  /** 运行入口统一 PRD 默认权威状态（默认 DRAFT，与既有 I01 契约一致）。 */
+  defaultDocumentStatus?: "DRAFT" | "APPROVED";
 }
 
 interface ScannedFile {
@@ -111,6 +115,9 @@ export function createDirectoryListener(options: DirectoryListenerOptions): { po
   const trackedKey = `dir:tracked:${sourceInstance}:${options.rootDir}`;
 
   function poll(): ListenerPollResult {
+    if (options.isRevoked?.()) {
+      return { emitted: [], stats: { offline: false, revoked: true, scanned: 0, ignored: 0, unstable: 0, unchanged: 0, deleted: 0, emittedCount: 0 } };
+    }
     const emitted: Array<Record<string, any>> = [];
     let files = new Map<string, ScannedFile>();
     let ignored = 0;
@@ -183,7 +190,7 @@ export function createDirectoryListener(options: DirectoryListenerOptions): { po
         const source = sourceFor(file.extension);
         const document: ListenerDocument | undefined = source === "REQUIREMENT_DOC" ? {
           title: basename(rel),
-          status: "DRAFT",
+          status: options.defaultDocumentStatus ?? "DRAFT",
           snapshot_ref: file.path,
           snapshot_sha256: contentHash,
           locator: file.path,

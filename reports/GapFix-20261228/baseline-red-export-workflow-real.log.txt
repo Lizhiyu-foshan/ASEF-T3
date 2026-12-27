@@ -1,0 +1,66 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts (11 tests | 3 failed | 7 skipped) 323ms
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 基线正常导出 + 完成后重跑：重跑返回同一张真实 sha256 回执（非字符串 already-executed），文件字节与回执不被覆盖 125ms
+     → expected 'already-executed' to be 'sha256:88f5f4038dcac76c772761bd15c9f7…' // Object.is equality
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 2：写完文件、写回执前掉电 → 重启重入不抛 EXPORT_CONFLICT，保留原 exported_at 与原文件字节，补写同一份真实回执 95ms
+     → EXPORT_CONFLICT: 同名制品存在但摘要不同（opKey 应已不同）
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 3：回执已提交 EXECUTED 后、返回前掉电 → 重入不重写文件、不覆盖 receipt_ref，仍返回首张真实回执 54ms
+     → expected 'already-executed' to be 'sha256:cde3219ff039d5d4d9945863ce95d1…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 基线正常导出 + 完成后重跑：重跑返回同一张真实 sha256 回执（非字符串 already-executed），文件字节与回执不被覆盖
+AssertionError: expected 'already-executed' to be 'sha256:88f5f4038dcac76c772761bd15c9f7…' // Object.is equality
+
+Expected: "sha256:88f5f4038dcac76c772761bd15c9f74e0159293b814873e6b4ef7c773946cac2"
+Received: "already-executed"
+
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:106:27
+    104|     const r2 = drive(wf2, payload);
+    105|     expect(r2.ok).toBe(true);
+    106|     expect(r2.receiptRef).toBe(realReceipt); // 旧实现返回 "already-ex…
+       |                           ^
+    107|     expect(readFileSync(file, "utf8")).toBe(bytes1);
+    108|     const st2 = readEffect(payload.storePath);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 2：写完文件、写回执前掉电 → 重启重入不抛 EXPORT_CONFLICT，保留原 exported_at 与原文件字节，补写同一份真实回执
+Error: EXPORT_CONFLICT: 同名制品存在但摘要不同（opKey 应已不同）
+ ❯ Object.run workflows/asef-export-v1.ts:119:17
+    117|             return { skipped: true, receiptRef: artifactDigest }; // …
+    118|           }
+    119|           throw new Error("EXPORT_CONFLICT: 同名制品存在但摘要不同（op…
+       |                 ^
+    120|         }
+    121|         nodeFs.writeFileSync(file, artifactBody, "utf8");
+ ❯ Object.run scripts/tests/r2-export-reconcile-journal-a1.test.mts:40:64
+ ❯ drive scripts/tests/r2-export-reconcile-journal-a1.test.mts:57:23
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:154:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 3：回执已提交 EXECUTED 后、返回前掉电 → 重入不重写文件、不覆盖 receipt_ref，仍返回首张真实回执
+AssertionError: expected 'already-executed' to be 'sha256:cde3219ff039d5d4d9945863ce95d1…' // Object.is equality
+
+Expected: "sha256:cde3219ff039d5d4d9945863ce95d12c0776c915c5a6fe84c2d832f8a4673543"
+Received: "already-executed"
+
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:185:26
+    183|     const r = drive((await loadExportWorkflow()).default, payload);
+    184|     expect(r.ok).toBe(true);
+    185|     expect(r.receiptRef).toBe(stBefore.row.receipt_ref);
+       |                          ^
+    186|     expect(readFileSync(file, "utf8")).toBe(bytesBefore);
+    187|     const stAfter = readEffect(payload.storePath);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 7 skipped (11)
+   Start at  00:55:28
+   Duration  1.19s (transform 136ms, setup 0ms, collect 121ms, tests 323ms, environment 0ms, prepare 252ms)
+

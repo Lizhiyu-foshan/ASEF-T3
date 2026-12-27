@@ -91,6 +91,19 @@
           "trigger_keyword": {
             "type": "string",
             "minLength": 1
+          },
+          "poll_ms": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "authorization_revoked": {
+            "type": "boolean"
+          },
+          "filter_by_intake_label": {
+            "type": "boolean"
           }
         }
       }

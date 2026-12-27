@@ -3,15 +3,19 @@
 // run/status/stop 在 D02 接通：SQLite 持久收件箱＋outbox 按键幂等投递＋实例锁＋控制文件停止读回。
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createFileStore } from "../packages/intake/src/listeners/store.ts";
+import { createFileStore, createStagedCursorStore, type StagedCursorStore } from "../packages/intake/src/listeners/store.ts";
 import { createDirectoryListener } from "../packages/intake/src/listeners/directory.ts";
+import { resolveRuntimePrdDefaultStatus } from "../packages/intake/src/adapters.ts";
 import { createT3ChatListener } from "../packages/intake/src/listeners/t3chat.ts";
 import { createGitHubPoller } from "../packages/intake/src/listeners/github-poll.ts";
 import { createAsyncT3Runner } from "../packages/adapters/t3/src/t3adapter.ts";
 import { runDaemonLoop, getDaemonReadout, requestDaemonStop } from "../packages/runtime/src/daemon/runner.ts";
-import type { ReceiveBatchInput } from "../packages/runtime/src/daemon/inbox-db.ts";
+import { openInboxDb, type ReceiveBatchInput } from "../packages/runtime/src/daemon/inbox-db.ts";
+import { openActionJournal } from "../packages/ledger/src/action-journal.ts";
+import { resolveEffectiveIntervalMs, createIntervalGatedPoller, computeLoopIntervalMs } from "./lib/poll-schedule.mts";
 import { resolveInboxDir } from "./lib/resolve-inbox.mts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -168,14 +172,42 @@ async function main() {
     const proj = readJson(projectPath) as { project?: { paths?: { workspace: string; inbox?: string } } };
     const projectPaths = proj.project?.paths ?? { workspace: dataDir };
     const cursorDir = join(dataDir, "listener-cursors");
+    const revokedDir = join(dataDir, "revoked-sources");
     mkdirSync(cursorDir, { recursive: true });
+    mkdirSync(revokedDir, { recursive: true });
 
-    type PollFn = () => { emitted: Array<Record<string, any>>; stats: Record<string, unknown> };
-    const pollers: Array<{ id: string; poll: PollFn }> = [];
+    // 从 SQLite listener_kv 恢复上次已提交（与收件同事务）的游标 KV，覆盖可能未来得及落盘的文件游标
+    const inboxDbPath = join(dataDir, "inbox.db");
+    const kvDb = openInboxDb(inboxDbPath);
+    const committedKv = kvDb.listListenerKv();
+    kvDb.close();
+
+    interface PollerEntry {
+      id: string;
+      sourceInstance: string;
+      staged: StagedCursorStore;
+      gated: { intervalMs: number; poll: () => { emitted: Array<Record<string, any>>; stats: Record<string, any> } };
+    }
+    const pollers: PollerEntry[] = [];
+    const skippedSources: Array<{ id: string; reason: string }> = [];
+    const pollDefaults = (dc.poll_defaults ?? {}) as Record<string, unknown>;
 
     for (const s of auto.sources ?? []) {
       const id = String(s.id ?? "src");
-      const store = createFileStore(join(cursorDir, `${id.replace(/[^A-Za-z0-9_-]/g, "_")}.json`));
+      const revokeFile = join(revokedDir, `${id.replace(/[^A-Za-z0-9_-]/g, "_")}.json`);
+      if (s.enabled === false || s.authorization_revoked === true || s.revoked_at) {
+        skippedSources.push({ id, reason: "DISABLED_OR_REVOKED_IN_CONFIG" });
+        continue;
+      }
+      const isRevoked = () => existsSync(revokeFile);
+      const backing = createFileStore(join(cursorDir, `${id.replace(/[^A-Za-z0-9_-]/g, "_")}.json`));
+      for (const [k, v] of Object.entries(committedKv)) backing.set(k, v);
+      const staged = createStagedCursorStore(backing);
+      const explicitLoopMsArg = getOpt("--poll-ms");
+      const intervalMs = resolveEffectiveIntervalMs(s, pollDefaults, {
+        ...(explicitLoopMsArg !== undefined ? { explicitLoopPollMs: Number(explicitLoopMsArg) } : {}),
+      });
+
       if (s.kind === "directory") {
         let rootDir = String(s.root_ref ?? "");
         if (rootDir === "project-inbox") {
@@ -191,76 +223,96 @@ async function main() {
           projectId: auto.project_id,
           rootDir,
           sourceInstanceId: `dir:${id}`,
-          stabilityMs: dc.poll_defaults?.directory_stability_ms ?? 2000,
+          stabilityMs: Number(s.stability_ms ?? dc.poll_defaults?.directory_stability_ms ?? 2000),
+          defaultDocumentStatus: resolveRuntimePrdDefaultStatus(pollDefaults),
           ...(exts && exts.length > 0 ? { includeExtensions: exts } : {}),
-          store,
+          store: staged,
+          isRevoked,
         });
-        pollers.push({ id, poll: () => l.poll() });
+        pollers.push({ id, sourceInstance: `dir:${id}`, staged, gated: createIntervalGatedPoller({ id, intervalMs, poll: () => l.poll() }) });
       } else if (s.kind === "bot") {
-        // DEV-024 D-B：当前机器人连接器为 T3 Chat Room（t3 thread 读取），后续优先替换/新增企业微信连接器。
         const l = createT3ChatListener({
           projectId: auto.project_id,
           threadIds: Array.isArray(s.allow_threads) ? (s.allow_threads as string[]) : undefined,
           ...(s.trigger_keyword ? { triggerKeyword: String(s.trigger_keyword) } : {}),
           projectRef: String(s.connection_ref ?? ""),
           sourceInstanceId: `t3chat:${id}`,
-          store,
+          store: staged,
+          isRevoked,
         });
-        pollers.push({ id, poll: () => l.poll() });
+        pollers.push({ id, sourceInstance: `t3chat:${id}`, staged, gated: createIntervalGatedPoller({ id, intervalMs, poll: () => l.poll() }) });
       } else if (s.kind === "github") {
         const l = createGitHubPoller({
           projectId: auto.project_id,
           repo: String(s.repository_ref ?? ""),
           sourceInstanceId: `github:${id}`,
-          store,
+          store: staged,
+          ...(s.branch ? { branch: String(s.branch) } : {}),
+          ...(s.intake_label ? { intakeLabel: String(s.intake_label) } : {}),
+          filterByIntakeLabel: s.filter_by_intake_label === true,
+          isRevoked,
         });
-        pollers.push({ id, poll: () => l.poll() });
+        pollers.push({ id, sourceInstance: `github:${id}`, staged, gated: createIntervalGatedPoller({ id, intervalMs, poll: () => l.poll() }) });
       }
     }
 
-    let cursorSeq = 0;
     const pollSources = (): ReceiveBatchInput[] => {
-      const grouped = new Map<string, ReceiveBatchInput["items"]>();
+      const out: ReceiveBatchInput[] = [];
       for (const p of pollers) {
         try {
-          const r = p.poll();
-          for (const e of r.emitted) {
-            const src = String(e.source_instance ?? `src:${p.id}`);
-            const item = {
-              deliveryId: String(e.delivery_id),
-              projectId: String(e.project_id),
-              objectId: String(e.source_object_id),
-              revision: String(e.source_revision),
-              operation: e.operation === "DELETE" ? "DELETE" as const : "UPSERT" as const,
-              occurredAt: String(e.occurred_at),
-              payload: e,
-            };
-            if (!grouped.has(src)) grouped.set(src, []);
-            grouped.get(src)!.push(item);
-          }
+          const r = p.gated.poll();
+          const items = r.emitted.map((e) => ({
+            deliveryId: String(e.delivery_id),
+            projectId: String(e.project_id),
+            objectId: String(e.source_object_id),
+            revision: String(e.source_revision),
+            operation: (e.operation === "DELETE" ? "DELETE" : "UPSERT") as "DELETE" | "UPSERT",
+            occurredAt: String(e.occurred_at),
+            payload: e,
+          }));
+          // 只有真实产出了事件或暂存层有游标状态（如稳定性窗口首见时间戳）才生成批次；
+          // 周期未到的 skipByInterval 空轮直接跳过，避免无意义写事务。
+          if (items.length === 0 && !p.staged.hasPending()) continue;
+          const cursorKv = p.staged.snapshotDelta();
+          const cursorValue = "cur-" + createHash("sha256").update(JSON.stringify([p.sourceInstance, items.map((i) => i.deliveryId), cursorKv])).digest("hex").slice(0, 32);
+          out.push({
+            sourceInstance: p.sourceInstance,
+            cursorValue,
+            items,
+            cursorKv,
+            commitCursor: () => p.staged.flush(),
+            rollbackCursor: () => p.staged.discard(),
+          });
         } catch (e) {
           console.error(`[asefd] source ${p.id} poll error:`, e instanceof Error ? e.message : e);
         }
       }
-      return [...grouped.entries()].map(([src, items]) => ({
-        sourceInstance: src, cursorValue: String(++cursorSeq), items,
-      }));
+      return out;
     };
 
     const t3 = dc.t3;
     const asyncRunner = createAsyncT3Runner({
       launcherPath: t3.launcher_path ?? "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs",
       timeoutMs: 20000,
+      ...(process.env.ASEF_T3_BASE_DIR ? { baseDir: process.env.ASEF_T3_BASE_DIR } : {}),
     });
     const startWorkflow = async (name: string, key: string, input: unknown): Promise<{ runId: string }> => {
-      const r = await asyncRunner(["start", name, "--key", key, "--input", JSON.stringify(input ?? {}), "--json"]);
+      const effectiveInput = name === "asef-intake" && input !== null && typeof input === "object"
+        ? { ...(input as Record<string, unknown>), stateDir: join(dataDir, "task-state") }
+        : input;
+      const r = await asyncRunner(["start", name, "--key", key, "--input", JSON.stringify(effectiveInput ?? {}), "--json"]);
       if (r.exitCode !== 0) throw new Error(`t3 workflow start failed exit=${r.exitCode}: ${r.stderr.slice(0, 160)}`);
-      const parsed = JSON.parse(r.stdout) as { run?: { runId?: string } };
-      if (!parsed.run?.runId) throw new Error("t3 workflow start returned no runId");
-      return { runId: parsed.run.runId };
+      const parsed = JSON.parse(r.stdout) as { run?: { runId?: string }; runId?: string };
+      const runId = parsed.run?.runId ?? parsed.runId;
+      if (!runId) throw new Error("t3 workflow start returned no runId");
+      return { runId };
     };
 
-    const pollIntervalMs = Number(getOpt("--poll-ms") ?? 1500);
+    const explicitPollMsArg = getOpt("--poll-ms");
+    const pollIntervalMs = explicitPollMsArg !== undefined
+      ? Number(explicitPollMsArg)
+      : computeLoopIntervalMs(pollers.map((p) => p.gated.intervalMs));
+    const actionJournal = openActionJournal(join(dataDir, "action-journal.db"));
     const maxPollsArg = getOpt("--max-polls");
     const onSignal = () => {
       // 信号转成与 stop 命令一致的受控停止文件，统一走 stopToken 校验与 stopped 读回
@@ -274,7 +326,7 @@ async function main() {
     process.on("SIGINT", onSignal);
     process.on("SIGTERM", onSignal);
 
-    console.log(JSON.stringify({ event: "asefd_starting", dataDir, sources: pollers.map((p) => p.id), workflow: t3.intake_workflow, pid: process.pid }));
+    console.log(JSON.stringify({ event: "asefd_starting", dataDir, sources: pollers.map((p) => p.id), skippedSources, workflow: t3.intake_workflow, pollIntervalMs, pid: process.pid }));
     try {
       const res = await runDaemonLoop({
         dataDir,
@@ -282,8 +334,11 @@ async function main() {
         pollSources,
         startWorkflow,
         pollIntervalMs,
+        actionJournal,
+        daemonInstanceId: String((dc as Record<string, unknown>).instance_id ?? "local"),
         ...(maxPollsArg !== undefined ? { maxPolls: Number(maxPollsArg) } : {}),
       });
+      actionJournal.close();
       console.log(JSON.stringify({ event: "asefd_stopped", ...res }));
       process.exit(0);
     } catch (e) {

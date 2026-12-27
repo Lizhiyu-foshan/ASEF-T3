@@ -1,0 +1,49 @@
+$ D:\nodejs\node.exe --test --test-reporter=tap test/reset-a2-protected.test.js
+[cwd] C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\a2-candidate
+[exit] 0
+[durationMs] 3440
+
+--- STDOUT ---
+TAP version 13
+# Subtest: A2-1 期限内 599999ms 正常首次兑换必须成功
+ok 1 - A2-1 期限内 599999ms 正常首次兑换必须成功
+  ---
+  duration_ms: 564.926
+  type: 'test'
+  ...
+# Subtest: A2-2 恰 10 分钟 600000ms 到期即失效（必须拒绝）
+ok 2 - A2-2 恰 10 分钟 600000ms 到期即失效（必须拒绝）
+  ---
+  duration_ms: 620.7731
+  type: 'test'
+  ...
+# Subtest: A2-3 超时后 600001ms 必须失效
+ok 3 - A2-3 超时后 600001ms 必须失效
+  ---
+  duration_ms: 614.3768
+  type: 'test'
+  ...
+# Subtest: A2-4 只能兑换一次：期限内首次成功后第二次拒绝
+ok 4 - A2-4 只能兑换一次：期限内首次成功后第二次拒绝
+  ---
+  duration_ms: 633.0371
+  type: 'test'
+  ...
+# Subtest: A2-5 两个并发兑换至多一次成功（且对照正常首次必成功）
+ok 5 - A2-5 两个并发兑换至多一次成功（且对照正常首次必成功）
+  ---
+  duration_ms: 641.3022
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3257.2696
+
+--- STDERR ---
+

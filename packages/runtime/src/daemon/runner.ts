@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { randomUUID } from "node:crypto";
-import { openInboxDb, type ReceiveBatchInput } from "./inbox-db";
+import { openInboxDb, type ReceiveBatchInput, type InboxDb } from "./inbox-db";
 import { dispatchOutbox } from "./outbox";
 import { acquireInstanceLock } from "./instance-lock";
 
@@ -28,7 +28,14 @@ export interface DaemonStatusSnapshot {
   stopToken: string;
   pollsCompleted: number;
   totals: DaemonTotals;
+  /** 跨进程权威的 SQLite 持久汇总（进程内 totals 重启会清零，业务核对一律看 durable）。 */
+  durable?: ReturnType<InboxDb["getDurableSummary"]>;
   lastError: string | null;
+}
+
+export interface ActionJournalLike {
+  recordIntent(entry: { actionId: string; tsUtc: string; triggerSource: string; initiator: string; actorKind: string; action: string; authorizationRef: string; objectRef: string; idempotencyKey: string; detail?: unknown }): void;
+  recordReceipt(actionId: string, receipt: { status: string; receiptRef: string; tsUtc: string; receiptJson?: unknown }): void;
 }
 
 export interface DaemonRunLoopOptions {
@@ -39,6 +46,8 @@ export interface DaemonRunLoopOptions {
   pollIntervalMs?: number;
   maxPolls?: number;
   nowUtc?: () => string;
+  actionJournal?: ActionJournalLike;
+  daemonInstanceId?: string;
 }
 
 function atomicWriteJson(filePath: string, value: unknown): void {
@@ -114,6 +123,9 @@ export async function runDaemonLoop(opts: DaemonRunLoopOptions): Promise<{ stopp
       updatedAt: nowUtc(),
       pollsCompleted,
       totals: { ...totals },
+      ...((): { durable?: DaemonStatusSnapshot["durable"] } => {
+        try { return { durable: db.getDurableSummary() }; } catch { return {}; }
+      })(),
       lastError,
       stopToken,
       ...(status === "running" ? { lastPollAt: nowUtc() } : { endedAt: nowUtc(), stoppedBy }),
@@ -144,14 +156,19 @@ export async function runDaemonLoop(opts: DaemonRunLoopOptions): Promise<{ stopp
       try {
         const batches = await opts.pollSources();
         for (const batch of batches) {
-          if (!batch || !Array.isArray(batch.items) || batch.items.length === 0) continue;
+          if (!batch || !Array.isArray(batch.items)) continue;
+          // 空 items 但携带游标快照/确认钩子（如稳定性窗口观测游标）也必须走同事务落库；
+          // 只有完全无游标内容且无回调的纯空批才快速跳过（保持旧行为与计数不变）。
+          if (batch.items.length === 0 && batch.cursorKv === undefined && typeof batch.commitCursor !== "function") continue;
           try {
             const r = db.receiveBatch(batch);
             totals.accepted += r.accepted;
             totals.duplicate += r.duplicate;
             totals.quarantined += r.quarantined;
             totals.outboxCreated += r.outboxCreated;
+            try { batch.commitCursor?.(); } catch (ce) { lastError = "commitCursor failed after DB COMMIT (SQLite cursor_kv already durable): " + (ce instanceof Error ? ce.message : String(ce)); }
           } catch (e) {
+            try { batch.rollbackCursor?.(); } catch { /* ignore rollback callback failure */ }
             totals.failedBatches += 1;
             lastError = e instanceof Error ? e.message : String(e);
           }
@@ -166,6 +183,8 @@ export async function runDaemonLoop(opts: DaemonRunLoopOptions): Promise<{ stopp
           db,
           workflowName: opts.workflowName,
           startWorkflow: opts.startWorkflow,
+          ...(opts.actionJournal ? { actionJournal: opts.actionJournal } : {}),
+          ...(opts.daemonInstanceId ? { daemonInstanceId: opts.daemonInstanceId } : {}),
         });
         totals.outboxSent += d.delivered;
         totals.outboxFailed += d.failed;

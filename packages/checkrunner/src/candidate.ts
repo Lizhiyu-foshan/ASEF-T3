@@ -17,6 +17,11 @@ export interface CandidateDecision {
   reason: string;
 }
 
+/** 最终入口专用候选判定：强制 strict=true 且必须有非空 requiredChecks 与合法 subjectSha（F02/R2）。 */
+export function determineFinalCandidate(input: Omit<CandidateInput, "strict">): CandidateDecision {
+  return determineCandidate({ ...input, strict: true });
+}
+
 export function determineCandidate(input: CandidateInput): CandidateDecision {
   // selfReport is intentionally ignored: only CheckRunner results decide candidacy.
   const { results, requiredChecks, subjectSha } = input;

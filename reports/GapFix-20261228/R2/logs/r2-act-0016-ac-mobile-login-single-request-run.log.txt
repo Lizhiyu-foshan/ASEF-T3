@@ -1,0 +1,25 @@
+$ D:\nodejs\node.exe --test --test-reporter=tap --test-name-pattern=^PROTECTED-A1-1 test/a1-protected.test.js
+[cwd] C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\a1-candidate
+[exit] 0
+[durationMs] 1332
+
+--- STDOUT ---
+TAP version 13
+# Subtest: PROTECTED-A1-1: 375px 单击一次只发送 1 次登录请求且进入成功状态
+ok 1 - PROTECTED-A1-1: 375px 单击一次只发送 1 次登录请求且进入成功状态
+  ---
+  duration_ms: 978.6971
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1158.514
+
+--- STDERR ---
+

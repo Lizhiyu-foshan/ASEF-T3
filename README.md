@@ -1,6 +1,6 @@
 # ASEF × T3 Code
 
-**多 Harness AI 编排开发框架　｜　24 个 TypeScript 包　｜　640 测试全绿　｜　M0–M9 路线图已完成（2026-12-23 收官，12-24 补齐范围开发）**
+**多 Harness AI 编排开发框架　｜　24 个 TypeScript 包　｜　923 passed / 5 skipped / 0 failed　｜　Swarm A1/A2/B 本地交付与本地试用验收（G01–G09）均已签（EXPORT_ONLY）**
 
 > ASEF（AI Software Engineering Framework）运行在 [T3 Code](https://github.com/pingdotgg/t3code) 之上：把散落在六个渠道的需求信号，编排成**有证据链、有人工决策门、恰好一次外部效果**的可验收交付。
 
@@ -52,7 +52,16 @@ ASEF 是一个**受控的 AI 开发流水线编排框架**：多个 AI 编码 Ha
 
 ---
 
-## 2. 目前进展（2026-12-25）
+## 2. 目前进展（最新更新 2026-12-28）
+
+> **最新状态卡（2026-12-28，按时间序覆盖下方历史快照）**
+> - **已签范围**：A1、A2、B 三个业务场景本地交付均已获项目负责人 H3 签署；本地试用验收（G01–G09）已于 2026-12-27T16:02Z 由项目负责人签署 `approve`（记录：[LOCAL-TRIAL-ACCEPTANCE.md](reports/Swarm/G-matrix/LOCAL-TRIAL-ACCEPTANCE.md)，签署绑定原矩阵 `reports/Swarm/G-matrix/g01-g09-matrix.json` 原字节保留未改）。
+> - **未签边界（保持不变）**：`PROD_VERIFIED = false`；框架自身 `MVP_ENGINEERING_DONE` 与 `MVP_DUAL_GOAL_DONE` 未签署；交付上限仍为 `EXPORT_ONLY`（不推送业务远端、不合并、不部署）。
+> - **当前主线**：落实最新差距复核报告 [docs/13-Implementation-Gap-Review-2026-12-28.md](docs/13-Implementation-Gap-Review-2026-12-28.md) 的修复建议（用户授权 **DEV-033**）：第一批 P0（R1 收件可靠、R2 验收与账本复算、R3 工程与收口检查）→ 第二批 P0（R5 规格驱动测试、R4 共享主流程与配置驱动执行、R6 接入与三视图）→ 第三批 P1（换项目/换执行者/独立交接）。
+> - **复核更正记录（追加不覆盖）**：A1/A2 原 `protectedDigest` 与保护测试不符、A1 取时脚本缺陷已用 dated 附录更正（[A1 更正附录](reports/Swarm/A1-formal/CORRECTION-ADDENDUM-2026-12-28.md)｜[A2 更正附录](reports/Swarm/A2-run/CORRECTION-ADDENDUM-2026-12-28.md)）；严格重算报告见 [specs/G01-G09-Recheck.md](specs/G01-G09-Recheck.md)（原 `specs/G01-G09.md` 未动）。
+> - **A1/A2 可移交基线**：仓内已附 [repair-demo 基线 bundle](reports/Swarm/baselines/repair-demo-baseline-10bb2cf.bundle)（基线 `10bb2cf`）与初始化器 `npx tsx scripts/init-repair-demo-baseline.mts --target <新目录>`，脱离本机 `D:/ASEF-drill` 也能重建并自测通过。
+> - 下表里程碑表与历史小节保留当时记录；最新逐日进展与提交哈希以 [docs/05-Development-Progress.md](docs/05-Development-Progress.md) 和 `git rev-parse HEAD` 为准。
+
 
 ### 2.1 里程碑
 
@@ -69,9 +78,9 @@ ASEF 是一个**受控的 AI 开发流水线编排框架**：多个 AI 编码 Ha
 | M8 | 扩展·多通道交付：渠道适配、效果账流水线、E2E 双通道 EXPORT_ONLY→PR_ONLY | ✅ USER 签署（2026-12-23） |
 | M9 | 扩展·交付与观察：preDeliveryGate 六门、观察四件套、试点准入评审 | ✅ USER 签署（2026-12-23） |
 
-### 2.2 质量数字
+### 2.2 质量数字（2026-12-25 历史快照，最新见上方 2026-12-28 状态卡）
 
-- **测试**：640 例＝637 passed＋3 skipped，`EXIT=0`（2026-12-24 全量复跑）
+- **测试（2026-12-28 实测）**：928 例＝**923 passed＋5 skipped（LIVE 预留项，均另单列实测）＋0 failed**，`EXIT=0`；评审独立断言 **23/23**；全量脚本 `tsconfig.scripts.json` 自动覆盖 `.mts/.ts` 类型检查 **0 诊断**
 - **类型**：`tsc --noEmit` 0 错（contracts/scripts 及各包）
 - **审计**：AUD-01 审计事故已彻底处置——动态阶段提示词强制、七阶段交叉重测、23/23 评审用例关闭；不可回溯历史缺口以 dated 注记披露（用户裁定终态）
 
@@ -107,7 +116,7 @@ ASEF 是一个**受控的 AI 开发流水线编排框架**：多个 AI 编码 Ha
 
 ```bash
 npm install          # 安装 24 个 workspace 包依赖
-npm test             # vitest 全量 640 例
+npm test             # vitest 全量（当前 928 例：923 passed / 5 skipped / 0 failed）
 npm run typecheck    # contracts schema 包类型检查
 ```
 

@@ -1,0 +1,96 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ packages/checkrunner/tests/r2-ac-evidence.test.ts (8 tests | 1 failed) 287ms
+   × R2 AC 逐条证据链：AC → check_id → suite_digest → candidate_sha → result_id > protectedDigest 签署前固化守卫：缺 protectedDigest 或与真实文件不符时 throw 27ms
+     → Cannot read properties of undefined (reading 'map')
+ ✓ packages/runtime/tests/r1-inbox-business-version.test.ts (7 tests) 446ms
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts (8 tests | 1 failed) 140ms
+   × R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 开放列表依次有该项→消失→重现：分别产生创建、关闭、重开 3 个递增修订事件（不再是 1,0,0） 33ms
+     → expected [ { …(18) } ] to have a length of +0 but got 1
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts (11 tests | 1 failed) 771ms
+   × R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # 错配和固定 2999<=3000 常量比较冒充实测 18ms
+     → expected true to be false // Object.is equality
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts (5 tests | 1 failed) 1855ms
+   ✓ R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 1（扫描后、提交前硬退出）：事件不丢，恢复后恰好 1 次有效入库与 1 次派单 717ms
+   ✓ R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 2（Inbox 已提交、文件游标未写前硬退出）：从 SQLite listener_kv 恢复游标不重发，积压 outbox 补投恰好 1 次 566ms
+   × R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 3（已通知 T3 拿到 runId、标记 SENT 前硬退出）：同 intentKey 补投不新建第 2 个 Run 390ms
+     → expected 1 to be 42 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/checkrunner/tests/r2-ac-evidence.test.ts > R2 AC 逐条证据链：AC → check_id → suite_digest → candidate_sha → result_id > protectedDigest 签署前固化守卫：缺 protectedDigest 或与真实文件不符时 throw
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ packages/checkrunner/tests/r2-ac-evidence.test.ts:125:28
+    123|     expect(typeof guard).toBe("function");
+    124|     expect(() => guard(acceptance, [apiTest, e2eTest])).not.toThrow();
+    125|     const bad = acceptance.map((a: Record<string, unknown>) => ({ ...a…
+       |                            ^
+    126|     bad[1]!.protectedDigest = "e3b0c442";
+    127|     expect(() => guard(bad, { [apiSha]: apiTest })).toThrow();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/intake/tests/r1-listener-lifecycle.test.ts > R1-2 GitHub 轮询：分页、标签/评论/更新时间变化、消失=关闭、重现=重开 > 开放列表依次有该项→消失→重现：分别产生创建、关闭、重开 3 个递增修订事件（不再是 1,0,0）
+AssertionError: expected [ { …(18) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/intake/tests/r1-listener-lifecycle.test.ts:62:30
+     60|     // 消失后未重现时重复轮询不重复刷关闭事件
+     61|     current = [];
+     62|     expect(l.poll().emitted).toHaveLength(0);
+       |                              ^
+     63|   });
+     64| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/runtime/tests/r1-cursor-crash-recovery.test.ts > R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 3（已通知 T3 拿到 runId、标记 SENT 前硬退出）：同 intentKey 补投不新建第 2 个 Run
+AssertionError: expected 1 to be 42 // Object.is equality
+
+- Expected
++ Received
+
+- 42
++ 1
+
+ ❯ packages/runtime/tests/r1-cursor-crash-recovery.test.ts:213:22
+    211|     writeFileSync(tmpScript, script, "utf8");
+    212|     const w = spawnSync(process.execPath, ["--import", "tsx", tmpScrip…
+    213|     expect(w.status).toBe(42);
+       |                      ^
+    214|     const beforeMap = JSON.parse(readFileSync(join(base, "fake-t3-runs…
+    215|     expect(beforeMap.allRuns).toHaveLength(1); // 崩溃前真实已创建 1 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # 错配和固定 2999<=3000 常量比较冒充实测
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:322:53
+    320|   it("a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # …
+    321|     const src = readFileSync(join(ROOT, "scripts/a1-final-evidence.mts…
+    322|     expect(src.includes('val1.hash === "success"')).toBe(false);
+       |                                                     ^
+    323|     expect(src.includes('val2.hash !== "success"')).toBe(false);
+    324|     expect(src.includes("2999 <= 3000")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  4 failed | 35 passed (39)
+   Start at  01:02:07
+   Duration  3.43s (transform 991ms, setup 0ms, collect 1.98s, tests 3.50s, environment 2ms, prepare 1.29s)
+

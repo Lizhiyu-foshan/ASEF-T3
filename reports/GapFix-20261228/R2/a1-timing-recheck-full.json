@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-27T17:33:03.281Z",
+  "candidateSha": "efee2b5d57c9eb8afb56df46a0956dadea4af8f9",
+  "patchSha256": "sha256:068cd00d18795db8c89e47d552798971f6f4074b7af237e241f5e9f304a10693",
+  "realBrowser": {
+    "engine": "Microsoft Edge (headless=new, CDP, MutationObserver + performance.now() in-page first-visible measurement, HTTP latency proxy)",
+    "viewport": {
+      "width": 375,
+      "height": 812,
+      "mobile": true
+    },
+    "appUrl": "http://127.0.0.1:45076",
+    "caseValid375": {
+      "label": "valid-baseline",
+      "configuredServerDelayMs": 0,
+      "expectSuccess": true,
+      "cdpNetworkLoginRequests": 1,
+      "cdpNetworkLoginRequestsWithinSampleWindow": 1,
+      "locationHashRaw": "#success",
+      "locationHashNormalized": "success",
+      "message": "登录成功",
+      "elapsedToSuccessMsMeasuredInPage": 77.5,
+      "deadlineMs": 3000,
+      "withinDeadline": true,
+      "pass": true,
+      "reasons": [],
+      "screenshotPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\a1-timing-evidence\\recheck-valid-375.png"
+    },
+    "caseExpired375": {
+      "label": "expired-baseline",
+      "configuredServerDelayMs": 0,
+      "expectSuccess": false,
+      "cdpNetworkLoginRequests": 1,
+      "cdpNetworkLoginRequestsWithinSampleWindow": 1,
+      "locationHashRaw": "",
+      "locationHashNormalized": "",
+      "message": "账号已失效，请联系管理员续期",
+      "elapsedToSuccessMsMeasuredInPage": null,
+      "deadlineMs": 3000,
+      "withinDeadline": null,
+      "pass": true,
+      "reasons": [],
+      "screenshotPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\a1-timing-evidence\\recheck-expired-375.png"
+    },
+    "controlledResponseDelayCases": {
+      "fast600ms": {
+        "label": "controlled-delay-600ms",
+        "configuredServerDelayMs": 600,
+        "expectSuccess": true,
+        "cdpNetworkLoginRequests": 1,
+        "cdpNetworkLoginRequestsWithinSampleWindow": 1,
+        "locationHashRaw": "#success",
+        "locationHashNormalized": "success",
+        "message": "登录成功",
+        "elapsedToSuccessMsMeasuredInPage": 631.1,
+        "deadlineMs": 3000,
+        "withinDeadline": true,
+        "pass": true,
+        "reasons": [],
+        "screenshotPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\a1-timing-evidence\\recheck-delay-600.png"
+      },
+      "nearLimit2650ms": {
+        "label": "controlled-delay-2650ms",
+        "configuredServerDelayMs": 2650,
+        "expectSuccess": true,
+        "cdpNetworkLoginRequests": 1,
+        "cdpNetworkLoginRequestsWithinSampleWindow": 1,
+        "locationHashRaw": "#success",
+        "locationHashNormalized": "success",
+        "message": "登录成功",
+        "elapsedToSuccessMsMeasuredInPage": 2681,
+        "deadlineMs": 3000,
+        "withinDeadline": true,
+        "pass": true,
+        "reasons": [],
+        "screenshotPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\a1-timing-evidence\\recheck-delay-2650.png"
+      },
+      "overLimit3350msExpectedGateReject": {
+        "label": "controlled-delay-3350ms-must-fail-gate",
+        "configuredServerDelayMs": 3350,
+        "expectSuccess": true,
+        "cdpNetworkLoginRequests": 1,
+        "cdpNetworkLoginRequestsWithinSampleWindow": 1,
+        "locationHashRaw": "#success",
+        "locationHashNormalized": "success",
+        "message": "登录成功",
+        "elapsedToSuccessMsMeasuredInPage": 3393.4,
+        "deadlineMs": 3000,
+        "withinDeadline": false,
+        "pass": false,
+        "reasons": [
+          "elapsedToSuccessMs=3393.4 exceeds deadline 3000ms or was not measured"
+        ],
+        "screenshotPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\a1-timing-evidence\\recheck-delay-3350.png"
+      },
+      "slowCaseCorrectlyRejectedByGate": true
+    },
+    "deadlineBoundary2999_3000_3001": {
+      "predicate": "evaluateDeadlineMs(observedMs, 3000) === (observedMs <= 3000)",
+      "checks": [
+        {
+          "observedMs": 2999,
+          "result": "PASS"
+        },
+        {
+          "observedMs": 3000,
+          "result": "PASS"
+        },
+        {
+          "observedMs": 3001,
+          "result": "FAIL"
+        }
+      ]
+    },
+    "timingRecheckAllPass": true
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "at": "2026-12-27T17:33:15.226Z",
+  "evaluation": {
+    "pass": true,
+    "unresolvedCount": 0,
+    "unresolvedEntries": [],
+    "unacknowledgedOutbox": [],
+    "t3OpenQuestionsCount": 0,
+    "humanDecisions": [
+      {
+        "actionId": "human-A1-FORMAL-H3-20261225-FINAL",
+        "decisionKind": "H3_DECISION",
+        "authorizationRef": "A1-FORMAL-H3-20261225-FINAL",
+        "choice": "APPROVE",
+        "receiptRef": "t3-run:c39e63218e7e278b88ccc95998970328",
+        "tsUtc": "2026-12-27T17:33:13.681Z",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "human-A2-FORMAL-H3-20261225-01",
+        "decisionKind": "H3_DECISION",
+        "authorizationRef": "A2-FORMAL-H3-20261225-01",
+        "choice": "APPROVE",
+        "receiptRef": "t3-run:bc76c1ab9bd0e5a6c3c5b93f93636b55",
+        "tsUtc": "2026-12-27T17:33:13.684Z",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "human-B-FORMAL-H3-72H-20261227",
+        "decisionKind": "H3_DECISION",
+        "authorizationRef": "B-FORMAL-H3-72H-20261227",
+        "choice": "approve",
+        "receiptRef": "t3-run:712a64ba2e02ba6f9f9d777c8c0abb52",
+        "tsUtc": "2026-12-27T17:33:13.691Z",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "human-LOCAL-TRIAL-G01-G09-20261227",
+        "decisionKind": "H3_DECISION",
+        "authorizationRef": "LOCAL-TRIAL-G01-G09-20261227",
+        "choice": "approve",
+        "receiptRef": "t3-run:f21196199467c9e78ba9cc3344c7f0f4",
+        "tsUtc": "2026-12-27T17:33:13.693Z",
+        "status": "CONFIRMED"
+      }
+    ],
+    "scriptOrManualActions": [
+      {
+        "actionId": "r2-act-0001",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "r2-unit-tests",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:5bea87151ecfa40188a5b1bef8a0eb3b5d5403b696f02ee14d12f5e6d614469c",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0002",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "b-clone-bundle",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:ef55a1a4a5d82584f7920798430bf5f55e4eb6ace97a9acf47753398d4b06e58",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0003",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "b-npm-ci-clean-unpack",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:c463c74ae6f606b4e7a2072535d674d659371f908aa1cdb5a87c817d853bbb93",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0004",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "b-npm-test-clean-unpack",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:49452ab46553db5a7af6be9dc071fa26e118d38ca611b1ec2c97342332094fb7",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0005",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "b-e2e-clean-unpack",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:2ef9c841e93a67cc5d3c1b8e3177a9d43ee1e490b817d9a02a5bf4f5ddc4e6ca",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0006",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-01-protected-pattern",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:2efa83b6f44999d51ea146392c4e02f263f584361676f0363113e2a21624b12b",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0007",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-02-protected-pattern",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:476562854c918c771ea7037b8386c19c2de8b1bfdc5f8f6ae026d4535e9f44bf",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0008",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-03-protected-pattern",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:a866fc68fc1d847da03fc50a9ca04ced8097707365ce61e2eab84d93bf63b261",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0009",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-04-protected-pattern",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:0facd1e22593e50893cf33eccf52f973bb419c083062d0a52b99e30f50866de6",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0010",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-05-protected-pattern",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:1ccf377959e04c7fe85b3c14d4badcc98f7267490daa5aa84fa172ed345bda08",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0011",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-06-protected-pattern",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:b3d804edfba6f5c655dd1d9222f50ac487faca3a28acab3e8fa15b3fdc3803a3",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0012",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-07-e2e-protected-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:21b32c32eb73ae1a633877898b9d93778996392b17a130a6ee67224235a7a8ae",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0013",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-08-e2e-protected-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:c83fe063239161575bf2d7d6254876bbefd5fb184b991db7640de29c6a307ceb",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0014",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "a1-clone-drill",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:1a17684462aa65880245889fe2f8e8011fec228a5b1fa629416a26af7539ed7f",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0015",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "a1-full-protected-suite",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:05f64adb8d2b2287001ba5f2995358e812c598c5a4faaf31cb1b3cc039cc641f",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0016",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "ac-mobile-login-single-request-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:817f3950b0aecff73d80d60573c1c74235046ea896a131cfe2ade96d203c38dc",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0017",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "ac-expired-account-feedback-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:8caf960aeeec55fdee627ac5c5e877d0b01c614109e6ed86ba3d90bcf20c2492",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0018",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "a2-clone-drill",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:bd14fb4fed63261f5ac120243791c3e916d4af0f886e56538752d0ec89edcb8c",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0019",
+        "triggerSource": "r2-remediate-evidence",
+        "initiator": "opencode:coordinator",
+        "action": "a2-full-protected-suite",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:3a56d5bb97fecad0164cf68312e154dab6695f3a98cecdb4acf58d316f0a926c",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0020",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-RESET-TTL-VALUE-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:5006416176d1fdcfd4601b6116ca1aa757c26e1cd878c55850416ed697516bde",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0021",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-RESET-TTL-BOUNDARY-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:99ae72e83097c60467f30c9854f1612a7a38b06b4ac97aa66b4e9a4041414e56",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0022",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-RESET-ONCE-REDEEM-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:adf9ec98bf3168f271e948c64fa416d7d67d5cfb1c40629aad21d9d8324740ec",
+        "status": "CONFIRMED"
+      },
+      {
+        "actionId": "r2-act-0023",
+        "triggerSource": "r2-remediate-evidence:per-ac",
+        "initiator": "opencode:coordinator",
+        "action": "AC-RESET-CONCURRENT-REDEEM-run",
+        "authorizationRef": "DEV-033-R2",
+        "receiptRef": "exit:0;log-sha256:2dd20841251b37d2c158222403e123f8778b7da409e98b3b0eaa77606cdc710f",
+        "status": "CONFIRMED"
+      }
+    ]
+  },
+  "actionJournalDbPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\g09-action-journal.db",
+  "journalEntryCount": 27,
+  "negativeControls": {
+    "emptyReceiptConfirmedBlocked": true,
+    "unacknowledgedOutboxBlockedDespiteZeroT3Questions": true,
+    "humanApprovedDecisionsListedSeparatelyWithReceipts": true
+  },
+  "rawT3QuestionsExit": 0,
+  "note": "本动作日志记录了本次复算全部真实子进程命令（含 test/e2e/git/npm 命令、各自退出码与日志 sha256 回执）与人类已批准 H3/本地试用决定；历史 A1/A2/B 过程人工干预记录仍以其当时签署与验收记录为准，未回溯伪造。"
+}

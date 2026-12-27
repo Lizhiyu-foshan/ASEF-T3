@@ -45,7 +45,7 @@ async function main() {
   const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
   const post = async (p: string, body: unknown) => {
     const r = await fetch(base + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    return { status: r.status, json: await r.json() };
+    return { status: r.status, json: (await r.json()) as Record<string, any> };
   };
   const httpProbe: Record<string, number | boolean> = {};
   try {

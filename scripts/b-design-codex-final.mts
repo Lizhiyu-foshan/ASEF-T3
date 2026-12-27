@@ -177,7 +177,7 @@ async function main() {
         workItems: Array.isArray(obj["workItems"]) ? obj["workItems"] as never : [],
         ...(Array.isArray(obj["constraints"]) ? { constraints: obj["constraints"] as string[] } : {}),
       };
-      for (const ac of candidate.acs as Array<Record<string, unknown>>) {
+      for (const ac of candidate.acs as unknown as Array<Record<string, unknown>>) {
         const cmd = typeof ac["command"] === "string" ? ac["command"] : "npm test";
         ac["protectedDigest"] = cmd.includes("test:e2e") ? e2eTestSha : apiTestSha;
       }

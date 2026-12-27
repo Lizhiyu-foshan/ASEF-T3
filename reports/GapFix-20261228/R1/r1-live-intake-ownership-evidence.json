@@ -1,0 +1,129 @@
+{
+  "at": "2026-12-27T17:18:39.845Z",
+  "sharedT3Before": {
+    "runCount": 97,
+    "openQuestions": 0
+  },
+  "isolatedHome": "<temp-cleaned-after-drill>",
+  "isolatedT3Ready": {
+    "port": 35495,
+    "workflowsDirIsolated": true,
+    "workflowRegisteredInLog": true,
+    "shared3773StillUp": true,
+    "isoRunsAtStart": 0
+  },
+  "normalIntakeToBusinessConsumed": {
+    "droppedCount": 2,
+    "inboxEvents": [
+      {
+        "deliveryId": "del-d489d32d245353c70d0f186e",
+        "objectId": "dir:req-a.md",
+        "revision": "1",
+        "state": "ACCEPTED"
+      },
+      {
+        "deliveryId": "del-150c7c9fb93935ea6664c71d",
+        "objectId": "dir:req-b.md",
+        "revision": "1",
+        "state": "ACCEPTED"
+      }
+    ],
+    "activeTaskCount": 2,
+    "outboxSent": 2,
+    "businessConsumedCount": 2,
+    "noDuplicateDispatchInQuietWindow": true
+  },
+  "t3RunResultMatchesOutboxOneToOne": true,
+  "changeOnActiveTask": {
+    "activeTasksStillTwo": true,
+    "permitRevocationRows": 1,
+    "awaitingDecisionCount": 1,
+    "dispatchedNewIndependentTask": false
+  },
+  "closePageScenario": {
+    "edgeProcessPhysicallyKilled": true,
+    "daemonStillRunning": true,
+    "postCloseBusinessConsumedCount": 3
+  },
+  "t3PhysicalOutage": {
+    "isolatedT3PhysicallyDownTcpUnreachable": true,
+    "shared3773UpDuringOutage": true,
+    "daemonRunningDuringOutage": true,
+    "totalDroppedFilesOnDisk": 5,
+    "sqliteInboxEventsDuringOutage": 6,
+    "outboxByStatusDuringOutage": {
+      "PENDING": 2,
+      "SENT": 4
+    },
+    "sqliteQueryByStatusColumn": {
+      "rows": [
+        {
+          "status": "PENDING",
+          "count": 2
+        },
+        {
+          "status": "SENT",
+          "count": 4
+        }
+      ],
+      "readError": null
+    },
+    "pendingOutboxWithFakeRunIdCount": 0,
+    "zeroBusinessConsumedDuringOutageForBacklog": true
+  },
+  "duplicateStartWhileRunning": {
+    "exitCode": 4,
+    "hasInstanceAlreadyRunning": true
+  },
+  "t3OutageAccumulation": {
+    "totalDroppedFiles": 5,
+    "confirmedInboxEventsDuringOutage": 6,
+    "confirmedNotLost": true
+  },
+  "restartRecoveryAndCatchUp": {
+    "totalAcceptedEvents": 6,
+    "realWorkflowRunsCreatedOnIsolatedT3": 6,
+    "runsCreatedAtTargetCount": 6,
+    "distinctRunIdsOnIsolatedT3": 6,
+    "runsCountUnchangedDuringExtraObservation": true,
+    "stop1Code": "STOP_CONFIRMED_BY_READBACK",
+    "stop2Code": "STOP_CONFIRMED_BY_READBACK",
+    "stopConfirmedByReadbackBothTimes": true,
+    "baselineIsoRunsBeforeOutage": 4,
+    "outboxRowsBeforeOutage": 4,
+    "outboxStatusGroupFinalByStatusColumn": {
+      "rows": [
+        {
+          "status": "SENT",
+          "count": 6
+        }
+      ],
+      "readError": null
+    },
+    "reconcileChainOk": true
+  },
+  "reconcile": {
+    "ok": true,
+    "errors": [],
+    "matched": 6,
+    "summary": {
+      "events": 6,
+      "outboxRows": 6,
+      "t3RunsProvided": 6,
+      "distinctOutboxRunIds": 6,
+      "matched": 6
+    }
+  },
+  "drillAssertions": {
+    "sharedUnchanged": true,
+    "reconcileOk": true,
+    "runResultOneToOne": true,
+    "normalTwoFilesTwoTasksConsumed": true,
+    "changeKeepsSameTwoTasksAndRevokesPermit": true,
+    "outageInboxEventsExactSix": true,
+    "outageDownConfirmedAndSharedUp": true,
+    "statusColumnNoReadError": true,
+    "distinctSixRunsStable": true,
+    "closePageAndBothStopsConfirmed": true
+  }
+}

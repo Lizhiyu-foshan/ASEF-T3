@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/m8-gap-intake-contract.test.mts (7 tests) 106ms
+ ✓ packages/intake/tests/r1-listener-lifecycle.test.ts (8 tests) 124ms
+ ✓ scripts/tests/m704-contract.test.mts (14 tests) 9075ms
+   ✓ M7-04 CI 与脚本类型检查全量覆盖 > 扩展后的脚本类型检查 0 错误（评审 11 条诊断清零） 8121ms
+ ✓ scripts/tests/r3-engineering-gates.test.mts (9 tests) 8507ms
+   ✓ R3 tsconfig.scripts.json 自动覆盖与诊断清零 > 全量脚本在 tsconfig.scripts.json 选项下 tsc 语义诊断为 0（含 32 条旧诊断清零） 8320ms
+
+ Test Files  4 passed (4)
+      Tests  38 passed (38)
+   Start at  01:40:51
+   Duration  10.14s (transform 457ms, setup 0ms, collect 2.19s, tests 17.81s, environment 2ms, prepare 985ms)
+

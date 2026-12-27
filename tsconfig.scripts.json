@@ -8,6 +8,8 @@
     ]
   },
   "include": [
+    "scripts/**/*.mts",
+    "scripts/**/*.ts",
     "scripts/lib/**/*.mts",
     "scripts/audit-stage.mts",
     "scripts/cross-audit.mts",
@@ -24,5 +26,8 @@
     "scripts/tests/**/*.test.mts",
     "scripts/dual-sign-cli.mts",
     "scripts/a1-formal-execute.mts"
+  ],
+  "exclude": [
+    "node_modules"
   ]
 }

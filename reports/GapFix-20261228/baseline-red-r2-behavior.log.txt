@@ -1,0 +1,115 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts (11 tests | 11 failed) 63ms
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 基线正常导出 + 完成后重跑：重跑返回同一张真实 sha256 回执（非字符串 already-executed），文件字节与回执不被覆盖 14ms
+     → Failed to load url D:/ASEF-T3/scripts/workflows/asef-export-v1.ts?-1798390440192 (resolved id: D:/ASEF-T3/scripts/workflows/asef-export-v1.ts?-1798390440192). Does the file exist?
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 1：意图落库后、写文件前掉电 → 重启重入成功导出恰好一次并落真实回执 17ms
+     → expected Error: Failed to load url D:/ASEF-T3/scri… to be an instance of SimulatedPowerLoss
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 2：写完文件、写回执前掉电 → 重启重入不抛 EXPORT_CONFLICT，保留原 exported_at 与原文件字节，补写同一份真实回执 6ms
+     → expected Error: Failed to load url D:/ASEF-T3/scri… to be an instance of SimulatedPowerLoss
+   × R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 3：回执已提交 EXECUTED 后、返回前掉电 → 重入不重写文件、不覆盖 receipt_ref，仍返回首张真实回执 5ms
+     → expected Error: Failed to load url D:/ASEF-T3/scri… to be an instance of SimulatedPowerLoss
+   × R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > SQLite 读错（如旧脚本的 no such column: state）一律 FAIL，绝不靠 T3 有 4 个 Run 放行 3ms
+     → Failed to load url D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts (resolved id: D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts). Does the file exist?
+   × R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 缺事件对应 outbox、outbox 未 SENT、runId 不存在/未完成/错配、或重复 Run 对应同一意图均 FAIL 2ms
+     → Failed to load url D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts (resolved id: D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts). Does the file exist?
+   × R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 要求业务消费回执时：缺业务回执或回执 runId 与 outbox runId 不一致即 FAIL 1ms
+     → Failed to load url D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts (resolved id: D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts). Does the file exist?
+   × R2-C G09 动作/触发/授权/回执日志与未决项核对（不以 T3 待答为空冒充零未决） > 未完结 INTENT / UNKNOWN、CONFIRMED 但空回执、outbox 未投递、脚本发起缺授权均阻断；人类批准决定单独列示 4ms
+     → Failed to load url D:/ASEF-T3/scripts/packages/ledger/src/action-journal.ts (resolved id: D:/ASEF-T3/scripts/packages/ledger/src/action-journal.ts). Does the file exist?
+   × R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > A1 判定纯函数：location.hash='#success' 正确识别；过期案例绝不被 '#success'!=='success' 恒真漏洞放行；超时/双请求拒绝 3ms
+     → Failed to load url D:/ASEF-T3/scripts/scripts/lib/a1-timing.mts (resolved id: D:/ASEF-T3/scripts/scripts/lib/a1-timing.mts). Does the file exist?
+   × R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # 错配和固定 2999<=3000 常量比较冒充实测 1ms
+     → ENOENT: no such file or directory, open 'D:\ASEF-T3\scripts\scripts\a1-final-evidence.mts'
+   × R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > 已签 g01-g09-matrix.json 受保护：写入计划自动改道 recheck 路径，绝不覆盖签署绑定文件 3ms
+     → Failed to load url D:/ASEF-T3/scripts/scripts/lib/matrix-guard.mts (resolved id: D:/ASEF-T3/scripts/scripts/lib/matrix-guard.mts). Does the file exist?
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 基线正常导出 + 完成后重跑：重跑返回同一张真实 sha256 回执（非字符串 already-executed），文件字节与回执不被覆盖
+Error: Failed to load url D:/ASEF-T3/scripts/workflows/asef-export-v1.ts?-1798390440192 (resolved id: D:/ASEF-T3/scripts/workflows/asef-export-v1.ts?-1798390440192). Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 1：意图落库后、写文件前掉电 → 重启重入成功导出恰好一次并落真实回执
+AssertionError: expected Error: Failed to load url D:/ASEF-T3/scri… to be an instance of SimulatedPowerLoss
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:122:29
+    120|       });
+    121|       throw new Error("expected crash");
+    122|     } catch (e) { expect(e).toBeInstanceOf(SimulatedPowerLoss); }
+       |                             ^
+    123| 
+    124|     const r = drive((await loadExportWorkflow()).default, payload);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 2：写完文件、写回执前掉电 → 重启重入不抛 EXPORT_CONFLICT，保留原 exported_at 与原文件字节，补写同一份真实回执
+AssertionError: expected Error: Failed to load url D:/ASEF-T3/scri… to be an instance of SimulatedPowerLoss
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:144:29
+    142|       });
+    143|       throw new Error("expected crash");
+    144|     } catch (e) { expect(e).toBeInstanceOf(SimulatedPowerLoss); }
+       |                             ^
+    145| 
+    146|     const file = join(payload.exportDir, `${payload.contractId}.export…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-A asef-export 工作流三中断点重入：不产生新时间、不覆盖首张回执、不抛假冲突 > 中断点 3：回执已提交 EXECUTED 后、返回前掉电 → 重入不重写文件、不覆盖 receipt_ref，仍返回首张真实回执
+AssertionError: expected Error: Failed to load url D:/ASEF-T3/scri… to be an instance of SimulatedPowerLoss
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:174:29
+    172|       });
+    173|       throw new Error("expected crash");
+    174|     } catch (e) { expect(e).toBeInstanceOf(SimulatedPowerLoss); }
+       |                             ^
+    175| 
+    176|     const file = join(payload.exportDir, `${payload.contractId}.export…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > SQLite 读错（如旧脚本的 no such column: state）一律 FAIL，绝不靠 T3 有 4 个 Run 放行
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 缺事件对应 outbox、outbox 未 SENT、runId 不存在/未完成/错配、或重复 Run 对应同一意图均 FAIL
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-B G07 对账：事件 → outbox 意图 → T3 Run → 消费回执逐一匹配，DB 读错即阻断 > 要求业务消费回执时：缺业务回执或回执 runId 与 outbox runId 不一致即 FAIL
+Error: Failed to load url D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts (resolved id: D:/ASEF-T3/scripts/packages/runtime/src/daemon/reconcile.ts). Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-C G09 动作/触发/授权/回执日志与未决项核对（不以 T3 待答为空冒充零未决） > 未完结 INTENT / UNKNOWN、CONFIRMED 但空回执、outbox 未投递、脚本发起缺授权均阻断；人类批准决定单独列示
+Error: Failed to load url D:/ASEF-T3/scripts/packages/ledger/src/action-journal.ts (resolved id: D:/ASEF-T3/scripts/packages/ledger/src/action-journal.ts). Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > A1 判定纯函数：location.hash='#success' 正确识别；过期案例绝不被 '#success'!=='success' 恒真漏洞放行；超时/双请求拒绝
+Error: Failed to load url D:/ASEF-T3/scripts/scripts/lib/a1-timing.mts (resolved id: D:/ASEF-T3/scripts/scripts/lib/a1-timing.mts). Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # 错配和固定 2999<=3000 常量比较冒充实测
+Error: ENOENT: no such file or directory, open 'D:\ASEF-T3\scripts\scripts\a1-final-evidence.mts'
+ ❯ scripts/tests/r2-export-reconcile-journal-a1.test.mts:320:17
+    318| 
+    319|   it("a1-final-evidence.mts 源码不再使用 val.hash !== 'success' 无 # …
+    320|     const src = readFileSync(join(ROOT, "scripts/a1-final-evidence.mts…
+       |                 ^
+    321|     expect(src.includes('val1.hash === "success"')).toBe(false);
+    322|     expect(src.includes('val2.hash !== "success"')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  scripts/tests/r2-export-reconcile-journal-a1.test.mts > R2-D A1 时间门限与 #success 判定 + 已签矩阵不可覆盖保护 > 已签 g01-g09-matrix.json 受保护：写入计划自动改道 recheck 路径，绝不覆盖签署绑定文件
+Error: Failed to load url D:/ASEF-T3/scripts/scripts/lib/matrix-guard.mts (resolved id: D:/ASEF-T3/scripts/scripts/lib/matrix-guard.mts). Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  00:53:59
+   Duration  901ms (transform 88ms, setup 0ms, collect 119ms, tests 63ms, environment 0ms, prepare 255ms)
+

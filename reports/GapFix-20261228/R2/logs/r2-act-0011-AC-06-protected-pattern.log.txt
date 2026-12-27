@@ -1,0 +1,25 @@
+$ D:\nodejs\node.exe --test --test-reporter=tap --test-name-pattern=B-P4 test/b-protected.test.js
+[cwd] C:\Users\home\AppData\Local\Temp\r2-remediate-qsUr4B\b-unpack
+[exit] 0
+[durationMs] 1536
+
+--- STDOUT ---
+TAP version 13
+# Subtest: B-P4 重启持久化：彻底关闭服务实例后，用同一 SQLite 文件新建服务实例，已完成工单与处理人仍在
+ok 1 - B-P4 重启持久化：彻底关闭服务实例后，用同一 SQLite 文件新建服务实例，已完成工单与处理人仍在
+  ---
+  duration_ms: 1203.939
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1355.98
+
+--- STDERR ---
+

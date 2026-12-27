@@ -381,7 +381,7 @@ async function main() {
   };
 
   const allOk = summary.candidateProtectedVerification.passed
-    && summary.parallelProof.maxConcurrentActive === 2 && summary.parallelProof.overlapProven && summary.parallelProof.overlapMs > 0 && summary.parallelProof.integratorCount === 1
+    && summary.parallelProof.maxConcurrentActive === 2 && summary.parallelProof.overlapProven && (summary.parallelProof.overlapMs ?? 0) > 0 && summary.parallelProof.integratorCount === 1
     && summary.mutants.mutant1RemoveConcurrencyGuard.caught
     && summary.mutants.mutant2InMemoryStorage.caught
     && summary.cleanUnpackVerification.passed;

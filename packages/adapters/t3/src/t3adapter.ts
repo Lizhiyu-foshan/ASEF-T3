@@ -70,15 +70,23 @@ export function createAsyncT3Runner(options: {
   launcherPath: string;
   nodePath?: string;
   timeoutMs?: number;
+  baseDir?: string;
+  env?: Record<string, string | undefined>;
 }): (args: string[]) => Promise<T3RunnerResult> {
-  const { launcherPath, nodePath, timeoutMs = 30000 } = options;
+  const { launcherPath, nodePath, timeoutMs = 30000, baseDir, env } = options;
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
     throw new RangeError("timeoutMs must be a positive finite number");
   }
+  const isBinary = /\.exe$/i.test(launcherPath);
   return (args: string[]) =>
     new Promise<T3RunnerResult>((resolve, reject) => {
-      const child = spawn(nodePath ?? process.execPath, [launcherPath, "workflow", ...args], {
+      const tail = [...args, ...(baseDir ? ["--base-dir", baseDir] : [])];
+      const cmd = isBinary ? launcherPath : (nodePath ?? process.execPath);
+      const spawnArgs = isBinary ? ["workflow", ...tail] : [launcherPath, "workflow", ...tail];
+      const child = spawn(cmd, spawnArgs, {
         stdio: ["ignore", "pipe", "pipe"],
+        windowsHide: true,
+        ...(env ? { env: { ...process.env, ...env } as NodeJS.ProcessEnv } : {}),
       });
       let stdout = "";
       let stderr = "";

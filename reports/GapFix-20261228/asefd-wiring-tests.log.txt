@@ -1,0 +1,35 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/d01-config.test.mts (5 tests) 3026ms
+   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 716ms
+   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 961ms
+   ✓ D01 配置 Schema 与策略校验 > daemon host 必须回环（0.0.0.0 拒绝） 302ms
+   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 747ms
+ ✓ scripts/tests/r1-asefd-wiring.test.mts (1 test) 4983ms
+   ✓ R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止 > 端到端真实子进程验证 R1 接线 4981ms
+ ❯ scripts/tests/asefd-process-contract.test.mts (2 tests | 1 failed | 1 skipped) 61327ms
+   × D02 进程级端到端：离线收件、互斥、停止读回 > T3 不可达时 asefd 子进程仍收件入库（outbox 保持 PENDING），单实例互斥，stop 真实读回 61320ms
+     → timeout waiting for: offline inbox accepted >= 1 and outbox failed >= 1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/asefd-process-contract.test.mts > D02 进程级端到端：离线收件、互斥、停止读回 > T3 不可达时 asefd 子进程仍收件入库（outbox 保持 PENDING），单实例互斥，stop 真实读回
+Error: timeout waiting for: offline inbox accepted >= 1 and outbox failed >= 1
+ ❯ waitFor scripts/tests/asefd-process-contract.test.mts:88:9
+     86|     await sleep(250);
+     87|   }
+     88|   throw new Error("timeout waiting for: " + desc);
+       |         ^
+     89| }
+     90| 
+ ❯ scripts/tests/asefd-process-contract.test.mts:113:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 6 passed | 1 skipped (8)
+   Start at  01:35:38
+   Duration  62.22s (transform 284ms, setup 0ms, collect 487ms, tests 69.34s, environment 1ms, prepare 719ms)
+

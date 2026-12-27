@@ -186,7 +186,7 @@ async function main() {
   rmSync(bundlePath, { force: true });
   git(deliverRepo, ["bundle", "create", bundlePath, "--all"]);
   const patchPath = join(B_OUT, "delivery/b-from-scaffold.patch");
-  writeFileSync(patchPath, git(deliverRepo, ["diff", git(deliverRepo, ["rev-parse", "HEAD~1"]), finalSha], "utf8") as never, "utf8");
+  writeFileSync(patchPath, git(deliverRepo, ["diff", git(deliverRepo, ["rev-parse", "HEAD~1"]), finalSha]), "utf8");
 
   // 3. 两退化
   const m1Dir = join(B_OUT, "mutants/m1-no-concurrency-guard");

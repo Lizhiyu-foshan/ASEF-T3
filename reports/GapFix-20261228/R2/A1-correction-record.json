@@ -1,0 +1,87 @@
+{
+  "scenario": "A1",
+  "addendumKind": "DATED_CORRECTION_APPEND_ONLY_NO_OVERWRITE",
+  "recordedAtUtc": "2026-12-27T17:33:03.283Z",
+  "historicalSignaturesPreserved": true,
+  "originalSpecPath": "D:\\ASEF-T3\\reports\\Swarm\\A1-formal\\spec-package\\r1\\acceptance.json",
+  "originalSignedAcceptanceRecordUnchanged": true,
+  "rawSpecProtectedDigestValues": [
+    {
+      "id": "ac-mobile-login-single-request",
+      "value": "3f2b9a1c7e4d8f603a5c91b2e6d7048f1a9c3e5b7d208f64a1c5e9b3d702",
+      "length": 60
+    },
+    {
+      "id": "ac-expired-account-feedback",
+      "value": "8c1e5a93f704b2d6a19e3c5f7b208d4e6a1f9c3b5e702d8a64f1c3e9b5d207",
+      "length": 62
+    }
+  ],
+  "rawSpecProtectedDigestMatches": false,
+  "authoritativeProtectedDigestFromRealFile": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+  "executionMetaProtectedDigest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+  "executionMetaMatchesActualFile": true,
+  "patchSha256": "sha256:068cd00d18795db8c89e47d552798971f6f4074b7af237e241f5e9f304a10693",
+  "patchShaMatchesSignedEvidence": true,
+  "baselineSha": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "freshCandidateCommitSha": "efee2b5d57c9eb8afb56df46a0956dadea4af8f9",
+  "fullProtectedSuiteRun": {
+    "command": "node --test --test-reporter=tap test/server.test.js test/a1-protected.test.js",
+    "exitCode": 0,
+    "tap": {
+      "pass": 5,
+      "fail": 0,
+      "okLines": 5
+    },
+    "logFile": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\logs\\r2-act-0015-a1-full-protected-suite.log.txt"
+  },
+  "correctedAcceptanceBindingPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\A1-corrected-acceptance-binding.json",
+  "perAcChain": {
+    "ok": true,
+    "traceabilityPercent": 100,
+    "errors": [],
+    "rows": [
+      {
+        "acId": "ac-mobile-login-single-request",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-ac-mobile-login-single-request",
+          "suiteDigest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+          "candidateSha": "efee2b5d57c9eb8afb56df46a0956dadea4af8f9",
+          "resultIds": [
+            "res-65d217eb86c9b570773901f1a56ad98e418750fc"
+          ]
+        }
+      },
+      {
+        "acId": "ac-expired-account-feedback",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-ac-expired-account-feedback",
+          "suiteDigest": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+          "candidateSha": "efee2b5d57c9eb8afb56df46a0956dadea4af8f9",
+          "resultIds": [
+            "res-16fbb5841344415454eab12cb34715b8e499700d"
+          ]
+        }
+      }
+    ]
+  },
+  "a1TimeLimitGapAndRecheck": {
+    "originalFrozenAcHadExplicitMsField": false,
+    "note": "原冻结 AC then 文本写「进入成功状态」未把 ≤3000ms 写成显式毫秒阈值，且旧证据脚本把 location.hash='#success' 与 'success' 直接比较、2999/3000/3001 做 Node 常量比较。本次不改原冻结 AC，仅用受控延迟代理与页面首次可见时间补测并归档。",
+    "timingRecheckAllPass": true,
+    "measuredBaselineValidElapsedMs": 77.5,
+    "measuredControlled2650msElapsedMs": 2681,
+    "measuredControlled3350msElapsedMs": 3393.4,
+    "slow3350msCorrectlyRejectedByDeadlineGate": true,
+    "fullEvidencePath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\a1-timing-recheck-full.json"
+  },
+  "containmentSourceRepoBefore": {
+    "head": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+    "porcelain": ""
+  },
+  "correctionVerified": true
+}

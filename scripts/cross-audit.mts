@@ -102,7 +102,7 @@ function main(): void {
   }
   const stageArgs = argv.filter((_, index) => auditProjectIndex < 0 || index !== auditProjectIndex + 1);
   const stage = (stageArgs.find((a) => !a.startsWith("--")) ?? "M2").toUpperCase();
-  if (!/^M[0-9]$/.test(stage)) throw new Error("Invalid milestone");
+  if (!/^M\d{1,3}$/.test(stage)) throw new Error("Invalid milestone");
 
   const viaT3 = argv.includes("--via-t3");
   const fullAccess = argv.includes("--allow-full-access");

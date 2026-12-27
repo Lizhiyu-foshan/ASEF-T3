@@ -1,0 +1,21 @@
+$ D:\nodejs\node.exe D:\ASEF-T3\node_modules\vitest\vitest.mjs run scripts/tests/r2-export-reconcile-journal-a1.test.mts packages/checkrunner/tests/r2-ac-evidence.test.ts
+[cwd] D:\ASEF-T3
+[exit] 0
+[durationMs] 2269
+
+--- STDOUT ---
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/checkrunner/tests/r2-ac-evidence.test.ts (9 tests) 134ms
+ ✓ scripts/tests/r2-export-reconcile-journal-a1.test.mts (11 tests) 493ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  01:31:50
+   Duration  1.28s (transform 228ms, setup 0ms, collect 317ms, tests 627ms, environment 1ms, prepare 437ms)
+
+
+--- STDERR ---
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+

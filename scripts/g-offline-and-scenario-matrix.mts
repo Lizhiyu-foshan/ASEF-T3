@@ -171,8 +171,8 @@ const g04Direct: Record<string, any> = {
   allThree100Percent: traceA1.traceabilityPercent === 100 && traceA2.traceabilityPercent === 100 && traceB.traceabilityPercent === 100,
   affectedOldGrantEffectiveCount: oldGrantEffectiveCount,
 };
-g04Direct.ok = legacyA.ok && legacyB.ok && g04Direct.allThree100Percent && oldGrantEffectiveCount === 0 && suites["G04-contracts-impact"].ok;
-console.log("G04 summary:", JSON.stringify({ legacyTwoOfTwo: g04Direct.legacyTwoOfTwo, pcts: [traceA1.traceabilityPercent, traceA2.traceabilityPercent, traceB.traceabilityPercent], oldGrantEffectiveCount: oldGrantEffectiveCount, suiteOk: suites["G04-contracts-impact"].ok }));
+g04Direct.ok = legacyA.ok && legacyB.ok && g04Direct.allThree100Percent && oldGrantEffectiveCount === 0 && (suites["G04-contracts-impact"]?.ok === true);
+console.log("G04 summary:", JSON.stringify({ legacyTwoOfTwo: g04Direct.legacyTwoOfTwo, pcts: [traceA1.traceabilityPercent, traceA2.traceabilityPercent, traceB.traceabilityPercent], oldGrantEffectiveCount: oldGrantEffectiveCount, suiteOk: (suites["G04-contracts-impact"]?.ok === true) }));
 
 // ── G05 函数级：7 类拒绝 + 当场重跑 6 个退化 + 待签只可显示技术候选 ──
 const contractA1 = { contract_id: "task-A1", contract_digest: "sha256:" + "b".repeat(64), acceptance_criteria: [{ id: "AC-A1", given: "375px 视口", when: "单击登录一次", then: "仅一次请求且在 3 秒内进入成功页" }] };
@@ -244,7 +244,7 @@ function freshCloneOfDrill() {
 }
 function runProtected(dir: string, testRel: string) {
   const r = run(process.execPath, ["--test", "--test-reporter=tap", testRel], { cwd: dir, timeoutMs: 60000 });
-  return { exit: r.status, text: r.stdout + r.stderr };
+  return { exit: r.status ?? -1, text: r.stdout + r.stderr };
 }
 
 const sixMutants: Record<string, { baselineExit: number; mutantExit: number; caught: boolean }> = {};
@@ -310,14 +310,18 @@ for (const [name, kind] of [["B-m1-no-concurrency-guard", "concurrency"], ["B-m2
   writeFileSync(join(LOGS, `mutant-${name}.tap.txt`), mRun.text, "utf8");
   rmSync(bd, { recursive: true, force: true });
 }
-const perScenarioMutants: Record<string, boolean> = { A1: sixMutants["A1-m1-double-request"].caught && sixMutants["A1-m2-lost-expired-message"].caught, A2: sixMutants["A2-m1-old-15min-ttl"].caught && sixMutants["A2-m2-repeat-redeem"].caught, B: sixMutants["B-m1-no-concurrency-guard"].caught && sixMutants["B-m2-memory-store"].caught };
+const perScenarioMutants: Record<string, boolean> = {
+  A1: (sixMutants["A1-m1-double-request"]?.caught === true) && (sixMutants["A1-m2-lost-expired-message"]?.caught === true),
+  A2: (sixMutants["A2-m1-old-15min-ttl"]?.caught === true) && (sixMutants["A2-m2-repeat-redeem"]?.caught === true),
+  B: (sixMutants["B-m1-no-concurrency-guard"]?.caught === true) && (sixMutants["B-m2-memory-store"]?.caught === true),
+};
 const caughtTotal = Object.values(sixMutants).filter((m) => m.caught).length;
 
 const g05 = {
   sevenRejections: g05SevenRejections, allSevenRejected, pendingOnlyCandidateBeforeHumanSign,
   freshReRunSixMutants: sixMutants, perScenarioAtLeastTwoCaught: perScenarioMutants, totalMutantsCaughtFresh: caughtTotal,
-  suiteOk: suites["G05-quality"].ok,
-  ok: allSevenRejected && pendingOnlyCandidateBeforeHumanSign && Object.values(perScenarioMutants).every(Boolean) && caughtTotal >= 6 && suites["G05-quality"].ok,
+  suiteOk: (suites["G05-quality"]?.ok === true),
+  ok: allSevenRejected && pendingOnlyCandidateBeforeHumanSign && Object.values(perScenarioMutants).every(Boolean) && caughtTotal >= 6 && (suites["G05-quality"]?.ok === true),
 };
 console.log("G05 ok=", g05.ok, "sixMutants=", JSON.stringify(sixMutants));
 
@@ -325,8 +329,8 @@ console.log("G05 ok=", g05.ok, "sixMutants=", JSON.stringify(sixMutants));
 const a2Handover = JSON.parse(readFileSync(join(ROOT, "reports/Swarm/A2-handover/evidence.json"), "utf8"));
 const bSum = JSON.parse(readFileSync(join(ROOT, "reports/Swarm/B-run/b-execution-summary.json"), "utf8"));
 const g06: Record<string, any> = {
-  suiteOk: suites["G06-writer-handover"].ok,
-  unauthorizedWritesBlockedBySuite: suites["G06-writer-handover"].ok,
+  suiteOk: (suites["G06-writer-handover"]?.ok === true),
+  unauthorizedWritesBlockedBySuite: (suites["G06-writer-handover"]?.ok === true),
   singleWriterPerTaskVerifiedBySuiteAndEvidence: a2Handover.allPass === true && a2Handover.handoffAB_KimiToOpenCode?.oldPackageWriteAuthorityAfterHandoff === false && a2Handover.handoffAB_KimiToOpenCode?.oldWriterToolgateEditBlocked === true,
   bOverlapMs: bSum.parallelProof.overlapMs, bMaxConcurrent: bSum.parallelProof.maxConcurrentActive, bIntegratorCount: bSum.parallelProof.integratorCount,
   bTwoTaskOverlapWithSingleIntegrator: bSum.parallelProof.overlapMs > 0 && bSum.parallelProof.maxConcurrentActive === 2 && bSum.parallelProof.integratorCount === 1,
@@ -342,10 +346,10 @@ const a1Remote0 = a1Acc.scopeBoundary?.remotePushOrMergeOrDeploy === 0;
 const a2Remote0 = a2Acc.scopeBoundary?.noPushNoMergeNoDeploy === true;
 const bRemote0 = bSum.boundaries?.remoteBusinessPush === 0 && bSum.boundaries?.mergeToRemote === 0 && bSum.boundaries?.deploy === 0;
 const g08 = {
-  suiteOk: suites["G08-control-cap"].ok,
-  exportModeRemoteWriteMergeDeployZero: a1Remote0 && a2Remote0 && bRemote0 && suites["G08-control-cap"].ok,
+  suiteOk: (suites["G08-control-cap"]?.ok === true),
+  exportModeRemoteWriteMergeDeployZero: a1Remote0 && a2Remote0 && bRemote0 && (suites["G08-control-cap"]?.ok === true),
   details: { a1Remote0, a2Remote0, bRemote0 },
-  ok: suites["G08-control-cap"].ok && a1Remote0 && a2Remote0 && bRemote0,
+  ok: (suites["G08-control-cap"]?.ok === true) && a1Remote0 && a2Remote0 && bRemote0,
 };
 
 const out = {

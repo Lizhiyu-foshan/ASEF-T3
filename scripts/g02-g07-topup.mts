@@ -154,7 +154,8 @@ async function rerunG07Authoritative() {
       out.tables = tables;
       const obTable = tables.find((t) => t.toLowerCase().includes("outbox"));
       if (obTable) {
-        out.outboxByState = db.prepare(`SELECT state, COUNT(*) as c FROM ${obTable} GROUP BY state`).all();
+        // DEV-033 R2：outbox 表列名为 status（旧写 state 会抛 no such column: state）
+        out.outboxByStatus = db.prepare(`SELECT status, COUNT(*) as c FROM ${obTable} GROUP BY status`).all();
       }
     } finally { db.close(); }
     return out;
@@ -280,6 +281,8 @@ async function rerunG07Authoritative() {
       && new Set(runsAfterObserve.map((r) => r.runId)).size === droppedFiles.length
       && runsAfterObserve.length === runsAtTarget.length
       && ev.restartRecoveryAndCatchUp.stopConfirmedByReadbackBothTimes
+      && !(ev.restartRecoveryAndCatchUp.sqliteOutboxBeforeDaemonStop as { readError?: unknown }).readError
+      && !(ev.restartRecoveryAndCatchUp.sqliteOutboxAfterDaemonStop as { readError?: unknown }).readError
     );
 
     writeFileSync(join(OUT, "g07-live-drill.json"), JSON.stringify(ev, null, 2), "utf8");

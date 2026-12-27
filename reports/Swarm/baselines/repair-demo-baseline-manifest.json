@@ -1,0 +1,18 @@
+{
+  "baseCommit": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "bundlePath": "reports/Swarm/baselines/repair-demo-baseline-10bb2cf.bundle",
+  "bundleSha256": "sha256:87ec2e54ebfdc335458f5f59610af1704ad0a7eaa08e9b5bf2b90b3ccc30fbb4",
+  "nodeEngine": ">=22.5 (node:sqlite)",
+  "baselineTestCommand": "node --test test/server.test.js",
+  "initCommand": "npx tsx scripts/init-repair-demo-baseline.mts --target <dir>",
+  "fileCount": 6,
+  "fileBlobSha256": {
+    "README.md": "sha256:6fb8b0728774c157cdcedb22c6ca16fe0e7df7579fa718ace8e2612fa0351e37",
+    "package.json": "sha256:739c930513af60dd6f4e53d7da36fdbce7a21ffc6dcb4251baedbac6c9115c7e",
+    "src/server.js": "sha256:cb48607d9a7628636cf1c9cf789444304f0995147601bcd91391a0d6f9c26fae",
+    "test/server.test.js": "sha256:98368326cd5e0cc78e9a581972dcd8851e999e16a350356072c48a86017b132b",
+    "web/app.js": "sha256:1ea60847891db16f9afaa6598dd640e6f51355caf51ead7c64ccd1e4d01f8054",
+    "web/login.html": "sha256:c8ec955318b636e8a23057dd7f28190374b77be30ca6caeb4d93f9d6d3eca49c"
+  },
+  "note": "从该 bundle 可脱离 D:/ASEF-drill 完整重建 A1/A2 基线；A1 补丁 sha256 见 A1 acceptance-record.json"
+}

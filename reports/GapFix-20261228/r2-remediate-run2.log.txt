@@ -1,0 +1,42 @@
+{
+  "protectedHistoricalFilesUnchanged": true,
+  "drillSourceRepoUnchanged": true,
+  "exportAndR2UnitVitestExit": 0,
+  "a1CorrectionVerified": true,
+  "a1TimingAllPass": true,
+  "a2CorrectionVerified": true,
+  "bStrictChainOk": false,
+  "bCleanUnpackTestsOk": true,
+  "g09EvalPass": true,
+  "g09Neg": {
+    "emptyReceiptConfirmedBlocked": true,
+    "unacknowledgedOutboxBlockedDespiteZeroT3Questions": true,
+    "humanApprovedDecisionsListedSeparatelyWithReceipts": true
+  },
+  "recheckReportSummary": {
+    "overallStatus": "待验收",
+    "summary": {
+      "total": 9,
+      "pass": 8,
+      "fail": 1,
+      "notRun": 0
+    },
+    "perItem": [
+      "G01:PASS",
+      "G02:PASS",
+      "G03:PASS",
+      "G04:FAIL",
+      "G05:PASS",
+      "G06:PASS",
+      "G07:PASS",
+      "G08:PASS",
+      "G09:PASS"
+    ],
+    "writtenPaths": {
+      "json": "D:\\ASEF-T3\\reports\\Swarm\\G-matrix\\recheck\\g01-g09-matrix-recheck.json",
+      "md": "D:\\ASEF-T3\\reports\\Swarm\\G-matrix\\recheck\\G01-G09-REPORT-recheck.md",
+      "specMd": "D:\\ASEF-T3\\specs\\G01-G09-Recheck-2026-12-27.md"
+    },
+    "signedMatrixUnchanged": true
+  }
+}

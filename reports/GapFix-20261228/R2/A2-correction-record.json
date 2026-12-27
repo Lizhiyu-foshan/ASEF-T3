@@ -1,0 +1,109 @@
+{
+  "scenario": "A2",
+  "baseShaUsed": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "baseNote": "A2 补丁仅改 src/server.js，在基线 10bb2cf 上干净应用且与 f000647 上 src/server.js 内容一致；A1 差异仅在 web/app.js，不影响重置接口测试",
+  "addendumKind": "DATED_CORRECTION_APPEND_ONLY_NO_OVERWRITE",
+  "recordedAtUtc": "2026-12-27T17:33:13.657Z",
+  "historicalSignaturesPreserved": true,
+  "originalSpecPath": "D:\\ASEF-T3\\reports\\Swarm\\A2-run\\spec-packages\\repair-demo\\a2-reset-10min\\r2\\acceptance.json",
+  "rawSpecProtectedDigestValues": [
+    {
+      "id": "AC-RESET-TTL-VALUE",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "AC-RESET-TTL-BOUNDARY",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "AC-RESET-ONCE-REDEEM",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "AC-RESET-CONCURRENT-REDEEM",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "rawSpecProtectedDigestMismatchReasons": [
+    "值不是 sha256:<64hex> 标准格式（缺 sha256: 前缀）",
+    "去掉前缀后的哈希 e3b0c442… 对应空文件内容 SHA-256，与实际保护测试文件非空内容不符"
+  ],
+  "rawSpecProtectedDigestMatches": false,
+  "authoritativeProtectedDigestFromRealFile": "sha256:d3f5029a38474898dc26c1c09e6f9b798be7f6b0dae78cc3a183deacd4a4a4b7",
+  "executionMetaProtectedDigest": "sha256:d3f5029a38474898dc26c1c09e6f9b798be7f6b0dae78cc3a183deacd4a4a4b7",
+  "executionMetaMatchesActualFile": true,
+  "patchSha256": "sha256:c75b78ec8328a6363111da5e7008450e5298a31624c389539415ed4b6bfd57f7",
+  "freshCandidateCommitSha": "d046d8fa37771369331ffd5b48eed414d94b65eb",
+  "fullProtectedSuiteRun": {
+    "command": "node --test --test-reporter=tap test/reset-a2-protected.test.js",
+    "exitCode": 0,
+    "tap": {
+      "pass": 5,
+      "fail": 0,
+      "okLines": 5
+    },
+    "logFile": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\logs\\r2-act-0019-a2-full-protected-suite.log.txt"
+  },
+  "correctedAcceptanceBindingPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R2\\A2-corrected-acceptance-binding.json",
+  "perAcChain": {
+    "ok": true,
+    "traceabilityPercent": 100,
+    "errors": [],
+    "rows": [
+      {
+        "acId": "AC-RESET-TTL-VALUE",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-RESET-TTL-VALUE",
+          "suiteDigest": "sha256:d3f5029a38474898dc26c1c09e6f9b798be7f6b0dae78cc3a183deacd4a4a4b7",
+          "candidateSha": "d046d8fa37771369331ffd5b48eed414d94b65eb",
+          "resultIds": [
+            "res-2362e5aa8f718addd67b34f5b026fa35bd900210"
+          ]
+        }
+      },
+      {
+        "acId": "AC-RESET-TTL-BOUNDARY",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-RESET-TTL-BOUNDARY",
+          "suiteDigest": "sha256:d3f5029a38474898dc26c1c09e6f9b798be7f6b0dae78cc3a183deacd4a4a4b7",
+          "candidateSha": "d046d8fa37771369331ffd5b48eed414d94b65eb",
+          "resultIds": [
+            "res-00f2ace11f8c68eab8c030ebb62f7a96ceafb962"
+          ]
+        }
+      },
+      {
+        "acId": "AC-RESET-ONCE-REDEEM",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-RESET-ONCE-REDEEM",
+          "suiteDigest": "sha256:d3f5029a38474898dc26c1c09e6f9b798be7f6b0dae78cc3a183deacd4a4a4b7",
+          "candidateSha": "d046d8fa37771369331ffd5b48eed414d94b65eb",
+          "resultIds": [
+            "res-69d9521c4c6c9fbecd44d59f5ad84a7dc3989f8c"
+          ]
+        }
+      },
+      {
+        "acId": "AC-RESET-CONCURRENT-REDEEM",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-RESET-CONCURRENT-REDEEM",
+          "suiteDigest": "sha256:d3f5029a38474898dc26c1c09e6f9b798be7f6b0dae78cc3a183deacd4a4a4b7",
+          "candidateSha": "d046d8fa37771369331ffd5b48eed414d94b65eb",
+          "resultIds": [
+            "res-974a958d98dd54061a6f756802094724ba7f28c2"
+          ]
+        }
+      }
+    ]
+  },
+  "containmentSourceRepoAfterSnapshotCheckedAtEnd": true,
+  "correctionVerified": true
+}

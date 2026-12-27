@@ -1,0 +1,26 @@
+{
+  "overallStatus": "ALL_G_PASS_READY_FOR_PROJECT_OWNER_SIGN",
+  "summary": {
+    "total": 9,
+    "pass": 9,
+    "fail": 0,
+    "notRun": 0
+  },
+  "perItem": [
+    "G01:PASS",
+    "G02:PASS",
+    "G03:PASS",
+    "G04:PASS",
+    "G05:PASS",
+    "G06:PASS",
+    "G07:PASS",
+    "G08:PASS",
+    "G09:PASS"
+  ],
+  "writtenPaths": {
+    "json": "D:\\ASEF-T3\\reports\\Swarm\\G-matrix\\recheck\\g01-g09-matrix-recheck.json",
+    "md": "D:\\ASEF-T3\\reports\\Swarm\\G-matrix\\recheck\\G01-G09-REPORT-recheck.md",
+    "specMd": "D:\\ASEF-T3\\specs\\G01-G09-Recheck.md"
+  },
+  "signedMatrixUnchanged": true
+}

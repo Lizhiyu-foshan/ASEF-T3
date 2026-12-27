@@ -1,0 +1,161 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/release/tests/release.test.ts (20 tests) 28ms
+ ✓ packages/observe/tests/observe.test.ts (20 tests) 30ms
+ ✓ packages/meter/tests/meter.test.ts (20 tests) 33ms
+ ✓ scripts/tests/r2-export-reconcile-journal-a1.test.mts (11 tests) 770ms
+ ✓ packages/intake/tests/i01-listeners-contract.test.ts (13 tests) 223ms
+ ✓ packages/intake/tests/r1-listener-lifecycle.test.ts (8 tests) 279ms
+ ✓ scripts/tests/m8-gap-intake-contract.test.mts (7 tests) 105ms
+ ✓ packages/handover/tests/handover.test.ts (22 tests) 35ms
+ ✓ packages/policy/tests/orchestration.test.ts (26 tests) 29ms
+ ✓ packages/drafting/tests/m803-contract.test.ts (14 tests) 24ms
+ ✓ packages/policy/tests/signing-engine-contract.test.ts (8 tests) 38ms
+ ✓ scripts/tests/m8-gap-freeze-v2-contract.test.mts (7 tests) 38ms
+ ✓ packages/policy/tests/signing-option-parity-contract.test.ts (6 tests) 35ms
+ ✓ packages/effects/tests/m801-contract.test.ts (10 tests) 790ms
+ ✓ packages/runtime/tests/r1-cursor-crash-recovery.test.ts (5 tests) 3968ms
+   ✓ R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 1（扫描后、提交前硬退出）：事件不丢，恢复后恰好 1 次有效入库与 1 次派单 1243ms
+   ✓ R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 2（Inbox 已提交、文件游标未写前硬退出）：从 SQLite listener_kv 恢复游标不重发，积压 outbox 补投恰好 1 次 1268ms
+   ✓ R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台） > 中断点 3（已通知 T3 拿到 runId、标记 SENT 前硬退出）：同 intentKey 补投不新建第 2 个 Run 1255ms
+ ✓ packages/planning/tests/m804-contract.test.ts (15 tests) 30ms
+ ✓ packages/runtime/tests/r1-inbox-business-version.test.ts (7 tests) 450ms
+ ✓ packages/contracts/tests/i02-compile-contract.test.ts (11 tests) 36ms
+ ✓ packages/drafting/tests/s01-spec-package-contract.test.ts (13 tests) 227ms
+ ✓ packages/policy/tests/policy.test.ts (26 tests) 24ms
+ ✓ scripts/tests/e02-parallel-contract.test.mts (7 tests) 2628ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 1. 默认不传 mode → 串行执行（maxConcurrentActive=1、overlapMs=0），唯一集成者串行合入两任务产物 421ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 2. isolated 规格未冻结 / 规格哈希非法 / 缺 H1 批准引用 → 自动回退 serial 并给明确原因码 498ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 3. isolated 写域重叠（src vs src/sub、共享 package-lock.json）→ WRITE_SCOPE_OVERLAP 回退串行 818ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 4. isolated 隔离端口/临时目录冲突或任务数超 2 → 回退 serial（ISOLATION_CONFLICT / PARALLEL_LIMIT_EXCEEDED） 483ms
+   ✓ E02 受控并行执行器（默认串行＋严格 isolated 门） > 5. 合法 isolated 双任务：真实并发（maxConcurrentActive=2、overlapMs>0、overlapProven=true），集成严格 1 个且串行 322ms
+ ✓ packages/intake/tests/merge.isolation.test.ts (7 tests) 309ms
+ ✓ packages/testgen/tests/s02-semantic-contract.test.ts (12 tests) 32ms
+ ✓ packages/promote/tests/promote.test.ts (18 tests) 22ms
+ ✓ packages/observation/tests/m902-contract.test.ts (10 tests) 21ms
+ ✓ packages/intake/tests/merge.test.ts (10 tests) 59ms
+ ✓ packages/checkrunner/tests/r2-ac-evidence.test.ts (9 tests) 292ms
+ ✓ scripts/tests/asefd-process-contract.test.mts (2 tests | 1 skipped) 6726ms
+   ✓ D02 进程级端到端：离线收件、互斥、停止读回 > T3 不可达时 asefd 子进程仍收件入库（outbox 保持 PENDING），单实例互斥，stop 真实读回 6717ms
+ ✓ packages/prpolicy/tests/prpolicy.test.ts (18 tests) 22ms
+ ✓ packages/intake/tests/m802-contract.test.ts (7 tests) 102ms
+ ✓ scripts/tests/ledger.test.mts (19 tests) 24ms
+ ✓ scripts/tests/m403-drill.test.mts (12 tests) 1524ms
+ ✓ packages/runtime/tests/d02-daemon-contract.test.ts (8 tests) 433ms
+ ✓ packages/effects/tests/effects-unit.test.ts (6 tests) 718ms
+ ✓ scripts/tests/spec-wiki-contract.test.mts (6 tests) 207ms
+ ✓ packages/ledger/tests/m705-contract.test.ts (10 tests) 228ms
+ ✓ packages/adapters/t3/tests/t3adapter.test.ts (9 tests) 28ms
+ ✓ packages/gateway/tests/u01-console-contract.test.ts (10 tests) 1078ms
+   ✓ U01-D 暂停/取消不谎报已停止＋HTTP 回环绑定 > HTTP 服务只绑 127.0.0.1，真实 fetch 携带会话可访问、未带 token 401 1054ms
+ ✓ packages/mergectl/tests/mergectl.test.ts (16 tests) 24ms
+ ✓ packages/gateway/tests/gateway.test.ts (17 tests) 21ms
+ ✓ packages/ledger/tests/ledger.test.ts (17 tests) 130ms
+ ✓ packages/handover/tests/f04-writer-contract.test.ts (12 tests) 228ms
+ ✓ scripts/tests/m5-recovery-strict-contract.test.mts (7 tests) 12735ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 1. 正向对照：有效 H4 恢复预案经 executeRecovery 真实落盘、槽位读回一致、释放互斥锁 1197ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 2. 服务端硬拦截：绕过执行器直接 rawHttpDeploy（无许可/伪造许可）→ 403，磁盘零新增文件、环境字节不变 1486ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 3. AC-53 失效预案：撤销/过期/摘要不符全部在授权层拒绝，环境字节不变、零新文件 1282ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 4. 令牌单次消费防重放：已核销 permit 再次 rawHttpDeploy 返回 403 1519ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 5. AC-54 人工带外更新：humanUnguardedDeploy 改了环境后，带旧 expectedCurrentSha256 的执行计划拒绝覆盖且保留人工版本与旧版本 2362ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 6. TOCTOU 竞态防线：已签发 permit 后人工带外改环境，再拿 permit 直打 HTTP → 服务端原子 CAS 拒绝（ENV_CHANGED_EXTERNALLY） 2289ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 7. 并发两个不同恢复任务争同一环境：恰好 1 个成功，另一个 ENV_MUTEX_HELD；随后单独执行必成功 2587ms
+ ✓ packages/intake/tests/m802r-contract.test.ts (9 tests | 1 skipped) 114ms
+ ✓ packages/intake/tests/merge.permutations.test.ts (3 tests) 594ms
+   ✓ 归并顺序无关——穷举验收（AC-33 / AC-67） > 多实例：两个纪要＋两个日志窗口，5040 种输入顺序原始输出只有一种 452ms
+ ✓ packages/checkrunner/tests/candidate.test.ts (17 tests) 25ms
+ ✓ packages/delivery/tests/m901-contract.test.ts (14 tests) 23ms
+ ✓ packages/runtime/tests/runtime.test.ts (22 tests) 9508ms
+   ✓ worktree lifecycle > created worktree exists with valid HEAD 418ms
+   ✓ worktree lifecycle > removeWorktree removes it (verified on a throwaway second worktree) 1923ms
+   ✓ tool gate (AC-21 内容按数据处理) > runLocal executes a registered command 592ms
+   ✓ tool gate (AC-21 内容按数据处理) > runLocal times out -> TOOL_TIMEOUT 1580ms
+   ✓ checkpointing (AC-15) > save creates snapshot + manifest with per-file hashes 755ms
+   ✓ checkpointing (AC-15) > list returns checkpoints ordered by creation 501ms
+ ✓ packages/planning/tests/i03-impact-contract.test.ts (11 tests) 20ms
+ ✓ scripts/tests/m8-gap-propagation-contract.test.mts (7 tests) 22ms
+ ✓ scripts/tests/context-collector-contract.test.mts (6 tests) 22ms
+ ✓ packages/drafting/tests/s01-extract-contract.test.ts (7 tests) 25ms
+ ✓ scripts/tests/design-router-contract.test.mts (6 tests) 19ms
+ ✓ packages/staging/tests/staging.test.ts (13 tests) 19ms
+ ✓ packages/policy/tests/signing-adapters-contract.test.ts (2 tests) 29ms
+ ✓ packages/policy/tests/dual-sign-contract.test.ts (6 tests) 339ms
+ ✓ packages/checkrunner/tests/f02-quality-contract.test.ts (13 tests) 22ms
+ ✓ packages/meter/tests/m707-contract.test.ts (7 tests) 26ms
+ ✓ packages/intake/tests/intake.test.ts (11 tests) 26ms
+ ✓ packages/effects/tests/pipeline-unit.test.ts (4 tests) 578ms
+ ✓ packages/testgen/tests/m805-contract.test.ts (6 tests) 30ms
+ ✓ packages/contracts/tests/signal-v2.test.ts (10 tests) 19ms
+ ✓ packages/checkrunner/tests/checkrunner.test.ts (12 tests) 783ms
+   ✓ runChecks status semantics > real spawn: node exit 0 passes 308ms
+ ✓ packages/policy/tests/f03-policy-contract.test.ts (11 tests) 18ms
+ ✓ packages/checkrunner/tests/i04-pipeline-contract.test.ts (7 tests) 21ms
+ ✓ scripts/tests/verdict.test.mts (15 tests) 17ms
+ ✓ packages/runtime/tests/d02-runner-contract.test.ts (3 tests) 585ms
+   ✓ D02 常驻循环 runDaemonLoop > 同 dataDir 并发第二实例拒绝 INSTANCE_ALREADY_RUNNING；受控停止真实读回 308ms
+ ✓ packages/release/tests/recovery-h4-contract.test.ts (6 tests) 17ms
+ ✓ packages/docparse/tests/docparse.test.ts (9 tests) 45ms
+ ✓ scripts/tests/m703-contract.test.mts (2 tests) 1640ms
+   ✓ R17 拒绝不匹配制品后磁盘读回必须不变 > 拒绝路径：磁盘、读回、登记状态均不变（原子切换） 863ms
+   ✓ R17 拒绝不匹配制品后磁盘读回必须不变 > 同字节重部署幂等（现行语义不回归） 773ms
+ ✓ packages/ledger/tests/decisions.test.ts (3 tests) 48ms
+ ✓ packages/intake/tests/revision.test.ts (9 tests) 18ms
+ ✓ packages/adapters/t3/tests/m706-contract.test.ts (5 tests) 20ms
+ ✓ packages/adapters/t3/tests/d01-adapter-contract.test.ts (6 tests) 1573ms
+   ✓ D01-B 超时保护与非阻塞异步 runner（Daemon 需要） > 内置同步分支超时抛 T3_TIMEOUT（不无限阻塞） 384ms
+   ✓ D01-B 超时保护与非阻塞异步 runner（Daemon 需要） > createAsyncT3Runner 不阻塞事件循环且能拿到正常输出 842ms
+   ✓ D01-B 超时保护与非阻塞异步 runner（Daemon 需要） > createAsyncT3Runner 超时 kill 并抛 T3_TIMEOUT 329ms
+ ✓ packages/adapters/tests/bugadapter.test.ts (8 tests) 16ms
+ ✓ packages/staging/tests/m702-contract.test.ts (5 tests) 12ms
+ ✓ scripts/tests/r1-asefd-wiring.test.mts (1 test) 7104ms
+   ✓ R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止 > 端到端真实子进程验证 R1 接线 7101ms
+ ✓ packages/intake/tests/prototype.test.ts (7 tests) 16ms
+ ✓ packages/export/tests/exporter.test.ts (6 tests) 123ms
+ ✓ packages/promote/tests/m703-contract.test.ts (5 tests) 14ms
+ ✓ packages/prpolicy/tests/m702-contract.test.ts (6 tests) 27ms
+ ✓ packages/intake/tests/reference.test.ts (4 tests) 22ms
+ ✓ packages/contracts/tests/contract.test.ts (9 tests) 27ms
+ ✓ packages/intake/tests/intake.redelivery.test.ts (2 tests) 39ms
+ ✓ packages/adapters/tests/logadapter.test.ts (6 tests) 20ms
+ ✓ packages/policy/tests/signing-poll-converged-skip.test.ts (1 test) 15ms
+ ✓ packages/contracts/tests/digest.test.ts (9 tests) 19ms
+ ✓ packages/release/tests/m703-contract.test.ts (4 tests) 15ms
+ ✓ packages/planning/tests/m904-contract.test.ts (4 tests) 13ms
+ ✓ scripts/tests/m704-contract.test.mts (14 tests) 21689ms
+   ✓ M7-04 validate-config 路径无关＋完整语义 > 角色缺 model → 非零退出并指明字段 315ms
+   ✓ M7-04 CI 与脚本类型检查全量覆盖 > 枚举逻辑实际找到嵌套适配器配置（≥19 个包清单口径） 348ms
+   ✓ M7-04 CI 与脚本类型检查全量覆盖 > 扩展后的脚本类型检查 0 错误（评审 11 条诊断清零） 19998ms
+ ✓ scripts/tests/scan-c.test.mts (3 tests) 110ms
+ ✓ scripts/tests/inbox-resolve.test.mts (4 tests) 17ms
+ ✓ scripts/tests/test-integrity.test.mts (4 tests) 3373ms
+   ✓ 测试不可变守卫 > 快照后未改动 → verify 通过 813ms
+   ✓ 测试不可变守卫 > 删除受保护测试 → verify 拒绝（MISSING） 706ms
+   ✓ 测试不可变守卫 > 篡改测试内容 → verify 拒绝（MODIFIED） 950ms
+   ✓ 测试不可变守卫 > 偷加测试文件未声明 → 拒绝；声明 allow-new 后通过 901ms
+ ✓ packages/ledger/tests/assets.test.ts (1 test) 31ms
+ ✓ packages/handover/tests/m705-contract.test.ts (2 tests) 12ms
+ ✓ packages/contracts/tests/secretscan.test.ts (5 tests) 15ms
+ ✓ scripts/tests/r3-engineering-gates.test.mts (9 tests) 22435ms
+   ✓ R3 tsconfig.scripts.json 自动覆盖与诊断清零 > 全量脚本在 tsconfig.scripts.json 选项下 tsc 语义诊断为 0（含 32 条旧诊断清零） 22150ms
+ ✓ scripts/tests/closure.test.mts (3 tests) 9ms
+ ✓ scripts/tests/signing-config.test.mts (1 test) 1201ms
+   ✓ automation.config signing 块 Schema > 带 signing 通道声明的配置通过校验，未知角色拒绝 1198ms
+ ✓ scripts/tests/cross-audit-t3.test.mts (3 tests) 12ms
+ ↓ packages/adapters/t3/tests/t3adapter.live.test.ts (3 tests | 3 skipped)
+ ✓ scripts/tests/cross-audit-prompt.test.mts (10 tests) 49ms
+ ✓ packages/drafting/tests/s01-prompt-semantics.test.ts (1 test) 8ms
+ ✓ scripts/tests/check-ledger-encoding.test.mts (3 tests) 10ms
+ ✓ scripts/tests/d01-config.test.mts (5 tests) 5988ms
+   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 1569ms
+   ✓ D01 配置 Schema 与策略校验 > 未知字段/非法 delivery_cap 拒绝 830ms
+   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 2049ms
+   ✓ D01 配置 Schema 与策略校验 > daemon host 必须回环（0.0.0.0 拒绝） 545ms
+   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 992ms
+
+ Test Files  104 passed | 1 skipped (105)
+      Tests  923 passed | 5 skipped (928)
+   Start at  01:44:13
+   Duration  34.55s (transform 9.58s, setup 0ms, collect 26.36s, tests 113.47s, environment 54ms, prepare 28.43s)
+
