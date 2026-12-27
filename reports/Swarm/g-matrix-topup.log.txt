@@ -1,0 +1,5 @@
+G02 ROBOT TOPUP pass= true allG02Pass= true
+Error: timeout waiting for: iso T3 up
+    at waitFor (D:\ASEF-T3\scripts\g02-g07-topup.mts:29:9)
+    at async rerunG07Authoritative (D:\ASEF-T3\scripts\g02-g07-topup.mts:170:5)
+    at async main (D:\ASEF-T3\scripts\g02-g07-topup.mts:296:3)

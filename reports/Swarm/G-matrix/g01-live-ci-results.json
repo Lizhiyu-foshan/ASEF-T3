@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-27T14:54:41.394Z",
+  "commitChecked": "584a47e5b3bf7b2bda65e1eebf7c12f8d22424a7",
+  "ci": {
+    "checked": true,
+    "runId": 52125705255,
+    "headSha": "584a47e5b3bf7b2bda65e1eebf7c12f8d22424a7",
+    "runStatus": "completed",
+    "runConclusion": "success",
+    "jobs": [
+      {
+        "name": "typecheck",
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "vitest (windows-latest)",
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "vitest (macos-latest)",
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "vitest (ubuntu-latest)",
+        "conclusion": "success",
+        "status": "completed"
+      }
+    ],
+    "successCount": 4,
+    "totalJobs": 4,
+    "fourOfFour": true
+  },
+  "liveTests": {
+    "githubIssuesLive": {
+      "exit": 0,
+      "passed": 9,
+      "failed": 0,
+      "total": 9,
+      "success": true,
+      "newRunsCreatedCount": 0,
+      "leakedQuestionsDetected": 0,
+      "cancelledLeakRunIds": [],
+      "openQuestionsAfterCleanup": [],
+      "preexistingQuestionsCount": 0
+    },
+    "asefdLiveT3Recovery": {
+      "exit": 0,
+      "passed": 2,
+      "failed": 0,
+      "total": 2,
+      "success": true,
+      "newRunsCreatedCount": 2,
+      "leakedQuestionsDetected": 0,
+      "cancelledLeakRunIds": [],
+      "openQuestionsAfterCleanup": [],
+      "preexistingQuestionsCount": 0
+    },
+    "t3AdapterLive": {
+      "exit": 0,
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success": true,
+      "newRunsCreatedCount": 0,
+      "leakedQuestionsDetected": 0,
+      "cancelledLeakRunIds": [],
+      "openQuestionsAfterCleanup": [],
+      "preexistingQuestionsCount": 0
+    }
+  },
+  "allLivePassAndZeroOpenQuestions": true
+}

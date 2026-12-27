@@ -1,0 +1,20 @@
+{
+  "overallStatus": "待验收",
+  "summary": {
+    "total": 9,
+    "pass": 7,
+    "fail": 2,
+    "notRun": 0
+  },
+  "perItem": [
+    "G01:PASS",
+    "G02:FAIL",
+    "G03:PASS",
+    "G04:PASS",
+    "G05:PASS",
+    "G06:PASS",
+    "G07:FAIL",
+    "G08:PASS",
+    "G09:PASS"
+  ]
+}

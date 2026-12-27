@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-27T14:35:28.732Z",
+  "isolatedFromSharedT3_3773": true,
+  "baselineOnlineDelivery": {
+    "acceptedBeforeOutage": 1,
+    "sentBeforeOutage": 1
+  },
+  "closePageScenario": {
+    "edgeKilledPid": 15868,
+    "daemonStillRunningAfterPageClose": true,
+    "acceptedAfterPageClose": 2,
+    "note": "Headless 页面进程被物理关闭后 Daemon 继续运行并确认新收件"
+  },
+  "t3PhysicalStop": {
+    "taskkillExecutedOnIsolatedPid": 8128,
+    "cliWorkflowListStatusWhileDown": 1,
+    "t3PhysicallyDownConfirmed": true,
+    "daemonStillRunningWhileT3Down": true
+  },
+  "t3OutageAccumulation": {
+    "acceptedBeforeT3Outage": 2,
+    "acceptedDuringOutage": 4,
+    "outboxSentBeforeOutage": 2,
+    "outboxSentDuringOutage": 2,
+    "zeroLostConfirmedEvents": true,
+    "zeroFalseDeliveryWhileDown": true
+  },
+  "duplicateStartRejected": {
+    "exitCode": 4,
+    "hasInstanceAlreadyRunningCode": true
+  },
+  "restartRecoveryAndCatchUp": {
+    "stop1Code": "STOP_CONFIRMED_BY_READBACK",
+    "stop2Code": "STOP_CONFIRMED_BY_READBACK",
+    "stopConfirmedByReadbackBothTimes": true,
+    "finalTotals": {
+      "accepted": 0,
+      "duplicate": 0,
+      "quarantined": 0,
+      "outboxCreated": 0,
+      "outboxSent": 0,
+      "outboxFailed": 0,
+      "failedBatches": 0
+    },
+    "totalAcceptedEvents": 0,
+    "outboxSentCount": 0,
+    "outboxFailedRemaining": 0,
+    "realWorkflowRunsCreatedOnIsolatedT3": 4,
+    "distinctRunIdsOnIsolatedT3": 4,
+    "zeroDuplicateDispatch": true,
+    "note": "同一隔离 T3 Server 上所有 Run 均由 asefd outbox 产生（该隔离实例为本测试专用新建）"
+  },
+  "ok": true,
+  "cleanedUpIsolatedHome": true
+}

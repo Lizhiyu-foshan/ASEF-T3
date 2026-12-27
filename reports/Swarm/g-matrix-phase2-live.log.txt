@@ -1,0 +1,37 @@
+G02 DONE allLocalAndAuthorizedPass= false github restore= {"attempt":1,"archivedRestoredToTrue":true,"titleRestoredExact":true,"issueNumber":6,"verifiedTitle":"[M8-06 E2E] login case review findings write-back","expectedOriginalTitle":"[M8-06 E2E] login case review findings write-back"} remoteChangeObserved= true
+G07 DRILL DONE ok= true {
+  "outage": {
+    "acceptedBeforeT3Outage": 2,
+    "acceptedDuringOutage": 4,
+    "outboxSentBeforeOutage": 2,
+    "outboxSentDuringOutage": 2,
+    "zeroLostConfirmedEvents": true,
+    "zeroFalseDeliveryWhileDown": true
+  },
+  "catchUp": {
+    "stop1Code": "STOP_CONFIRMED_BY_READBACK",
+    "stop2Code": "STOP_CONFIRMED_BY_READBACK",
+    "stopConfirmedByReadbackBothTimes": true,
+    "finalTotals": {
+      "accepted": 0,
+      "duplicate": 0,
+      "quarantined": 0,
+      "outboxCreated": 0,
+      "outboxSent": 0,
+      "outboxFailed": 0,
+      "failedBatches": 0
+    },
+    "totalAcceptedEvents": 0,
+    "outboxSentCount": 0,
+    "outboxFailedRemaining": 0,
+    "realWorkflowRunsCreatedOnIsolatedT3": 4,
+    "distinctRunIdsOnIsolatedT3": 4,
+    "zeroDuplicateDispatch": true,
+    "note": "同一隔离 T3 Server 上所有 Run 均由 asefd outbox 产生（该隔离实例为本测试专用新建）"
+  },
+  "dup": {
+    "exitCode": 4,
+    "hasInstanceAlreadyRunningCode": true
+  }
+}
+ALL LIVE DRILLS COMPLETE

@@ -1,0 +1,4 @@
+ReferenceError: readdirSync is not defined
+    at readOutboxSqlite (D:\ASEF-T3\scripts\g02-g07-topup.mts:148:19)
+    at rerunG07Authoritative (D:\ASEF-T3\scripts\g02-g07-topup.mts:255:30)
+    at async main (D:\ASEF-T3\scripts\g02-g07-topup.mts:319:3)

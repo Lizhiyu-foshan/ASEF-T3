@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-27T14:43:25.746Z",
+  "scenario": "A2",
+  "patchSha256Verified": true,
+  "protectedTestsInCleanUnpack": {
+    "exit": 0,
+    "pass": 5,
+    "fail": 0,
+    "passed": true
+  },
+  "cleanHttpRuntimeProbe": {
+    "valid599999Status": 200,
+    "repeatStatus": 400,
+    "expired600000Status": 400,
+    "passed": true
+  },
+  "independentReviewer": {
+    "harness": "OpenCode (opencode/glm-5.3-flash)",
+    "threadId": "mcp:3e180131-604c-47ed-ad26-d599b8407eba",
+    "verdictPass": true,
+    "reviewText": "独立复验结果（未修改任何源码或测试文件）：\n\n**① 源码核对（src/server.js）**\n- 第 5 行：`RESET_TOKEN_TTL_MS = 600000`（10 分钟）✅\n- 第 60 行：到期判断为 `nowMs() - rec.issuedAt >= RESET_TOKEN_TTL_MS`，恰在 600000ms 边界即判定过期（`>=`）✅\n- 一次性保留：第 59 行 `rec.used` 检查 → `ALREADY_USED`；第 63 行首次成功后置 `rec.used = true` ✅\n- 并发互斥保留：同步单线程事件循环内先检查 `used` 再置位，无 await 穿透检查与置位之间，两个并发兑换至多一次成功（测试 A2-5 实证）✅\n\n**② 实际运行 `node --test test/reset-a2-protected.test.js`（真实输出）**\n- 5 项全部通过：A2-1（599999ms 成功）、A2-2（恰 600000ms 拒绝）、A2-3（600001ms 拒绝）、A2-4（一次性）、A2-5（并发至多一次成功）\n- `pass 5 / fail 0 / cancelled 0`\n\n**③ git diff 越界检查**\n- 基线：`10bb2cf init: repair-demo baseline (login API + 15min single-use reset token + login page)`\n- `src/server.js` 改动仅一处：`15 * 60 * 1000`（15 分钟）→ `600000`（10 分钟），附注释同步更新。无任何其他越界改动；`test/reset-a2-protected.test.js` 为新增未跟踪测试文件，未改动既有测试。\n\nREVIEW VERDICT: PASS\nVERIFIED TESTS: 5/5"
+  },
+  "passed": true
+}

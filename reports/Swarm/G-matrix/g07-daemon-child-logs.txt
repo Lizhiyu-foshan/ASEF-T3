@@ -1,0 +1,8 @@
+daemon1:
+{"event":"asefd_starting","dataDir":"C:\\Users\\home\\AppData\\Local\\Temp\\g07-live-tkyXwZ\\daemon-data","sources":["dir1"],"workflow":"m0_counter","pid":20712}
+{"event":"asefd_stopped","stoppedBy":"stop_file","pollsCompleted":59}
+
+
+daemon2:
+{"event":"asefd_starting","dataDir":"C:\\Users\\home\\AppData\\Local\\Temp\\g07-live-tkyXwZ\\daemon-data","sources":["dir1"],"workflow":"m0_counter","pid":15920}
+{"event":"asefd_stopped","stoppedBy":"stop_file","pollsCompleted":32}

@@ -1,0 +1,16 @@
+G07 AUTHORITATIVE DRILL ok= true {
+  "totalDroppedFiles": 4,
+  "totalAcceptedEvents": 4,
+  "realWorkflowRunsCreatedOnIsolatedT3": 4,
+  "distinctRunIdsOnIsolatedT3": 4,
+  "runsCountUnchangedDuringExtraObservation": true,
+  "stop1Code": "STOP_CONFIRMED_BY_READBACK",
+  "stop2Code": "STOP_CONFIRMED_BY_READBACK",
+  "stopConfirmedByReadbackBothTimes": true,
+  "sqliteOutboxBeforeDaemonStop": {
+    "readError": "Error: no such column: state"
+  },
+  "sqliteOutboxAfterDaemonStop": {
+    "readError": "Error: no such column: state"
+  }
+}

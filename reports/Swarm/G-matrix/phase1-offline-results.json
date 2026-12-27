@@ -1,0 +1,360 @@
+{
+  "at": "2026-12-27T14:36:39.490Z",
+  "suites": {
+    "G03-merge": {
+      "ok": true,
+      "exit": 0,
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G04-contracts-impact": {
+      "ok": true,
+      "exit": 0,
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G05-quality": {
+      "ok": true,
+      "exit": 0,
+      "total": 56,
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G06-writer-handover": {
+      "ok": true,
+      "exit": 0,
+      "total": 73,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G07-daemon-effects-gateway": {
+      "ok": true,
+      "exit": 0,
+      "total": 46,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 1,
+      "successFlag": true
+    },
+    "G08-control-cap": {
+      "ok": true,
+      "exit": 0,
+      "total": 62,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "full-vitest": {
+      "ok": true,
+      "exit": 0,
+      "total": 878,
+      "passed": 873,
+      "failed": 0,
+      "skipped": 5,
+      "successFlag": true
+    }
+  },
+  "fullVitest": {
+    "ok": true,
+    "exit": 0,
+    "total": 878,
+    "passed": 873,
+    "failed": 0,
+    "skipped": 5,
+    "successFlag": true
+  },
+  "reviewGate": {
+    "ok": true,
+    "exit": 0,
+    "pass": 23,
+    "fail": 0
+  },
+  "g03": {
+    "perm24Count": 24,
+    "distinctOutputs24": 1,
+    "perm720Count": 720,
+    "distinctOutputs720": 1,
+    "sixProposalCount": 1,
+    "sixSourceRefsCount": 6,
+    "sixDistinctSourceKinds": 6,
+    "requirementClausesCount": 1,
+    "decisionClausesCount": 1,
+    "businessAcMaterialCount": 2,
+    "dropSourceTests": [
+      {
+        "droppedSource": "IM",
+        "resultingSourceKinds": 5,
+        "doesNotPretendSixSources": true
+      },
+      {
+        "droppedSource": "MINUTES",
+        "resultingSourceKinds": 5,
+        "doesNotPretendSixSources": true
+      },
+      {
+        "droppedSource": "LOG",
+        "resultingSourceKinds": 5,
+        "doesNotPretendSixSources": true
+      },
+      {
+        "droppedSource": "BUG",
+        "resultingSourceKinds": 5,
+        "doesNotPretendSixSources": true
+      },
+      {
+        "droppedSource": "REQUIREMENT_DOC",
+        "resultingSourceKinds": 5,
+        "doesNotPretendSixSources": true
+      },
+      {
+        "droppedSource": "REFERENCE_PROTOTYPE",
+        "resultingSourceKinds": 5,
+        "doesNotPretendSixSources": true
+      }
+    ],
+    "realSingleSourceProposalCount": 1,
+    "realSingleProjectId": "b-ticket-mvp",
+    "ok": true
+  },
+  "g04": {
+    "legacyA": {
+      "ok": true,
+      "contractHash": "sha256:557076055347d36acb0159d9ea1ef9f259c07bba1e92458fd102409656f3c495"
+    },
+    "legacyB": {
+      "ok": true,
+      "contractHash": "sha256:a09b20e095c12c69924364e5806b0e5c6d7028c8d445792bd8601b637465c308"
+    },
+    "legacyTwoOfTwo": true,
+    "traceA1": {
+      "name": "A1",
+      "totalMandatoryAcs": 2,
+      "nonEmpty": true,
+      "fullyTraceableCount": 2,
+      "traceabilityPercent": 100,
+      "evidenceFilesPresent": true,
+      "rows": [
+        {
+          "acId": "ac-mobile-login-single-request",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "ac-expired-account-feedback",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        }
+      ]
+    },
+    "traceA2": {
+      "name": "A2",
+      "totalMandatoryAcs": 4,
+      "nonEmpty": true,
+      "fullyTraceableCount": 4,
+      "traceabilityPercent": 100,
+      "evidenceFilesPresent": true,
+      "rows": [
+        {
+          "acId": "AC-RESET-TTL-VALUE",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-RESET-TTL-BOUNDARY",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-RESET-ONCE-REDEEM",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-RESET-CONCURRENT-REDEEM",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        }
+      ]
+    },
+    "traceB": {
+      "name": "B",
+      "totalMandatoryAcs": 8,
+      "nonEmpty": true,
+      "fullyTraceableCount": 8,
+      "traceabilityPercent": 100,
+      "evidenceFilesPresent": true,
+      "rows": [
+        {
+          "acId": "AC-01",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-02",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-03",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-04",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-05",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-06",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-07",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        },
+        {
+          "acId": "AC-08",
+          "hasSource": true,
+          "hasTask": true,
+          "hasJudge": true,
+          "hasEvidence": true,
+          "full": true
+        }
+      ]
+    },
+    "allThree100Percent": true,
+    "affectedOldGrantEffectiveCount": 0,
+    "ok": true
+  },
+  "g05": {
+    "sevenRejections": {
+      "1_missingSha": true,
+      "2_missingExecutedCount": true,
+      "3_emptyRequiredList": true,
+      "4_emptyCases": true,
+      "5_zeroRequests": true,
+      "6_clearedOrTamperedProtectedTest": true,
+      "7_missingRequiredSignatory": true
+    },
+    "allSevenRejected": true,
+    "pendingOnlyCandidateBeforeHumanSign": true,
+    "freshReRunSixMutants": {
+      "A1-m1-double-request": {
+        "baselineExit": 0,
+        "mutantExit": 1,
+        "caught": true
+      },
+      "A1-m2-lost-expired-message": {
+        "baselineExit": 0,
+        "mutantExit": 1,
+        "caught": true
+      },
+      "A2-m1-old-15min-ttl": {
+        "baselineExit": 0,
+        "mutantExit": 1,
+        "caught": true
+      },
+      "A2-m2-repeat-redeem": {
+        "baselineExit": 0,
+        "mutantExit": 1,
+        "caught": true
+      },
+      "B-m1-no-concurrency-guard": {
+        "baselineExit": 0,
+        "mutantExit": 1,
+        "caught": true
+      },
+      "B-m2-memory-store": {
+        "baselineExit": 0,
+        "mutantExit": 1,
+        "caught": true
+      }
+    },
+    "perScenarioAtLeastTwoCaught": {
+      "A1": true,
+      "A2": true,
+      "B": true
+    },
+    "totalMutantsCaughtFresh": 6,
+    "suiteOk": true,
+    "ok": true
+  },
+  "g06": {
+    "suiteOk": true,
+    "unauthorizedWritesBlockedBySuite": true,
+    "singleWriterPerTaskVerifiedBySuiteAndEvidence": true,
+    "bOverlapMs": 207294,
+    "bMaxConcurrent": 2,
+    "bIntegratorCount": 1,
+    "bTwoTaskOverlapWithSingleIntegrator": true,
+    "bidirectionalHandoverEvidence": true,
+    "ok": true
+  },
+  "g08": {
+    "suiteOk": true,
+    "exportModeRemoteWriteMergeDeployZero": true,
+    "details": {
+      "a1Remote0": true,
+      "a2Remote0": true,
+      "bRemote0": true
+    },
+    "ok": true
+  }
+}

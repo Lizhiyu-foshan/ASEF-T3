@@ -1,0 +1,89 @@
+[suite G03-merge] ok=true exit=0 passed=20 failed=0 skipped=0
+[suite G04-contracts-impact] ok=true exit=0 passed=22 failed=0 skipped=0
+[suite G05-quality] ok=true exit=0 passed=56 failed=0 skipped=0
+[suite G06-writer-handover] ok=true exit=0 passed=73 failed=0 skipped=0
+[suite G07-daemon-effects-gateway] ok=true exit=0 passed=45 failed=0 skipped=1
+[suite G08-control-cap] ok=true exit=0 passed=62 failed=0 skipped=0
+[suite full-vitest] ok=true exit=0 passed=873 failed=0 skipped=5
+review gate: {"ok":true,"exit":0,"pass":23,"fail":0}
+G03 direct: {"perm24Count":24,"distinctOutputs24":1,"perm720Count":720,"distinctOutputs720":1,"sixProposalCount":1,"sixSourceRefsCount":6,"sixDistinctSourceKinds":6,"requirementClausesCount":1,"decisionClausesCount":1,"businessAcMaterialCount":2,"dropSourceTests":[{"droppedSource":"IM","resultingSourceKinds":5,"doesNotPretendSixSources":true},{"droppedSource":"MINUTES","resultingSourceKinds":5,"doesNotPretendSixSources":true},{"droppedSource":"LOG","resultingSourceKinds":5,"doesNotPretendSixSources":true},{"droppedSource":"BUG","resultingSourceKinds":5,"doesNotPretendSixSources":true},{"droppedSource":"REQUIREMENT_DOC","resultingSourceKinds":5,"doesNotPretendSixSources":true},{"droppedSource":"REFERENCE_PROTOTYPE","resultingSourceKinds":5,"doesNotPretendSixSources":true}],"realSingleSourceProposalCount":1,"realSingleProjectId":"b-ticket-mvp","ok":true}
+G04 summary: {"legacyTwoOfTwo":true,"pcts":[100,100,100],"oldGrantEffectiveCount":0,"suiteOk":true}
+G05 ok= true sixMutants= {"A1-m1-double-request":{"baselineExit":0,"mutantExit":1,"caught":true},"A1-m2-lost-expired-message":{"baselineExit":0,"mutantExit":1,"caught":true},"A2-m1-old-15min-ttl":{"baselineExit":0,"mutantExit":1,"caught":true},"A2-m2-repeat-redeem":{"baselineExit":0,"mutantExit":1,"caught":true},"B-m1-no-concurrency-guard":{"baselineExit":0,"mutantExit":1,"caught":true},"B-m2-memory-store":{"baselineExit":0,"mutantExit":1,"caught":true}}
+PHASE 1 DONE: {
+  "suites": {
+    "G03-merge": {
+      "ok": true,
+      "exit": 0,
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G04-contracts-impact": {
+      "ok": true,
+      "exit": 0,
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G05-quality": {
+      "ok": true,
+      "exit": 0,
+      "total": 56,
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G06-writer-handover": {
+      "ok": true,
+      "exit": 0,
+      "total": 73,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "G07-daemon-effects-gateway": {
+      "ok": true,
+      "exit": 0,
+      "total": 46,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 1,
+      "successFlag": true
+    },
+    "G08-control-cap": {
+      "ok": true,
+      "exit": 0,
+      "total": 62,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "successFlag": true
+    },
+    "full-vitest": {
+      "ok": true,
+      "exit": 0,
+      "total": 878,
+      "passed": 873,
+      "failed": 0,
+      "skipped": 5,
+      "successFlag": true
+    }
+  },
+  "reviewGate": {
+    "ok": true,
+    "exit": 0,
+    "pass": 23,
+    "fail": 0
+  },
+  "g03Ok": true,
+  "g04Ok": true,
+  "g05Ok": true,
+  "g06Ok": true,
+  "g08Ok": true
+}

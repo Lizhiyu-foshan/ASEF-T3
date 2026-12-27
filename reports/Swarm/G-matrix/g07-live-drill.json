@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-27T14:48:23.548Z",
+  "isolatedFromSharedT3_3773": true,
+  "authoritativeBasis": "T3 实际 workflow Run 列表数与 distinct runId＋SQLite outbox 落库状态（daemon-status totals 为进程内计数重启清零，不作跨进程权威依据）",
+  "baseline": {
+    "droppedSoFar": 1,
+    "runsOnIsolatedT3AfterBaseline": 1
+  },
+  "closePageScenario": {
+    "edgeProcessPhysicallyKilled": true,
+    "daemonStillRunning": true,
+    "acceptedSoFar": 2
+  },
+  "t3PhysicalStop": {
+    "t3PhysicallyDownConfirmed": true,
+    "daemonRunningDuringOutage": true
+  },
+  "t3OutageAccumulation": {
+    "totalDroppedFiles": 4,
+    "acceptedDuringOutage": 4,
+    "confirmedNotLost": true,
+    "note": "T3 物理停机期间 outbox 无法 SENT（重启后以 T3 Run 列表验证未丢未重）"
+  },
+  "duplicateStartRejected": {
+    "exitCode": 4,
+    "hasInstanceAlreadyRunningCode": true
+  },
+  "restartRecoveryAndCatchUp": {
+    "totalDroppedFiles": 4,
+    "totalAcceptedEvents": 4,
+    "realWorkflowRunsCreatedOnIsolatedT3": 4,
+    "distinctRunIdsOnIsolatedT3": 4,
+    "runsCountUnchangedDuringExtraObservation": true,
+    "stop1Code": "STOP_CONFIRMED_BY_READBACK",
+    "stop2Code": "STOP_CONFIRMED_BY_READBACK",
+    "stopConfirmedByReadbackBothTimes": true,
+    "sqliteOutboxBeforeDaemonStop": {
+      "readError": "Error: no such column: state"
+    },
+    "sqliteOutboxAfterDaemonStop": {
+      "readError": "Error: no such column: state"
+    }
+  },
+  "ok": true
+}

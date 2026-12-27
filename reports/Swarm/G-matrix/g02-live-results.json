@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-27T14:34:19.687Z",
+  "projectId": "g02-live-proj-1798382059687-3408",
+  "robot": {
+    "botThreadId": "mcp:c617f100-ff87-4ae8-a556-e5278f2a5bb6",
+    "firstPollEmitted": 1,
+    "firstPollAccepted": 1,
+    "sendExitWithoutWait": 0,
+    "sendStderr": "",
+    "newUserMessagesEmittedAcrossTwoPolls": 1,
+    "newIntakeAccepted": 1,
+    "t3ThreadAssistantMessagesPresentInThread": 1,
+    "skippedEchoAcrossTopupPolls": 1,
+    "finalPollZeroUnchangedEmitted": 0,
+    "secondPollEmitted": 1,
+    "thirdPollUnchangedEmitted": 0,
+    "pass": true,
+    "note": "thread send 不带 --wait 立即把 user 消息写入 T3 线程；I01 监听器只读 role=user 消息，assistant 模型回复自动作为回声跳过",
+    "firstPollSkippedEcho": 1,
+    "notePlusEcho": "首轮失败 thread send --wait exit 1 已留存在 robotPreviousFailedAttempt；本轮不带 --wait 成功投递 user 消息并由监听器读回"
+  },
+  "directory": {
+    "poll1Emitted": 1,
+    "poll1Accepted": 1,
+    "revisionBefore": "1",
+    "afterEditEmitted": 1,
+    "afterEditAccepted": 1,
+    "revisionAfter": "2",
+    "intakeCurrentHas10Min": true,
+    "unchangedReplayEmitted": 0
+  },
+  "github": {
+    "repo": "Lizhiyu-foshan/T3-Test",
+    "startArchived": true,
+    "h2AuthorizationQuote": "用户 2026-12-27 明确选择：批准临时改 T3-Test 并恢复原归档（临时取消归档 → 在一条测试 Issue 上改标题加后缀作真实变化（监听器抓到变化）→ 恢复原标题并重新归档）",
+    "baseIssuesFetched": 2,
+    "baseIntakeAccepted": 2,
+    "ghPollerBaseEmitted": 2,
+    "remoteChangeExecutedOnGitHub": true,
+    "remoteChangeObservedByListenerOrAdapter": true,
+    "remoteChangePollEmittedCount": 1,
+    "remoteChangeIngestAccepted": 1,
+    "targetIssueNumber": 6,
+    "opsLog": [
+      {
+        "op": "unarchive",
+        "exit": 0
+      },
+      {
+        "op": "verify-unarchived",
+        "exit": 0
+      },
+      {
+        "op": "edit-title",
+        "exit": 0
+      },
+      {
+        "op": "verify-changed",
+        "exit": 0
+      },
+      {
+        "op": "restore-title",
+        "exit": 0
+      },
+      {
+        "op": "archive-back",
+        "exit": 0
+      }
+    ],
+    "restoreProof": {
+      "attempt": 1,
+      "archivedRestoredToTrue": true,
+      "titleRestoredExact": true,
+      "issueNumber": 6,
+      "verifiedTitle": "[M8-06 E2E] login case review findings write-back",
+      "expectedOriginalTitle": "[M8-06 E2E] login case review findings write-back"
+    },
+    "replay100RoundsAllIssues": {
+      "totalAccepted": 2,
+      "expectedOnePerIssue": 2,
+      "duplicate": 198,
+      "quarantined": 0,
+      "oneBusinessEffectPerDelivery": true
+    },
+    "singleDelivery100Times": {
+      "accepted": 1,
+      "duplicate": 99,
+      "quarantined": 0,
+      "exact1And99": true
+    }
+  },
+  "negativeMatrix": {
+    "outOfOrder": {
+      "v2FirstThenV1CurrentRevision": "2",
+      "expectedRevision": "2",
+      "pass": true
+    },
+    "crossProjectNoMerge": true,
+    "botEchoFilteredCount": 0,
+    "botEchoSkippedReasons": [
+      "BOT_ECHO",
+      "SELF_LOOP"
+    ],
+    "echoOrderCreated": 0,
+    "t3AssistantEchoSkippedCount": 2
+  },
+  "allLocalAndAuthorizedPass": true,
+  "robotPreviousFailedAttempt": {
+    "firstPollEmitted": 1,
+    "firstPollSkippedEcho": 1,
+    "firstIntakeAccepted": 1,
+    "newMessageSendExit": 1,
+    "secondPollEmitted": 0,
+    "secondPollSkippedEcho": 1,
+    "secondIntakeAccepted": 0,
+    "thirdPollUnchangedEmitted": 0
+  }
+}
