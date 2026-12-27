@@ -1,0 +1,26 @@
+{
+  "outcome": "CODEX_FORMAL_SPEC_OK",
+  "usedAgent": "codex",
+  "fallbackTriggered": false,
+  "packageHash": "sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa",
+  "packageDir": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\spec-package-codex-final\\spec-packages\\spec-packages\\b-ticket-mvp\\ticket-progress-mvp\\r1",
+  "summaryPath": "D:\\ASEF-T3\\reports\\Swarm\\B-run\\spec-package-codex-final\\spec-packages\\spec-packages\\b-ticket-mvp\\ticket-progress-mvp\\r1\\summary.md",
+  "attemptsUsed": 1,
+  "acCount": 8,
+  "workItems": [
+    {
+      "id": "WI-01",
+      "writeScope": [
+        "src"
+      ],
+      "acCount": 7
+    },
+    {
+      "id": "WI-02",
+      "writeScope": [
+        "web"
+      ],
+      "acCount": 3
+    }
+  ]
+}
