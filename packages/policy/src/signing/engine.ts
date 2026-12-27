@@ -314,6 +314,8 @@ export function createMultiChannelSigner(opts: MultiChannelSignOptions) {
       for (const ch of channels) {
         const ref = cur.channelRefs.find((r) => r.channelId === ch.channelId);
         if (!ref) continue;
+        // 已确认收敛的通道不再重复拉取：避免把我们 converge 投递的桥镜像回执（actorRef 非真人）误读成一张无效新票
+        if ((cur.status === "DECIDED_CONVERGING" || cur.status === "DECIDED_SYNCED") && cur.channelConverged[ch.channelId] === true) continue;
         try {
           const ans = await ch.pollAnswer(ref);
           if (ans && !seenReceipts.has(ans.rawReceiptRef)) {

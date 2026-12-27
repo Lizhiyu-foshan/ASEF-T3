@@ -64,7 +64,7 @@ async function main() {
     const s = await coord.open({
       decisionId: opt("--id")!, kind: opt("--kind")!, title: opt("--title")!, body: opt("--body")!,
       options: ["approve", "reject"], bindingDigest: opt("--digest")!,
-      timeoutMs: 24 * 60 * 60 * 1000, // 2026-12-26：24 小时硬有效期（与 T3 工作流一致；过期拒签不放行）
+      timeoutMs: 72 * 60 * 60 * 1000, // 2026-12-27：跨天工作节奏下调为 72 小时硬有效期（绑定精确摘要，过期仍拒签；变更即作废旧卡）
     }, channels);
     const parity = coord.assertOptionParity();
     const view = JSON.parse(readFileSync(viewFile, "utf8"));

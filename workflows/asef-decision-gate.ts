@@ -22,7 +22,7 @@ export default workflow(
     const ans = yield* ask("gate", {
       title: `[${payload.kind}] ${payload.summary}\n决定ID: ${payload.decisionId}\n绑定摘要: ${shortBind}...\n选项: ${choices.join(" / ")}\n（多通道同步：任意一端签署即同步，另一端无需重复签署）`,
       choices,
-      timeout: "24 hours", // 2026-12-26：人类决策者常隔数小时集中处理，30 分钟连续误过期；调为 24 小时硬超时（过期仍拒签）
+      timeout: "72 hours", // 2026-12-27：用户跨天集中处理任务，24h 仍会误过期；调为 72h 硬超时（绑定摘要精确，过期仍拒签，变更即取消旧卡）
     });
     if (Option.isNone(ans)) {
       return yield* stop("timeout or withdrawn without decision");
