@@ -1,0 +1,46 @@
+{
+  "status": "PENDING",
+  "executionHold": true,
+  "parity": {
+    "ok": true,
+    "mismatches": [],
+    "unverified": []
+  },
+  "t3RunId": "4e9d81f8eca456d1bc7a25f19e83d528",
+  "channelsPresented": [
+    {
+      "channelId": "t3-gate",
+      "presentedOptions": [
+        "APPROVE",
+        "REJECT"
+      ],
+      "ref": "4e9d81f8eca456d1bc7a25f19e83d528"
+    },
+    {
+      "channelId": "opencode-host",
+      "presentedOptions": [
+        "APPROVE",
+        "REJECT"
+      ],
+      "ref": "opencode-B-FORMAL-H1-CODEX-20261226"
+    }
+  ],
+  "questionView": {
+    "question": "[H1] B 故障处理小工具：MVP 规格范围确认\n决定ID: B-FORMAL-H1-CODEX-20261226\n绑定摘要: sha256:78da8aabeda9dd8e0a3b405b9d2433957be91ee56d8d3d6e2671aee1579102fa\n【要拍板的决策点】是否批准这份最小原型范围进入开发计划：\n1）做一个小工具让单团队成员登记故障、认领处理（同一单同时只一人认领成功，另一人看到冲突提示）、查看谁在处理并标记完成，关掉服务重启后记录还在；不做登录账号、外部通知、多租户。\n2）拆成两个互不重叠的开发任务并行做：后端接口与存库（只写 src/）和单页界面（只写 web/）。\n\n【Spec-Package 原文件位置（请直接打开核对）】\nD:\\ASEF-T3\\reports\\Swarm\\B-run\\spec-package-codex-final\\spec-packages\\spec-packages\\b-ticket-mvp\\ticket-progress-mvp\\r1\\summary.md\n（同目录 spec.json / acceptance / plan.json 为完整明细）\n（多通道同步：任一通道签署即生效并自动同步收敛到其余通道，无需重复签署）",
+    "options": [
+      {
+        "label": "批准（按此范围推进）",
+        "description": "规范选项：APPROVE"
+      },
+      {
+        "label": "退回（修改范围）",
+        "description": "规范选项：REJECT"
+      }
+    ],
+    "canonicalValues": [
+      "APPROVE",
+      "REJECT"
+    ]
+  },
+  "failedEvents": []
+}

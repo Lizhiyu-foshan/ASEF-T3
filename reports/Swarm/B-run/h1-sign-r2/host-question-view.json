@@ -1,0 +1,22 @@
+{
+  "header": "H1 签署",
+  "question": "[H1] B 场景 H1（重开）：确认故障处理小工具 MVP 规格包\n决定ID: B-FORMAL-H1-20261226-R2\n绑定摘要: sha256:29be54e670c86a8225797a98e82cb385f12ff115a435fbff7daf9b76421a9173\n包哈希 sha256:29be54e670c86a82257…｜8 条 AC / 2 个互斥写域任务（src 与 web）｜非目标：SSO/外部通知/多租户｜Kimi 替代设计（DEV-029；旧卡超时已自动作废）\n（多通道同步：任一通道签署即生效并自动同步收敛到其余通道，无需重复签署）",
+  "options": [
+    {
+      "label": "批准 B H1（按此 Spec-Package 范围推进）",
+      "description": "规范选项：APPROVE"
+    },
+    {
+      "label": "退回 B H1（修改范围或 AC）",
+      "description": "规范选项：REJECT"
+    }
+  ],
+  "canonicalValues": [
+    "APPROVE",
+    "REJECT"
+  ],
+  "labels": {
+    "APPROVE": "批准 B H1（按此 Spec-Package 范围推进）",
+    "REJECT": "退回 B H1（修改范围或 AC）"
+  }
+}

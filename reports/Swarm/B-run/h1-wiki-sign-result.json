@@ -1,0 +1,29 @@
+{
+  "status": "DECIDED_SYNCED",
+  "executionHold": false,
+  "finalChoice": "approve",
+  "approvedToProceed": true,
+  "requiresRevisionNotes": false,
+  "nextAction": "PROCEED_PER_CHOICE",
+  "votes": [
+    {
+      "channelId": "opencode-host",
+      "choice": "approve",
+      "classification": "COMMITTED_FIRST",
+      "quote": "approve（用户在 OpenCode 点击 approve）"
+    },
+    {
+      "channelId": "t3-gate",
+      "choice": "approve",
+      "classification": "REJECTED_ROLE",
+      "quote": "approve"
+    }
+  ],
+  "conflicts": 0,
+  "parity": {
+    "ok": true,
+    "mismatches": [],
+    "unverified": []
+  },
+  "t3RunId": "7506b7bc8084023d0142f8ad8fcb1ea8"
+}

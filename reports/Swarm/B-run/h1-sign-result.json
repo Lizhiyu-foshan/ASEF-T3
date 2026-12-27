@@ -1,0 +1,20 @@
+{
+  "status": "EXPIRED",
+  "executionHold": true,
+  "finalChoice": null,
+  "votes": [
+    {
+      "channelId": "opencode-host",
+      "choice": "APPROVE",
+      "classification": "REJECTED_EXPIRED",
+      "quote": "批准 B H1（按此 Spec-Package 范围推进）"
+    }
+  ],
+  "conflicts": 0,
+  "parity": {
+    "ok": true,
+    "mismatches": [],
+    "unverified": []
+  },
+  "t3RunId": "7f2dfc9c6304b8778ee50fa2d8208d70"
+}

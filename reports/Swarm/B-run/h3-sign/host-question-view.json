@@ -1,0 +1,22 @@
+{
+  "header": "H3 签署",
+  "question": "[H3] B 原型交付验收\n决定ID: B-FORMAL-H3-20261226\n绑定摘要: sha256:b05ce5ac666b752484f285e1b50c8d6bc316e4dfd658d78384fa59c5d386a7b5\n验收报告：D:\\ASEF-T3\\specs\\b-ticket-mvp\\delivery-review.md\n决策点：是否接受「故障处理小工具」本地原型通过 H3 验收？（仅限本地交付验收，不涉及上线/生产部署）\n实测：前后端两个 Kimi 任务并发开发（交叠约 207 秒、唯一集成者）；独立测试 6/6 与真实浏览器操作及重启保留全过；两个退化均被抓出；全新目录解包 npm ci/启动/测试全过；独立 OpenCode 复验 PASS。边界：EXPORT_ONLY，PROD_VERIFIED 仍为 false。\n（多通道同步：任一通道签署即生效并自动同步收敛到其余通道，无需重复签署）",
+  "options": [
+    {
+      "label": "approve",
+      "description": "规范选项：approve"
+    },
+    {
+      "label": "reject",
+      "description": "规范选项：reject"
+    }
+  ],
+  "canonicalValues": [
+    "approve",
+    "reject"
+  ],
+  "labels": {
+    "approve": "approve",
+    "reject": "reject"
+  }
+}
