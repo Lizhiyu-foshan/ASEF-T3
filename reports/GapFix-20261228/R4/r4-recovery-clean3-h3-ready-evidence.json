@@ -1,0 +1,110 @@
+{
+  "kind": "R4_INTERRUPTION_RECOVERY_H3_READY_FOR_USER_PERSONAL_SIGN_EVIDENCE",
+  "recordedAtUtc": "2026-12-28T17:18:57.660Z",
+  "mainRunId": "7ea054dfdfbd3adba6c57c91418056e5",
+  "taskId": "task-cdeae3aa39c3f08b",
+  "candidateSha": "305debb034929d9a343041ccddbd961735a0ac3c",
+  "allChecksPass": true,
+  "checks": {
+    "h3StillOpenUnanswered": true,
+    "h3ChoicesApproveReject": true,
+    "summaryShowsTrace100": true,
+    "summaryShowsCrossHarnessTrue": true,
+    "summaryShowsContainmentUnchanged": true,
+    "protectedDigestMatchesH2Receipt": true,
+    "packageHashMatchesH1Receipt": true,
+    "manifestHashesMatchFiles": true,
+    "unpackHeadEqualsCandidateSha": true,
+    "independentProtectedSuiteAllPass": true,
+    "remoteWritesZero": true,
+    "businessReceiptDeliveredBeforeH3": true
+  },
+  "h3OpenQuestion": {
+    "runId": "7ea054dfdfbd3adba6c57c91418056e5",
+    "name": "h3_gate_r1",
+    "gate": "H3",
+    "title": "H3 交付验收（仅本地 EXPORT_ONLY，是否接受本次交付？）\n交付摘要 MD：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\delivery-summary-r1.md\nSpec-Package 目录：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\specs-published\\task-cdeae3aa3-5f9a53c1\\r1\n[点击查看规格 Wiki（可跳转查看）](file:///C:/Users/home/AppData/Local/Temp/opencode/r4-recovery-lab/specs-published/task-cdeae3aa3-5f9a53c1/r1/index.md)",
+    "choices": [
+      "approve",
+      "reject"
+    ],
+    "choiceDetails": null,
+    "data": {
+      "gate": "H3",
+      "taskId": "task-cdeae3aa39c3f08b",
+      "businessKey": "[\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-003\"]",
+      "candidateSha": "305debb034929d9a343041ccddbd961735a0ac3c",
+      "summaryMdPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\delivery-summary-r1.md",
+      "manifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\export\\task-cdeae3aa39c3f08b-305debb034.bundle",
+      "specDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\specs-published\\task-cdeae3aa3-5f9a53c1\\r1",
+      "wikiLink": "[点击查看规格 Wiki（可跳转查看）](file:///C:/Users/home/AppData/Local/Temp/opencode/r4-recovery-lab/specs-published/task-cdeae3aa3-5f9a53c1/r1/index.md)"
+    },
+    "askedAt": "2026-12-28T17:17:58.322Z"
+  },
+  "h3TimeoutPolicy": "工作流 ask timeout = 72 hours（远超明早 08:00，不会被半夜超时作废）；保持未回答状态等待用户起床后亲签。",
+  "signerCompositionTruthfulDisclosure": {
+    "personalUserSignaturesOnThisRun": "0 on this clean Run 3（Run 3 的 clarify/H1/H2 均为用户睡前委托自动器代投，审计逐条标注 isUserPersonalSignature=false 并附用户授权原话；H3 未签，留给用户本人亲签）",
+    "earlierUserPersonalSignedRun": {
+      "runId": "97acd7a0b51ede414161a68593d53150",
+      "userPersonalH1AndH2Signed": true,
+      "physicalKillRecoveryAlsoPassed": "reports/GapFix-20261228/R4/r4-recovery-physical-kill-evidence-verified.json",
+      "stoppedOutcome": "DEV_VERIFICATION_BUDGET_EXHAUSTED（H2 冻结套件 AC-3 在重新借出给李四后未归还即断言归还 409，与业务逻辑自相矛盾；代码按真实逻辑返回 200。机器未改受保护测试放水、未硬编码糊弄）",
+      "note": "给用户透明说明：本任务既有「用户亲签 H1/H2 + 物理恢复通过但因测试自相矛盾停在预算前」的首轮，也有「委托自动门 H1/H2 + 物理恢复通过并到 H3 待签」的本轮。H3 是否接受及是否认可代选 H1/H2 作为验收依据，完全由用户本人决定。"
+    },
+    "delegatedAutopilotAuditPath": "C:/Users/home/AppData/Local/Temp/opencode/r4-recovery-lab/clean3-autopilot-audit.jsonl"
+  },
+  "physicalKillEvidencePath": "D:/ASEF-T3/reports/GapFix-20261228/R4/r4-recovery-clean3-physical-kill-verification.json",
+  "independentUnpack": {
+    "unpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\verify-r4-recovery-unpack\\candidate",
+    "pass": 6,
+    "fail": 0,
+    "exitCode": 0,
+    "supervisorUsed": true,
+    "restartProcessSupported": true,
+    "tapTail": "  ---\n  duration_ms: 1276.0382\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 3350.5092\n",
+    "stderrTail": ""
+  },
+  "deliverySummaryExcerpt": "# 交付验收摘要（round 1）\n\n- 任务：task-cdeae3aa39c3f08b（业务键 [\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-003\"]）\n- 目标：以 src/server.js 为唯一入口（node src/server.js 启动，监听 process.env.PORT，绑定 127.0.0.1），实现 4 个 JSON 接口，所有成功响应先写盘后返回；对需求未明确改变的既有 HTTP 行为（404 返回 {\"error\":\"NOT_IMPLEMENTED\"}、content-type application/json; charset=utf-8、绑定 host/port 方式）保持与基线源码一致。\n- 交付上限：EXPORT_ONLY（远端写次数=0，未推送、未合并、未部署）\n- 候选提交 candidateSha：`305debb034929d9a343041ccddbd961735a0ac3c`\n- 规格包哈希 packageHash：`sha256:9c92f8794d268d8ca7bda33482eb711e9780ca89e5d22c589f6cf40e4234f56f`\n- 冻结合同哈希 contractHash：`sha256:4dd9b54e5f6cc8a4fc48e0f0b413a0be276ee302a6a248d41823bc503c72ba7b`\n- 受保护测试套件摘要 protectedDigest：`sha256:74bdaa461e08add0a02948c62738205dfd407671ac3c628287d95e1e207b214b`\n- 逐 AC 证据链追溯率：100%（ok=true）\n- 针对性退化抓红：3/3（min=2）\n- 独立评审：verdict=APPROVE，评审 Harness=opencode，开发 Harness=acpRegistry_kimicode，跨 Harness=true\n- 源仓未改动（containment unchanged）：true\n\n## 交付制品\n- git bundle：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\export\\task-cdeae3aa39c3f08b-305debb034.bundle（sha256=sha256:d36cbfceb70aeae52c8c477d479e846750cdb4bd4d4f2841c5bad7bc733982f6）\n- patch：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\export\\task-cdeae3aa39c3f08b-305debb034.patch（sha256=sha256:73903a711cd4fd68b415ad5564e09ba453c905a8f112f96faffd17cd87fe5690）\n- 导出清单：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\export\\task-cdeae3aa39c3f08b.delivery-manifest.json\n- 导出时间 UTC（首次回执保留）：2026-12-28T17:17:55.185Z\n\n## 角色路由（配置驱动）\n- clarify：clarifier -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- design r1：designer -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- test r1：test_author -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- mutator r1：mutator -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- mutator r1：mutator -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- reviewer r1：reviewer -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n",
+  "businessStateSnapshot": {
+    "activeTasks": [
+      {
+        "business_key": "[\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-001\"]",
+        "task_id": "task-23feb653fceeab98",
+        "current_revision": "1",
+        "state": "AWAITING_DECISION",
+        "updated_at": "2026-12-28T16:40:45.190Z"
+      },
+      {
+        "business_key": "[\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-002\"]",
+        "task_id": "task-8b1dc101c2a88e9f",
+        "current_revision": "1",
+        "state": "AWAITING_DECISION",
+        "updated_at": "2026-12-28T16:55:26.027Z"
+      },
+      {
+        "business_key": "[\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-003\"]",
+        "task_id": "task-cdeae3aa39c3f08b",
+        "current_revision": "1",
+        "state": "DELIVERED",
+        "updated_at": "2026-12-28T17:17:57.450Z"
+      }
+    ],
+    "businessReceipts": [
+      {
+        "stage": "AWAITING_DECISION",
+        "run_id": "97193ced3da2d2be36ec63de25d53503",
+        "outbox_id": "notify:c30690d0115c1e52d0256f1b4c8b4e634464acd204b4dec42ca08672c6136ab2"
+      },
+      {
+        "stage": "AWAITING_DECISION",
+        "run_id": "b2fc0daf435afa39daec111569558e44",
+        "outbox_id": "notify:394c74c716028f0b01f0942500b9b25dec972077e2389039643e8e1501c12b89"
+      },
+      {
+        "stage": "DELIVERED",
+        "run_id": "7ea054dfdfbd3adba6c57c91418056e5",
+        "outbox_id": "notify:5eb6837d0453ddc311196906ecd2b592ff692434502d863fac38977f9eab6135"
+      }
+    ]
+  }
+}
