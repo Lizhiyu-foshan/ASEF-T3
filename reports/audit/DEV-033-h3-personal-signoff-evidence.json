@@ -1,0 +1,180 @@
+{
+  "kind": "DEV033_R4_RECOVERY_AND_P1B_PERSONAL_H3_ACCEPTANCE_EVIDENCE",
+  "recordedAtUtc": "2026-12-28T23:36:18.823Z",
+  "allChecksPass": true,
+  "results": [
+    {
+      "scenario": "R4_INTERRUPTION_RECOVERY",
+      "taskId": "task-cdeae3aa39c3f08b",
+      "businessKey": "[\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-003\"]",
+      "mainRunId": "7ea054dfdfbd3adba6c57c91418056e5",
+      "candidateSha": "305debb034929d9a343041ccddbd961735a0ac3c",
+      "allChecksPass": true,
+      "checks": {
+        "runStatusCompleted": true,
+        "outcomeAccepted": true,
+        "activeTaskAccepted": true,
+        "allReceiptsAccepted": true,
+        "receiptRunIdsPreserved": true,
+        "accRecordExists": true,
+        "accFlagsOk": true,
+        "threeReceiptFilesExist": true,
+        "h3ReceiptApprove": true
+      },
+      "h3Delivery": {
+        "choice": "approve",
+        "userQuoteVerbatim": "中断恢复 H3：approve",
+        "fullUserMessageContext": "中断恢复 H3：approve；P1-b H3；approve；允许启动 3773",
+        "t3Stdout": "Delivered.",
+        "signerIdentity": "USER_IN_PERSON",
+        "isUserPersonalSignature": true,
+        "idempotencyKey": "user-morning-r4-rec-h3-approve-001",
+        "receiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\receipts\\decision-h3_gate_r1.json",
+        "auditJsonl": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\t3home\\user-personal-decisions-audit.jsonl"
+      },
+      "h1ReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\receipts\\decision-h1_gate_r1.json",
+      "h2ReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\receipts\\decision-h2_gate_r1.json",
+      "acceptanceRecordPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\acceptance-record.json",
+      "signatureCompositionDisclosure": "H3 为用户本人亲签（userQuote 附原话）；H1/H2/澄清按 DEV-036 用户睡前授权测试代选（非逐张亲签，审计已标明），用户知悉该构成并获告知可选择重跑后，本人仍亲签 H3 approve 接受本轮结果。",
+      "acceptanceRecord": {
+        "kind": "ASEF_R4_TASK_LOCAL_ACCEPTANCE",
+        "outcome": "ACCEPTED",
+        "stage": "ACCEPTED",
+        "taskId": "task-cdeae3aa39c3f08b",
+        "businessKey": "[\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-003\"]",
+        "candidateSha": "305debb034929d9a343041ccddbd961735a0ac3c",
+        "baseSha": "e397bc253c97ed32a2c48ab6b89eb0c964a8d87f",
+        "packageHash": "sha256:9c92f8794d268d8ca7bda33482eb711e9780ca89e5d22c589f6cf40e4234f56f",
+        "contractHash": "sha256:4dd9b54e5f6cc8a4fc48e0f0b413a0be276ee302a6a248d41823bc503c72ba7b",
+        "contractId": "contract-0d6f7d1bf875",
+        "protectedDigest": "sha256:74bdaa461e08add0a02948c62738205dfd407671ac3c628287d95e1e207b214b",
+        "deliveryTarget": "EXPORT_ONLY",
+        "remoteWrites": 0,
+        "crossHarnessVerified": true,
+        "implementerHarnesses": [
+          "acpRegistry_kimicode"
+        ],
+        "reviewerHarness": "opencode",
+        "h1Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\receipts\\decision-h1_gate_r1.json",
+        "h2Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\receipts\\decision-h2_gate_r1.json",
+        "h3Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\receipts\\decision-h3_gate_r1.json",
+        "exportManifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\export\\task-cdeae3aa39c3f08b.delivery-manifest.json",
+        "summaryMdPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1\\delivery-summary-r1.md",
+        "runWorkRoot": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\r4-work-clean3\\runs\\task-cdeae3aa39c3f08b-5f9a53c1",
+        "journalAuditPass": true,
+        "journalUnresolvedCount": 0,
+        "PROD_VERIFIED": false,
+        "productionVerified": false,
+        "mvpDualGoalDoneSigned": false,
+        "recordedAtUtc": "2026-12-28T23:36:16.810Z"
+      },
+      "receiptsAfter": [
+        {
+          "outbox_id": "notify:5eb6837d0453ddc311196906ecd2b592ff692434502d863fac38977f9eab6135",
+          "stage": "ACCEPTED",
+          "run_id": "7ea054dfdfbd3adba6c57c91418056e5",
+          "updated_at": "2026-12-28T23:36:16.157Z"
+        }
+      ],
+      "activeTaskAfter": [
+        {
+          "business_key": "[\"r4-recovery-proj\",\"biz\",\"bk:BK-R4-RECOVERY-BOOK-003\"]",
+          "task_id": "task-cdeae3aa39c3f08b",
+          "current_revision": "1",
+          "state": "ACCEPTED"
+        }
+      ]
+    },
+    {
+      "scenario": "P1B_LIVE_TOPIC",
+      "taskId": "task-e8cae26e7b3caa10",
+      "businessKey": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+      "mainRunId": "3d77b8dff53a8f43b980af42aff6ba28",
+      "candidateSha": "9fd3bde95533f14119a28e8e779e14a83da1a18f",
+      "allChecksPass": true,
+      "checks": {
+        "runStatusCompleted": true,
+        "outcomeAccepted": true,
+        "activeTaskAccepted": true,
+        "allReceiptsAccepted": true,
+        "receiptRunIdsPreserved": true,
+        "accRecordExists": true,
+        "accFlagsOk": true,
+        "threeReceiptFilesExist": true,
+        "h3ReceiptApprove": true
+      },
+      "h3Delivery": {
+        "choice": "approve",
+        "userQuoteVerbatim": "P1-b H3；approve",
+        "fullUserMessageContext": "中断恢复 H3：approve；P1-b H3；approve；允许启动 3773",
+        "t3Stdout": "Delivered.",
+        "signerIdentity": "USER_IN_PERSON",
+        "isUserPersonalSignature": true,
+        "idempotencyKey": "user-morning-p1b-h3-approve-001",
+        "receiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\receipts\\decision-h3_gate_r1.json",
+        "auditJsonl": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\t3home\\user-personal-decisions-audit.jsonl"
+      },
+      "h1ReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\receipts\\decision-h1_gate_r1.json",
+      "h2ReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\receipts\\decision-h2_gate_r1.json",
+      "acceptanceRecordPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\acceptance-record.json",
+      "signatureCompositionDisclosure": "H3 为用户本人亲签（userQuote 附原话）；H1/H2/澄清按 DEV-036 用户睡前授权测试代选（非逐张亲签，审计已标明），用户知悉该构成并获告知可选择重跑后，本人仍亲签 H3 approve 接受本轮结果。",
+      "acceptanceRecord": {
+        "kind": "ASEF_R4_TASK_LOCAL_ACCEPTANCE",
+        "outcome": "ACCEPTED",
+        "stage": "ACCEPTED",
+        "taskId": "task-e8cae26e7b3caa10",
+        "businessKey": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+        "candidateSha": "9fd3bde95533f14119a28e8e779e14a83da1a18f",
+        "baseSha": "a99dcfba9dd0e2fe10820a22ab3803bcf12e7bc3",
+        "packageHash": "sha256:3bb2320683db7e712f93b97c26c0102dfb1122f97dac555f086ac84ff8582961",
+        "contractHash": "sha256:0290ac2604f959a4f9747ec81056f989afcae96ccca890f4908beb412d7af1ca",
+        "contractId": "contract-b2b8c5c0300f",
+        "protectedDigest": "sha256:09129063df97025a7ff6676cbf8757554760a7d742cf72ed9f0be4a4b39606ef",
+        "deliveryTarget": "EXPORT_ONLY",
+        "remoteWrites": 0,
+        "crossHarnessVerified": true,
+        "implementerHarnesses": [
+          "acpRegistry_kimicode"
+        ],
+        "reviewerHarness": "opencode",
+        "h1Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\receipts\\decision-h1_gate_r1.json",
+        "h2Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\receipts\\decision-h2_gate_r1.json",
+        "h3Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\receipts\\decision-h3_gate_r1.json",
+        "exportManifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10.delivery-manifest.json",
+        "summaryMdPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\delivery-summary-r1.md",
+        "runWorkRoot": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426",
+        "journalAuditPass": true,
+        "journalUnresolvedCount": 0,
+        "PROD_VERIFIED": false,
+        "productionVerified": false,
+        "mvpDualGoalDoneSigned": false,
+        "recordedAtUtc": "2026-12-28T23:36:17.395Z"
+      },
+      "receiptsAfter": [
+        {
+          "outbox_id": "notify:ebb62a59deaf2aa3a21404cc16045b870e4503549d8f6ab25c6e4ac1ab5f1c08",
+          "stage": "ACCEPTED",
+          "run_id": "3d77b8dff53a8f43b980af42aff6ba28",
+          "updated_at": "2026-12-28T23:36:16.848Z"
+        }
+      ],
+      "activeTaskAfter": [
+        {
+          "business_key": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+          "task_id": "task-e8cae26e7b3caa10",
+          "current_revision": "1",
+          "state": "ACCEPTED"
+        }
+      ]
+    }
+  ],
+  "boundaries": {
+    "deliveryTarget": "EXPORT_ONLY",
+    "remoteBusinessWrites": 0,
+    "PROD_VERIFIED": false,
+    "MVP_ENGINEERING_DONE_signed": false,
+    "MVP_DUAL_GOAL_DONE_signed": false,
+    "priorLocalTrialAcceptancePreserved": true,
+    "matrixSha256PrefixUnchanged": "38b64410"
+  }
+}
