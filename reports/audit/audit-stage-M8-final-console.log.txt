@@ -1,0 +1,25 @@
+PASS  [git.clean] 工作树干净（审计对象由 HEAD 标识；仅允许 reports/audit/ 下新报告） — clean
+PASS  [M8-01.report] 任务 M8-01 标记 DONE（含限定说明）且验收报告存在 — reports/M8/M8-01/execution.md
+PASS  [M8-02.report] 任务 M8-02 标记 DONE（含限定说明）且验收报告存在 — reports/M8/M8-02/execution.md
+PASS  [M8-03.report] 任务 M8-03 标记 DONE（含限定说明）且验收报告存在 — reports/M8/M8-03/execution.md
+PASS  [M8-04.report] 任务 M8-04 标记 DONE（含限定说明）且验收报告存在 — reports/M8/M8-04/execution.md
+PASS  [M8-05.report] 任务 M8-05 标记 DONE（含限定说明）且验收报告存在 — reports/M8/M8-05/execution.md
+PASS  [M8-06.report] 任务 M8-06 标记 DONE（含限定说明）且验收报告存在 — reports/M8/M8-06/execution.md
+PASS  [M8.tasks] M8 任务表中存在 DONE 行 — DONE rows: 6
+PASS  [git.head] 卡片 HEAD 在当前提交历史中 — card HEAD=e6d8f66b3601c12079b0e367fb7dd1625b9f64ac
+PASS  [git.card-fresh] 卡片 HEAD 之后的提交仅含审计报告与账本（卡片未滞后于内容变更） — card HEAD=e6d8f66b3601c12079b0e367fb7dd1625b9f64ac
+PASS  [time.future] 账本与报告中的 UTC 时间不晚于写入它的提交（防本地时间误标 UTC；blame 解析须覆盖全量行） — 核对 344 个文件共 559 个带提交时间的时间行，0 处
+PASS  [tests.green] 全量测试退出码 0 — exit=0
+PASS  [tests.count] 测试通过数与跳过数与卡片「测试基线」声明一致 — actual=989 passed, skipped=5; card claims=989 passed, 5 skipped
+PASS  [t3.version] 版本锁 release_version 与实际 t3 --version 一致 — lock=0.1.17 real=0.1.17
+PASS  [t3.verified] 版本锁 verified=true（双 Harness 实测已完成） — true
+PASS  [t3.server] 试验 Server 在线（127.0.0.1:3773） — reachable
+PASS  [M8.summary] 阶段汇总报告存在 — reports\M8\summary.md
+PASS  [review.gate] 评审独立用例门：23 个指定 ID（C01–C06＋R01–R17）全 PASS、0 跳过、0 失败 — pass=23 fail=0 skipped=0; all 23 required review IDs passed (0 failed, 0 skipped)
+
+AUDIT REPORT: reports\audit\M8-20261228T234346.md
+RESULT: ALL PASS (18/18)
+
+--- STDERR ---
+(node:12264) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
