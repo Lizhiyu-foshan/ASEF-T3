@@ -833,6 +833,7 @@ export async function dispatchProgram(cmd: string, input: Record<string, any>): 
     case "snapshotRepo": return ops.snapshotSourceRef(String(input.dir)) as unknown as Record<string, any>;
     case "checkSourceContainment": return checkSourceRepoContainment(input.before, input.after) as unknown as Record<string, any>;
     case "collectTaskEvidence": return { ok: true, items: ops.collectTaskEvidenceTexts(String(input.inboxDbPath), String(input.taskId), input.excludeOutboxId ? String(input.excludeOutboxId) : undefined) };
+    case "readBaselineCodeExcerpt": return ops.readBaselineCodeExcerpt(input as never) as unknown as Record<string, any>;
     case "extractRequirementText": return { ok: true, text: ops.extractRequirementTextFromEnvelope(input.envelope) };
     case "checkRevisionState": return ops.checkRevisionStateOp(input as never) as unknown as Record<string, any>;
     case "publishSpecForReview": return ops.publishSpecForReviewOp(input as never) as unknown as Record<string, any>;

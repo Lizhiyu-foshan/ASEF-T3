@@ -1,6 +1,6 @@
 // R4 共享主流程的确定性程序操作集（由 r4-pipeline-program.mts 的 dispatchProgram 暴露给 T3 step）。
 // 全部幂等/可恢复：SQLite 同事务或原子文件写；业务回执阶段单调推进且保留首张回执时间；每个动作回执写入 action_journal。
-import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, createReadStream } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, createReadStream, readdirSync, statSync } from "node:fs";
 import path, { join } from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
@@ -65,6 +65,44 @@ export function extractRequirementTextFromEnvelope(env: unknown): string {
   }
   if (parts.length > 0) return parts.join("\n");
   return JSON.stringify(o).slice(0, 4000);
+}
+
+export function readBaselineCodeExcerpt(input: { dir: string; maxChars?: number }) {
+  const rootDir = String(input.dir ?? "");
+  const maxChars = Math.max(100, Number(input.maxChars) || 16000);
+  const files: string[] = [];
+  const walk = (rel: string) => {
+    const abs = join(rootDir, rel);
+    if (!existsSync(abs)) return;
+    let entries: string[] = [];
+    try { entries = readdirSync(abs).sort(); } catch { return; }
+    for (const e of entries) {
+      if (e === "node_modules" || e === ".git" || e === "data" || e === "dist") continue;
+      const childRel = rel ? rel + "/" + e : e;
+      const childAbs = join(rootDir, childRel);
+      let st; try { st = statSync(childAbs); } catch { continue; }
+      if (st.isDirectory()) walk(childRel);
+      else if (/\.(js|mjs|cjs|ts)$/.test(e) && !/\.test\.[cm]?[jt]s$/.test(e) && !childRel.startsWith("test")) files.push(childRel);
+    }
+  };
+  for (const top of ["src", "lib"]) walk(top);
+  let text = "", truncated = false;
+  const filesIncluded: string[] = [];
+  for (const rel of files) {
+    const fp = join(rootDir, rel.replace(/\//g, path.sep));
+    let content = "";
+    try { content = readFileSync(fp, "utf8"); } catch { continue; }
+    const chunk = `--- ${rel} ---\n${content}\n\n`;
+    if (text.length + chunk.length > maxChars) {
+      const remain = maxChars - text.length;
+      if (remain > 0) text += chunk.slice(0, remain);
+      truncated = true;
+      break;
+    }
+    text += chunk;
+    filesIncluded.push(rel);
+  }
+  return { ok: true, text: text.slice(0, maxChars), truncated, filesIncluded };
 }
 
 export function collectTaskEvidenceTexts(inboxDbPath: string, taskId: string, excludeOutboxId?: string): Array<{ outboxId: string; sourceInstance: string; revision: string; text: string }> {

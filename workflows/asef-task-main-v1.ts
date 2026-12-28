@@ -678,6 +678,14 @@ export default workflow(
       spawnSync("git", ["remote", "remove", "origin"], { cwd: baselineRefDir, encoding: "utf8", timeout: 30000 });
       return { ok: r2.status === 0, dir: baselineRefDir };
     }, cfgRun));
+    // 由程序从基线克隆只读提取 src/ 源码摘要内联给设计与测试角色（角色 cwd 被限制不能读 cwd 外文件，否则看不到基线既有响应契约）
+    const baseExRes = yield* runProgramStep("baseline_code_excerpt", "readBaselineCodeExcerpt", { dir: baselineRefDir, maxChars: 16000 }, cfgRun);
+    const baselineCodeText: string = baseExRes && typeof baseExRes.text === "string" ? String(baseExRes.text) : "";
+    const baselineCodeBlock = baselineCodeText ? [
+      "【存量项目基线真实源码（由程序从 baseSha 只读提取内联）】",
+      baselineCodeText,
+      "【存量契约保持硬规则（必须遵守）】上方是基线真实源码。对需求未明确要求改变的既有 HTTP 接口，其成功状态码、成功响应的每一个字段（例如原有的 page、message 等字段一个都不能少）与错误 reason/错误文案字符串必须与基线源码逐字保持一致，严禁删减字段或改写枚举拼写；只允许在不改动既有字段的前提下新增本需求要求的字段或端点。对需求明确变更的规则（例如时限数值调整），必须同时修改真实判定逻辑（含真实过期/业务判断）与对应响应字段（不得只在响应里改数字而不改真实判断逻辑）。",
+    ].join("\n\n") : "";
 
     // 4. 澄清阶段：模型按需求产出澄清问题（read-only 模式经 returns 返回），真人通过 T3 ask 回答
     const clarifyAnswers: Array<{ question: string; choice: string; reason: string }> = [];
@@ -817,6 +825,7 @@ export default workflow(
           "你是本任务的方案与规格设计角色。请基于下方内联的业务需求与澄清结论，产出高质量 Spec-Package（只写规格 JSON，不写实现代码）。",
           "【工作目录与执行规则】你的当前工作目录（cwd）就是你的规格输出目录（" + specDir + "）。必须把 spec.json、acceptance.json、plan.json 直接写到当前工作目录根下（相对文件名即可）！严禁在当前目录之外创建/写入任何文件或子目录（不要写系统 Temp），不要读取当前目录以外的文件，所需信息已全部内联在下方。**只用文件编辑工具写这 3 个 JSON 文件，严禁执行任何 shell/命令行命令**（不要运行 node/npm/python/git 等——规格校验由后台程序执行，不需要你跑命令），写完 3 个文件后立即按下方提交指引结束！",
           "【业务需求】\n" + loaded.reqFullText,
+          baselineCodeBlock,
           extraEvidenceText ? "【已归并的其他来源/补充证据（作为同一业务键的补充输入一并考虑）】\n" + extraEvidenceText : "",
           "【澄清问答】\n" + clarifyText,
           prevSpecBlock,
@@ -1005,6 +1014,7 @@ export default workflow(
           "你是独立测试设计角色。测试套件由你单独维护，开发者不能修改它。请为已批准规格编写结构化测试意图。**只用文件编辑工具写 test-intents.json 这一个文件，严禁执行任何 shell/命令行命令**（编译和测试由后台程序运行，不要自己跑命令），写完后立即按下方提交指引结束！",
           "你的当前工作目录（cwd）就是你的专属测试目录（" + testDir + "）：直接把 test-intents.json 写到当前目录下（相对文件名 test-intents.json），严禁写到当前目录以外！",
           "【已批准规格摘要】\n" + specJsonText,
+          baselineCodeText ? "【基线真实源码（核对未变更接口的精确响应字段与错误枚举拼写）】\n" + baselineCodeText.slice(0, 12000) : "",
           "【已批准 AC 列表】\n" + acJsonText,
           "【已批准的精确 API 响应契约 apiContract（响应字段/包装/状态码/枚举拼写必须逐字照抄）】\n" + JSON.stringify(insp.apiContract ?? null),
           "【声明的 API 路由白名单】\n" + JSON.stringify(insp.apiRoutes ?? []),

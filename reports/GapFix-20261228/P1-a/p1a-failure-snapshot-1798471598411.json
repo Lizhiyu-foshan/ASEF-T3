@@ -1,0 +1,331 @@
+{
+  "startedAtUtc": "2026-12-28T15:09:06.662Z",
+  "status": "FAILED",
+  "assertions": [
+    {
+      "id": "baseline-initialized-clean-git-and-tests-pass",
+      "pass": true,
+      "detail": {
+        "baseCommit": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+        "baseSha": "5681ecb0390877286f2d83a82a27ef1534269ab2",
+        "bundleSha256": "sha256:87ec2e54ebfdc335458f5f59610af1704ad0a7eaa08e9b5bf2b90b3ccc30fbb4",
+        "nodeVersion": "v24.15.0"
+      }
+    },
+    {
+      "id": "harness-switch-is-config-only",
+      "pass": true,
+      "detail": {
+        "r1Implementer": "opencode",
+        "r2Implementer": "acpRegistry_kimicode",
+        "r1ConfigSha256": "sha256:83bd296fdd743a093e315368233681af5c4ac9bb25ce3bbd51d63ec113f70ee9",
+        "r2ConfigSha256": "sha256:4a74b1235de91b27f3e1efffd9ffb39185fd4ea06dfa9d62e10fa92edf4538ea"
+      }
+    },
+    {
+      "id": "configs-pass-schema-and-policy-validation",
+      "pass": true,
+      "detail": {
+        "validatorsExit": 0
+      }
+    },
+    {
+      "id": "real-asefd-directory-intake-auto-dispatched-r1",
+      "pass": true,
+      "detail": {
+        "r1MainRunId": "0d02389b172b37898c7395b80a8eb30d"
+      }
+    },
+    {
+      "id": "r1-opencode-dev-entered-running",
+      "pass": true,
+      "detail": {
+        "r1MainRunId": "0d02389b172b37898c7395b80a8eb30d",
+        "r1InDevStep": "dev_t_t1-core_r1_a1_w0_p0",
+        "r1DevThreadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5"
+      }
+    },
+    {
+      "id": "source-rev2-advance-revoked-old-permit",
+      "pass": true,
+      "detail": {
+        "rev2WrittenAtUtc": "2026-12-28T15:12:51.310Z",
+        "oldPermitId": "permit-e4eff89d337ee7f3",
+        "revokedAtMs": 1798470774946,
+        "activeTaskCurrentRevision": "2",
+        "rev2OutboxId": "notify:87bc7b6ed2240a27de802d07c8b3ed7de5b978788fc8cc4d7bafe4bb0137b786",
+        "rev2AutoRunId": "e71a3d643cec59a7910e1ac3b7dca4b7"
+      }
+    },
+    {
+      "id": "change-event-single-run-no-duplicate-dispatch",
+      "pass": true,
+      "detail": {
+        "totalT3RunsInInstance": 2,
+        "expectedExactlyTwoRuns": 2,
+        "note": "全实例恰 2 个 Run：rev1 主 Run + asefd 为 rev2 自动起的 1 个变更登记 Run（不另派新开发 Run）"
+      }
+    },
+    {
+      "id": "forced-late-old-revision-result-rejected",
+      "pass": true,
+      "detail": {
+        "accepted": false,
+        "code": "STALE_REVISION_RESULT",
+        "reasons": [
+          "STALE_REVISION_RESULT: candidate revision 1 != current approved 2",
+          "PERMIT_REVOKED: write permit already revoked",
+          "LATE_RESULT_AFTER_REVOCATION: finished at 1798470781298 after permit revoked at 1798470774946"
+        ],
+        "ok": false,
+        "currentApprovedRevision": "2"
+      }
+    },
+    {
+      "id": "cross-directory-and-protected-write-intercepted",
+      "pass": true,
+      "detail": {
+        "code": "INTEGRATION_OR_SCOPE_REJECTED",
+        "candidateSha": null,
+        "errors": [
+          "IMPLEMENTER_SCOPE_VIOLATION(t-scope): {\"ok\":false,\"code\":\"WRITE_SCOPE_OUT_OF_BOUNDS\",\"outOfScopeFiles\":[\"README.md\",\"test/unauthorized-write.test.js\"],\"protectedTouchedFiles\":[]}"
+        ],
+        "integPorcelain": "",
+        "pureBoundary": {
+          "ok": false,
+          "code": "WRITE_SCOPE_OUT_OF_BOUNDS",
+          "outOfScopeFiles": [
+            "../outside.txt",
+            "test/server.test.js"
+          ],
+          "protectedTouchedFiles": []
+        }
+      }
+    },
+    {
+      "id": "old-run-cancelled-and-executor-stopped-readback",
+      "pass": true,
+      "detail": {
+        "runStatus": "cancelled",
+        "runDetail": "P1-a: revision advanced to 2, old write permit revoked, stop old OpenCode executor",
+        "oldDevStepStatusAfterCancel": "failed",
+        "threadReadbacks": [
+          {
+            "threadId": "workflow:d5e97c36ec847443783f0246c15c9bc7178ac3e5dc562e11150a89af4f40f268",
+            "activeRunId": null,
+            "status": "completed"
+          },
+          {
+            "threadId": "workflow:e096773dc75a2544fbb10c903933966f87aded4b2f52ec4bc8bb37e32fa0dbb0",
+            "activeRunId": null,
+            "status": "completed"
+          },
+          {
+            "threadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5",
+            "activeRunId": null,
+            "status": "interrupted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "handover-run-started-with-continueFromRun",
+      "pass": true,
+      "detail": {
+        "handoverRunId": "365ad3064888e7b6547e11ab958b6c2c",
+        "previousRunId": "0d02389b172b37898c7395b80a8eb30d"
+      }
+    },
+    {
+      "id": "handover-run-reached-ACCEPTED",
+      "pass": true,
+      "detail": {
+        "status": "completed",
+        "outcome": "ACCEPTED",
+        "stage": "ACCEPTED",
+        "candidateSha": "07c5ac89cd175cb574a199beedb8e85987eda3d4",
+        "implementerHarnesses": [
+          "acpRegistry_kimicode"
+        ],
+        "crossHarnessVerified": true,
+        "traceabilityPercent": 100,
+        "stepsSummary": [
+          {
+            "name": "verifying_state_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "integrate_verify_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "clone_for_mutator_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "reg_mutator_proj_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "mutator_r1_a1_m0_routes",
+            "status": "completed"
+          },
+          {
+            "name": "mutator_r1_a1_m0_a0",
+            "status": "completed"
+          },
+          {
+            "name": "verify_mutants_r1_a1_m0",
+            "status": "completed"
+          },
+          {
+            "name": "clone_for_review_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "reg_review_proj_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "read_suite_for_review_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "reviewer_r1_a1_routes",
+            "status": "completed"
+          },
+          {
+            "name": "reviewer_r1_a1_a0",
+            "status": "completed"
+          },
+          {
+            "name": "pre_export_permit_chk_r1_a1",
+            "status": "completed"
+          },
+          {
+            "name": "export_artifact_r1",
+            "status": "completed"
+          },
+          {
+            "name": "snapshot_source_final_r1",
+            "status": "completed"
+          },
+          {
+            "name": "containment_final_r1",
+            "status": "completed"
+          },
+          {
+            "name": "write_delivery_summary_r1",
+            "status": "completed"
+          },
+          {
+            "name": "delivered_state_r1",
+            "status": "completed"
+          },
+          {
+            "name": "rec_export_r1",
+            "status": "completed"
+          },
+          {
+            "name": "h3_gate_r1",
+            "status": "completed"
+          },
+          {
+            "name": "rec_h3_r1",
+            "status": "completed"
+          },
+          {
+            "name": "close_permits_on_accept_r1",
+            "status": "completed"
+          },
+          {
+            "name": "accepted_state_r1",
+            "status": "completed"
+          },
+          {
+            "name": "journal_audit_r1",
+            "status": "completed"
+          },
+          {
+            "name": "write_acceptance_record_r1",
+            "status": "completed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "handover-takeover-interlocks-verified-inside-t3",
+      "pass": true,
+      "detail": {
+        "result": {
+          "ok": true,
+          "prevRunId": "0d02389b172b37898c7395b80a8eb30d",
+          "prevRunStatus": "cancelled",
+          "expectedRevision": "2",
+          "activePermits": 0,
+          "priorRunIds": []
+        }
+      }
+    },
+    {
+      "id": "same-single-task-no-split-and-all-receipts-ACCEPTED",
+      "pass": true,
+      "detail": {
+        "activeTaskCountForKey": 1,
+        "taskIdMatchesOriginal": true,
+        "receipts": [
+          {
+            "outboxId": "notify:4a9eb4439d256698a0baf86b47a89dd25ee74ac062920e8b7e5594b7620fae5b",
+            "stage": "ACCEPTED"
+          },
+          {
+            "outboxId": "notify:87bc7b6ed2240a27de802d07c8b3ed7de5b978788fc8cc4d7bafe4bb0137b786",
+            "stage": "ACCEPTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "old-attempt-superseded-result-also-rejected",
+      "pass": true,
+      "detail": {
+        "accepted": false,
+        "code": "STALE_REVISION_RESULT",
+        "reasons": [
+          "STALE_REVISION_RESULT: candidate revision 1 != current approved 2",
+          "SUPERSEDED_ATTEMPT_RESULT: attempt attempt-r1-a1-a5d5c2a9 != active attempt attempt-r1-a1-457514d3",
+          "PERMIT_REVOKED: write permit already revoked",
+          "LATE_RESULT_AFTER_REVOCATION: finished at 1798471582928 after permit revoked at 1798470774946"
+        ],
+        "ok": false,
+        "currentApprovedRevision": "2"
+      }
+    },
+    {
+      "id": "acceptance-record-cross-harness-and-journal-clean",
+      "pass": true,
+      "detail": {
+        "crossHarnessVerified": true,
+        "implementerHarnesses": [
+          "acpRegistry_kimicode"
+        ],
+        "reviewerHarness": "opencode",
+        "journalAuditPass": true,
+        "journalUnresolvedCount": 0
+      }
+    },
+    {
+      "id": "independent-unpack-artifact-tests-and-baseline-regression-pass",
+      "pass": false,
+      "detail": {
+        "manifestOk": true,
+        "protectedDigest": "sha256:289cc3d4d744286eda2802cdcc8947ee24ace5b06fdb211cee880b36e54ba43a",
+        "baselineRegressionExit": 1,
+        "protectedSuiteExit": 0,
+        "protectedSuitePassCount": 5,
+        "unpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\independent-unpack\\candidate"
+      }
+    }
+  ],
+  "note": "演练未全部通过，保留已采集断言与现场目录用于排查，绝不删除失败证据。"
+}

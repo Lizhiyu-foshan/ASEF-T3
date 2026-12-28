@@ -1,0 +1,5 @@
+{
+  "recordedAtUtc": "2026-12-28T15:33:48.718Z",
+  "run4WorkBase": "C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1a-runs\\\\p1a-my7exf55",
+  "summary": "Run4 业务交接与许可/接管控制全部通过至 ACCEPTED，但额外非回归测试（A1 保护测试与登录基线测试）抓到真实回归：/api/login 返回缺 page/message、reason 被改。根因：工作流设计提示词禁止读 cwd 外文件，设计角色读不到 baseline-ref 里的基线源码，自行窄化了 apiContract。修复：新增通用程序步骤 readBaselineCodeExcerpt 将基线 src/ 源码内联进设计与测试提示词，并加存量契约保持硬规则（未改接口字段/reason 逐字保持、时限变更改真实判断逻辑）。原失败断言与 addendum 原样保留，另起第 5 轮全流程复验。"
+}

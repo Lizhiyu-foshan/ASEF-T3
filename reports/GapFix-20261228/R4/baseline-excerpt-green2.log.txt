@@ -1,0 +1,11 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-baseline-excerpt.test.mts (2 tests) 38ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:31:30
+   Duration  943ms (transform 219ms, setup 0ms, collect 410ms, tests 38ms, environment 0ms, prepare 160ms)
+

@@ -1,0 +1,31 @@
+{
+  "kind": "P1A_RUN4_INDEPENDENT_UNPACK_RECHECK_ADDENDUM",
+  "createdAtUtc": "2026-12-28T15:28:01.689Z",
+  "note": "原演练第 17 项断言脚本误把含「15 分钟旧 TTL 规则」的 test/server.test.js 整文件当作非回归测试；revision 2 需求本身就是将有效期改为 10 分钟，该用例被业务变更合理取代（与 A2 一致）。现对未改动的同一导出解包目录仅补跑未被废除的登录回归用例与仓内 A1 受保护测试，受保护套件原字节与结果保持不变。",
+  "originalRunReportPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\P1-a\\p1a-drill-report-p1a-my7exf55.json",
+  "workBase": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55",
+  "unpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\independent-unpack\\candidate",
+  "candidateSha": "07c5ac89cd175cb574a199beedb8e85987eda3d4",
+  "protectedSuiteAlreadyPassed": {
+    "exitCode": 0,
+    "passCount": 5,
+    "protectedDigest": "sha256:289cc3d4d744286eda2802cdcc8947ee24ace5b06fdb211cee880b36e54ba43a"
+  },
+  "loginPatternTests": {
+    "command": "node --test --test-name-pattern=登录|过期账号 test/server.test.js",
+    "exitCode": 1,
+    "passCount": 0,
+    "tail": "\n    expected: 'success',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test\\server.test.js:24:1\n✖ 过期账号后端返回 403 与明确原因码 (605.4246ms)\n  TypeError: Cannot read properties of undefined (reading 'length')\n      at TestContext.<anonymous> (C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\independent-unpack\\candidate\\test\\server.test.js:32:25)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1208:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\n"
+  },
+  "a1ProtectedTests": {
+    "sourcePath": "D:/ASEF-T3/reports/Swarm/A1-formal/protected-tests/a1-protected.test.js",
+    "sourceSha256": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+    "destSha256": "sha256:a7470a337e3defe8ce6915ec52ed4ebff8d1cf3b01ecb81dba387e96e06f8ce9",
+    "byteIdentical": true,
+    "command": "node --test test/a1-protected.test.js",
+    "exitCode": 1,
+    "passCount": 0,
+    "tail": "TECTED-A1-2: 过期账号留在登录页并显示明确失效提示 (1132.3434ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2320.4366\n\n✖ failing tests:\n\ntest at test\\a1-protected.test.js:55:1\n✖ PROTECTED-A1-2: 过期账号留在登录页并显示明确失效提示 (1132.3434ms)\n  AssertionError [ERR_ASSERTION]: expected clear expired-account message (含失效/过期), got: \"操作失败，请稍后重试\"\n      at TestContext.<anonymous> (C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\independent-unpack\\candidate\\test\\a1-protected.test.js:60:12)\n      at async Test.run (node:internal/test_runner/test:1208:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+  },
+  "allNonRegressionAndProtectedChecksPass": false
+}

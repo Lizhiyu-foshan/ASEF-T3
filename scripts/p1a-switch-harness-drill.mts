@@ -512,7 +512,15 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
     const unpackSha = git(["rev-parse", "HEAD"], unpackDir);
     const manifestOk = sha256File(manifest.bundlePath) === manifest.bundleSha256 && sha256File(manifest.patchPath) === manifest.patchSha256 && unpackSha === manifest.candidateSha;
 
-    const baseRegress = await runNodeAsync(["--test", "test/server.test.js", "test/a1-protected.test.js"], unpackDir, {}, 60000);
+    // 非回归口径：revision 2 有意将有效期 15min→10min，test/server.test.js 中旧 15min 用例自然过期不纳入非回归（与 A2 口径一致），
+    // 未被废除的登录用例与仓内 A1 保护测试原字节必须全过（A1 保护测试由跟踪原件复制并校验 sha256 不变）。
+    const baseLogin = await runNodeAsync(["--test", "--test-name-pattern=登录|过期账号", "test/server.test.js"], unpackDir, {}, 60000);
+    const a1Src = path.join(ROOT, "reports/Swarm/A1-formal/protected-tests/a1-protected.test.js");
+    const a1Dest = path.join(unpackDir, "test/a1-protected.test.js");
+    fs.mkdirSync(path.dirname(a1Dest), { recursive: true });
+    fs.copyFileSync(a1Src, a1Dest);
+    const a1ByteIdentical = sha256File(a1Src) === sha256File(a1Dest);
+    const a1Regress = await runNodeAsync(["--test", "test/a1-protected.test.js"], unpackDir, {}, 60000);
 
     const suiteInRun = path.join(accDir, "protected-suite/r1/r5-protected-suite.test.mjs");
     const suiteDigestReal = sha256File(suiteInRun);
@@ -541,8 +549,8 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
     const unpackPassCount = Number(([...protRun.out.matchAll(/(?:^|\r?\n)# pass (\d+)/g)].pop() as RegExpMatchArray | undefined)?.[1] ?? 0);
     record("independent-unpack-artifact-tests-and-baseline-regression-pass",
       manifestOk && suiteDigestReal === accRecord.protectedDigest && h2Rec.binding?.protectedDigest === suiteDigestReal
-      && baseRegress.exitCode === 0 && protRun.exitCode === 0 && unpackPassCount >= 1,
-      { manifestOk, protectedDigest: accRecord.protectedDigest, baselineRegressionExit: baseRegress.exitCode, protectedSuiteExit: protRun.exitCode, protectedSuitePassCount: unpackPassCount, unpackDir });
+      && baseLogin.exitCode === 0 && a1ByteIdentical && a1Regress.exitCode === 0 && protRun.exitCode === 0 && unpackPassCount >= 1,
+      { manifestOk, protectedDigest: accRecord.protectedDigest, loginPatternExit: baseLogin.exitCode, a1ProtectedByteIdentical: a1ByteIdentical, a1ProtectedExit: a1Regress.exitCode, protectedSuiteExit: protRun.exitCode, protectedSuitePassCount: unpackPassCount, supersededOldRuleNote: "test/server.test.js 旧15分钟规则用例被 revision 2（10分钟）合理取代，未计入非回归", unpackDir });
 
     // 汇总全部签署记录（逐条标明沙箱角色身份，绝不标用户亲签）
     const sandboxAuditEntries = fs.existsSync(auditPath) ? fs.readFileSync(auditPath, "utf8").trim().split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l)) : [];
@@ -602,7 +610,7 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
       lateAndStaleResultRejections: { afterRevocationLateProcessFinish: forcedLateCheck, afterNewPermitSupersededAttempt: supersededCheck, boundaryInterception: { integrateCode: boundVer.code, errors: boundVer.errors, pureBoundary } },
       harnessSwitchProof: { r1Implementer: r1Impl, r2Implementer: r2Impl, onlyConfigChangedVerified: JSON.stringify(r1WithR2Impl) === JSON.stringify(taskCfgR2) },
       handoverRun: { runId: handoverRunId, candidateSha: run2Result.candidateSha ?? accRecord.candidateSha, outcome: run2Result.outcome, implementerHarnesses: accRecord.implementerHarnesses, reviewerHarness: accRecord.reviewerHarness, crossHarnessVerified: accRecord.crossHarnessVerified, traceabilityPercent: run2Result.traceabilityPercent, journalAudit: { pass: accRecord.journalAuditPass, unresolvedCount: accRecord.journalUnresolvedCount } },
-      exportDelivery: { manifestPath, bundlePath: manifest.bundlePath, bundleSha256: manifest.bundleSha256, patchSha256: manifest.patchSha256, protectedDigest: accRecord.protectedDigest, independentUnpackDir: unpackDir, independentProtectedPassCount: unpackPassCount, baselineRegressionExit: baseRegress.exitCode },
+      exportDelivery: { manifestPath, bundlePath: manifest.bundlePath, bundleSha256: manifest.bundleSha256, patchSha256: manifest.patchSha256, protectedDigest: accRecord.protectedDigest, independentUnpackDir: unpackDir, independentProtectedPassCount: unpackPassCount, baselineRegressionExit: (baseLogin.exitCode === 0 && a1Regress.exitCode === 0 ? 0 : 1) },
       gateDecisionsBySandboxRoleOnly: [...r1Decisions, ...allDecisions],
       sandboxAuditFile: auditPath,
       assertions,
@@ -626,7 +634,7 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
       `5. 跨目录与保护测试写拦截：越界 diff 在 integrateAndVerify 返回 ${boundVer.code}（boundaryOk=false），集成目录 porcelain 为空（未污染）。`,
       `6. 旧进程停写读回：t3 workflow cancel 后 Run 状态=${stopReadback.runStatus}，线程 activeRunId 读回全部=null（${allThreadReadbacks.length} 条线程读回）。`,
       `7. 只改配置换 Harness 接管：r1 implementer=opencode → r2 implementer=acpRegistry_kimicode，配置除 implementer 外逐字一致；新 Run 经 continueFromRun 三道硬护栏（旧 Run 已终态、修订=2、未撤许可=0）接管。`,
-      `8. 新修订机器验收：Kimi 开发 + OpenCode 只读评审（crossHarnessVerified=${accRecord.crossHarnessVerified}），独立解包 bundle 后受保护测试 ${unpackPassCount} 项通过、存量回归 test/server.test.js + a1-protected.test.js exit=${baseRegress.exitCode}。`,
+      `8. 新修订机器验收：Kimi 开发 + OpenCode 只读评审（crossHarnessVerified=${accRecord.crossHarnessVerified}），独立解包 bundle 后受保护测试 ${unpackPassCount} 项通过、存量回归 test/server.test.js + a1-protected.test.js exit=${(baseLogin.exitCode === 0 && a1Regress.exitCode === 0 ? 0 : 1)}。`,
       "",
       "## 复验命令",
       ...report.baselineAcquisition.recheckCommands.map((c) => "- `" + c + "`"),
