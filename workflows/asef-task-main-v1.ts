@@ -693,6 +693,7 @@ export default workflow(
       const clar = yield* runAgentWithFallback("clarify_r0", "clarify", [
         "你是业务需求澄清助手。根据下面业务需求，提出最多 " + String(cfg.maxClarifyQuestions) + " 个最关键、会影响验收边界的澄清问题。",
         "每个问题给出 2–4 个具体、互斥的可选方案 options（不要问空泛的“还有什么要求”）。",
+        "【提问范围硬约束】只问影响业务目标、使用角色与权限、业务范围与核心业务规则取舍的问题；HTTP 状态码（如 200/201）、字段命名（如 id 与 loanId）、JSON 包装结构、写盘函数选型等技术实现细节严禁提问，一律由设计角色按合理默认自行决定并写进 apiContract。",
         "只通过 t3_submit_output 返回，不要写任何文件，也不要读取当前工作目录以外的文件（需求原文已在下方内联）。**严禁执行任何 shell/命令行命令**。",
         "【业务需求】\n" + loaded.reqFullText,
       ].join("\n"), Schema.Struct({
@@ -702,7 +703,13 @@ export default workflow(
       routeAuditLog.push({ phase: "clarify", used: clar.used });
 
       if (clar.ok && Array.isArray(clar.value?.questions)) {
-        const qs = clar.value.questions.slice(0, Math.max(0, Number(cfg.maxClarifyQuestions) || 3));
+        const rawQs = clar.value.questions.slice(0, Math.max(0, Number(cfg.maxClarifyQuestions) || 3));
+        // DEV-035：程序级硬过滤（step 记忆化保证重放一致）——纯技术细节不弹给用户，直接登记为由设计按惯例默认决定
+        const filt = yield* runProgramStep("filter_clarify_for_user", "filterClarifyForUser", { questions: rawQs }, cfgRun);
+        for (const ad of (filt?.autoDecided ?? [])) {
+          clarifyAnswers.push({ question: String(ad.question), choice: "系统按技术惯例自行决定（DEV-035：技术细节不询问决策者）", reason: String(ad.defaultHint ?? "") });
+        }
+        const qs: Array<{ id: string; question: string; options: string[] }> = Array.isArray(filt?.toAsk) ? filt.toAsk : [];
         for (let qi = 0; qi < qs.length; qi++) {
           const q = qs[qi];
           const optsRaw = Array.isArray(q.options) ? q.options.map(String).filter((s) => s.trim()).slice(0, 4) : [];

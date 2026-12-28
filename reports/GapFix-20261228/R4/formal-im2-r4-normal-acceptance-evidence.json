@@ -1,0 +1,113 @@
+{
+  "kind": "R4_FORMAL_NORMAL_TASK_USER_SIGNED_ACCEPTANCE_EVIDENCE",
+  "taskId": "task-74509ccf35e58761",
+  "businessKey": "[\"formal-r4-normal-im2-proj\",\"biz\",\"bk:BK-IM-ARCH-200\"]",
+  "mainRunId": "8b85a5fee4bea682807000b172f92b51",
+  "outcome": "ACCEPTED",
+  "stage": "ACCEPTED",
+  "allChecksPass": true,
+  "checks": {
+    "runCompleted": true,
+    "outcomeAccepted": true,
+    "activeTaskAccepted": true,
+    "allBusinessReceiptsAccepted": true,
+    "firstReceiptRunIdPreserved": true,
+    "acceptanceRecordExists": true,
+    "acceptanceRecordFlagsOk": true,
+    "receiptFilesExist": true,
+    "protectedDigestMatchesSignedH2": true,
+    "packageHashMatchesSignedH1": true,
+    "unsignalledWaitsRemaining": 0
+  },
+  "userPersonalDecisions": {
+    "signerIdentity": "USER_IN_PERSON",
+    "isUserPersonalSignature": true,
+    "h1": {
+      "note": "用户先前亲签 H1 approve（原规格复用，packageHash 核验一致）；回执路径见 acceptance-record.h1Receipt",
+      "receiptPath": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work\\runs\\task-74509ccf35e58761-169cf037\\receipts\\decision-h1_gate_r1.json",
+      "packageHash": "sha256:08c0d9272302af47c58ec38c7da7f8d6711f08f2847e25ef59f21afbe1bc0b6c"
+    },
+    "h2": {
+      "note": "用户先前亲签 H2 approve（原套件字节 sha256 复用，protectedDigest 核验一致）；回执路径见 acceptance-record.h2Receipt",
+      "receiptPath": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work-resume1\\runs\\task-74509ccf35e58761-169cf037\\receipts\\decision-h2_gate_r1.json",
+      "protectedDigest": "sha256:7fe1ea2317622026dd13a7d8bc49df6593da24662004aafe94254ffdbbeeab61"
+    },
+    "h3": {
+      "choice": "approve",
+      "userQuoteVerbatim": "approve",
+      "deliveredInThisScript": true,
+      "t3Stdout": "Delivered.",
+      "idempotencyKey": "user-im2-h3-approve-personal-001",
+      "auditFile": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\t3home\\user-personal-decisions-audit.jsonl",
+      "bridgeAuditFile": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\t3home\\human-bridge-audit.jsonl",
+      "receiptPath": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work-resume2\\runs\\task-74509ccf35e58761-169cf037\\receipts\\decision-h3_gate_r1.json"
+    }
+  },
+  "acceptanceRecordPath": "D:/ASEF-T3/sandboxes/formal-r4-normal-im2/r4-work-resume2/runs/task-74509ccf35e58761-169cf037/acceptance-record.json",
+  "acceptanceRecord": {
+    "kind": "ASEF_R4_TASK_LOCAL_ACCEPTANCE",
+    "outcome": "ACCEPTED",
+    "stage": "ACCEPTED",
+    "taskId": "task-74509ccf35e58761",
+    "businessKey": "[\"formal-r4-normal-im2-proj\",\"biz\",\"bk:BK-IM-ARCH-200\"]",
+    "candidateSha": "214766d61310cc663fdf4fd0b8210afdd2851db0",
+    "baseSha": "dfd829af412af83917ffbd974dfa55ca7437229c",
+    "packageHash": "sha256:08c0d9272302af47c58ec38c7da7f8d6711f08f2847e25ef59f21afbe1bc0b6c",
+    "contractHash": "sha256:3774e9b6a2dd92b7fed4cb1cfdc10a9f2a6b92aaebd4178ed7c5cbbe0a669c31",
+    "contractId": "contract-84d79653e06b",
+    "protectedDigest": "sha256:7fe1ea2317622026dd13a7d8bc49df6593da24662004aafe94254ffdbbeeab61",
+    "deliveryTarget": "EXPORT_ONLY",
+    "remoteWrites": 0,
+    "crossHarnessVerified": true,
+    "implementerHarnesses": [
+      "acpRegistry_kimicode"
+    ],
+    "reviewerHarness": "opencode",
+    "h1Receipt": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work\\runs\\task-74509ccf35e58761-169cf037\\receipts\\decision-h1_gate_r1.json",
+    "h2Receipt": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work-resume1\\runs\\task-74509ccf35e58761-169cf037\\receipts\\decision-h2_gate_r1.json",
+    "h3Receipt": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work-resume2\\runs\\task-74509ccf35e58761-169cf037\\receipts\\decision-h3_gate_r1.json",
+    "exportManifestPath": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work-resume2\\runs\\task-74509ccf35e58761-169cf037\\export\\task-74509ccf35e58761.delivery-manifest.json",
+    "summaryMdPath": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work-resume2\\runs\\task-74509ccf35e58761-169cf037\\delivery-summary-r1.md",
+    "runWorkRoot": "D:\\ASEF-T3\\sandboxes\\formal-r4-normal-im2\\r4-work-resume2\\runs\\task-74509ccf35e58761-169cf037",
+    "journalAuditPass": true,
+    "journalUnresolvedCount": 0,
+    "PROD_VERIFIED": false,
+    "productionVerified": false,
+    "mvpDualGoalDoneSigned": false,
+    "recordedAtUtc": "2026-12-28T15:46:29.098Z"
+  },
+  "businessReceiptsAfter": [
+    {
+      "outbox_id": "notify:0b327e4b18a69946f1c0c29aaf45fb20bbe1c806ebced4c6264722261b21ef7c",
+      "business_key": "[\"formal-r4-normal-im2-proj\",\"biz\",\"bk:BK-IM-ARCH-200\"]",
+      "stage": "ACCEPTED",
+      "run_id": "f785edeea34002dc0c922c402df0442e",
+      "updated_at": "2026-12-28T15:46:28.089Z"
+    },
+    {
+      "outbox_id": "notify:e9ec74533aad3bfdad6613733f64cfe668f58f4ed296658da6109d24dd6fcb0c",
+      "business_key": "[\"formal-r4-normal-im2-proj\",\"biz\",\"bk:BK-IM-ARCH-200\"]",
+      "stage": "ACCEPTED",
+      "run_id": null,
+      "updated_at": "2026-12-28T15:46:28.089Z"
+    }
+  ],
+  "activeTaskAfter": [
+    {
+      "business_key": "[\"formal-r4-normal-im2-proj\",\"biz\",\"bk:BK-IM-ARCH-200\"]",
+      "task_id": "task-74509ccf35e58761",
+      "current_revision": "1",
+      "state": "ACCEPTED"
+    }
+  ],
+  "exportManifestPath": "D:/ASEF-T3/sandboxes/formal-r4-normal-im2/r4-work-resume2/runs/task-74509ccf35e58761-169cf037/export/task-74509ccf35e58761.delivery-manifest.json",
+  "independentUnpackRecheckEvidence": "D:/ASEF-T3/reports/GapFix-20261228/R4/formal-im2-resume2-independent-unpack.json",
+  "boundaries": {
+    "deliveryTarget": "EXPORT_ONLY",
+    "remoteWrites": 0,
+    "PROD_VERIFIED": false,
+    "MVP_ENGINEERING_DONE_signed": false,
+    "MVP_DUAL_GOAL_DONE_signed": false
+  },
+  "verifiedAtUtc": "2026-12-28T15:46:29.699Z"
+}

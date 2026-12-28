@@ -67,6 +67,8 @@ export function extractRequirementTextFromEnvelope(env: unknown): string {
   return JSON.stringify(o).slice(0, 4000);
 }
 
+export { filterClarifyQuestionsForUser } from "../../packages/drafting/src/clarify-policy.ts";
+
 export function readBaselineCodeExcerpt(input: { dir: string; maxChars?: number }) {
   const rootDir = String(input.dir ?? "");
   const maxChars = Math.max(100, Number(input.maxChars) || 16000);

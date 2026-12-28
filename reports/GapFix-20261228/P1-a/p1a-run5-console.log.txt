@@ -1,0 +1,28 @@
+[P1-a][PASS] baseline-initialized-clean-git-and-tests-pass
+[P1-a][PASS] harness-switch-is-config-only
+[P1-a][PASS] configs-pass-schema-and-policy-validation
+[P1-a][PASS] real-asefd-directory-intake-auto-dispatched-r1
+[P1-a] r1 h1_gate_r1 answered by SANDBOX_ROLE_PLAY_ENGINEER
+[P1-a] r1 h2_gate_r1 answered by SANDBOX_ROLE_PLAY_ENGINEER
+[P1-a][PASS] r1-opencode-dev-entered-running
+[P1-a][PASS] source-rev2-advance-revoked-old-permit
+[P1-a][PASS] change-event-single-run-no-duplicate-dispatch
+[P1-a][PASS] forced-late-old-revision-result-rejected
+[P1-a][PASS] cross-directory-and-protected-write-intercepted
+[P1-a][PASS] old-run-cancelled-and-executor-stopped-readback
+[P1-a] handover run started: b44872d2797e89ab150b8b568286f4c9
+[P1-a][PASS] handover-run-started-with-continueFromRun
+[P1-a] run2 h1_gate_r1 answered by SANDBOX_ROLE_PLAY_ENGINEER
+[P1-a] run2 h2_gate_r1 answered by SANDBOX_ROLE_PLAY_ENGINEER
+[P1-a] run2 h3_gate_r1 answered by SANDBOX_ROLE_PLAY_ENGINEER
+[P1-a][PASS] handover-run-reached-ACCEPTED
+[P1-a][PASS] handover-takeover-interlocks-verified-inside-t3
+[P1-a][PASS] same-single-task-no-split-and-all-receipts-ACCEPTED
+[P1-a][PASS] old-attempt-superseded-result-also-rejected
+[P1-a][PASS] acceptance-record-cross-harness-and-journal-clean
+[P1-a][PASS] independent-unpack-artifact-tests-and-baseline-regression-pass
+{
+  "allChecksPass": true,
+  "handoverRunId": "b44872d2797e89ab150b8b568286f4c9",
+  "candidateSha": "f111a8d56d1d47b73e93f88dccc36b9cbf414ed6"
+}

@@ -1,0 +1,23 @@
+{
+  "decisionId": "DEV-035",
+  "kind": "USER_PRODUCT_POLICY_DECISION",
+  "recordedAtUtc": "2026-12-28T16:12:00.000Z",
+  "authorizer": "USER（项目负责人本人）",
+  "userVerbatimQuotes": [
+    "还有一层问题：就算有载体，「借出接口返回字段叫 loanId 还是 id、返回 200 还是 201」这种技术细节本来就不该拿来问您——这该由设计模型按惯例自己定，我觉得这是对的，这些技术细节来回确认，降低效率，我只做有风险或者影响开发方向判断的决策，这些细节问题其实不用问。但这只是做演练就算了，真实场景不应该问"
+  ],
+  "policy": {
+    "askUserOnlyWhen": "存在真实风险或影响开发方向/业务边界的判断（业务目标、范围、使用角色与权限、核心业务规则取舍、数据丢失/安全/成本风险、优先级或归属冲突）",
+    "neverAskUserTechnicalDetails": "接口字段命名（如 id vs loanId）、HTTP 状态码数值（如 200 vs 201）、JSON 包装/平铺/嵌套格式、具体库或文件函数 API 选型等技术实现细节——由设计角色按通用惯例自行决定并写进规格 apiContract 供 H1 整体审阅",
+    "appliesTo": ["真实业务场景", "后续演练场景（含 P1-b）"],
+    "noteOnCurrentDrill": "当前中断恢复演练（图书角借阅）的 3 个早期技术/写盘澄清题属本条裁定生效前已投递并由用户配合作答完成，用户明示「这只是做演练就算了」；自本裁定后所有新运行适用统一过滤。"
+  },
+  "enforcement": {
+    "promptConstraint": "workflows/asef-task-main-v1.ts clarify 提示词加入【提问范围硬约束】",
+    "programFilterStep": "asef-task-main 在澄清 ask 之前通过 T3 step filter_clarify_for_user（记忆化保证重放确定）调用 filterClarifyForUser：autoDecided 自动登记为设计按惯例决定、不发出 ask；toAsk 才弹出 ask 给用户；风险/权限/数据丢失信号词保护确保风险问题绝不被误过滤",
+    "modules": ["packages/drafting/src/clarify-policy.ts", "scripts/lib/r4-workflow-ops.mts", "scripts/r4-pipeline-program.mts"],
+    "tests": ["packages/drafting/tests/dev035-clarify-filter.test.ts", "scripts/tests/r4-baseline-excerpt.test.mts"],
+    "redLog": "reports/GapFix-20261228/dev035-filter-red.log.txt",
+    "greenLog": "reports/GapFix-20261228/dev035-filter-green.log.txt"
+  }
+}

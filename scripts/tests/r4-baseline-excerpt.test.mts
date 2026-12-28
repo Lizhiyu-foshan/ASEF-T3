@@ -37,5 +37,6 @@ describe("基线源码内联摘要与存量契约保持", () => {
     expect(wf).toContain("baselineCodeBlock");
     expect(wf).toContain("逐字保持一致");
     expect(wf).toContain("真实判定逻辑");
+    expect(wf).toContain("技术实现细节严禁提问");
   });
 });

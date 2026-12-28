@@ -1,9 +1,9 @@
 {
   "kind": "P1A_SWITCH_EXECUTOR_AND_REVISION_DRILL",
   "scenario": "P1-a",
-  "startedAtUtc": "2026-12-28T15:09:06.662Z",
-  "completedAtUtc": "2026-12-28T15:26:31.615Z",
-  "allChecksPass": false,
+  "startedAtUtc": "2026-12-28T15:34:18.724Z",
+  "completedAtUtc": "2026-12-28T15:54:30.936Z",
+  "allChecksPass": true,
   "countsTowardUserPersonalSignoff": false,
   "signerIdentityStatement": "本演练全部 H1/H2/H3 决定均由 DEV-034 授权的 P1-a 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝不标为用户本人亲签。",
   "signerBreakdown": {
@@ -15,22 +15,22 @@
     "bundlePath": "D:\\ASEF-T3\\reports\\Swarm\\baselines\\repair-demo-baseline-10bb2cf.bundle",
     "bundleSha256": "sha256:87ec2e54ebfdc335458f5f59610af1704ad0a7eaa08e9b5bf2b90b3ccc30fbb4",
     "baseCommit": "10bb2cf31c92b3002dbe85895f84346419ddae06",
-    "initializedCommitSha": "5681ecb0390877286f2d83a82a27ef1534269ab2",
+    "initializedCommitSha": "97316f7f1691d9681d4ae1f2616d006192f1f328",
     "nodeVersion": "v24.15.0",
-    "environmentLock": "Node v24.15.0 + git baseSha 5681ecb0390877286f2d83a82a27ef1534269ab2 + repair-demo 零外部依赖（无 node_modules）",
+    "environmentLock": "Node v24.15.0 + git baseSha 97316f7f1691d9681d4ae1f2616d006192f1f328 + repair-demo 零外部依赖（无 node_modules）",
     "recheckCommands": [
       "node --import tsx scripts/init-repair-demo-baseline.mts --target <新目录> --with-a1",
       "node --import tsx scripts/p1a-switch-harness-drill.mts",
-      "git clone \"C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\export\\task-fda0449f12e0e9e1-07c5ac89cd.bundle\" <干净解包目录> && git -C <干净解包目录> checkout --detach 07c5ac89cd175cb574a199beedb8e85987eda3d4"
+      "git clone \"C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\export\\task-fda0449f12e0e9e1-f111a8d56d.bundle\" <干净解包目录> && git -C <干净解包目录> checkout --detach f111a8d56d1d47b73e93f88dccc36b9cbf414ed6"
     ]
   },
   "environmentAndConfigLock": {
-    "baseSource": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\base-repo",
-    "baseSha": "5681ecb0390877286f2d83a82a27ef1534269ab2",
-    "r1ConfigPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\configs\\task-main-r1-opencode.config.json",
-    "r2ConfigPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\configs\\task-main-r2-kimi.config.json",
-    "r1ConfigSha256": "sha256:83bd296fdd743a093e315368233681af5c4ac9bb25ce3bbd51d63ec113f70ee9",
-    "r2ConfigSha256": "sha256:4a74b1235de91b27f3e1efffd9ffb39185fd4ea06dfa9d62e10fa92edf4538ea",
+    "baseSource": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\base-repo",
+    "baseSha": "97316f7f1691d9681d4ae1f2616d006192f1f328",
+    "r1ConfigPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\configs\\task-main-r1-opencode.config.json",
+    "r2ConfigPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\configs\\task-main-r2-kimi.config.json",
+    "r1ConfigSha256": "sha256:cf2cff3f4c07f02e93c5207e5b9f023597275ee4d70de3e901e1640ffeb753de",
+    "r2ConfigSha256": "sha256:42e204f5ab60bd61c8713f03f40cb7f6d10ea0d8b89165383f3f9230cb4bf80f",
     "deliveryCap": "EXPORT_ONLY",
     "PROD_VERIFIED": false
   },
@@ -38,19 +38,19 @@
     "harness": "opencode",
     "model": "opencode/glm-5.3-flash",
     "r1MainRunId": "0d02389b172b37898c7395b80a8eb30d",
-    "r1InDevStep": "dev_t_t1-core_r1_a1_w0_p0",
-    "r1DevThreadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5",
+    "r1InDevStep": "dev_t_t1-reset-account-validation_r1_a1_w0_p0",
+    "r1DevThreadId": "workflow:0326a350e90245e999e0f13567579b42c349ffffcc60cd761d5db86d7382db65",
     "oldPermit": {
-      "permit_id": "permit-e4eff89d337ee7f3",
+      "permit_id": "permit-9d84ff739dcd10a3",
       "revision": "1",
       "active_attempt_id": "attempt-r1-a1-a5d5c2a9",
-      "granted_at_ms": 1798470764997,
+      "granted_at_ms": 1798472388229,
       "revoked_at_ms": null
     },
-    "revokedAtMs": 1798470774946
+    "revokedAtMs": 1798472398019
   },
   "changeEvent": {
-    "rev2WrittenAtUtc": "2026-12-28T15:12:51.310Z",
+    "rev2WrittenAtUtc": "2026-12-28T15:39:54.760Z",
     "rev2OutboxId": "notify:87bc7b6ed2240a27de802d07c8b3ed7de5b978788fc8cc4d7bafe4bb0137b786",
     "rev2AutoChangeRunId": "e71a3d643cec59a7910e1ac3b7dca4b7",
     "rev2OutboxRunStatus": "completed"
@@ -71,7 +71,7 @@
           "activeRunId": null
         },
         {
-          "threadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5",
+          "threadId": "workflow:0326a350e90245e999e0f13567579b42c349ffffcc60cd761d5db86d7382db65",
           "status": "interrupted",
           "activeRunId": null
         }
@@ -90,7 +90,7 @@
         "status": "completed"
       },
       {
-        "threadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5",
+        "threadId": "workflow:0326a350e90245e999e0f13567579b42c349ffffcc60cd761d5db86d7382db65",
         "activeRunId": null,
         "status": "interrupted"
       }
@@ -103,7 +103,7 @@
       "reasons": [
         "STALE_REVISION_RESULT: candidate revision 1 != current approved 2",
         "PERMIT_REVOKED: write permit already revoked",
-        "LATE_RESULT_AFTER_REVOCATION: finished at 1798470781298 after permit revoked at 1798470774946"
+        "LATE_RESULT_AFTER_REVOCATION: finished at 1798472404458 after permit revoked at 1798472398019"
       ],
       "ok": false,
       "currentApprovedRevision": "2"
@@ -115,7 +115,7 @@
         "STALE_REVISION_RESULT: candidate revision 1 != current approved 2",
         "SUPERSEDED_ATTEMPT_RESULT: attempt attempt-r1-a1-a5d5c2a9 != active attempt attempt-r1-a1-457514d3",
         "PERMIT_REVOKED: write permit already revoked",
-        "LATE_RESULT_AFTER_REVOCATION: finished at 1798471582928 after permit revoked at 1798470774946"
+        "LATE_RESULT_AFTER_REVOCATION: finished at 1798473258623 after permit revoked at 1798472398019"
       ],
       "ok": false,
       "currentApprovedRevision": "2"
@@ -154,8 +154,8 @@
     "onlyConfigChangedVerified": true
   },
   "handoverRun": {
-    "runId": "365ad3064888e7b6547e11ab958b6c2c",
-    "candidateSha": "07c5ac89cd175cb574a199beedb8e85987eda3d4",
+    "runId": "b44872d2797e89ab150b8b568286f4c9",
+    "candidateSha": "f111a8d56d1d47b73e93f88dccc36b9cbf414ed6",
     "outcome": "ACCEPTED",
     "implementerHarnesses": [
       "acpRegistry_kimicode"
@@ -169,14 +169,14 @@
     }
   },
   "exportDelivery": {
-    "manifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\export\\task-fda0449f12e0e9e1.delivery-manifest.json",
-    "bundlePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\export\\task-fda0449f12e0e9e1-07c5ac89cd.bundle",
-    "bundleSha256": "sha256:5e69857b83c404672626ad1c3c5212d7362672807f9b44fa3191abbef2aa9a74",
-    "patchSha256": "sha256:5591393d0bf74e61ef24248b00cd7058b197d2b18ca0c81eef621c8d3f0ba064",
-    "protectedDigest": "sha256:289cc3d4d744286eda2802cdcc8947ee24ace5b06fdb211cee880b36e54ba43a",
-    "independentUnpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\independent-unpack\\candidate",
+    "manifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\export\\task-fda0449f12e0e9e1.delivery-manifest.json",
+    "bundlePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\export\\task-fda0449f12e0e9e1-f111a8d56d.bundle",
+    "bundleSha256": "sha256:81e99b70e17d9d9dd97a05f4e0a59c8b8782ed1996304a97fafa057d6a1750e0",
+    "patchSha256": "sha256:2839ffe626480552ddf5ab51098aed5259855a0a0db8e169de30ca140c11f52b",
+    "protectedDigest": "sha256:506f746a07fa7082be4e8356990833a26da82c18a325e3aa848623f57c4b0f53",
+    "independentUnpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\independent-unpack\\candidate",
     "independentProtectedPassCount": 5,
-    "baselineRegressionExit": 1
+    "baselineRegressionExit": 0
   },
   "gateDecisionsBySandboxRoleOnly": [
     {
@@ -202,7 +202,7 @@
       "note": "revision 1 旧执行者阶段批准；后因运行中收到 revision 2 变更而被撤权替换，不作最终验收依据"
     },
     {
-      "runId": "365ad3064888e7b6547e11ab958b6c2c",
+      "runId": "b44872d2797e89ab150b8b568286f4c9",
       "gate": "H1",
       "askName": "h1_gate_r1",
       "choice": "approve",
@@ -212,11 +212,11 @@
       "personaLabel": "sandbox-engineer-p1a-handover",
       "scenarioPresetInstruction": "P1-a 沙箱工程师预设指令：接管者（Kimi Harness）批准 revision 2 的 H1。此签署由沙箱角色代演（signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER），非用户本人亲签。",
       "workflowReceiptPaths": [
-        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\receipts\\decision-h1_gate_r1.json"
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\receipts\\decision-h1_gate_r1.json"
       ]
     },
     {
-      "runId": "365ad3064888e7b6547e11ab958b6c2c",
+      "runId": "b44872d2797e89ab150b8b568286f4c9",
       "gate": "H2",
       "askName": "h2_gate_r1",
       "choice": "approve",
@@ -226,11 +226,11 @@
       "personaLabel": "sandbox-engineer-p1a-handover",
       "scenarioPresetInstruction": "P1-a 沙箱工程师预设指令：接管者（Kimi Harness）批准 revision 2 的 H2。此签署由沙箱角色代演（signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER），非用户本人亲签。",
       "workflowReceiptPaths": [
-        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\receipts\\decision-h2_gate_r1.json"
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\receipts\\decision-h2_gate_r1.json"
       ]
     },
     {
-      "runId": "365ad3064888e7b6547e11ab958b6c2c",
+      "runId": "b44872d2797e89ab150b8b568286f4c9",
       "gate": "H3",
       "askName": "h3_gate_r1",
       "choice": "approve",
@@ -240,18 +240,18 @@
       "personaLabel": "sandbox-engineer-p1a-handover",
       "scenarioPresetInstruction": "P1-a 沙箱工程师预设指令：接管者（Kimi Harness）批准 revision 2 的 H3。此签署由沙箱角色代演（signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER），非用户本人亲签。",
       "workflowReceiptPaths": [
-        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\receipts\\decision-h3_gate_r1.json"
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\r4-work\\runs\\task-fda0449f12e0e9e1-e06e210d\\receipts\\decision-h3_gate_r1.json"
       ]
     }
   ],
-  "sandboxAuditFile": "D:\\ASEF-T3\\reports\\GapFix-20261228\\P1-a\\sandbox-actor-audit-p1a-my7exf55.jsonl",
+  "sandboxAuditFile": "D:\\ASEF-T3\\reports\\GapFix-20261228\\P1-a\\sandbox-actor-audit-p1a-my7fttuu.jsonl",
   "assertions": [
     {
       "id": "baseline-initialized-clean-git-and-tests-pass",
       "pass": true,
       "detail": {
         "baseCommit": "10bb2cf31c92b3002dbe85895f84346419ddae06",
-        "baseSha": "5681ecb0390877286f2d83a82a27ef1534269ab2",
+        "baseSha": "97316f7f1691d9681d4ae1f2616d006192f1f328",
         "bundleSha256": "sha256:87ec2e54ebfdc335458f5f59610af1704ad0a7eaa08e9b5bf2b90b3ccc30fbb4",
         "nodeVersion": "v24.15.0"
       }
@@ -262,8 +262,8 @@
       "detail": {
         "r1Implementer": "opencode",
         "r2Implementer": "acpRegistry_kimicode",
-        "r1ConfigSha256": "sha256:83bd296fdd743a093e315368233681af5c4ac9bb25ce3bbd51d63ec113f70ee9",
-        "r2ConfigSha256": "sha256:4a74b1235de91b27f3e1efffd9ffb39185fd4ea06dfa9d62e10fa92edf4538ea"
+        "r1ConfigSha256": "sha256:cf2cff3f4c07f02e93c5207e5b9f023597275ee4d70de3e901e1640ffeb753de",
+        "r2ConfigSha256": "sha256:42e204f5ab60bd61c8713f03f40cb7f6d10ea0d8b89165383f3f9230cb4bf80f"
       }
     },
     {
@@ -285,17 +285,17 @@
       "pass": true,
       "detail": {
         "r1MainRunId": "0d02389b172b37898c7395b80a8eb30d",
-        "r1InDevStep": "dev_t_t1-core_r1_a1_w0_p0",
-        "r1DevThreadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5"
+        "r1InDevStep": "dev_t_t1-reset-account-validation_r1_a1_w0_p0",
+        "r1DevThreadId": "workflow:0326a350e90245e999e0f13567579b42c349ffffcc60cd761d5db86d7382db65"
       }
     },
     {
       "id": "source-rev2-advance-revoked-old-permit",
       "pass": true,
       "detail": {
-        "rev2WrittenAtUtc": "2026-12-28T15:12:51.310Z",
-        "oldPermitId": "permit-e4eff89d337ee7f3",
-        "revokedAtMs": 1798470774946,
+        "rev2WrittenAtUtc": "2026-12-28T15:39:54.760Z",
+        "oldPermitId": "permit-9d84ff739dcd10a3",
+        "revokedAtMs": 1798472398019,
         "activeTaskCurrentRevision": "2",
         "rev2OutboxId": "notify:87bc7b6ed2240a27de802d07c8b3ed7de5b978788fc8cc4d7bafe4bb0137b786",
         "rev2AutoRunId": "e71a3d643cec59a7910e1ac3b7dca4b7"
@@ -319,7 +319,7 @@
         "reasons": [
           "STALE_REVISION_RESULT: candidate revision 1 != current approved 2",
           "PERMIT_REVOKED: write permit already revoked",
-          "LATE_RESULT_AFTER_REVOCATION: finished at 1798470781298 after permit revoked at 1798470774946"
+          "LATE_RESULT_AFTER_REVOCATION: finished at 1798472404458 after permit revoked at 1798472398019"
         ],
         "ok": false,
         "currentApprovedRevision": "2"
@@ -365,7 +365,7 @@
             "status": "completed"
           },
           {
-            "threadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5",
+            "threadId": "workflow:0326a350e90245e999e0f13567579b42c349ffffcc60cd761d5db86d7382db65",
             "activeRunId": null,
             "status": "interrupted"
           }
@@ -376,7 +376,7 @@
       "id": "handover-run-started-with-continueFromRun",
       "pass": true,
       "detail": {
-        "handoverRunId": "365ad3064888e7b6547e11ab958b6c2c",
+        "handoverRunId": "b44872d2797e89ab150b8b568286f4c9",
         "previousRunId": "0d02389b172b37898c7395b80a8eb30d"
       }
     },
@@ -387,25 +387,13 @@
         "status": "completed",
         "outcome": "ACCEPTED",
         "stage": "ACCEPTED",
-        "candidateSha": "07c5ac89cd175cb574a199beedb8e85987eda3d4",
+        "candidateSha": "f111a8d56d1d47b73e93f88dccc36b9cbf414ed6",
         "implementerHarnesses": [
           "acpRegistry_kimicode"
         ],
         "crossHarnessVerified": true,
         "traceabilityPercent": 100,
         "stepsSummary": [
-          {
-            "name": "verifying_state_r1_a1",
-            "status": "completed"
-          },
-          {
-            "name": "integrate_verify_r1_a1",
-            "status": "completed"
-          },
-          {
-            "name": "clone_for_mutator_r1_a1",
-            "status": "completed"
-          },
           {
             "name": "reg_mutator_proj_r1_a1",
             "status": "completed"
@@ -420,6 +408,18 @@
           },
           {
             "name": "verify_mutants_r1_a1_m0",
+            "status": "completed"
+          },
+          {
+            "name": "mutator_r1_a1_m1_routes",
+            "status": "completed"
+          },
+          {
+            "name": "mutator_r1_a1_m1_a0",
+            "status": "completed"
+          },
+          {
+            "name": "verify_mutants_r1_a1_m1",
             "status": "completed"
           },
           {
@@ -539,7 +539,7 @@
           "STALE_REVISION_RESULT: candidate revision 1 != current approved 2",
           "SUPERSEDED_ATTEMPT_RESULT: attempt attempt-r1-a1-a5d5c2a9 != active attempt attempt-r1-a1-457514d3",
           "PERMIT_REVOKED: write permit already revoked",
-          "LATE_RESULT_AFTER_REVOCATION: finished at 1798471582928 after permit revoked at 1798470774946"
+          "LATE_RESULT_AFTER_REVOCATION: finished at 1798473258623 after permit revoked at 1798472398019"
         ],
         "ok": false,
         "currentApprovedRevision": "2"
@@ -560,22 +560,19 @@
     },
     {
       "id": "independent-unpack-artifact-tests-and-baseline-regression-pass",
-      "pass": false,
+      "pass": true,
       "detail": {
         "manifestOk": true,
-        "protectedDigest": "sha256:289cc3d4d744286eda2802cdcc8947ee24ace5b06fdb211cee880b36e54ba43a",
-        "baselineRegressionExit": 1,
+        "protectedDigest": "sha256:506f746a07fa7082be4e8356990833a26da82c18a325e3aa848623f57c4b0f53",
+        "loginPatternExit": 0,
+        "a1ProtectedByteIdentical": true,
+        "a1ProtectedExit": 0,
         "protectedSuiteExit": 0,
         "protectedSuitePassCount": 5,
-        "unpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55\\independent-unpack\\candidate"
+        "supersededOldRuleNote": "test/server.test.js 旧15分钟规则用例被 revision 2（10分钟）合理取代，未计入非回归",
+        "unpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu\\independent-unpack\\candidate"
       }
     }
   ],
-  "workBase": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7exf55",
-  "postRunEvidenceAddendum": {
-    "addendumPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\P1-a\\p1a-run4-independent-unpack-addendum.json",
-    "originalAssertionPreservedUnchanged": true,
-    "allP1aCriteriaNowVerified": false,
-    "verifiedAtUtc": "2026-12-28T15:28:01.689Z"
-  }
+  "workBase": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1a-runs\\p1a-my7fttuu"
 }
