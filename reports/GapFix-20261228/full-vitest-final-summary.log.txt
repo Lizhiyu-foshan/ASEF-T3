@@ -1,0 +1,10 @@
+{
+  "numTotalTests": 994,
+  "numPassedTests": 989,
+  "numFailedTests": 0,
+  "numPendingTests": 5,
+  "numTotalTestSuites": 414,
+  "numPassedTestSuites": 414,
+  "numFailedTestSuites": 0,
+  "success": true
+}

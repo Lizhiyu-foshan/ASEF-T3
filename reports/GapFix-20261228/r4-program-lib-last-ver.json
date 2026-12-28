@@ -1,7 +1,7 @@
 {
   "ok": true,
   "code": "CANDIDATE_VERIFIED",
-  "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+  "candidateSha": "0bbf4769c49329a0c68445061f7fe21eaa38af8e",
   "integHeadClean": true,
   "boundaryOk": true,
   "taskPatches": [
@@ -21,7 +21,7 @@
       "passCount": 4,
       "failCount": 0,
       "executedCount": 4,
-      "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\r4-proglib-CSSTHP\\verify-logs\\full-suite-1798467050420-i9ob.log.txt"
+      "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\r4-proglib-PhuyHV\\verify-logs\\full-suite-1798479412603-p8e6.log.txt"
     }
   ],
   "acChain": {
@@ -35,9 +35,9 @@
         "chain": {
           "checkId": "check-AC-A",
           "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
-          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "candidateSha": "0bbf4769c49329a0c68445061f7fe21eaa38af8e",
           "resultIds": [
-            "res-c9c629c232279db1582c7f486454c1692234ba66"
+            "res-57fffed09cd550eaaff3095a7b845948e253c98f"
           ]
         }
       },
@@ -48,9 +48,9 @@
         "chain": {
           "checkId": "check-AC-B",
           "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
-          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "candidateSha": "0bbf4769c49329a0c68445061f7fe21eaa38af8e",
           "resultIds": [
-            "res-e8596a32b35ffa88aaef2378f91525726c358127"
+            "res-7660949233b5b196b4624f5522197b6f99174680"
           ]
         }
       },
@@ -61,9 +61,9 @@
         "chain": {
           "checkId": "check-AC-C",
           "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
-          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "candidateSha": "0bbf4769c49329a0c68445061f7fe21eaa38af8e",
           "resultIds": [
-            "res-7f129b1fc3fc3c09c71370bd27462e1031044ca7"
+            "res-02ac319a617530fb37f23c56a2b90028917dc30d"
           ]
         }
       },
@@ -74,9 +74,9 @@
         "chain": {
           "checkId": "check-AC-D",
           "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
-          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "candidateSha": "0bbf4769c49329a0c68445061f7fe21eaa38af8e",
           "resultIds": [
-            "res-b20ce40802eb7509834472f290e43f478470383d"
+            "res-33b04717fb0ee1f342a60196efa18a22b4e03473"
           ]
         }
       }

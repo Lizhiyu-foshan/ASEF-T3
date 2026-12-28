@@ -1,0 +1,212 @@
+{
+  "kind": "P1B_LIVE_FUZZY_TOPIC_H3_READY_EVIDENCE",
+  "scenario": "P1-b 从零到一临场新题（用户原话模糊需求，无预写专用脚本/固定答案）",
+  "recordedAtUtc": "2026-12-28T17:34:23.639Z",
+  "runId": "3d77b8dff53a8f43b980af42aff6ba28",
+  "taskId": "task-e8cae26e7b3caa10",
+  "businessKey": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+  "candidateSha": "9fd3bde95533f14119a28e8e779e14a83da1a18f",
+  "allChecksPass": true,
+  "checks": {
+    "h3OpenUnanswered": true,
+    "protectedDigestMatchesH2": true,
+    "packageHashMatchesH1": true,
+    "packageHashMatchesH1InSummary": true,
+    "trace100": true,
+    "crossHarnessTrue": true,
+    "containmentUnchanged": true,
+    "minMutantsCaughtAtLeast2": true,
+    "manifestHashesMatch": true,
+    "unpackHeadMatchesCandidate": true,
+    "independentProtectedSuitePasses": true,
+    "remoteWritesZero": true,
+    "noTopicNamedCustomScriptsOrHardcodedAnswers": true
+  },
+  "userVerbatimTopic": "我需要处理IM信息的动态整理与归档的机制，形成系统需求文档的原始记录，以便后续作为把模糊需求转变为可跟踪、描述清晰需求；同时这个机制要能结合其他的输入管道，共同形成阶段性需求文档。",
+  "sourceDelivery": "真实 asefd 目录监听器采集 source-topic-verbatim.md（仅用户原话 + 业务键标签，无任何预写业务规则/接口/AC）自动启动 asef-task-main",
+  "signerDisclosure": {
+    "clarifyAndH1H2": "按用户睡前明确指令（USER_SLEEP_DELEGATION_2026-12-29：『只是为了测试，帮我选择你推荐的选项或者Approve就行』）由通用测试自动器代投，审计逐条记录 signerIdentity=DELEGATED_TEST_AUTOPILOT_UNDER_USER_SLEEP_INSTRUCTION、isUserPersonalSignature=false 并附用户授权原话。绝不标作用户本人逐张亲签。",
+    "h3": "未签，保留给用户本人起床后亲签（timeout 72h）。用户若不接受自动澄清/规格默认出的业务规则，可在 H3 选 reject 并给修改意见回设计修订。",
+    "autopilotAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\p1b-delegated-autopilot-audit.jsonl"
+  },
+  "specBusinessSummaryForUser": {
+    "goal": "建立面向 IM 文本消息及其他输入管道的统一原始需求记录机制，使需求管理员能够整理、审核归档不可变记录，并将选定归档记录组合成可追溯的阶段性需求文档。",
+    "nonGoals": [
+      "不直接连接或同步企业微信、钉钉、飞书等具体 IM 平台，平台适配由外部采集器完成。",
+      "不实现登录、组织权限体系或多人会签；本期操作角色默认为需求管理员，归档时以 reviewer 记录审核人。",
+      "不提供附件、图片、语音、视频采集及文件上传下载，IM 范围仅为文本消息与约定元数据。",
+      "不做 AI 自动归纳、自然语言生成或 Markdown/PDF 导出；阶段文档是选定归档记录的结构化快照聚合。",
+      "不提供归档记录或已生成阶段文档的编辑、删除、版本对比和前端界面。"
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC-1",
+        "given": "系统中不存在具有相同 sourceType、sourceName、externalId 三元组的记录。",
+        "when": "需求管理员以 sourceType=IM、合法的 sourceName/externalId/title/content/occurredAt、非空 channel 与 sender 调用 POST /api/records，再用响应中的 recordId 调用 GET /api/records/:recordId。",
+        "then": "创建返回 201；body.record.recordId 为非空字符串，body.record.status 为 DRAFT，body.record.originalContent 与 body.record.content 均等于请求 content，body.record.archiveId、reviewer、reviewNote、archivedAt 均为 null，tags 在省略时为 []；随后读取返回 200，且 body.record.recordId、externalId、originalContent 与创建响应一致。"
+      },
+      {
+        "id": "AC-2",
+        "given": "已创建一条 DRAFT 记录，并保存其 recordId、originalContent、sourceName、externalId。",
+        "when": "使用 PATCH /api/records/:recordId 提交 title=已澄清标题、content=已澄清内容、tags=[已整理]。",
+        "then": "返回 200；body.record.recordId 不变，title 为已澄清标题，content 为已澄清内容，tags 为仅含已整理的数组，status 仍为 DRAFT，originalContent、sourceName、externalId 保持原值，archiveId 仍为 null。"
+      },
+      {
+        "id": "AC-3",
+        "given": "存在一条 DRAFT 记录。",
+        "when": "使用该记录的 recordId 调用 POST /api/records/:recordId/archive，请求体含 reviewer=reviewer-a 与 reviewNote=已审核；随后再次归档，并尝试 PATCH 该记录标题。",
+        "then": "首次归档返回 200，body.record.status 为 ARCHIVED，archiveId 与 archivedAt 为非空字符串，reviewer 为 reviewer-a，reviewNote 为已审核；再次归档返回 409 且 error 为 RECORD_ALREADY_ARCHIVED，PATCH 返回 409 且 error 为 RECORD_IMMUTABLE；再次 GET 时 archiveId、title 与首次归档后的值一致。"
+      },
+      {
+        "id": "AC-4",
+        "given": "已分别创建并归档一条 IM 记录和一条 OTHER 记录，保存两条记录返回的 recordId 与 archiveId。",
+        "when": "以非空 title、phase 及按 IM、OTHER 顺序排列的两个 recordId 调用 POST /api/documents，再用返回的 documentId 调用 GET /api/documents/:documentId。",
+        "then": "创建返回 201；body.document.status 为 ISSUED，recordIds 与请求顺序完全一致，recordSnapshots 长度为 2，两个快照的 sourceType 依次为 IM、OTHER，status 均为 ARCHIVED，且各自 archiveId 等于对应归档响应的 archiveId；读取返回 200，body.document.documentId 与创建响应相同，recordSnapshots 与创建响应一致。"
+      },
+      {
+        "id": "AC-5",
+        "given": "存在一条 DRAFT 记录及其已使用的 sourceType、sourceName、externalId 三元组。",
+        "when": "分别提交缺少 sender 的 IM 创建请求、重复三元组创建请求、使用不存在 recordId 的读取请求、仅引用该 DRAFT 记录的文档创建请求，以及使用不存在 documentId 的文档读取请求。",
+        "then": "缺少 sender 返回 400 且 error=VALIDATION_ERROR；重复三元组返回 409 且 error=DUPLICATE_SOURCE_RECORD；不存在记录返回 404 且 error=RECORD_NOT_FOUND；引用 DRAFT 记录生成文档返回 409 且 error=RECORD_NOT_ARCHIVED；不存在文档返回 404 且 error=DOCUMENT_NOT_FOUND。"
+      }
+    ],
+    "apiRoutes": [
+      "POST /api/records",
+      "GET /api/records/:recordId",
+      "PATCH /api/records/:recordId",
+      "POST /api/records/:recordId/archive",
+      "POST /api/documents",
+      "GET /api/documents/:documentId"
+    ],
+    "apiContractEndpoints": [],
+    "tasks": [
+      {
+        "taskId": "t1-core",
+        "title": "实现原始需求记录、审核归档与阶段文档 API",
+        "writePaths": [
+          "src",
+          "data"
+        ]
+      }
+    ],
+    "clarifyAutoDecidedSummary": [
+      {
+        "kind": "HUMAN_GATE_DECISION_RECEIPT",
+        "gate": "CLARIFY",
+        "askName": "clarify_0_r0",
+        "taskId": "task-e8cae26e7b3caa10",
+        "businessKey": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+        "choice": "按你推荐的合理默认处理并写入规格",
+        "reason": "",
+        "answeredBy": "t3 workflow signal",
+        "answeredAt": "2026-12-28T17:09:29.564Z",
+        "recordedAtUtc": "2026-12-28T17:09:30.154Z",
+        "binding": {
+          "questionId": "Q1"
+        },
+        "authRef": "USER_SLEEP_DELEGATION_2026-12-29: test-only clarify default & H1/H2 auto-approve under explicit user instruction (isUserPersonalSignature=false, H3 reserved for user in person)"
+      },
+      {
+        "kind": "HUMAN_GATE_DECISION_RECEIPT",
+        "gate": "CLARIFY",
+        "askName": "clarify_1_r0",
+        "taskId": "task-e8cae26e7b3caa10",
+        "businessKey": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+        "choice": "按你推荐的合理默认处理并写入规格",
+        "reason": "",
+        "answeredBy": "t3 workflow signal",
+        "answeredAt": "2026-12-28T17:09:36.907Z",
+        "recordedAtUtc": "2026-12-28T17:09:37.519Z",
+        "binding": {
+          "questionId": "Q2"
+        },
+        "authRef": "USER_SLEEP_DELEGATION_2026-12-29: test-only clarify default & H1/H2 auto-approve under explicit user instruction (isUserPersonalSignature=false, H3 reserved for user in person)"
+      },
+      {
+        "kind": "HUMAN_GATE_DECISION_RECEIPT",
+        "gate": "CLARIFY",
+        "askName": "clarify_2_r0",
+        "taskId": "task-e8cae26e7b3caa10",
+        "businessKey": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+        "choice": "按你推荐的合理默认处理并写入规格",
+        "reason": "",
+        "answeredBy": "t3 workflow signal",
+        "answeredAt": "2026-12-28T17:09:44.775Z",
+        "recordedAtUtc": "2026-12-28T17:09:45.371Z",
+        "binding": {
+          "questionId": "Q3"
+        },
+        "authRef": "USER_SLEEP_DELEGATION_2026-12-29: test-only clarify default & H1/H2 auto-approve under explicit user instruction (isUserPersonalSignature=false, H3 reserved for user in person)"
+      }
+    ]
+  },
+  "machineVerification": {
+    "protectedDigest": "sha256:09129063df97025a7ff6676cbf8757554760a7d742cf72ed9f0be4a4b39606ef",
+    "packageHash": "sha256:3bb2320683db7e712f93b97c26c0102dfb1122f97dac555f086ac84ff8582961",
+    "acChainTraceabilityPercent": 100,
+    "mutantsCaught": 3,
+    "mutantsTotal": 3,
+    "mutantsNames": [
+      {
+        "name": "remove-duplicate-source-record-conflict-check",
+        "caught": true,
+        "failed": [
+          "AC-5 error-enumerations-c5 校验缺失、重复三元组、不存在记录/文档、引用DRAFT的错误枚举"
+        ]
+      },
+      {
+        "name": "invert-patch-draft-guard",
+        "caught": true,
+        "failed": [
+          "AC-2 patch-draft-clarify-c2 草稿记录澄清整理：PATCH更新标题内容标签，原始字段不变",
+          "AC-3 archive-immutable-c3 归档DRAFT记录后重复归档与PATCH被拒，归档字段冻结"
+        ]
+      },
+      {
+        "name": "document-status-issued-to-draft",
+        "caught": true,
+        "failed": [
+          "AC-4 document-snapshot-im-other-c4 用两条已归档IM与OTHER记录生成阶段文档，快照按序完整保留"
+        ]
+      }
+    ],
+    "summaryMd": "# 交付验收摘要（round 1）\n\n- 任务：task-e8cae26e7b3caa10（业务键 [\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]）\n- 目标：通过统一 JSON API 接收带来源与去重标识的信息，保留原始内容并支持草稿澄清；经显式审核确认后生成 archiveId 并冻结记录；阶段文档保存所选归档记录的完整快照，且全部数据在重启后仍可追踪。\n- 交付上限：EXPORT_ONLY（远端写次数=0，未推送、未合并、未部署）\n- 候选提交 candidateSha：`9fd3bde95533f14119a28e8e779e14a83da1a18f`\n- 规格包哈希 packageHash：`sha256:3bb2320683db7e712f93b97c26c0102dfb1122f97dac555f086ac84ff8582961`\n- 冻结合同哈希 contractHash：`sha256:0290ac2604f959a4f9747ec81056f989afcae96ccca890f4908beb412d7af1ca`\n- 受保护测试套件摘要 protectedDigest：`sha256:09129063df97025a7ff6676cbf8757554760a7d742cf72ed9f0be4a4b39606ef`\n- 逐 AC 证据链追溯率：100%（ok=true）\n- 针对性退化抓红：3/3（min=2）\n- 独立评审：verdict=APPROVE，评审 Harness=opencode，开发 Harness=acpRegistry_kimicode，跨 Harness=true\n- 源仓未改动（containment unchanged）：true\n\n## 交付制品\n- git bundle：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10-9fd3bde955.bundle（sha256=sha256:35fd0687d97bc7ed5d6d80c5c04c0fb818cf9b472acfdc3f1baaa199c708b1f2）\n- patch：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10-9fd3bde955.patch（sha256=sha256:2b6c8d9e7eee8270baec32c5bca7d0addcd3cc9f86b9711041349058b1786237）\n- 导出清单：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10.delivery-manifest.json\n- 导出时间 UTC（首次回执保留）：2026-12-28T17:33:08.897Z\n\n## 角色路由（配置驱动）\n- clarify：clarifier -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- design r1：designer_fb_kimi -> acpRegistry_kimicode / kimi-code/k3.1-pro,thinking（auto）\n- test r1：test_author -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- mutator r1：mutator -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n- reviewer r1：reviewer -> opencode / opencode/glm-5.3-flash（auto-accept-edits）\n"
+  },
+  "independentUnpack": {
+    "unpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\verify-p1b-unpack\\candidate",
+    "pass": 5,
+    "fail": 0,
+    "exitCode": 0,
+    "tapTail": "  ---\n  duration_ms: 47.6397\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 742.7123\n",
+    "stderrTail": ""
+  },
+  "h3OpenQuestion": {
+    "runId": "3d77b8dff53a8f43b980af42aff6ba28",
+    "name": "h3_gate_r1",
+    "gate": "H3",
+    "title": "H3 交付验收（仅本地 EXPORT_ONLY，是否接受本次交付？）\n交付摘要 MD：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\delivery-summary-r1.md\nSpec-Package 目录：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\specs-published\\task-e8cae26e7-9bda1426\\r1\n[点击查看规格 Wiki（可跳转查看）](file:///C:/Users/home/AppData/Local/Temp/opencode/p1b-fresh-lab/specs-published/task-e8cae26e7-9bda1426/r1/index.md)",
+    "choices": [
+      "approve",
+      "reject"
+    ],
+    "choiceDetails": null,
+    "data": {
+      "gate": "H3",
+      "taskId": "task-e8cae26e7b3caa10",
+      "businessKey": "[\"p1b-generic-intake-proj\",\"biz\",\"bk:BK-P1B-LIVE-REQ-001\"]",
+      "candidateSha": "9fd3bde95533f14119a28e8e779e14a83da1a18f",
+      "summaryMdPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\delivery-summary-r1.md",
+      "manifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10-9fd3bde955.bundle",
+      "specDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\specs-published\\task-e8cae26e7-9bda1426\\r1",
+      "wikiLink": "[点击查看规格 Wiki（可跳转查看）](file:///C:/Users/home/AppData/Local/Temp/opencode/p1b-fresh-lab/specs-published/task-e8cae26e7-9bda1426/r1/index.md)"
+    },
+    "askedAt": "2026-12-28T17:33:12.917Z"
+  },
+  "delivery": {
+    "manifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10.delivery-manifest.json",
+    "bundlePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10-9fd3bde955.bundle",
+    "patchPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1b-fresh-lab\\r4-work\\runs\\task-e8cae26e7b3caa10-9bda1426\\export\\task-e8cae26e7b3caa10-9fd3bde955.patch",
+    "bundleSha256": "sha256:35fd0687d97bc7ed5d6d80c5c04c0fb818cf9b472acfdc3f1baaa199c708b1f2",
+    "patchSha256": "sha256:2b6c8d9e7eee8270baec32c5bca7d0addcd3cc9f86b9711041349058b1786237"
+  }
+}
