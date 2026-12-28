@@ -330,7 +330,7 @@ const SPEC_DESIGN_FORMAT_DOC = `
 【必须写入的 3 个文件（直接写到你的当前工作目录根下，不要建子目录、不要写到当前目录以外）】
 1. spec.json：JSON 对象，字段：
    - goal / objective（字符串，业务目标）、non_goals（字符串数组，非目标）、constraints（字符串数组）
-   - apiRoutes（字符串数组，必须列出实现将暴露的全部 HTTP 接口，格式 "<METHOD> <路径>"，路径以 / 开头、路径参数写 :参数名，例如 "GET /api/items"、"POST /api/items/:id/cancel"）
+   - apiRoutes（字符串数组，必须列出实现将暴露的全部 HTTP 接口，格式 "<METHOD> <路径>"，路径以 / 开头、路径参数写 :参数名，例如 "GET /api/items"、"POST /api/items/:id/cancel"；标准写法不带 ?query 参数串，查询参数在 apiContract 中说明——若写入 ?query 编译器也会双向剥离兼容）
    - apiContract（JSON 对象，**测试角色与开发角色将共用这一份精确契约**！）：
      必须逐个接口写清：method、path、successStatus（成功状态码精确数字，如 200 或 201 选定一个固定值）、
      successResponse（成功响应 JSON 的精确结构样例：明确是平铺对象还是包一层如 {"item":{...}}；列表接口必须返回带明确数组字段名的对象，例如 {"items":[...]}，并在字段名上保持一致；写明 status 等枚举字段的所有合法取值精确拼写）、
@@ -809,7 +809,7 @@ export default workflow(
         if (insp && insp.ok && insp.packageHash !== payload.resumeFrom!.approvedPackageHash) {
           insp = { ok: false, code: "RESUME_PACKAGE_HASH_MISMATCH", errors: [`spec packageHash ${insp.packageHash} != approved H1 packageHash ${payload.resumeFrom!.approvedPackageHash}`] };
         }
-        designUsed = { role: "checkpoint-verified-spec (H1 approved by user previously)", providerInstance: "spec-checkpoint-reuse", model: "n/a (no model called for spec)", runtimeMode: "n/a", threadId: null, h1AuthRef: payload.resumeFrom!.h1AuthRef };
+        designUsed = { role: "checkpoint-verified-spec (prior H1 approved receipt verified)", providerInstance: "spec-checkpoint-reuse", model: "n/a (no model called for spec)", runtimeMode: "n/a", threadId: null, h1AuthRef: payload.resumeFrom!.h1AuthRef };
         designTriesLog.push({ mode: "RESUMED_FROM_APPROVED_H1_SPEC", packageHash: insp?.packageHash, h1AuthRef: payload.resumeFrom!.h1AuthRef, specCheckOk: Boolean(insp?.ok) });
       } else {
       const designChainRes = yield* runProgramStep(`design_routes_r${round}`, "resolveRoutes", {
@@ -917,7 +917,7 @@ export default workflow(
           triggerSource: "t3-workflow", initiator: "asef-task-main(resume-verified-checkpoint)", actorKind: "script",
           action: "RESUME_VERIFIED_PRIOR_H1_APPROVAL", authorizationRef: payload.resumeFrom.h1AuthRef, objectRef: `${taskId}:spec-r${round}`,
           idempotencyKey: `idem-resume-h1-${taskId}-${runTag}-r${round}`, receiptRef: payload.resumeFrom.h1AuthRef,
-          detail: { packageHash: insp.packageHash, approvedPackageHash: payload.resumeFrom.approvedPackageHash, priorH1ReceiptPath: payload.resumeFrom.h1AuthRef, note: "复用用户此前亲签 H1 的原规格（packageHash 已核验一致），非新代签" },
+          detail: { packageHash: insp.packageHash, approvedPackageHash: payload.resumeFrom.approvedPackageHash, priorH1ReceiptPath: payload.resumeFrom.h1AuthRef, note: "复用已核验 H1 批准回执的原规格（packageHash 与磁盘原回执 choice=approve 均已核验一致；原批准是否为用户亲签以原回执及外部签署审计为准，本步未新发 H1 票）" },
           receiptJson: { packageHash: insp.packageHash, priorH1ReceiptPath: payload.resumeFrom.h1AuthRef },
         }, cfgRun);
         yield* runProgramStep(`post_h1_resume_state_r${round}`, "updateBusinessState", {

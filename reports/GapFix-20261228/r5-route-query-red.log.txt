@@ -1,0 +1,31 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ packages/testgen/tests/r5-query-route-normalization.test.ts (2 tests | 1 failed) 15ms
+   × R5 编译器路由匹配 query 归一化（apiRoutes 带 ?query 声明兼容） > apiRoutes 声明 GET /api/loans?bookCode=:bookCode 时，测试 /api/loans?bookCode=X 或 /api/loans 均可编译；http_concurrent 同样适用 12ms
+     → expected 'HAS_NOT_RUN' to be 'ALL_COMPILED' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/testgen/tests/r5-query-route-normalization.test.ts > R5 编译器路由匹配 query 归一化（apiRoutes 带 ?query 声明兼容） > apiRoutes 声明 GET /api/loans?bookCode=:bookCode 时，测试 /api/loans?bookCode=X 或 /api/loans 均可编译；http_concurrent 同样适用
+AssertionError: expected 'HAS_NOT_RUN' to be 'ALL_COMPILED' // Object.is equality
+
+Expected: "ALL_COMPILED"
+Received: "HAS_NOT_RUN"
+
+ ❯ packages/testgen/tests/r5-query-route-normalization.test.ts:22:32
+     20|     ];
+     21|     const plan = validateAndCompilePlan({ acs, cases: cases as never, …
+     22|     expect(plan.overallStatus).toBe("ALL_COMPILED");
+       |                                ^
+     23|     for (const c of plan.cases) expect(c.issues).toEqual([]);
+     24|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  00:58:04
+   Duration  691ms (transform 98ms, setup 0ms, collect 142ms, tests 15ms, environment 0ms, prepare 197ms)
+

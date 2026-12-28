@@ -91,7 +91,9 @@ function matchRoute(actualMethod: string, actualPathRaw: string, declared: strin
     const m = /^\s*([A-Za-z]+)\s+(\S+)\s*$/.exec(entry);
     if (!m) return false;
     if (m[1]!.toUpperCase() !== actualMethod.toUpperCase()) return false;
-    const pSegs = (m[2] ?? "").split("/").filter(Boolean);
+    // 路由声明侧同样剥离 ?query 模板（如 "GET /api/loans?bookCode=:bookCode" 与测试 "/api/loans?bookCode=BK1" 都按路径段 /api/loans 匹配）
+    const declaredPathOnly = (m[2] ?? "").split("?")[0] ?? "";
+    const pSegs = declaredPathOnly.split("/").filter(Boolean);
     if (pSegs.length !== aSegs.length) return false;
     return pSegs.every((p, i) => {
       const a = aSegs[i] ?? "";
