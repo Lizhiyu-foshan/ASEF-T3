@@ -1,0 +1,52 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-revision-advance-guard.test.mts (2 tests | 1 failed) 1027ms
+   × R4 运行中来源修订前进：原 Run 切换新基线与吸收新正文 > 工作流源码契约：修订前进写 task_evidence；checkRevisionState 全部用同步后的 currentBaseRevision 659ms
+     → expected 'oaded.deliveryId, loaded.inboxEventId…' to contain 'INSERT OR IGNORE INTO task_evidence'
+   ✓ R4 运行中来源修订前进：原 Run 切换新基线与吸收新正文 > 程序层行为：修订 2 正文进入 task_evidence 可被 collectTaskEvidence 读取；新基线 baseRevision=2 不误判前进、旧基线=1 检出前进 340ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-revision-advance-guard.test.mts > R4 运行中来源修订前进：原 Run 切换新基线与吸收新正文 > 工作流源码契约：修订前进写 task_evidence；checkRevisionState 全部用同步后的 currentBaseRevision
+AssertionError: expected 'oaded.deliveryId, loaded.inboxEventId…' to contain 'INSERT OR IGNORE INTO task_evidence'
+
+- Expected
++ Received
+
+- INSERT OR IGNORE INTO task_evidence
++ oaded.deliveryId, loaded.inboxEventId, now);
++             }
++             consumptionKind = "SOURCE_WITHDRAWAL_RECORDED";
++             advanceIntakeReceipt(db, loaded.outboxId, bKey, "BUSINESS_CONSUMED", null, { consumptionKind, taskId: active ? taskId : null });
++           } else if (active && srcRef && compareRev(loaded.revision, String(srcRef.current_revision)) > 0 && String(active.state) !== "SOURCE_WITHDRAWN") {
++             const curRev = String(srcRef.current_revision);
++             db.prepare("INSERT OR IGNORE INTO permit_revocations (business_key, from_revision, to_revision, revoked_at, reason) VALUES (?, ?, ?, ?, ?)")
++               .run(bKey, curRev, loaded.revision, now, "SPEC_REVISION_CHANGED_REVOKE_OLD_WRITE_PERMITS");
++             // 同步撤销写许可账本中的活动许可
++             try {
++               db.prepare("UPDATE write_permits SET revoked_at_ms = ?, revoke_reason = ? WHERE business_key = ? AND revoked_at_ms IS NULL")
++                 .run(Date.now(), "SOURCE_REVISION_ADVANCED", bKey);
++             } catch { /* write_permits 尚未建立时忽略 */ }
++             db.prepare("UPDATE task_source_ref SET current_revision = ?, updated_at = ? WHERE task_id = ? AND source_instance = ? AND object_id = ?")
++               .run(loaded.revision, now, taskId, loaded.sourceInstance, loaded.objectId);
++             db.prepare("UPDATE active_task SET current_revision = ?, state = 'AWAITING_DECISION', updated_at = ? WHERE business_key = ?")
++               .run(loaded.revision, now, bKey);
++             consumptionKind = "
+
+ ❯ scripts/tests/r4-revision-advance-guard.test.mts:22:26
+     20|     expect(idx).toBeGreaterThan(0);
+     21|     const beforeChange = wf.slice(Math.max(0, idx - 1500), idx);
+     22|     expect(beforeChange).toContain("INSERT OR IGNORE INTO task_evidenc…
+       |                          ^
+     23| 
+     24|     const chkMatches = [...wf.matchAll(/"checkRevisionState",\s*\{([^}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:26:29
+   Duration  5.58s (transform 2.20s, setup 0ms, collect 2.88s, tests 1.03s, environment 1ms, prepare 471ms)
+

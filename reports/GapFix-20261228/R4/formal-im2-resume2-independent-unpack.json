@@ -1,0 +1,51 @@
+{
+  "kind": "R4_FORMAL_IM_INDEPENDENT_UNPACK_RECHECK",
+  "taskId": "task-74509ccf35e58761",
+  "candidateSha": "214766d61310cc663fdf4fd0b8210afdd2851db0",
+  "packageHash": "sha256:08c0d9272302af47c58ec38c7da7f8d6711f08f2847e25ef59f21afbe1bc0b6c",
+  "protectedDigest": "sha256:7fe1ea2317622026dd13a7d8bc49df6593da24662004aafe94254ffdbbeeab61",
+  "allIndependentChecksPass": true,
+  "checks": [
+    {
+      "check": "bundle_sha256_matches_manifest",
+      "pass": true
+    },
+    {
+      "check": "patch_sha256_matches_manifest",
+      "pass": true
+    },
+    {
+      "check": "user_signed_h2_suite_digest_unchanged",
+      "pass": true,
+      "actual": "sha256:7fe1ea2317622026dd13a7d8bc49df6593da24662004aafe94254ffdbbeeab61"
+    },
+    {
+      "check": "unpacked_head_equals_candidateSha",
+      "pass": true,
+      "headSha": "214766d61310cc663fdf4fd0b8210afdd2851db0"
+    },
+    {
+      "check": "supervisor_healthy",
+      "pass": true
+    },
+    {
+      "check": "copied_suite_sha256_matches_h2",
+      "pass": true
+    },
+    {
+      "check": "all_signed_tests_pass_independent_unpack",
+      "pass": 6,
+      "exitCode": 0,
+      "fail": 0
+    }
+  ],
+  "tapSummary": {
+    "pass": 6,
+    "fail": 0,
+    "exitCode": 0
+  },
+  "tapTail": "  ---\n  duration_ms: 47.6142\n  type: 'test'\n  ...\n# Subtest: AC-5 ac5b-split-after-merge 合并迁入后按messageId拆分：返回201含split操作与新档案ID，新档案仅含被选中消息\nok 6 - AC-5 ac5b-split-after-merge 合并迁入后按messageId拆分：返回201含split操作与新档案ID，新档案仅含被选中消息\n  ---\n  duration_ms: 55.4505\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 597.289\n",
+  "stderrTail": "",
+  "verifiedAtUtc": "2026-12-28T14:33:53.588Z",
+  "modifiedProtectedTests": false
+}

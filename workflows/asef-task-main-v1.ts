@@ -378,6 +378,10 @@ export default workflow(
           h2AuthRef: Schema.String,
         })),
       })),
+      continueFromRun: Schema.optional(Schema.Struct({
+        previousRunId: Schema.String,
+        expectedRevision: Schema.String,
+      })),
     }),
     returns: Schema.Unknown,
   },
@@ -389,6 +393,7 @@ export default workflow(
       specDir: string; approvedPackageHash: string; h1AuthRef: string;
       approvedH2?: { suiteFilePath: string; protectedDigest: string; contractHash: string; h2AuthRef: string };
     };
+    continueFromRun?: { previousRunId: string; expectedRevision: string };
   }) {
     // 1. 读取主流程配置（payload.config 优先，否则读 configPath 文件；T3 step 记忆化保证重放一致）
     const cfg = yield* step("load_main_config", { returns: Schema.Unknown }, Effect.promise(async () => {
@@ -517,6 +522,8 @@ export default workflow(
             } catch { /* write_permits 尚未建立时忽略 */ }
             db.prepare("UPDATE task_source_ref SET current_revision = ?, updated_at = ? WHERE task_id = ? AND source_instance = ? AND object_id = ?")
               .run(loaded.revision, now, taskId, loaded.sourceInstance, loaded.objectId);
+            db.prepare("INSERT OR IGNORE INTO task_evidence (task_id, outbox_id, delivery_id, inbox_event_id, created_at) VALUES (?, ?, ?, ?, ?)")
+              .run(taskId, loaded.outboxId, loaded.deliveryId, loaded.inboxEventId, now);
             db.prepare("UPDATE active_task SET current_revision = ?, state = 'AWAITING_DECISION', updated_at = ? WHERE business_key = ?")
               .run(loaded.revision, now, bKey);
             consumptionKind = "CHANGE_RECORDED_AWAITING_DECISION";
@@ -550,8 +557,41 @@ export default workflow(
       } finally { db.close(); }
     }));
 
+    // 跨 Run 换执行者显式接管（P1-a 等）：必须证明旧所有者 Run 已终态、修订已推进到 expectedRevision、写许可已全部撤销
+    let handoverVerified: any = null;
+    if (payload.continueFromRun && !owner.dispatchedNewWork) {
+      handoverVerified = yield* step("verify_handover_takeover", { returns: Schema.Unknown }, Effect.promise(async () => {
+        const t3Home = String(cfg.t3BaseDir ?? "");
+        const r = spawnSync(String(cfg.t3Exe ?? ""), ["workflow", "show", String(payload.continueFromRun!.previousRunId), "--json", ...(t3Home ? ["--base-dir", t3Home] : [])], {
+          encoding: "utf8", timeout: 25000, windowsHide: true,
+          env: { ...process.env, ...(t3Home ? { T3CODE_HOME: t3Home, T3CODE_WORKFLOWS: path.join(t3Home, "workflows") } : {}) },
+        });
+        let prevStatus = "UNKNOWN";
+        try { prevStatus = String(JSON.parse(r.stdout || "{}").run?.status ?? "UNKNOWN"); } catch { /* keep UNKNOWN */ }
+        const terminal = ["cancelled", "stopped", "completed", "failed", "succeeded", "error"].includes(prevStatus.toLowerCase());
+        if (!terminal) {
+          throw new Error(`HANDOVER_REFUSED_PREV_RUN_NOT_TERMINAL: prevRun=${payload.continueFromRun!.previousRunId} status=${prevStatus}`);
+        }
+        const db: SqlDb = new DatabaseSync(payload.inboxDbPath);
+        try {
+          const t = db.prepare("SELECT current_revision FROM active_task WHERE task_id = ?").get(owner.taskId) as { current_revision: string } | undefined;
+          if (!t || String(t.current_revision) !== String(payload.continueFromRun!.expectedRevision)) {
+            throw new Error(`HANDOVER_REVISION_MISMATCH: expected ${payload.continueFromRun!.expectedRevision} actual ${t?.current_revision ?? "null"}`);
+          }
+          const activeP = db.prepare("SELECT COUNT(*) AS c FROM write_permits WHERE business_key = ? AND revoked_at_ms IS NULL").get(loaded.businessKey) as { c: number };
+          if (Number(activeP?.c ?? 0) !== 0) throw new Error(`HANDOVER_ACTIVE_PERMITS_NOT_REVOKED: count=${activeP?.c}`);
+          const runRow = db.prepare("SELECT run_ids_json FROM active_task WHERE task_id = ?").get(owner.taskId) as { run_ids_json?: string } | undefined;
+          return safeJson({
+            ok: true, prevRunId: payload.continueFromRun!.previousRunId, prevRunStatus: prevStatus,
+            expectedRevision: String(payload.continueFromRun!.expectedRevision), activePermits: 0,
+            priorRunIds: JSON.parse(String(runRow?.run_ids_json ?? "[]")),
+          });
+        } finally { db.close(); }
+      }));
+    }
+
     // 非新任务（跨源同键、补证、撤回、重复）：合并证据到同一任务并结束本 Run，绝不重复派工！
-    if (!owner.dispatchedNewWork && !payload.resumeFrom) {
+    if (!owner.dispatchedNewWork && !payload.resumeFrom && !handoverVerified?.ok) {
       const stateDirForMerge = cfg.stateDir || payload.stateDir || path.join(String(cfg.workRoot), "state");
       yield* runProgramStep("project_merged_evidence", "updateBusinessState", {
         inboxDbPath: payload.inboxDbPath, outboxId: payload.outboxId,
@@ -570,7 +610,7 @@ export default workflow(
     // ── 以下为新认领业务的共享主流程（全部在 T3 Run 内推进） ──
     const taskId: string = owner.taskId;
     const businessKey: string = loaded.businessKey;
-    const runTag = sha256Hex(payload.outboxId).slice(0, 8);
+    const runTag = sha256Hex(String(payload.outboxId) + (payload.resumeFrom ? ":resume" : "") + (payload.continueFromRun ? ":handover:" + String(payload.continueFromRun.previousRunId) : "")).slice(0, 8);
     const runWorkRoot = path.join(String(cfg.workRoot), "runs", `${taskId}-${runTag}`);
     const cfgRun = { ...cfg, workRoot: runWorkRoot };
     const journalDbPath = path.join(runWorkRoot, "action-journal.db");
@@ -588,7 +628,7 @@ export default workflow(
     yield* runProgramStep("initial_business_state", "updateBusinessState", {
       inboxDbPath: payload.inboxDbPath, outboxId: payload.outboxId, businessKey, taskId,
       activeTaskState: "ACTIVE", businessStage: "BUSINESS_CONSUMED", stateDir,
-      detail: { code: "TASK_MAIN_RUN_ACTIVE", runWorkRoot, deliveryTarget: "EXPORT_ONLY" },
+      detail: { code: handoverVerified?.ok ? "HANDOVER_NEW_OWNER_RUN_ACTIVE" : "TASK_MAIN_RUN_ACTIVE", runWorkRoot, deliveryTarget: "EXPORT_ONLY", ...(handoverVerified ? { handover: handoverVerified } : {}) },
     }, cfgRun);
     const sourceSnapBefore = yield* runProgramStep("snapshot_source_before", "snapshotRepo", { dir: cfg.baseSource }, cfgRun);
 
@@ -659,12 +699,27 @@ export default workflow(
 
     // 5. 规格/决定修订轮次循环（H1/H2/H3 reject 有意见 → 回设计角色修订 Spec-Package 重审；reject 无意见 → 挂起）
     let revisionNotes = "";
+    let currentBaseRevision = loaded.revision;
     let lastRoundSummary: any = null;
     const maxRounds = Math.max(1, Number(cfg.maxRevisionRounds) || 3);
 
     for (let round = 1; round <= maxRounds; round++) {
       const specDir = path.join(runWorkRoot, "spec", `r${round}`);
       const prevSpecDir = round > 1 ? path.join(runWorkRoot, "spec", `r${round - 1}`) : "";
+
+      // 每轮开始同步当前来源最新修订号：若第 1 轮开发期间来源已从 r1 前进到 r2，本轮 H1/候选按新修订基线核验，避免拿旧 revision 无限打回
+      const revSync = yield* runProgramStep(`sync_base_rev_r${round}`, "checkRevisionState", {
+        inboxDbPath: payload.inboxDbPath, taskId, baseRevision: "0",
+      }, cfgRun);
+      const revStrs: string[] = ((revSync?.sourceRevisions ?? []) as any[]).map((s) => String(s.current_revision ?? "")).filter(Boolean);
+      if (revStrs.length > 0) {
+        revStrs.sort((a, b) => {
+          const na = Number(a), nb = Number(b);
+          if (Number.isFinite(na) && Number.isFinite(nb)) return na - nb;
+          return a < b ? -1 : a > b ? 1 : 0;
+        });
+        currentBaseRevision = revStrs[revStrs.length - 1]!;
+      }
 
       yield* step(`prep_design_dirs_r${round}`, { returns: Schema.Boolean }, Effect.promise(async () => {
         fs.mkdirSync(specDir, { recursive: true });
@@ -854,7 +909,7 @@ export default workflow(
 
       // 检查 H1 批准后是否有新来源版本前进
       const revAfterH1 = yield* runProgramStep(`check_rev_after_h1_r${round}`, "checkRevisionState", {
-        inboxDbPath: payload.inboxDbPath, taskId, baseRevision: loaded.revision,
+        inboxDbPath: payload.inboxDbPath, taskId, baseRevision: currentBaseRevision,
       }, cfgRun);
       if (revAfterH1.hasAdvancedRevision) {
         yield* runProgramStep(`revoke_rev_adv_h1_r${round}`, "revokePermits", { inboxDbPath: payload.inboxDbPath, businessKey, reason: "SOURCE_REVISION_ADVANCED_AFTER_H1" }, cfgRun);
@@ -1250,7 +1305,7 @@ export default workflow(
         if (!permitChk.accepted || !containment.unchanged) {
           yield* runProgramStep(`revoke_stale_r${round}_a${attempt}`, "revokePermits", { inboxDbPath: payload.inboxDbPath, businessKey, reason: "STALE_OR_REVOKED_CANDIDATE_REJECTED" }, cfgRun);
           // 若是来源版本前进，回到 H1 重新批准新规格；否则停止并报拒收
-          const revNow = yield* runProgramStep(`check_rev_reject_r${round}_a${attempt}`, "checkRevisionState", { inboxDbPath: payload.inboxDbPath, taskId, baseRevision: loaded.revision }, cfgRun);
+          const revNow = yield* runProgramStep(`check_rev_reject_r${round}_a${attempt}`, "checkRevisionState", { inboxDbPath: payload.inboxDbPath, taskId, baseRevision: currentBaseRevision }, cfgRun);
           if (revNow.hasAdvancedRevision) {
             revisionNotes = "开发期间收到新修订/变更信号，旧候选补丁已被拒收（未集成），请基于新需求重新设计并重新审批：\n" + JSON.stringify(revNow.advancedSources);
             break; // 跳出 attempt 循环（下方根据 revisionNotes 判断是否 continue round 或返回）
