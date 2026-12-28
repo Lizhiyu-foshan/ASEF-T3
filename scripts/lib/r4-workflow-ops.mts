@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { grantPermit, revokeActivePermits, validateCandidatePermit, ensurePermitSchema } from "./r4-permit-ledger.mts";
 import { openActionJournal, evaluateUnresolvedOperations } from "../../packages/ledger/src/action-journal.ts";
-import { resolveRoleRoute, resolveFallbackProfileChain, resolveParallelExecutionMode } from "../../packages/runtime/src/flow/config-router.ts";
+import { resolveRoleRoute, resolveFallbackProfileChain, resolveParallelExecutionMode, assignParallelWorkerRoles } from "../../packages/runtime/src/flow/config-router.ts";
 import { writeSpecWiki, formatWikiLinkForDecisionCard } from "../../packages/drafting/src/spec-wiki.ts";
 import type { SpecPackageInput, SpecRequirement, SpecAc, SpecWorkItem, SpecSource, SpecClaim } from "../../packages/drafting/src/spec-package.ts";
 
@@ -293,7 +293,8 @@ export function resolveParallelPlanOp(input: {
   parallelCfg: Record<string, unknown>;
 }) {
   const par = resolveParallelExecutionMode(input.tasks, input.parallelCfg as never);
-  return { ok: true, ...par };
+  const slotRoleByTask = assignParallelWorkerRoles(input.tasks, par.effectiveMode, (input.parallelCfg ?? {}).worker_roles);
+  return { ok: true, ...par, slotRoleByTask };
 }
 
 export function grantPermitOp(input: Record<string, unknown>) {

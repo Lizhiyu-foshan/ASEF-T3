@@ -14,7 +14,7 @@ export interface RouteProfile {
 export interface RoutingAutomationConfig {
   route_by_step: Record<string, string>;
   extra_profiles?: Record<string, RouteProfile>;
-  parallel?: { mode?: string; h1_baseline_approval_ref?: string; max_isolated_writers?: number };
+  parallel?: { mode?: string; h1_baseline_approval_ref?: string; max_isolated_writers?: number; worker_roles?: string[] };
   budget_overrides?: Record<string, number>;
 }
 
@@ -143,6 +143,22 @@ export function resolveParallelExecutionMode(
     h1BaselineApprovalRef: parallelCfg.h1_baseline_approval_ref,
     fallbackReason: null,
   };
+}
+
+/** 配置级跨 Harness 并行槽位绑定：isolated 并行时按任务顺序把 parallel.worker_roles 映射为各任务执行 profile。 */
+export function assignParallelWorkerRoles(
+  tasks: Array<{ taskId: string }>,
+  effectiveMode: "serial" | "isolated",
+  workerRolesRaw?: unknown,
+): Record<string, string> {
+  if (effectiveMode !== "isolated" || !Array.isArray(workerRolesRaw)) return {};
+  const roles = workerRolesRaw.map((r) => String(r ?? "").trim()).filter(Boolean);
+  if (roles.length === 0) return {};
+  const out: Record<string, string> = {};
+  for (let i = 0; i < tasks.length; i++) {
+    out[String(tasks[i]!.taskId)] = roles[i % roles.length]!;
+  }
+  return out;
 }
 
 export function buildRouteDecisionRecord(plan: { tasks: PlanTaskInput[]; parallel?: RoutingAutomationConfig["parallel"] }, automation: RoutingAutomationConfig, roleProfiles: Record<string, RouteProfile>) {

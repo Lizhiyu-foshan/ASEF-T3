@@ -1221,7 +1221,9 @@ export default workflow(
         for (let wi = 0; wi < waves.length; wi++) {
           const wave = waves[wi]!;
           const runSingle = (t: any, k: number) => {
-            const pRoute = t.role && cfg.automation?.extra_profiles?.[t.role] ? String(t.role) : undefined;
+            const slotRole = parPlan && parPlan.slotRoleByTask ? parPlan.slotRoleByTask[t.taskId] : undefined;
+            const effRole = slotRole ?? t.role;
+            const pRoute = effRole && cfg.automation?.extra_profiles?.[effRole] ? String(effRole) : undefined;
             const profileKey = pRoute ?? String(cfg.automation?.route_by_step?.develop ?? "implementer");
             const modelCfg = (() => {
               if (pRoute && cfg.automation.extra_profiles[pRoute]) return cfg.automation.extra_profiles[pRoute];

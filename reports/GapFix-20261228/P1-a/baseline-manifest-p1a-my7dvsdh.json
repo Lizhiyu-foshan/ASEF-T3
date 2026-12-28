@@ -1,0 +1,17 @@
+{
+  "initializedAtUtc": "2026-12-28T14:39:56.041Z",
+  "target": "D:\\ASEF-T3\\sandboxes\\p1a-runs\\p1a-my7dvsdh\\base-repo",
+  "baseCommit": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+  "commitSha": "0f83d8fecc48137257eac0dd1231b29a24218b02",
+  "withA1": true,
+  "withA2": false,
+  "bundleSha256": "sha256:87ec2e54ebfdc335458f5f59610af1704ad0a7eaa08e9b5bf2b90b3ccc30fbb4",
+  "baselineTestsExit": 0,
+  "testTargets": [
+    "test/server.test.js",
+    "test/a1-protected.test.js"
+  ],
+  "nodeVersion": "v24.15.0",
+  "deliveryCap": "EXPORT_ONLY",
+  "originRemoved": true
+}

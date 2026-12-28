@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/runtime/tests/r4-config-router-and-guards.test.ts (7 tests) 27ms
+ ✓ scripts/tests/r4-revision-advance-guard.test.mts (3 tests) 130ms
+ ✓ packages/runtime/tests/r4-parallel-worker-roles.test.ts (2 tests) 252ms
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  22:43:38
+   Duration  2.08s (transform 413ms, setup 0ms, collect 953ms, tests 409ms, environment 1ms, prepare 523ms)
+

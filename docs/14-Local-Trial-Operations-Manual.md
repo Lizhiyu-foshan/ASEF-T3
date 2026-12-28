@@ -278,6 +278,13 @@ R4 用到三类配置 JSON（都放在你的实验目录，例如 `D:\work\t3-la
 - `"serial"`：按任务依赖拓扑波次串行执行（默认，最稳）。
 - `"isolated"`：只有同时满足 **①配置里有 `h1_baseline_approval_ref`（主流程在未配置时自动填入本次真实 H1 `ask` approve 的引用）** 且 **②各任务 `writePaths` 互不重叠** 时才真正并行（T3 `Effect.all` 并发跑多个 `agent.try`）；若 `writePaths` 有重叠或缺 H1 引用，自动降级为串行并在 `parallelFallbackReason` 写明理由，绝不谎报并行。多任务并行完成后仍由**唯一集成器**在干净 `baseSha` 上逐个 `git apply` 集成并提交。
 
+**跨 Harness 并行（只改配置）**：除设 `parallel.mode="isolated"`、`max_isolated_writers: 2` 外，配置 `parallel.worker_roles` 把不同并行槽位绑定到不同的 `extra_profiles` 角色（按 `plan.json` `tasks` 顺序依次分配，第 i 个任务用 `worker_roles[i % length]`）。例如让两个并行任务分别由 Kimi 与 OpenCode 开发：
+1. 在 `task-main.config.json` 的 `automation.extra_profiles` 增加两个角色（名字自取，与 `worker_roles` 对应）：
+   - `impl_kimi`：`{ "providerInstance": "acpRegistry_kimicode", "model": "kimi-code/k3.1-pro,thinking", "runtimeMode": "auto", "timeout": "12 minutes" }`（Kimi `auto` 可运行 shell 自测）；
+   - `impl_oc`：`{ "providerInstance": "opencode", "model": "opencode/glm-5.3-flash", "runtimeMode": "auto-accept-edits", "timeout": "8 minutes" }`（OpenCode 档工作流自动施加「禁 shell、只写白名单写域」约束，避免审批卡死）。
+2. 设 `automation.parallel` 为 `{ "mode": "isolated", "max_isolated_writers": 2, "worker_roles": ["impl_kimi", "impl_oc"] }`。
+3. 需求本身自然包含两个独立模块（例如后端 HTTP 接口写 `src/`，前端 HTML/JS 页面写 `web/`），使设计产出的 `plan.json` 拆为 2 个 `writePaths` 互不重叠的任务。并行执行后，`implementerRoutesLog`（见交付摘要「角色路由」与 `acceptance-record.json` 的 `implementerHarnesses`）会同时包含 `acpRegistry_kimicode` 与 `opencode` 两个不同 Harness；只设 `isolated` 而不配 `worker_roles` 时两个任务默认走 `route_by_step.develop`（同一 Harness）。
+
 ---
 
 ## 4. 来源配置与投递真实需求（目录 PRD / 企业微信离线回调 / GitHub）
@@ -651,6 +658,6 @@ npm ci --no-audit --no-fund
    - 重新发起后 `reject` **有意见** → 确认设计角色修订出新 `round` 的 Spec-Package 与新版 `packageHash`，`write_permits` 旧许可有撤销记录；
    - 重新发起后 `approve` → 进入下一阶段。
 6. 完成一次 `asefd` 受控 `stop` → 往收件目录放文件 → `asefd` 重启 → 确认停机期间文件全部收到且重启后未重复派 Run。
-7. 只改 `task-main.config.json` 的 `extra_profiles`（例如对调 `implementer` 与 `reviewer` 的 `providerInstance`/`model`）完成换 Harness 验证；若演示跨 Harness 并行，设 `parallel.mode="isolated"`、`max_isolated_writers>=2` 且规格任务 `writePaths` 互不重叠。
+7. 只改 `task-main.config.json` 的 `extra_profiles`（例如对调 `implementer` 与 `reviewer` 的 `providerInstance`/`model`）完成换 Harness 验证；若演示**跨 Harness 并行**，按 §3.3 设 `parallel.mode="isolated"`、`max_isolated_writers: 2`、`worker_roles`（例如 `["impl_kimi","impl_oc"]` 分别指向 Kimi 与 OpenCode 的 profile）且规格任务 `writePaths` 互不重叠，并在交付摘要或日志中核实两个任务的实际 `providerInstance` 不同。
 8. 导出 bundle 在另一个全新目录克隆，核对 `git rev-parse HEAD === manifest.candidateSha`、哈希一致，独立运行测试通过。
 9. 输出一份总结报告，逐项列出：**授权依据、每次人工决定的签署人身份与原话/回执路径、操作日志对账结果、测试与退化抓红结果、bundle/补丁 sha256 与独立解包复验结果**；并声明 `EXPORT_ONLY`、`PROD_VERIFIED=false` 未改变。
