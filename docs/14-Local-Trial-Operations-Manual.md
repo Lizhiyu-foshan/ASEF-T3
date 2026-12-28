@@ -644,6 +644,10 @@ npm ci --no-audit --no-fund
 | Agent 写完代码后 Run 长时间停在 `waiting` 不动，SQLite `turn_items` 有 `approval_request status=waiting`、`title=external_directory` | 模型把自测临时脚本写到工作目录（cwd）之外（如系统 Temp），OpenCode 对工作区外写入强制要人工审批，而 T3 `ask` 列表不显示这类线程级权限审批 | 开发提示已明令严禁写 cwd 外文件（自测脚本只能放 cwd 内用完删或只做 `node --check`）；设计上让每个 Agent 的 T3 project cwd 就是它要写/读的目标目录。若仍卡住，用 `workflow cancel` 取消该 Run 并读回 thread `activeRunId=null`，调整配置/提示后重跑 |
 | 配 `runtimeMode: "read-only"` 导致 `agent could not be started / create-thread failed` | T3 0.1.17 的 `runtimeMode` 枚举只有 `approval-required/auto-accept-edits/auto/full-access` 四档，不含 `read-only` | 只读改用 `interactionMode: "plan"`（主流程已自动处理；只读角色 `t3_submit_output` 实测正常返回） |
 | 用 `node -e` 在 PowerShell 里写复杂双引号/正则脚本反复报语法错 | PowerShell 引号与反引号转义吞字符 | 先用编辑器把脚本写成 `.cjs` / `.mjs` 文件，再执行该文件 |
+| `doctor` 的 `t3_version_lock_match` / `t3_server_reachable` 用 `.exe` 启动器必 FAIL | 旧版 doctor 对 launcher 一律套 `process.execPath` 变成 `node t3.exe`（已修复：`buildT3Command` 对 `.exe` 直接执行） | 升级到含 `launcher-command.ts` 的版本；`launcher_path` 配 `t3.exe` 或 `t3.mjs` 均可正确探测 |
+| `doctor` 在高负载机器上探测 T3 超时（`--version`/`workflow list` 冷启动慢） | 默认探测超时 8s/10s 在磁盘/内存满载机器偏短（CI 不存在路径是瞬时失败，不调默认不影响 CI） | 显式传 `node --import tsx scripts/asefd.mts doctor --config <cfg> --timeout-ms 60000` 或设环境变量 `ASEF_DOCTOR_TIMEOUT_MS=60000` |
+| `git apply` 仓内 `.patch` 补丁失配，但源文件内容看起来一样 | 新机全局 `core.autocrlf=true` 使 `.patch` 文件本身在工作区被 checkout 成 CRLF，补丁里多出的 `\r` 导致上下文匹配失败 | 克隆时 `git -c core.autocrlf=false clone ...`；已检出的 `.patch` 先用编辑器/`git add --renormalize` 或脚本把 `\r\n` 归一为 `\n` 后再 `git apply` |
+| 脚本里启动的 T3 Server 或 asefd 在脚本退出后被外层 shell 回收 | 宿主 harness 的 Job Object 或进程树清理杀掉了未脱离的子进程（Windows 上 Job 会随句柄关闭回收子树） | 用 `spawn(..., { detached: true, stdio: ["ignore", fd, fd] })` 后立刻 `child.unref()` 并关闭父侧 fd，且脚本须**正常 exit 0** 结束（未捕获异常退出曾触发外层异常清理连坐杀子树）；隔离运行时目录放在主 git 仓库之外 |
 | PowerShell 里中文输出乱码 | 控制台输出编码非 UTF-8 | 执行前 `[Console]::OutputEncoding=[Text.Encoding]::UTF8` |
 | 企业微信真实群显示 `NOT_RUN/BLOCKED` | 缺 H2 外部凭据与公网回调授权（DEV-034 裁定本轮保持离线协议证据） | 非故障。需要上线时请用户单独做 H2 授权并提供凭据/公网回调 URL；在此之前用离线加密回调源验证完整协议 |
 

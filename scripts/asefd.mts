@@ -16,6 +16,7 @@ import { createGitHubPoller } from "../packages/intake/src/listeners/github-poll
 import { createAsyncT3Runner } from "../packages/adapters/t3/src/t3adapter.ts";
 import { runDaemonLoop, getDaemonReadout, requestDaemonStop } from "../packages/runtime/src/daemon/runner.ts";
 import { openInboxDb, type ReceiveBatchInput } from "../packages/runtime/src/daemon/inbox-db.ts";
+import { buildT3Command } from "../packages/runtime/src/daemon/launcher-command.ts";
 import { openActionJournal } from "../packages/ledger/src/action-journal.ts";
 import { resolveEffectiveIntervalMs, createIntervalGatedPoller, computeLoopIntervalMs } from "./lib/poll-schedule.mts";
 import { resolveInboxDir } from "./lib/resolve-inbox.mts";
@@ -37,7 +38,10 @@ function runCmd(cmd: string, args: string[], timeoutMs: number) {
   return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
 }
 
-export function doctor(opts: { configPath?: string; projectConfigPath?: string; launcherPath?: string } = {}) {
+export function doctor(opts: { configPath?: string; projectConfigPath?: string; launcherPath?: string; timeoutMs?: number } = {}) {
+  const envTimeout = Number(process.env.ASEF_DOCTOR_TIMEOUT_MS);
+  const tVerTimeout = opts.timeoutMs ?? (envTimeout > 0 ? envTimeout : 8000);
+  const tListTimeout = opts.timeoutMs ?? (envTimeout > 0 ? envTimeout : 10000);
   const checks: CheckItem[] = [];
   const daemonCfgPath = resolve(ROOT, opts.configPath ?? "config/daemon.config.example.json");
   const vScript = resolve(ROOT, "scripts/validate-daemon-config.mjs");
@@ -82,14 +86,16 @@ export function doctor(opts: { configPath?: string; projectConfigPath?: string; 
   const lockPath = resolve(ROOT, String(t3Cfg.version_lock_path ?? "config/t3-version.lock"));
   const lockText = readFileSync(lockPath, "utf8");
   const lockVersion = /release_version:\s*(\S+)/.exec(lockText)?.[1] ?? "";
-  const verR = existsSync(launcher) ? runCmd(process.execPath, [launcher, "--version"], 8000) : { status: 1, stdout: "", stderr: "launcher missing" };
+  const verCmd = buildT3Command(launcher, ["--version"], process.execPath);
+  const verR = existsSync(launcher) ? runCmd(verCmd.cmd, verCmd.args, tVerTimeout) : { status: 1, stdout: "", stderr: "launcher missing" };
   const cliVersion = /v?(\d+\.\d+\.\d+)/.exec(verR.stdout)?.[1] ?? "";
   checks.push({
     name: "t3_version_lock_match",
     status: verR.status === 0 && cliVersion === lockVersion ? "PASS" : "FAIL",
     detail: `cli=${cliVersion || "unknown"} lock=${lockVersion}`,
   });
-  const listR = runCmd(process.execPath, [launcher, "workflow", "list", "--json"], 10000);
+  const listCmd = buildT3Command(launcher, ["workflow", "list", "--json"], process.execPath);
+  const listR = runCmd(listCmd.cmd, listCmd.args, tListTimeout);
   let runCount = -1;
   try { runCount = (JSON.parse(listR.stdout) as unknown[]).length; } catch { runCount = -1; }
   checks.push({
@@ -139,7 +145,7 @@ async function main() {
   const getOpt = (flag: string) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
 
   if (cmd === "doctor") {
-    const report = doctor({ configPath: getOpt("--config"), projectConfigPath: getOpt("--project-config"), launcherPath: getOpt("--launcher") });
+    const report = doctor({ configPath: getOpt("--config"), projectConfigPath: getOpt("--project-config"), launcherPath: getOpt("--launcher"), timeoutMs: getOpt("--timeout-ms") ? Number(getOpt("--timeout-ms")) : undefined });
     console.log(JSON.stringify(report, null, 2));
     process.exit(report.ok ? 0 : 1);
   }
@@ -426,7 +432,10 @@ async function main() {
   process.exit(2);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// 仅在作为 CLI 入口直接运行时执行 main；作为模块被 import（如 doctor 单元测试）时绝不触发 main / process.exit
+if (process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

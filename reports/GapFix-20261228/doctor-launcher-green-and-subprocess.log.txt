@@ -1,0 +1,17 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r1-asefd-wiring.test.mts (1 test) 6205ms
+   ✓ R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止 > 端到端真实子进程验证 R1 接线 6200ms
+ ✓ scripts/tests/r6-asefd-draft-and-wecom-spool.test.mts (2 tests) 11654ms
+   ✓ asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复 > 默认 DRAFT 配置下目录 PRD 只产 SUPPLEMENT 意图；改 prd_default_status=APPROVED 后才产 NEW_VERSION 3975ms
+   ✓ asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复 > WeCom 验签加密 XML 离线投递源 + 目录 PRD 同业务键归一 + 坏签名隔离 + 进程重启不重复派发 7676ms
+ ✓ packages/runtime/tests/doctor-launcher-and-timeout.test.ts (2 tests) 9667ms
+   ✓ doctor T3 启动器命令构造与探测超时配置 > doctor() 接受 timeoutMs 覆盖探测超时（默认参数不变），且源码不再对 launcher 裸套 process.execPath 9660ms
+
+ Test Files  3 passed (3)
+      Tests  5 passed (5)
+   Start at  01:12:10
+   Duration  23.60s (transform 916ms, setup 0ms, collect 1.13s, tests 27.53s, environment 1ms, prepare 825ms)
+

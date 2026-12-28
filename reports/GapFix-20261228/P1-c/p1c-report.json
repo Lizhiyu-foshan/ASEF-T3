@@ -1,0 +1,1913 @@
+{
+  "kind": "P1C_INDEPENDENT_HANDOVER_DRILL_REPORT",
+  "scenario": "P1-c",
+  "generatedAtUtc": "2026-12-28T17:06:40.032Z",
+  "repoCheckout": {
+    "cleanClonePath": "D:/ASEF-T3/sandboxes/p1c-independent-20261228/repo",
+    "headCommit": "1f5a5cc8f1003b446654239adbdc01f2c6698070",
+    "upgradeNote": "首轮检出 923af53：spawnSync 程序步会阻塞 T3 事件循环 + 运行目录位于主 git 仓库内引发全树扫描卡步骤（统筹情报）→ 升级 7bcd5eb：该提交 runProgramStep 漏写 Effect.promise 外包装致 Run paused（Fiber.runLoop: Not a valid effect）→ 统筹修复并实机验证于 1f5a5cc（本报告全部演练结论基于 1f5a5cc 干净重跑）。另发现并修正环境坑：本克隆初始按全局 core.autocrlf=true 检出使 A1 补丁成 CRLF 而无法 git apply（blob 本为 LF），已在本克隆设 core.autocrlf=false 并按索引重提取，重提取后 sha256 与主仓库工作树一致。旧失败现场（7bcd5eb 时代半成品 base-repo/configs 等）保留于：C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\attempt-old-7bcd5eb"
+  },
+  "allRequiredDrillsCompleted": true,
+  "remainingGaps": [],
+  "authorization": {
+    "basis": "DEV-034 P1-c 沙箱代演授权（docs/14 手册 + scripts/lib/r4-sandbox-actor.mts 代码级护栏：scenario 仅 P1-a/P1-c/MECHANISM_TEST）",
+    "actorScript": "D:/ASEF-T3/sandboxes/p1c-independent-20261228/repo/scripts/lib/r4-sandbox-actor.mts",
+    "personaLabel": "independent-handover-engineer",
+    "authorizationRef": "DEV-034 P1-c sandbox role-play",
+    "scenarioPreset": "P1-c",
+    "exportOnly": true,
+    "prodVerifiedFalse": true,
+    "deliveryCapStatement": "全部产出仅本地 bundle/patch/manifest（EXPORT_ONLY）；未推送、未合并、未部署；PROD_VERIFIED=false 未改变。",
+    "configFiles": {
+      "taskMain": {
+        "path": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\task-main.config.json",
+        "sha256": "sha256:a4c2b290bae23cecfda39b897aa01b63edc7a8bd0c0f30a6756a14f60580ce77"
+      },
+      "automation": {
+        "path": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\automation.config.json",
+        "sha256": "sha256:0e599604f403c58f8f5b14e37a6948d0b914b08d0f02519c010592493aa7b11c"
+      },
+      "daemon": {
+        "path": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\daemon.config.json",
+        "sha256": "sha256:9e2dd06bbb5fcfe7a40d00ba26ae57b86a696807a8c10df5ea58dd10dc808493"
+      },
+      "project": {
+        "path": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\project.config.json",
+        "sha256": "sha256:e473aa11b13684ea4858a76db9cd1a91f77aada10dc59285db2687a54294a606"
+      }
+    },
+    "skipClarifyDisclosure": "task-main.config.json skipClarify=true（P1-c 沙箱演练允许，按统筹指令在此注明）；因此无 clarify ask，不涉及澄清代演。",
+    "signerStatement": "用户本人亲签次数 = 0，全部 11 次人工决定均由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递。",
+    "userPersonalSignatureCount": 0,
+    "sandboxRolePlaySignatureCount": 11,
+    "sandboxAuditJsonlPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+    "decisionsLogPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\evidence\\decisions.jsonl",
+    "gateDecisions": [
+      {
+        "drill": 1,
+        "runId": "b852ffc743818b4d4fe26d041d168be1",
+        "askName": "h1_gate_r1",
+        "gate": "H1",
+        "choice": "reject",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 1 预设指令：在 H1 门投「拒绝且不带任何修改意见」（reason 留空），验证主流程挂起不推进。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-b852ffc743818b4d4fe26d041d168be1-h1_gate_r1-1",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T15:33:41.718Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-b9ae8020250b2afb-6b196ce6\\receipts\\decision-h1_gate_r1.json",
+        "delivered": true
+      },
+      {
+        "drill": 1,
+        "runId": "d063f635bcd3811fd70c3a2d2b35062b",
+        "askName": "h1_gate_r1",
+        "gate": "H1",
+        "choice": "reject",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 1 预设指令：在 H1 门投「拒绝且不带任何修改意见」（reason 留空），验证主流程挂起不推进。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-d063f635bcd3811fd70c3a2d2b35062b-h1_gate_r1-1",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T15:42:42.242Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-17129790354e6288-45720788\\receipts\\decision-h1_gate_r1.json",
+        "delivered": true
+      },
+      {
+        "drill": 2,
+        "runId": "2a14fa649e490eff3ba3d064b8bf5eb0",
+        "askName": "h1_gate_r1",
+        "gate": "H1",
+        "choice": "reject",
+        "reason": "修改意见（沙箱代演评审意见，非用户亲签）：\n1) 原需求未明确重复标题的处理规则：请补充「当 POST /api/notes 的 title 在忽略首尾空白后与已有便签 title 完全相同时，返回 HTTP 409 且 JSON reason=\"DUPLICATE_TITLE\"，不得新增记录」纳入验收条款。\n2) 原需求未明确 createdAt 的格式：请明确 createdAt 必须是 ISO 8601 UTC 字符串（以 Z 结尾）。\n请把以上两条纳入规格与验收条款后重新出规格。",
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 2 预设指令：在 H1 r1 门投「拒绝并附具体修改意见」（reason 非空），驱动设计角色修订 Spec-Package 出 r2。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-2a14fa649e490eff3ba3d064b8bf5eb0-h1_gate_r1-1",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T15:47:52.716Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\receipts\\decision-h1_gate_r1.json",
+        "delivered": true
+      },
+      {
+        "drill": 2,
+        "runId": "2a14fa649e490eff3ba3d064b8bf5eb0",
+        "askName": "h1_gate_r2",
+        "gate": "H1",
+        "choice": "approve",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 2 预设指令：r2 修订规格已体现修改意见且 packageHash 已变化，批准 H1 r2。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-2a14fa649e490eff3ba3d064b8bf5eb0-h1_gate_r2-2",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T15:52:31.864Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\receipts\\decision-h1_gate_r2.json",
+        "delivered": true
+      },
+      {
+        "drill": 2,
+        "runId": "2a14fa649e490eff3ba3d064b8bf5eb0",
+        "askName": "h2_gate_r2",
+        "gate": "H2",
+        "choice": "approve",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 2 预设指令：受保护测试已判红且合同已冻结，批准 H2 授权开发。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-2a14fa649e490eff3ba3d064b8bf5eb0-h2_gate_r2-3",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T16:00:27.632Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\receipts\\decision-h2_gate_r2.json",
+        "delivered": true
+      },
+      {
+        "drill": 2,
+        "runId": "2a14fa649e490eff3ba3d064b8bf5eb0",
+        "askName": "h3_gate_r2",
+        "gate": "H3",
+        "choice": "approve",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 2 预设指令：逐 AC 证据链 100%、≥2 变异被抓、跨 Harness 评审通过、EXPORT_ONLY 导出完成后，批准 H3 验收。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-2a14fa649e490eff3ba3d064b8bf5eb0-h3_gate_r2-4",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T16:18:24.846Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\receipts\\decision-h3_gate_r2.json",
+        "delivered": true
+      },
+      {
+        "drill": 3,
+        "runId": "f431ec8de9d71a7298e04509ffcd7679",
+        "askName": "h1_gate_r1",
+        "gate": "H1",
+        "choice": "reject",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 3 预设指令：停机补采产生的业务键主 Run 在 H1 门投「拒绝且不带修改意见」挂起，避免触发完整开发，保持演练口径干净。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-drill3-f431ec8de9d71a7298e04509ffcd7679-h1_gate_r1",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T16:29:31.352Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-3831b754701af584-39e8d342\\receipts\\decision-h1_gate_r1.json",
+        "delivered": true
+      },
+      {
+        "drill": 4,
+        "runId": "e6b624183dca4b1cacda8b1c9622ae52",
+        "askName": "h1_gate_r1",
+        "gate": "H1",
+        "choice": "approve",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 4 预设指令：批准 H1（隔离并行开发链路，沙箱代演）。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-e6b624183dca4b1cacda8b1c9622ae52-h1_gate_r1-1",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T16:35:53.426Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-db582296fa6a9009-ce98030c\\receipts\\decision-h1_gate_r1.json",
+        "delivered": true
+      },
+      {
+        "drill": 4,
+        "runId": "b045759a961815425e34290ef22a3f36",
+        "askName": "h1_gate_r1",
+        "gate": "H1",
+        "choice": "approve",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 4 预设指令：批准 H1（隔离并行开发链路，沙箱代演）。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-b045759a961815425e34290ef22a3f36-h1_gate_r1-1",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T16:46:56.478Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\receipts\\decision-h1_gate_r1.json",
+        "delivered": true
+      },
+      {
+        "drill": 4,
+        "runId": "b045759a961815425e34290ef22a3f36",
+        "askName": "h2_gate_r1",
+        "gate": "H2",
+        "choice": "approve",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 4 预设指令：批准 H2（隔离并行开发链路，沙箱代演）。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-b045759a961815425e34290ef22a3f36-h2_gate_r1-2",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T16:50:32.240Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\receipts\\decision-h2_gate_r1.json",
+        "delivered": true
+      },
+      {
+        "drill": 4,
+        "runId": "b045759a961815425e34290ef22a3f36",
+        "askName": "h3_gate_r1",
+        "gate": "H3",
+        "choice": "approve",
+        "reason": null,
+        "signerIdentity": "SANDBOX_ROLE_PLAY_ENGINEER",
+        "isUserPersonalSignature": false,
+        "scenario": "P1-c",
+        "personaLabel": "independent-handover-engineer",
+        "scenarioPresetInstruction": "P1-c 独立交接演练沙箱预设指令：演练 4 预设指令：批准 H3（隔离并行开发链路，沙箱代演）。。本决定由 DEV-034 授权的 P1-c 沙箱角色代演器（r4-sandbox-actor，signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER，isUserPersonalSignature=false）投递，绝非用户本人亲签。",
+        "idempotencyKey": "p1c-b045759a961815425e34290ef22a3f36-h3_gate_r1-3",
+        "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\sandbox-actor-audit.jsonl",
+        "sandboxAuditLineUtc": "2026-12-28T16:57:12.215Z",
+        "workflowReceiptPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\receipts\\decision-h3_gate_r1.json",
+        "delivered": true
+      }
+    ]
+  },
+  "operations": {
+    "environment": {
+      "isolatedT3": {
+        "port": 39212,
+        "pid": 28648,
+        "workflowShaMatches": true,
+        "registeredLine": "[23:08:58.572] INFO (#570): Workflows registered",
+        "repoHeadCommit": "1f5a5cc8f1003b446654239adbdc01f2c6698070"
+      },
+      "baseRepo": {
+        "path": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\base-repo",
+        "commitSha": "000b929678a6f278d7b7ce964e0cdec5010a675a",
+        "withA1": true,
+        "baselineTestsExit": 0,
+        "originRemoved": true
+      },
+      "asefd": {
+        "port": 39211,
+        "dataDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\daemon-data",
+        "inboxDb": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\daemon-data\\inbox.db",
+        "t3ServerPort": 39210
+      },
+      "configValidation": [
+        {
+          "config": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\automation.config.json",
+          "type": "automation",
+          "exit": 0,
+          "out": "PASS: automation config conforms to schema and policy constraints"
+        },
+        {
+          "config": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\daemon.config.json",
+          "type": "daemon",
+          "exit": 0,
+          "out": "PASS: daemon config conforms to schema and policy constraints"
+        }
+      ],
+      "asefdDoctor": {
+        "ok": false,
+        "checks": [
+          {
+            "name": "daemon_config_schema",
+            "status": "PASS",
+            "detail": "PASS: daemon config conforms to schema and policy constraints"
+          },
+          {
+            "name": "automation_config_schema",
+            "status": "PASS",
+            "detail": "PASS: automation config conforms to schema and policy constraints"
+          },
+          {
+            "name": "delivery_cap_boundary",
+            "status": "PASS",
+            "detail": "daemon delivery_cap=EXPORT_ONLY, project target=EXPORT_ONLY（近期上限 EXPORT_ONLY）"
+          },
+          {
+            "name": "parallel_mode_boundary",
+            "status": "PASS",
+            "detail": "parallel_mode=serial（未经 H1 基线修订批准必须 serial）"
+          },
+          {
+            "name": "t3_version_lock_match",
+            "status": "FAIL",
+            "detail": "cli=unknown lock=0.1.17"
+          },
+          {
+            "name": "t3_server_reachable",
+            "status": "FAIL",
+            "detail": "exit=1, runs_visible=-1"
+          },
+          {
+            "name": "gh_auth",
+            "status": "PASS",
+            "detail": "gh authenticated (account hidden from summary)"
+          },
+          {
+            "name": "dual_harness_effective_binaries",
+            "status": "PASS",
+            "detail": "opencode: ok 'opencode v2.6.7' at D:\\OpenCode\\opencode-cli.exe, lock_version=2.6.7 | acpRegistry_kimicode: ok 'kimi, version 1.49.0' at D:\\kimi-code\\Scripts\\kimi-cli.exe, lock_version=1.49.0"
+          }
+        ]
+      }
+    },
+    "drill1": {
+      "runId": "d063f635bcd3811fd70c3a2d2b35062b",
+      "taskId": "task-17129790354e6288",
+      "business_key": "BK-P1C-DRILL-REJ2",
+      "attemptNote": "首轮 attempt-1（runId=b852ffc743818b4d4fe26d041d168be1，业务键 BK-P1C-DRILL-REJ）已完整到达同样的挂起终态，仅因演练脚本两处断言口径写错（H1 拒绝时尚未授过写许可、挂起 Run 本为 completed 终态）判 FAIL；本 attempt-2 为修正断言后的完整重跑，attempt-1 证据保留于 evidence/drill1-attempt1.json。",
+      "attempt1EvidencePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\evidence\\drill1-attempt1.json",
+      "attempt1RunId": "b852ffc743818b4d4fe26d041d168be1",
+      "attempt1Outcome": "SUSPENDED_AWAITING_REVISION_NOTES",
+      "outcome": {
+        "status": "completed",
+        "outcome": "SUSPENDED_AWAITING_REVISION_NOTES",
+        "stage": "AWAITING_DECISION",
+        "suspendedAtGate": "H1",
+        "taskId": "task-17129790354e6288",
+        "businessKey": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ2\"]",
+        "round": 1,
+        "packageHash": "sha256:5cc7f9a81246acec88f147df36bc4c4806e06d66773ac7b639f351154cb290af"
+      },
+      "activeTask": [
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ2\"]",
+          "task_id": "task-17129790354e6288",
+          "current_revision": "1",
+          "state": "AWAITING_DECISION",
+          "updated_at": "2026-12-28T15:42:44.816Z"
+        }
+      ],
+      "writePermits": [],
+      "devSteps": [],
+      "integrateSteps": [],
+      "workflowReceipts": [
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-17129790354e6288-45720788\\receipts\\decision-h1_gate_r1.json"
+      ],
+      "cancelReadback": {
+        "statusAfterCancel": "completed",
+        "allStopped": true,
+        "threadReadbacks": [
+          {
+            "threadId": "workflow:60ff8c5bded8d36978f37cb706f4b679c13933e3b6703b5ea4efb04c3c935d47",
+            "activeRunId": null,
+            "status": "completed"
+          }
+        ]
+      },
+      "checks": {
+        "outcomeSuspended": true,
+        "activeTaskAwaitingDecision": true,
+        "noUnrevokedPermits": true,
+        "noDevStepExecuted": true,
+        "noIntegrateStep": true
+      },
+      "allChecksPass": true
+    },
+    "drill2": {
+      "runId": "2a14fa649e490eff3ba3d064b8bf5eb0",
+      "taskId": "task-5f635704ac8d9650",
+      "business_key": "BK-P1C-DRILL-REV",
+      "answeredGates": [
+        {
+          "askName": "h1_gate_r1",
+          "gate": "H1",
+          "choice": "reject",
+          "hadReason": true
+        },
+        {
+          "askName": "h1_gate_r2",
+          "gate": "H1",
+          "choice": "approve",
+          "hadReason": false
+        },
+        {
+          "askName": "h2_gate_r2",
+          "gate": "H2",
+          "choice": "approve",
+          "hadReason": false
+        },
+        {
+          "askName": "h3_gate_r2",
+          "gate": "H3",
+          "choice": "approve",
+          "hadReason": false
+        }
+      ],
+      "revisionEvidence": {
+        "packageHash": {
+          "inspectSpecR1File": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\program-io\\inspect_spec_r1_k0.out.json",
+          "inspectSpecR2File": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\program-io\\inspect_spec_r2_k1.out.json",
+          "packageHashR1": "sha256:6a0fca1cc083ca675032197ab2c2be86d1d96c9af7f9e8b01ad7573e3b267f60",
+          "packageHashR2": "sha256:48c9aa40054c6a7a5ffa39084d0143f2b813937eb9104f5b0cb469b9c192f156",
+          "hashChangedAfterRevision": true,
+          "note": "program-io 位于 run 目录内（cfgRun.workRoot=runWorkRoot）；本字段由 drill2-collect.mts 重新采集"
+        },
+        "specR2": {
+          "r2SpecJsonPaths": [
+            "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\spec-publish\\task-5f635704a-26674dd8\\r2\\spec.json"
+          ],
+          "reflectsRevisionNotes": true,
+          "sample": "{\"goal\":\"提供可持久化的便签创建与列表 JSON 接口，重复标题创建被明确拒绝，并确保既有 demo 登录接口回归不变。\",\"objective\":\"在既有 src/server.js 服务中实现 POST /api/notes 与 GET /api/notes，保证输入校验、唯一 ID、重复标题 409 拒绝、ISO 8601 UTC 时间戳（以 Z 结尾）、重启后数据可读，同时保持 POST /api/login 的既有成功行为。\",\"non_goals\":[\"不新增便签详情、修改、删除、搜索、分页或排序接口；GET /api/notes/:id 不属于业务接口。\",\"不提供客户端指定 ID、幂等键或按标题/内容的通用查重功能；重复标题按 409 DUPLICATE_TITLE 拒绝，重复内容但标题（忽略首尾空白）不同的创建仍分别成功。\",\"不增加用户注册、鉴权、附件上传或前端页面，也不改变既有登录业务逻辑。\",\"不引入外部数据库或新的第三方依赖。\"],\"constraints\":[\"仅允许修改 src/**；禁止修改 test/** 与 package.json。\",\"入口保持 src/server.js，node src/server.js 可直接启动；监听 process.env.PORT，绑定 127.0.0.1。\",\"所有接口及未匹配路由的响应均为 JSON；POST 请求体为 JSON 对象。\",\"title 与 content 必须存在且为字符串，trim 后长度大于 0；校验仅用于判断空白与重复，有效输入的原始字符串原样保存和返回（不做 trim 规范化）。\",\"id 由服务端生成，非空且每次成功创建均不同。\",\"createdAt 使用 ISO 8601 UTC 格式字符串，必须以字符 Z 结尾（形如 YYYY-MM-DDTHH:mm:ss.sssZ）。\",\"POST /api/notes 的 title 忽略首尾空白后与任一已有便签 title（同样忽略首尾空白）完全相同时，返回 HTTP 409 与 {\\\"ok\\\":false,\\\"reason\\\":\\\"DUPLICATE_TITLE\\\"}，不新增任何记录；校验顺序为：先字段校验（400 INVALID_FIELDS），后重复标题检查（409 DUPLICATE_TITLE）。\",\"便签持久化到 src/data/notes.json，创建成功后先完成落盘再响应，服务重启后仍可读取。\"],\"apiRoutes\":[\"POST /api/notes\",\"GET /api/notes\",\"POST /api/login\"],\"apiContract\":{\"transport\":{\"requestContentType\":\"application/json；POST 请求体必须是 "
+        }
+      },
+      "outcome": {
+        "status": "completed",
+        "outcome": "ACCEPTED",
+        "stage": "ACCEPTED",
+        "taskId": "task-5f635704ac8d9650",
+        "businessKey": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+        "round": 2,
+        "candidateSha": "3125af4ca1a65bac650e502d7dfc920621c36422",
+        "packageHash": "sha256:48c9aa40054c6a7a5ffa39084d0143f2b813937eb9104f5b0cb469b9c192f156",
+        "contractHash": "sha256:03a96e59f512dc2e4fee6cf17936e1be0ac13c9d37b3d18478347ef9b854b6d5",
+        "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+        "crossHarnessVerified": true,
+        "implementerHarnesses": [
+          "acpRegistry_kimicode"
+        ],
+        "reviewerHarness": "opencode",
+        "traceabilityPercent": 100,
+        "mutantsCaught": 2,
+        "deliveryTarget": "EXPORT_ONLY",
+        "productionVerified": false
+      },
+      "activeTask": [
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+          "task_id": "task-5f635704ac8d9650",
+          "current_revision": "1",
+          "state": "ACCEPTED",
+          "updated_at": "2026-12-28T16:18:27.636Z"
+        }
+      ],
+      "receipts": [
+        {
+          "outbox_id": "notify:98eef639d288282075f57e92d5d4e6a56b5258acd909823f533a9bacda7cd744",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+          "stage": "ACCEPTED",
+          "run_id": "2a14fa649e490eff3ba3d064b8bf5eb0",
+          "updated_at": "2026-12-28T16:18:27.636Z"
+        }
+      ],
+      "writePermits": [
+        {
+          "permit_id": "permit-b36ae72eb5d84b0d",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+          "revision": "1",
+          "active_attempt_id": "attempt-r2-a1-6b631159",
+          "granted_at_ms": 1798473635108,
+          "revoked_at_ms": 1798474706714,
+          "revoke_reason": "TASK_ACCEPTED_CLOSE_ACTIVE_WRITE_PERMITS"
+        }
+      ],
+      "reviewVerdictLine": "- 独立评审：verdict=APPROVE，评审 Harness=opencode，开发 Harness=acpRegistry_kimicode，跨 Harness=true",
+      "checks": {
+        "outcomeAccepted": true,
+        "activeTaskAccepted": true,
+        "receiptAccepted": true,
+        "permitsConsistent": true,
+        "specR2ReflectsNotes": true,
+        "packageHashChanged": true,
+        "manifestExists": true,
+        "unpackAllOk": true
+      },
+      "allChecksPass": true
+    },
+    "drill3": {
+      "mainRunId": "f431ec8de9d71a7298e04509ffcd7679",
+      "mergeRunId": "eb626a32ed5906a891790a356e88aa45",
+      "taskId": "task-3831b754701af584",
+      "business_key": "BK-P1C-DRILL3-SUP",
+      "controlledStop": {
+        "first": {
+          "exit": 0,
+          "readout": {
+            "stopped": true,
+            "code": "STOP_CONFIRMED_BY_READBACK",
+            "status": {
+              "status": "stopped",
+              "pid": 20716,
+              "startedAt": "2026-12-28T15:33:34.778Z",
+              "updatedAt": "2026-12-28T16:21:52.587Z",
+              "pollsCompleted": 3506,
+              "totals": {
+                "accepted": 2,
+                "duplicate": 0,
+                "quarantined": 0,
+                "outboxCreated": 2,
+                "outboxSent": 2,
+                "outboxFailed": 0,
+                "failedBatches": 0
+              },
+              "durable": {
+                "inboxEvents": 3,
+                "outboxTotal": 3,
+                "outboxPending": 0,
+                "outboxSent": 3,
+                "outboxByStatus": {
+                  "SENT": 3
+                },
+                "businessStages": {
+                  "QUEUED": 0,
+                  "DISPATCHED": 0,
+                  "BUSINESS_CONSUMED": 0,
+                  "AWAITING_DECISION": 2,
+                  "DELIVERED": 0,
+                  "ACCEPTED": 1
+                },
+                "activeTasks": 3
+              },
+              "lastError": null,
+              "stopToken": "7dd0eba7-f12c-4dac-8d43-5e1dfe912239",
+              "endedAt": "2026-12-28T16:21:52.588Z",
+              "stoppedBy": "stop_file"
+            }
+          }
+        },
+        "second": {
+          "exit": 0
+        },
+        "statusExitAfterFirstStop": 1
+      },
+      "downtimeFiles": [
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-a.md",
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-b.md"
+      ],
+      "collectedEvents": [
+        {
+          "id": 4,
+          "source_instance": "dir:dir-p1c",
+          "delivery_id": "del-2a8569f25e4d5c7bcdab134d",
+          "object_id": "dir:drill3-sup-a.md",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "revision": "1",
+          "operation": "UPSERT",
+          "state": "ACCEPTED",
+          "received_at": "2026-12-28T16:21:57.064Z"
+        },
+        {
+          "id": 5,
+          "source_instance": "dir:dir-p1c",
+          "delivery_id": "del-674230dcd3994582f409f474",
+          "object_id": "dir:drill3-sup-b.md",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "revision": "1",
+          "operation": "UPSERT",
+          "state": "ACCEPTED",
+          "received_at": "2026-12-28T16:21:57.066Z"
+        }
+      ],
+      "collectedEventCount": 2,
+      "dispatchedRows": [
+        {
+          "outbox_id": "notify:22fea61f76411505bb733a978b68020167ede99034ce3cf52f9d3a453fc53ef9",
+          "intent_key": "notify:22fea61f76411505bb733a978b68020167ede99034ce3cf52f9d3a453fc53ef9",
+          "status": "SENT",
+          "run_id": "f431ec8de9d71a7298e04509ffcd7679"
+        },
+        {
+          "outbox_id": "notify:4d86e9d080d9ba862724579984a89461f57af1ba667c2e6c4dcc3562ff00d238",
+          "intent_key": "notify:4d86e9d080d9ba862724579984a89461f57af1ba667c2e6c4dcc3562ff00d238",
+          "status": "SENT",
+          "run_id": "eb626a32ed5906a891790a356e88aa45"
+        }
+      ],
+      "mainRun": {
+        "runId": "f431ec8de9d71a7298e04509ffcd7679",
+        "status": "completed",
+        "outcome": "SUSPENDED_AWAITING_REVISION_NOTES",
+        "stage": "AWAITING_DECISION",
+        "dispatchedNewWork": null,
+        "taskId": "task-3831b754701af584",
+        "suspendedAtGate": "H1",
+        "note": "主 Run 判定依据：沙箱代演器在本 Run 的 H1 门投递了 reject（见 sandbox-actor-audit.jsonl 中 runId 匹配行），其 result.outcome=SUSPENDED_AWAITING_REVISION_NOTES 且不含 dispatchedNewWork 字段（挂起终态）"
+      },
+      "mergeRun": {
+        "runId": "eb626a32ed5906a891790a356e88aa45",
+        "status": "completed",
+        "outcome": null,
+        "dispatchedNewWork": false,
+        "mergedIntoExisting": true,
+        "businessConsumed": true,
+        "stage": "BUSINESS_CONSUMED",
+        "taskId": "task-3831b754701af584"
+      },
+      "activeTask": [
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "task_id": "task-3831b754701af584",
+          "current_revision": "1",
+          "state": "AWAITING_DECISION",
+          "updated_at": "2026-12-28T16:29:33.569Z"
+        }
+      ],
+      "permits": [],
+      "cursorRestore": {
+        "listenerKvRows": 11,
+        "listenerKvKeys": [
+          "dir:obj:dir:dir-p1c:dir:drill1-attempt2.md",
+          "dir:obj:dir:dir-p1c:dir:drill1-reject.md",
+          "dir:obj:dir:dir-p1c:dir:drill2-revision.md",
+          "dir:obj:dir:dir-p1c:dir:drill3-sup-a.md",
+          "dir:obj:dir:dir-p1c:dir:drill3-sup-b.md",
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-attempt2.md",
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-reject.md",
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill2-revision.md",
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-a.md",
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-b.md",
+          "dir:tracked:dir:dir-p1c:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src"
+        ],
+        "fileCursorFileExists": true,
+        "fileCursorContent": {
+          "dir:tracked:dir:dir-p1c:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src": [
+            "drill1-attempt2.md",
+            "drill1-reject.md",
+            "drill2-revision.md",
+            "drill3-sup-a.md",
+            "drill3-sup-b.md"
+          ],
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-reject.md": {
+            "sig": "677:1798472134000.0605",
+            "sinceMs": 1798472134511
+          },
+          "dir:obj:dir:dir-p1c:dir:drill1-reject.md": {
+            "contentHash": "sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6",
+            "document": {
+              "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill1-reject.md",
+              "snapshot_ref": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill1-reject.md",
+              "snapshot_sha256": "sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6",
+              "status": "APPROVED",
+              "title": "drill1-reject.md"
+            },
+            "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill1-reject.md",
+            "occurredAt": "2026-12-28T15:20:04.519Z",
+            "receivedAt": "2026-12-28T15:20:04.519Z",
+            "revNum": 1,
+            "source": "REQUIREMENT_DOC",
+            "text": "# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\n\n业务键: BK-P1C-DRILL-REJ\n\n## 行为规则\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\n\n## 接口与运行约束\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\n- 写域限 src/**，禁止修改 test/** 或 package.json。",
+            "tracked": true
+          },
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-attempt2.md": {
+            "sig": "678:1798472447318.3987",
+            "sinceMs": 1798472447347
+          },
+          "dir:obj:dir:dir-p1c:dir:drill1-attempt2.md": {
+            "contentHash": "sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4",
+            "document": {
+              "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill1-attempt2.md",
+              "snapshot_ref": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill1-attempt2.md",
+              "snapshot_sha256": "sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4",
+              "status": "APPROVED",
+              "title": "drill1-attempt2.md"
+            },
+            "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill1-attempt2.md",
+            "occurredAt": "2026-12-28T15:40:48.188Z",
+            "receivedAt": "2026-12-28T15:40:48.188Z",
+            "revNum": 1,
+            "source": "REQUIREMENT_DOC",
+            "text": "# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\n\n业务键: BK-P1C-DRILL-REJ2\n\n## 行为规则\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\n\n## 接口与运行约束\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\n- 写域限 src/**，禁止修改 test/** 或 package.json。",
+            "tracked": true
+          },
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill2-revision.md": {
+            "sig": "1032:1798472604297.918",
+            "sinceMs": 1798472604898
+          },
+          "dir:obj:dir:dir-p1c:dir:drill2-revision.md": {
+            "contentHash": "sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c",
+            "document": {
+              "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill2-revision.md",
+              "snapshot_ref": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill2-revision.md",
+              "snapshot_sha256": "sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c",
+              "status": "APPROVED",
+              "title": "drill2-revision.md"
+            },
+            "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill2-revision.md",
+            "occurredAt": "2026-12-28T15:43:25.726Z",
+            "receivedAt": "2026-12-28T15:43:25.726Z",
+            "revNum": 1,
+            "source": "REQUIREMENT_DOC",
+            "text": "# 便签（Notes）JSON 接口（演练 2：reject 有意见 → r2 修订 → 批准交付）\n\n业务键: BK-P1C-DRILL-REV\n\n## 行为规则（初版）\n1. 创建便签：POST /api/notes 请求体 {\"title\":\"<非空字符串>\",\"content\":\"<非空字符串>\"} 返回 HTTP 200，JSON 含 ok=true 与非空字符串 id 字段；两次创建的 id 互不相同。\n2. 便签列表：GET /api/notes 返回 HTTP 200，JSON 含 ok=true 与 notes 数组；新建的便签出现在列表中，每项含 id、title、content、createdAt 字段。\n3. 字段校验：title 或 content 缺失、不是字符串、为空串或纯空白时，返回 HTTP 400，JSON 含 ok=false、reason=\"INVALID_FIELDS\"。\n4. 回归不变：POST /api/login 用 demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\n\n## 接口与运行约束\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\n- 写域限 src/**，禁止修改 test/** 或 package.json。",
+            "tracked": true
+          },
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-a.md": {
+            "sig": "321:1798474915230.0234",
+            "sinceMs": 1798474916227
+          },
+          "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-b.md": {
+            "sig": "298:1798474915532.5999",
+            "sinceMs": 1798474916227
+          },
+          "dir:obj:dir:dir-p1c:dir:drill3-sup-a.md": {
+            "contentHash": "sha256:88df742f587e1881df150e35b1e65a8b1dcc1e07e23e0ba309fdebfe814f19d8",
+            "revNum": 1,
+            "receivedAt": "2026-12-28T16:21:57.062Z",
+            "occurredAt": "2026-12-28T16:21:57.062Z",
+            "source": "REQUIREMENT_DOC",
+            "text": "# 便签接口补充材料 A（演练 3：停机补采；同业务键合并，不重复派工）\n\n业务键: BK-P1C-DRILL3-SUP\n\n## 补充内容\n本文件为 BK-P1C-DRILL3-SUP 的补充材料 A：随附一次真实抓包观测（示例口径说明，非新需求）：POST /api/notes 正常创建耗时通常低于 50ms。",
+            "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-a.md",
+            "tracked": true,
+            "document": {
+              "title": "drill3-sup-a.md",
+              "status": "APPROVED",
+              "snapshot_ref": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-a.md",
+              "snapshot_sha256": "sha256:88df742f587e1881df150e35b1e65a8b1dcc1e07e23e0ba309fdebfe814f19d8",
+              "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-a.md"
+            }
+          },
+          "dir:obj:dir:dir-p1c:dir:drill3-sup-b.md": {
+            "contentHash": "sha256:35b7838103f8dbbd8654ed29775bf9ab12b3c57fc07b6d8e7cba4786f4040e62",
+            "revNum": 1,
+            "receivedAt": "2026-12-28T16:21:57.062Z",
+            "occurredAt": "2026-12-28T16:21:57.062Z",
+            "source": "REQUIREMENT_DOC",
+            "text": "# 便签接口补充材料 B（演练 3：停机补采；同业务键合并，不重复派工）\n\n业务键: BK-P1C-DRILL3-SUP\n\n## 补充内容\n本文件为 BK-P1C-DRILL3-SUP 的补充材料 B：随附历史口径说明（非新需求）：便签 id 建议保持字符串形态以便前端展示。",
+            "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-b.md",
+            "tracked": true,
+            "document": {
+              "title": "drill3-sup-b.md",
+              "status": "APPROVED",
+              "snapshot_ref": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-b.md",
+              "snapshot_sha256": "sha256:35b7838103f8dbbd8654ed29775bf9ab12b3c57fc07b6d8e7cba4786f4040e62",
+              "locator": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src\\drill3-sup-b.md"
+            }
+          }
+        }
+      },
+      "countsBefore": {
+        "takenAtUtc": "2026-12-28T16:21:51.680Z",
+        "outboxRowCount": 3,
+        "outboxIntentKeys": [
+          "notify:b3a97ec9425127f34afe882b0465fd9b301900e276e191b41e9bbb3a1e631a03",
+          "notify:8c0be6d6fa8b0151eb8ba38d89464755d16886a8a59ba45b02a4589d9fed1a69",
+          "notify:98eef639d288282075f57e92d5d4e6a56b5258acd909823f533a9bacda7cd744"
+        ],
+        "t3RunCount": 3,
+        "t3RunIds": [
+          "2a14fa649e490eff3ba3d064b8bf5eb0",
+          "d063f635bcd3811fd70c3a2d2b35062b",
+          "b852ffc743818b4d4fe26d041d168be1"
+        ],
+        "businessReceiptRowCount": 3,
+        "listenerKv": [
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill1-attempt2.md",
+            "value_json": "{\"contentHash\":\"sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"snapshot_sha256\":\"sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4\",\"status\":\"APPROVED\",\"title\":\"drill1-attempt2.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"occurredAt\":\"2026-12-28T15:40:48.188Z\",\"receivedAt\":\"2026-12-28T15:40:48.188Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\\n\\n业务键: BK-P1C-DRILL-REJ2\\n\\n## 行为规则\\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:40:48.204Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill1-reject.md",
+            "value_json": "{\"contentHash\":\"sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"snapshot_sha256\":\"sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6\",\"status\":\"APPROVED\",\"title\":\"drill1-reject.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"occurredAt\":\"2026-12-28T15:20:04.519Z\",\"receivedAt\":\"2026-12-28T15:20:04.519Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\\n\\n业务键: BK-P1C-DRILL-REJ\\n\\n## 行为规则\\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:20:04.523Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill2-revision.md",
+            "value_json": "{\"contentHash\":\"sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"snapshot_sha256\":\"sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c\",\"status\":\"APPROVED\",\"title\":\"drill2-revision.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"occurredAt\":\"2026-12-28T15:43:25.726Z\",\"receivedAt\":\"2026-12-28T15:43:25.726Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 便签（Notes）JSON 接口（演练 2：reject 有意见 → r2 修订 → 批准交付）\\n\\n业务键: BK-P1C-DRILL-REV\\n\\n## 行为规则（初版）\\n1. 创建便签：POST /api/notes 请求体 {\\\"title\\\":\\\"<非空字符串>\\\",\\\"content\\\":\\\"<非空字符串>\\\"} 返回 HTTP 200，JSON 含 ok=true 与非空字符串 id 字段；两次创建的 id 互不相同。\\n2. 便签列表：GET /api/notes 返回 HTTP 200，JSON 含 ok=true 与 notes 数组；新建的便签出现在列表中，每项含 id、title、content、createdAt 字段。\\n3. 字段校验：title 或 content 缺失、不是字符串、为空串或纯空白时，返回 HTTP 400，JSON 含 ok=false、reason=\\\"INVALID_FIELDS\\\"。\\n4. 回归不变：POST /api/login 用 demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:43:25.735Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-attempt2.md",
+            "value_json": "{\"sig\":\"678:1798472447318.3987\",\"sinceMs\":1798472447347}",
+            "updated_at": "2026-12-28T15:40:47.350Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-reject.md",
+            "value_json": "{\"sig\":\"677:1798472134000.0605\",\"sinceMs\":1798472134511}",
+            "updated_at": "2026-12-28T15:35:34.513Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill2-revision.md",
+            "value_json": "{\"sig\":\"1032:1798472604297.918\",\"sinceMs\":1798472604898}",
+            "updated_at": "2026-12-28T15:43:24.899Z"
+          },
+          {
+            "k": "dir:tracked:dir:dir-p1c:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src",
+            "value_json": "[\"drill1-attempt2.md\",\"drill1-reject.md\",\"drill2-revision.md\"]",
+            "updated_at": "2026-12-28T16:21:50.936Z"
+          }
+        ]
+      },
+      "countsAfterRestart1": {
+        "takenAtUtc": "2026-12-28T16:29:43.554Z",
+        "outboxRowCount": 5,
+        "outboxIntentKeys": [
+          "notify:b3a97ec9425127f34afe882b0465fd9b301900e276e191b41e9bbb3a1e631a03",
+          "notify:8c0be6d6fa8b0151eb8ba38d89464755d16886a8a59ba45b02a4589d9fed1a69",
+          "notify:98eef639d288282075f57e92d5d4e6a56b5258acd909823f533a9bacda7cd744",
+          "notify:22fea61f76411505bb733a978b68020167ede99034ce3cf52f9d3a453fc53ef9",
+          "notify:4d86e9d080d9ba862724579984a89461f57af1ba667c2e6c4dcc3562ff00d238"
+        ],
+        "t3RunCount": 5,
+        "t3RunIds": [
+          "eb626a32ed5906a891790a356e88aa45",
+          "f431ec8de9d71a7298e04509ffcd7679",
+          "2a14fa649e490eff3ba3d064b8bf5eb0",
+          "d063f635bcd3811fd70c3a2d2b35062b",
+          "b852ffc743818b4d4fe26d041d168be1"
+        ],
+        "businessReceiptRowCount": 5,
+        "listenerKv": [
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill1-attempt2.md",
+            "value_json": "{\"contentHash\":\"sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"snapshot_sha256\":\"sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4\",\"status\":\"APPROVED\",\"title\":\"drill1-attempt2.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"occurredAt\":\"2026-12-28T15:40:48.188Z\",\"receivedAt\":\"2026-12-28T15:40:48.188Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\\n\\n业务键: BK-P1C-DRILL-REJ2\\n\\n## 行为规则\\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:40:48.204Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill1-reject.md",
+            "value_json": "{\"contentHash\":\"sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"snapshot_sha256\":\"sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6\",\"status\":\"APPROVED\",\"title\":\"drill1-reject.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"occurredAt\":\"2026-12-28T15:20:04.519Z\",\"receivedAt\":\"2026-12-28T15:20:04.519Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\\n\\n业务键: BK-P1C-DRILL-REJ\\n\\n## 行为规则\\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:20:04.523Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill2-revision.md",
+            "value_json": "{\"contentHash\":\"sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"snapshot_sha256\":\"sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c\",\"status\":\"APPROVED\",\"title\":\"drill2-revision.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"occurredAt\":\"2026-12-28T15:43:25.726Z\",\"receivedAt\":\"2026-12-28T15:43:25.726Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 便签（Notes）JSON 接口（演练 2：reject 有意见 → r2 修订 → 批准交付）\\n\\n业务键: BK-P1C-DRILL-REV\\n\\n## 行为规则（初版）\\n1. 创建便签：POST /api/notes 请求体 {\\\"title\\\":\\\"<非空字符串>\\\",\\\"content\\\":\\\"<非空字符串>\\\"} 返回 HTTP 200，JSON 含 ok=true 与非空字符串 id 字段；两次创建的 id 互不相同。\\n2. 便签列表：GET /api/notes 返回 HTTP 200，JSON 含 ok=true 与 notes 数组；新建的便签出现在列表中，每项含 id、title、content、createdAt 字段。\\n3. 字段校验：title 或 content 缺失、不是字符串、为空串或纯空白时，返回 HTTP 400，JSON 含 ok=false、reason=\\\"INVALID_FIELDS\\\"。\\n4. 回归不变：POST /api/login 用 demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:43:25.735Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill3-sup-a.md",
+            "value_json": "{\"contentHash\":\"sha256:88df742f587e1881df150e35b1e65a8b1dcc1e07e23e0ba309fdebfe814f19d8\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-a.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-a.md\",\"snapshot_sha256\":\"sha256:88df742f587e1881df150e35b1e65a8b1dcc1e07e23e0ba309fdebfe814f19d8\",\"status\":\"APPROVED\",\"title\":\"drill3-sup-a.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-a.md\",\"occurredAt\":\"2026-12-28T16:21:57.062Z\",\"receivedAt\":\"2026-12-28T16:21:57.062Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 便签接口补充材料 A（演练 3：停机补采；同业务键合并，不重复派工）\\n\\n业务键: BK-P1C-DRILL3-SUP\\n\\n## 补充内容\\n本文件为 BK-P1C-DRILL3-SUP 的补充材料 A：随附一次真实抓包观测（示例口径说明，非新需求）：POST /api/notes 正常创建耗时通常低于 50ms。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T16:21:57.067Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill3-sup-b.md",
+            "value_json": "{\"contentHash\":\"sha256:35b7838103f8dbbd8654ed29775bf9ab12b3c57fc07b6d8e7cba4786f4040e62\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-b.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-b.md\",\"snapshot_sha256\":\"sha256:35b7838103f8dbbd8654ed29775bf9ab12b3c57fc07b6d8e7cba4786f4040e62\",\"status\":\"APPROVED\",\"title\":\"drill3-sup-b.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-b.md\",\"occurredAt\":\"2026-12-28T16:21:57.062Z\",\"receivedAt\":\"2026-12-28T16:21:57.062Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 便签接口补充材料 B（演练 3：停机补采；同业务键合并，不重复派工）\\n\\n业务键: BK-P1C-DRILL3-SUP\\n\\n## 补充内容\\n本文件为 BK-P1C-DRILL3-SUP 的补充材料 B：随附历史口径说明（非新需求）：便签 id 建议保持字符串形态以便前端展示。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T16:21:57.067Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-attempt2.md",
+            "value_json": "{\"sig\":\"678:1798472447318.3987\",\"sinceMs\":1798472447347}",
+            "updated_at": "2026-12-28T15:40:47.350Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-reject.md",
+            "value_json": "{\"sig\":\"677:1798472134000.0605\",\"sinceMs\":1798472134511}",
+            "updated_at": "2026-12-28T15:35:34.513Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill2-revision.md",
+            "value_json": "{\"sig\":\"1032:1798472604297.918\",\"sinceMs\":1798472604898}",
+            "updated_at": "2026-12-28T15:43:24.899Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-a.md",
+            "value_json": "{\"sig\":\"321:1798474915230.0234\",\"sinceMs\":1798474916227}",
+            "updated_at": "2026-12-28T16:21:56.229Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-b.md",
+            "value_json": "{\"sig\":\"298:1798474915532.5999\",\"sinceMs\":1798474916227}",
+            "updated_at": "2026-12-28T16:21:56.229Z"
+          },
+          {
+            "k": "dir:tracked:dir:dir-p1c:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src",
+            "value_json": "[\"drill1-attempt2.md\",\"drill1-reject.md\",\"drill2-revision.md\",\"drill3-sup-a.md\",\"drill3-sup-b.md\"]",
+            "updated_at": "2026-12-28T16:29:43.494Z"
+          }
+        ]
+      },
+      "countsAfterRestart2": {
+        "takenAtUtc": "2026-12-28T16:30:14.810Z",
+        "outboxRowCount": 5,
+        "outboxIntentKeys": [
+          "notify:b3a97ec9425127f34afe882b0465fd9b301900e276e191b41e9bbb3a1e631a03",
+          "notify:8c0be6d6fa8b0151eb8ba38d89464755d16886a8a59ba45b02a4589d9fed1a69",
+          "notify:98eef639d288282075f57e92d5d4e6a56b5258acd909823f533a9bacda7cd744",
+          "notify:22fea61f76411505bb733a978b68020167ede99034ce3cf52f9d3a453fc53ef9",
+          "notify:4d86e9d080d9ba862724579984a89461f57af1ba667c2e6c4dcc3562ff00d238"
+        ],
+        "t3RunCount": 5,
+        "t3RunIds": [
+          "eb626a32ed5906a891790a356e88aa45",
+          "f431ec8de9d71a7298e04509ffcd7679",
+          "2a14fa649e490eff3ba3d064b8bf5eb0",
+          "d063f635bcd3811fd70c3a2d2b35062b",
+          "b852ffc743818b4d4fe26d041d168be1"
+        ],
+        "businessReceiptRowCount": 5,
+        "listenerKv": [
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill1-attempt2.md",
+            "value_json": "{\"contentHash\":\"sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"snapshot_sha256\":\"sha256:4173e3dbc86a886624a62704687cc953e2ddc8316bf5397ce09a9ff740ad78e4\",\"status\":\"APPROVED\",\"title\":\"drill1-attempt2.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-attempt2.md\",\"occurredAt\":\"2026-12-28T15:40:48.188Z\",\"receivedAt\":\"2026-12-28T15:40:48.188Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\\n\\n业务键: BK-P1C-DRILL-REJ2\\n\\n## 行为规则\\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:40:48.204Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill1-reject.md",
+            "value_json": "{\"contentHash\":\"sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"snapshot_sha256\":\"sha256:791d4b9f16047b03b6814301e257b49e5f37c45e8bb0ea87142b636e78f604f6\",\"status\":\"APPROVED\",\"title\":\"drill1-reject.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill1-reject.md\",\"occurredAt\":\"2026-12-28T15:20:04.519Z\",\"receivedAt\":\"2026-12-28T15:20:04.519Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 登录失败响应口径统一（演练 1：reject 无意见 → 挂起不推进）\\n\\n业务键: BK-P1C-DRILL-REJ\\n\\n## 行为规则\\n1. POST /api/login 当账号存在但密码错误时，返回 HTTP 403，JSON 响应含 ok=false。\\n2. POST /api/login 当账号不存在时，返回 HTTP 403，JSON 响应含 ok=false。\\n3. POST /api/login 成功路径保持现状不变：demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:20:04.523Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill2-revision.md",
+            "value_json": "{\"contentHash\":\"sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"snapshot_sha256\":\"sha256:5e6c5ef6511ef84051c581a87a8c002bc58980357aefc09fa06ca09896dfa73c\",\"status\":\"APPROVED\",\"title\":\"drill2-revision.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill2-revision.md\",\"occurredAt\":\"2026-12-28T15:43:25.726Z\",\"receivedAt\":\"2026-12-28T15:43:25.726Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 便签（Notes）JSON 接口（演练 2：reject 有意见 → r2 修订 → 批准交付）\\n\\n业务键: BK-P1C-DRILL-REV\\n\\n## 行为规则（初版）\\n1. 创建便签：POST /api/notes 请求体 {\\\"title\\\":\\\"<非空字符串>\\\",\\\"content\\\":\\\"<非空字符串>\\\"} 返回 HTTP 200，JSON 含 ok=true 与非空字符串 id 字段；两次创建的 id 互不相同。\\n2. 便签列表：GET /api/notes 返回 HTTP 200，JSON 含 ok=true 与 notes 数组；新建的便签出现在列表中，每项含 id、title、content、createdAt 字段。\\n3. 字段校验：title 或 content 缺失、不是字符串、为空串或纯空白时，返回 HTTP 400，JSON 含 ok=false、reason=\\\"INVALID_FIELDS\\\"。\\n4. 回归不变：POST /api/login 用 demo@example.com / Passw0rd! 返回 HTTP 200 且 ok=true。\\n\\n## 接口与运行约束\\n- 所有接口请求与响应均为 JSON；入口保持 src/server.js（node src/server.js 可直接启动），监听 process.env.PORT，绑定 127.0.0.1。\\n- 写域限 src/**，禁止修改 test/** 或 package.json。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T15:43:25.735Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill3-sup-a.md",
+            "value_json": "{\"contentHash\":\"sha256:88df742f587e1881df150e35b1e65a8b1dcc1e07e23e0ba309fdebfe814f19d8\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-a.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-a.md\",\"snapshot_sha256\":\"sha256:88df742f587e1881df150e35b1e65a8b1dcc1e07e23e0ba309fdebfe814f19d8\",\"status\":\"APPROVED\",\"title\":\"drill3-sup-a.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-a.md\",\"occurredAt\":\"2026-12-28T16:21:57.062Z\",\"receivedAt\":\"2026-12-28T16:21:57.062Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 便签接口补充材料 A（演练 3：停机补采；同业务键合并，不重复派工）\\n\\n业务键: BK-P1C-DRILL3-SUP\\n\\n## 补充内容\\n本文件为 BK-P1C-DRILL3-SUP 的补充材料 A：随附一次真实抓包观测（示例口径说明，非新需求）：POST /api/notes 正常创建耗时通常低于 50ms。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T16:21:57.067Z"
+          },
+          {
+            "k": "dir:obj:dir:dir-p1c:dir:drill3-sup-b.md",
+            "value_json": "{\"contentHash\":\"sha256:35b7838103f8dbbd8654ed29775bf9ab12b3c57fc07b6d8e7cba4786f4040e62\",\"document\":{\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-b.md\",\"snapshot_ref\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-b.md\",\"snapshot_sha256\":\"sha256:35b7838103f8dbbd8654ed29775bf9ab12b3c57fc07b6d8e7cba4786f4040e62\",\"status\":\"APPROVED\",\"title\":\"drill3-sup-b.md\"},\"locator\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\p1c-lab\\\\clean-r1\\\\inbox-src\\\\drill3-sup-b.md\",\"occurredAt\":\"2026-12-28T16:21:57.062Z\",\"receivedAt\":\"2026-12-28T16:21:57.062Z\",\"revNum\":1,\"source\":\"REQUIREMENT_DOC\",\"text\":\"# 便签接口补充材料 B（演练 3：停机补采；同业务键合并，不重复派工）\\n\\n业务键: BK-P1C-DRILL3-SUP\\n\\n## 补充内容\\n本文件为 BK-P1C-DRILL3-SUP 的补充材料 B：随附历史口径说明（非新需求）：便签 id 建议保持字符串形态以便前端展示。\",\"tracked\":true}",
+            "updated_at": "2026-12-28T16:21:57.067Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-attempt2.md",
+            "value_json": "{\"sig\":\"678:1798472447318.3987\",\"sinceMs\":1798472447347}",
+            "updated_at": "2026-12-28T15:40:47.350Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill1-reject.md",
+            "value_json": "{\"sig\":\"677:1798472134000.0605\",\"sinceMs\":1798472134511}",
+            "updated_at": "2026-12-28T15:35:34.513Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill2-revision.md",
+            "value_json": "{\"sig\":\"1032:1798472604297.918\",\"sinceMs\":1798472604898}",
+            "updated_at": "2026-12-28T15:43:24.899Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-a.md",
+            "value_json": "{\"sig\":\"321:1798474915230.0234\",\"sinceMs\":1798474916227}",
+            "updated_at": "2026-12-28T16:21:56.229Z"
+          },
+          {
+            "k": "dir:sig:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src:drill3-sup-b.md",
+            "value_json": "{\"sig\":\"298:1798474915532.5999\",\"sinceMs\":1798474916227}",
+            "updated_at": "2026-12-28T16:21:56.229Z"
+          },
+          {
+            "k": "dir:tracked:dir:dir-p1c:C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\inbox-src",
+            "value_json": "[\"drill1-attempt2.md\",\"drill1-reject.md\",\"drill2-revision.md\",\"drill3-sup-a.md\",\"drill3-sup-b.md\"]",
+            "updated_at": "2026-12-28T16:30:14.031Z"
+          }
+        ]
+      },
+      "noDuplicateProof": {
+        "outboxRowCountStable": true,
+        "intentKeyUniqueCountStable": true,
+        "intentKeySetIdentical": true,
+        "t3RunCountStable": true,
+        "t3RunIdSetIdentical": true,
+        "newOutboxRowsSinceRestart1": 0,
+        "newT3RunsSinceRestart1": 0
+      },
+      "growthVsBefore": {
+        "outboxRowsGrownByExactly2": 2,
+        "t3RunsGrownByExactly2": 2,
+        "expected": "恰 +2（1 主 Run + 1 合并登记 Run），重启扫描零新增"
+      },
+      "checks": {
+        "controlledStopConfirmed": true,
+        "bothFilesCollected": true,
+        "twoDispatchRowsExactly": true,
+        "mainSuspended": true,
+        "mergeRunMerged": true,
+        "activeTaskAwaitingDecision": true,
+        "noUnrevokedPermits": true,
+        "cursorRestored": true,
+        "outboxRowCountStable": true,
+        "intentKeyUniqueCountStable": true,
+        "intentKeySetIdentical": true,
+        "t3RunCountStable": true,
+        "t3RunIdSetIdentical": true,
+        "newOutboxRowsSinceRestart1": 0,
+        "newT3RunsSinceRestart1": 0,
+        "growthExactly2": true,
+        "sameTaskIdAcrossRuns": true
+      },
+      "allChecksPass": true
+    },
+    "drill4": {
+      "runId": "b045759a961815425e34290ef22a3f36",
+      "taskId": "task-fa39bd9b3ccfca66",
+      "business_key": "BK-P1C-DRILL-PAR2",
+      "configOnlyChange": {
+        "taskConfigPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\task-main.config.json",
+        "prevTaskConfigSha256": "sha256:f96087b79df73dda8333fce3846a0c64dd59590432a19b3219aa13cc72d8f2de",
+        "newTaskConfigSha256": "sha256:f96087b79df73dda8333fce3846a0c64dd59590432a19b3219aa13cc72d8f2de",
+        "changedTopLevelKeysOutsideAutomation": [
+          "supportedStepKinds"
+        ],
+        "note": "除 supportedStepKinds（验收能力声明）与 automation.parallel/extra_profiles 外无任何其他变更；业务代码零预写",
+        "parallelCfg": {
+          "mode": "isolated",
+          "max_isolated_writers": 2,
+          "worker_roles": [
+            "impl_kimi",
+            "impl_oc"
+          ]
+        },
+        "impl_kimi": {
+          "providerInstance": "acpRegistry_kimicode",
+          "model": "kimi-code/k3.1-pro,thinking",
+          "runtimeMode": "auto",
+          "timeout": "12 minutes"
+        },
+        "impl_oc": {
+          "providerInstance": "opencode",
+          "model": "opencode/glm-5.3-flash",
+          "runtimeMode": "auto-accept-edits",
+          "timeout": "8 minutes"
+        }
+      },
+      "parallelPlan": {
+        "file": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\program-io\\parallel_plan_r1.out.json",
+        "ok": true,
+        "effectiveMode": "isolated",
+        "maxParallel": 2,
+        "h1BaselineApprovalRef": "t3-ask:h1_gate_r1:sha256:2802688856192580a",
+        "fallbackReason": null,
+        "slotRoleByTask": {
+          "t1-backend": "impl_kimi",
+          "t2-frontend": "impl_oc"
+        }
+      },
+      "planTasks": [
+        {
+          "taskId": "t1-backend",
+          "writePaths": [
+            "src"
+          ]
+        },
+        {
+          "taskId": "t2-frontend",
+          "writePaths": [
+            "web"
+          ]
+        }
+      ],
+      "writePathDisjointness": {
+        "writePathsPerTask": [
+          [
+            "src"
+          ],
+          [
+            "web"
+          ]
+        ],
+        "disjoint": true
+      },
+      "developRoutes": {
+        "slotRoleByTask": {
+          "t1-backend": "impl_kimi",
+          "t2-frontend": "impl_oc"
+        },
+        "profileBindings": {
+          "impl_kimi": {
+            "providerInstance": "acpRegistry_kimicode",
+            "model": "kimi-code/k3.1-pro,thinking",
+            "runtimeMode": "auto",
+            "configPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\task-main.config.json"
+          },
+          "impl_oc": {
+            "providerInstance": "opencode",
+            "model": "opencode/glm-5.3-flash",
+            "runtimeMode": "auto-accept-edits",
+            "configPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\configs\\task-main.config.json"
+          }
+        },
+        "implementerHarnesses": [
+          "acpRegistry_kimicode",
+          "opencode"
+        ],
+        "taskPatches": [
+          {
+            "taskId": "t1-backend",
+            "files": [
+              "src/server.js"
+            ],
+            "scopeOk": true
+          },
+          {
+            "taskId": "t2-frontend",
+            "files": [
+              "web/app.js",
+              "web/index.html"
+            ],
+            "scopeOk": true
+          }
+        ],
+        "devStepNames": [
+          {
+            "name": "dev_t_t1-backend_r1_a1_w0_p0",
+            "status": "completed"
+          },
+          {
+            "name": "dev_t_t2-frontend_r1_a1_w0_p1",
+            "status": "completed"
+          }
+        ],
+        "note": "槽位→角色绑定（parallel_plan_r1）+ 角色档→Harness（task-main.config.json）+ Run 结果 implementerHarnesses + 集成器每任务补丁（integrate_verify taskPatches）共同构成两任务由不同 Harness 真实开发的证据链"
+      },
+      "routeAuditLogSize": 5,
+      "implementerHarnesses": [
+        "acpRegistry_kimicode",
+        "opencode"
+      ],
+      "reviewerHarness": "opencode",
+      "answeredGates": [
+        {
+          "askName": "h1_gate_r1",
+          "gate": "H1",
+          "choice": "approve"
+        },
+        {
+          "askName": "h2_gate_r1",
+          "gate": "H2",
+          "choice": "approve"
+        },
+        {
+          "askName": "h3_gate_r1",
+          "gate": "H3",
+          "choice": "approve"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "outcome": "ACCEPTED",
+        "stage": "ACCEPTED",
+        "taskId": "task-fa39bd9b3ccfca66",
+        "businessKey": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR2\"]",
+        "round": 1,
+        "candidateSha": "fdfee838b4b16021e8608b109c0bfd0db60066b4",
+        "packageHash": "sha256:2802688856192580a6b5912fc70fe0a32dc48508e4291c0d4d37aa0e58f9d786",
+        "contractHash": "sha256:18088f8c461d4e1c1b25c5b5d920c87aed517527c50fc005b2b07997451325a1",
+        "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+        "crossHarnessVerified": false,
+        "implementerHarnesses": [
+          "acpRegistry_kimicode",
+          "opencode"
+        ],
+        "reviewerHarness": "opencode",
+        "traceabilityPercent": 100,
+        "mutantsCaught": 3,
+        "deliveryTarget": "EXPORT_ONLY",
+        "productionVerified": false
+      },
+      "acceptanceRecord": {
+        "kind": "ASEF_R4_TASK_LOCAL_ACCEPTANCE",
+        "outcome": "ACCEPTED",
+        "stage": "ACCEPTED",
+        "taskId": "task-fa39bd9b3ccfca66",
+        "businessKey": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR2\"]",
+        "candidateSha": "fdfee838b4b16021e8608b109c0bfd0db60066b4",
+        "baseSha": "000b929678a6f278d7b7ce964e0cdec5010a675a",
+        "packageHash": "sha256:2802688856192580a6b5912fc70fe0a32dc48508e4291c0d4d37aa0e58f9d786",
+        "contractHash": "sha256:18088f8c461d4e1c1b25c5b5d920c87aed517527c50fc005b2b07997451325a1",
+        "contractId": "contract-a17ae4f32e13",
+        "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+        "deliveryTarget": "EXPORT_ONLY",
+        "remoteWrites": 0,
+        "crossHarnessVerified": false,
+        "implementerHarnesses": [
+          "acpRegistry_kimicode",
+          "opencode"
+        ],
+        "reviewerHarness": "opencode",
+        "h1Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\receipts\\decision-h1_gate_r1.json",
+        "h2Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\receipts\\decision-h2_gate_r1.json",
+        "h3Receipt": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\receipts\\decision-h3_gate_r1.json",
+        "exportManifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\export\\task-fa39bd9b3ccfca66.delivery-manifest.json",
+        "summaryMdPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\delivery-summary-r1.md",
+        "runWorkRoot": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813",
+        "journalAuditPass": true,
+        "journalUnresolvedCount": 0,
+        "PROD_VERIFIED": false,
+        "productionVerified": false,
+        "mvpDualGoalDoneSigned": false,
+        "recordedAtUtc": "2026-12-28T16:57:15.113Z"
+      },
+      "disclosedLimitation": {
+        "finding": "独立解包目录中遗留基线回归 test/server.test.js 失败（exit=1）：候选未保留 /api/reset/* 端点（404）与过期账号 403 语义（返回 401）。",
+        "rootCause": "需求 AC 未覆盖遗留行为保持，流水线验收以受保护套件（本需求 AC 集）为准；集成器在干净基线上合并两任务补丁后遗留行为随 src/server.js 重写丢失。",
+        "evidence": {
+          "baseRegressionExit": 1,
+          "baseRegressionFiles": [
+            "test/server.test.js"
+          ],
+          "outputTail": "  at TestContext.<anonymous> (C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\unpack-drill4\\candidate\\test\\server.test.js:30:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1208:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 401,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test\\server.test.js:36:1\n✖ 重置令牌 15 分钟规则与一次性规则现行基线 (756.8981ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  404 !== 200\n  \n      at TestContext.<anonymous> (C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\unpack-drill4\\candidate\\test\\server.test.js:43:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1208:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 404,\n    expected: 200,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+        },
+        "verdict": "不影响本演练指令要求（受保护套件 exit=0 pass=5）；作为 P1-c 交接发现如实上报（建议：需求纳入『遗留接口行为回归不变』条款或流水线附加存量回归检查）。"
+      },
+      "crossHarnessFlagRaw": false,
+      "checks": {
+        "effectiveModeIsolated": true,
+        "fallbackReasonNull": true,
+        "writePathsDisjoint": true,
+        "twoDistinctHarnesses": true,
+        "resultHarnessesBoth": true,
+        "outcomeAccepted": true,
+        "reviewCrossHarnessAgainstKimiSlot": true,
+        "reviewVerdictApprove": true,
+        "traceability100": true,
+        "mutantsAtLeast2": true,
+        "activeTaskAccepted": true,
+        "receiptAccepted": true,
+        "manifestExists": true,
+        "unpackAllOk": true,
+        "answeredGates3": true
+      },
+      "allChecksPass": true
+    },
+    "actionJournal": {
+      "dbPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs",
+      "dbExists": true,
+      "perRunDbs": [
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-17129790354e6288-45720788\\action-journal.db",
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-3831b754701af584-39e8d342\\action-journal.db",
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\action-journal.db",
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-b9ae8020250b2afb-6b196ce6\\action-journal.db",
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-db582296fa6a9009-ce98030c\\action-journal.db",
+        "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\action-journal.db"
+      ],
+      "auditOutputs": [
+        {
+          "file": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\program-io\\journal_audit_r2.out.json",
+          "pass": true,
+          "unresolvedCount": 0,
+          "humanDecisionsCount": 4
+        },
+        {
+          "file": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\program-io\\journal_audit_r1.out.json",
+          "pass": true,
+          "unresolvedCount": 0,
+          "humanDecisionsCount": 3
+        }
+      ]
+    },
+    "inboxReadbackSummary": {
+      "activeTasks": [
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ\"]",
+          "task_id": "task-b9ae8020250b2afb",
+          "current_revision": "1",
+          "state": "AWAITING_DECISION",
+          "updated_at": "2026-12-28T15:33:44.494Z"
+        },
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ2\"]",
+          "task_id": "task-17129790354e6288",
+          "current_revision": "1",
+          "state": "AWAITING_DECISION",
+          "updated_at": "2026-12-28T15:42:44.816Z"
+        },
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+          "task_id": "task-5f635704ac8d9650",
+          "current_revision": "1",
+          "state": "ACCEPTED",
+          "updated_at": "2026-12-28T16:18:27.636Z"
+        },
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "task_id": "task-3831b754701af584",
+          "current_revision": "1",
+          "state": "AWAITING_DECISION",
+          "updated_at": "2026-12-28T16:29:33.569Z"
+        },
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR\"]",
+          "task_id": "task-db582296fa6a9009",
+          "current_revision": "1",
+          "state": "AWAITING_DECISION",
+          "updated_at": "2026-12-28T16:41:02.075Z"
+        },
+        {
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR2\"]",
+          "task_id": "task-fa39bd9b3ccfca66",
+          "current_revision": "1",
+          "state": "ACCEPTED",
+          "updated_at": "2026-12-28T16:57:14.414Z"
+        }
+      ],
+      "writePermitsAll": [
+        {
+          "permit_id": "permit-b36ae72eb5d84b0d",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+          "revision": "1",
+          "active_attempt_id": "attempt-r2-a1-6b631159",
+          "granted_at_ms": 1798473635108,
+          "revoked_at_ms": 1798474706714,
+          "revoke_reason": "TASK_ACCEPTED_CLOSE_ACTIVE_WRITE_PERMITS"
+        },
+        {
+          "permit_id": "permit-378f7e8de9246afe",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR2\"]",
+          "revision": "1",
+          "active_attempt_id": "attempt-r1-a1-8b78ee5a",
+          "granted_at_ms": 1798476643985,
+          "revoked_at_ms": 1798477033713,
+          "revoke_reason": "TASK_ACCEPTED_CLOSE_ACTIVE_WRITE_PERMITS"
+        }
+      ],
+      "receiptsAll": [
+        {
+          "outbox_id": "notify:b3a97ec9425127f34afe882b0465fd9b301900e276e191b41e9bbb3a1e631a03",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ\"]",
+          "stage": "AWAITING_DECISION",
+          "run_id": "b852ffc743818b4d4fe26d041d168be1",
+          "updated_at": "2026-12-28T15:33:44.494Z"
+        },
+        {
+          "outbox_id": "notify:8c0be6d6fa8b0151eb8ba38d89464755d16886a8a59ba45b02a4589d9fed1a69",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ2\"]",
+          "stage": "AWAITING_DECISION",
+          "run_id": null,
+          "updated_at": "2026-12-28T15:42:44.816Z"
+        },
+        {
+          "outbox_id": "notify:98eef639d288282075f57e92d5d4e6a56b5258acd909823f533a9bacda7cd744",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+          "stage": "ACCEPTED",
+          "run_id": "2a14fa649e490eff3ba3d064b8bf5eb0",
+          "updated_at": "2026-12-28T16:18:27.636Z"
+        },
+        {
+          "outbox_id": "notify:22fea61f76411505bb733a978b68020167ede99034ce3cf52f9d3a453fc53ef9",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "stage": "AWAITING_DECISION",
+          "run_id": null,
+          "updated_at": "2026-12-28T16:29:33.569Z"
+        },
+        {
+          "outbox_id": "notify:4d86e9d080d9ba862724579984a89461f57af1ba667c2e6c4dcc3562ff00d238",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "stage": "BUSINESS_CONSUMED",
+          "run_id": "eb626a32ed5906a891790a356e88aa45",
+          "updated_at": "2026-12-28T16:22:04.890Z"
+        },
+        {
+          "outbox_id": "notify:ca3bb423c924db67571a4d64228f1a0c884abc6147a064cdcd0f6a8bf5f74114",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR\"]",
+          "stage": "AWAITING_DECISION",
+          "run_id": null,
+          "updated_at": "2026-12-28T16:41:02.075Z"
+        },
+        {
+          "outbox_id": "notify:bc8fa9b08297fa5e370fa63d3360b8254b5c9574075a12c741c4ecc9fb382559",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR2\"]",
+          "stage": "ACCEPTED",
+          "run_id": null,
+          "updated_at": "2026-12-28T16:57:14.414Z"
+        }
+      ],
+      "outboxAll": [
+        {
+          "outbox_id": "notify:b3a97ec9425127f34afe882b0465fd9b301900e276e191b41e9bbb3a1e631a03",
+          "intent_key": "notify:b3a97ec9425127f34afe882b0465fd9b301900e276e191b41e9bbb3a1e631a03",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ\"]",
+          "status": "SENT",
+          "run_id": "b852ffc743818b4d4fe26d041d168be1"
+        },
+        {
+          "outbox_id": "notify:8c0be6d6fa8b0151eb8ba38d89464755d16886a8a59ba45b02a4589d9fed1a69",
+          "intent_key": "notify:8c0be6d6fa8b0151eb8ba38d89464755d16886a8a59ba45b02a4589d9fed1a69",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REJ2\"]",
+          "status": "SENT",
+          "run_id": "d063f635bcd3811fd70c3a2d2b35062b"
+        },
+        {
+          "outbox_id": "notify:98eef639d288282075f57e92d5d4e6a56b5258acd909823f533a9bacda7cd744",
+          "intent_key": "notify:98eef639d288282075f57e92d5d4e6a56b5258acd909823f533a9bacda7cd744",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-REV\"]",
+          "status": "SENT",
+          "run_id": "2a14fa649e490eff3ba3d064b8bf5eb0"
+        },
+        {
+          "outbox_id": "notify:22fea61f76411505bb733a978b68020167ede99034ce3cf52f9d3a453fc53ef9",
+          "intent_key": "notify:22fea61f76411505bb733a978b68020167ede99034ce3cf52f9d3a453fc53ef9",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "status": "SENT",
+          "run_id": "f431ec8de9d71a7298e04509ffcd7679"
+        },
+        {
+          "outbox_id": "notify:4d86e9d080d9ba862724579984a89461f57af1ba667c2e6c4dcc3562ff00d238",
+          "intent_key": "notify:4d86e9d080d9ba862724579984a89461f57af1ba667c2e6c4dcc3562ff00d238",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL3-SUP\"]",
+          "status": "SENT",
+          "run_id": "eb626a32ed5906a891790a356e88aa45"
+        },
+        {
+          "outbox_id": "notify:ca3bb423c924db67571a4d64228f1a0c884abc6147a064cdcd0f6a8bf5f74114",
+          "intent_key": "notify:ca3bb423c924db67571a4d64228f1a0c884abc6147a064cdcd0f6a8bf5f74114",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR\"]",
+          "status": "SENT",
+          "run_id": "e6b624183dca4b1cacda8b1c9622ae52"
+        },
+        {
+          "outbox_id": "notify:bc8fa9b08297fa5e370fa63d3360b8254b5c9574075a12c741c4ecc9fb382559",
+          "intent_key": "notify:bc8fa9b08297fa5e370fa63d3360b8254b5c9574075a12c741c4ecc9fb382559",
+          "business_key": "[\"p1c-independent-drills\",\"biz\",\"bk:BK-P1C-DRILL-PAR2\"]",
+          "status": "SENT",
+          "run_id": "b045759a961815425e34290ef22a3f36"
+        }
+      ]
+    }
+  },
+  "tests": {
+    "drill2": {
+      "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+      "checkResults": [
+        {
+          "checkId": "protected-suite",
+          "exitCode": 0,
+          "passCount": 6,
+          "failCount": 0,
+          "executedCount": 6,
+          "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\verify-logs\\protected-suite-1798473898877-74k2.log.txt"
+        }
+      ],
+      "overallPassFail": [
+        {
+          "checkId": "protected-suite",
+          "passCount": 6,
+          "failCount": 0,
+          "exitCode": 0,
+          "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\verify-logs\\protected-suite-1798473898877-74k2.log.txt"
+        }
+      ],
+      "traceabilityPercent": 100,
+      "acChainOk": true,
+      "mutantsCaught": 2,
+      "mutantsDetail": [
+        {
+          "name": [
+            {
+              "name": "remove-duplicate-title-check",
+              "caught": true,
+              "applyError": ""
+            },
+            {
+              "name": "skip-note-persistence",
+              "caught": false,
+              "applyError": ""
+            },
+            {
+              "name": "not-found-404-to-200",
+              "caught": false,
+              "applyError": "git apply --recount --whitespace=nowarn C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\mutant-work\\r2-a1-m0\\mutant-not-found-404-to-200-1798474105211.patch failed (1): error: patch failed: src/server.js:132\nerror: src/server.js: patch does not "
+            }
+          ]
+        },
+        {
+          "name": [
+            {
+              "name": "duplicate-title-409-to-200",
+              "caught": false,
+              "applyError": "git apply --recount --whitespace=nowarn C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\mutant-work\\r2-a1-m1\\mutant-duplicate-title-409-to-200-1798474301241.patch failed (1): error: patch failed: src/server.js:39\nerror: src/server.js: patch does"
+            },
+            {
+              "name": "invalid-fields-check-inverted",
+              "caught": false,
+              "applyError": "git apply --recount --whitespace=nowarn C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\mutant-work\\r2-a1-m1\\mutant-invalid-fields-check-inverted-1798474308491.patch failed (1): error: patch failed: src/server.js:97\nerror: src/server.js: patch d"
+            },
+            {
+              "name": "not-found-catchall-200-ok",
+              "caught": false,
+              "applyError": "git apply --recount --whitespace=nowarn C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\mutant-work\\r2-a1-m1\\mutant-not-found-catchall-200-ok-1798474316472.patch failed (1): error: patch failed: src/server.js:132\nerror: src/server.js: patch does"
+            }
+          ]
+        },
+        {
+          "name": [
+            {
+              "name": "duplicate-title-check-bypassed",
+              "caught": true,
+              "applyError": ""
+            },
+            {
+              "name": "fields-type-check-inverted",
+              "caught": true,
+              "applyError": ""
+            },
+            {
+              "name": "persistence-skip-notes-not-saved",
+              "caught": false,
+              "applyError": ""
+            }
+          ]
+        }
+      ],
+      "baselineRed": {
+        "ok": true,
+        "baselineRan": true,
+        "baselineAllPass": false,
+        "baselineFailedAsExpected": true,
+        "results": [
+          {
+            "checkId": "protected-suite",
+            "exitCode": 1,
+            "passCount": 0,
+            "failCount": 6,
+            "executedCount": 6,
+            "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\verify-logs\\protected-suite-1798473622103-djbj.log.txt"
+          }
+        ],
+        "logTail": "590:3'\n  failureType: 'testCodeFailure'\n  error: |-\n    status mismatch: got 404 body={\"ok\":false,\"reason\":\"NOT_FOUND\"}\n    \n    404 !== 200\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 200\n  actual: 404\n  operator: 'strictEqual'\n  stack: |-\n    assertExpect (file:///C:/Users/home/AppData/Local/Temp/opencode/p1c-lab/clean-r1/r4-work/runs/task-5f635704ac8d9650-26674dd8/baseline-red-work-r2-t1/test/r5-protected-suite.test.mjs:559:46)\n    TestContext.<anonymous> (file:///C:/Users/home/AppData/Local/Temp/opencode/p1c-lab/clean-r1/r4-work/runs/task-5f635704ac8d9650-26674dd8/baseline-red-work-r2-t1/test/r5-protected-suite.test.mjs:598:9)\n    process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    async Test.run (node:internal/test_runner/test:1208:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 0\n# fail 6\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 411.826\n\n--- STDERR ---\n"
+      },
+      "freeze": {
+        "ok": true,
+        "code": "CONTRACT_FROZEN",
+        "contractId": "contract-311ca8d205a0",
+        "contractHash": "sha256:03a96e59f512dc2e4fee6cf17936e1be0ac13c9d37b3d18478347ef9b854b6d5",
+        "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+        "acceptancePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\spec\\r2\\frozen\\acceptance.json",
+        "contractPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\spec\\r2\\frozen\\contract.json",
+        "acceptance": [
+          {
+            "id": "AC-1",
+            "given": "便签持久化存储为空，准备两组有效 JSON 请求体，其中 title 与 content 均为非空白字符串，且两组请求的 title 忽略首尾空白后互不相同。",
+            "when": "用这两组请求体各 POST /api/notes 一次，然后 GET /api/notes。",
+            "then": "两次 POST 均返回 HTTP 200（不返回 409），响应均为 ok=true 且含非空字符串 id，两个 id 互不相同；GET 返回 HTTP 200、ok=true，notes 是长度为 2 的数组并按创建顺序包含这两个返回的 id；每项均含 id、title、content、createdAt，title/content 与请求原值一致，createdAt 为非空字符串且以字符 Z 结尾（ISO 8601 UTC 格式）。",
+            "mandatory": true,
+            "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+            "checkIds": [
+              "check-AC-1"
+            ],
+            "testNamePattern": "^AC-1\\s"
+          },
+          {
+            "id": "AC-2",
+            "given": "服务已启动，记录 GET /api/notes 当前 notes 数组长度作为基线。",
+            "when": "分别提交 title 或 content 缺失、非字符串 JSON 值、空串、纯空白字符串的请求到 POST /api/notes，并提交一个格式错误的 JSON 请求体；每次保持另一字段为有效字符串，随后 GET /api/notes。",
+            "then": "每个无效创建请求均返回 HTTP 400，响应精确为 {\"ok\":false,\"reason\":\"INVALID_FIELDS\"}；所有请求完成后 notes 数组长度仍等于基线，无效请求未产生新便签。",
+            "mandatory": true,
+            "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+            "checkIds": [
+              "check-AC-2"
+            ],
+            "testNamePattern": "^AC-2\\s"
+          },
+          {
+            "id": "AC-3",
+            "given": "服务已启动，已通过 POST /api/notes 成功创建一张便签并记录其 title 作为已有标题；记录 GET /api/notes 当前 notes 数组长度作为基线。",
+            "when": "依次向 POST /api/notes 提交两次请求：第一次 title 与已有标题完全相同，第二次仅在已有标题的首尾添加空白字符（两次 content 均为与已有便签不同的有效非空白字符串）；随后 GET /api/notes。",
+            "then": "两次请求均返回 HTTP 409，响应精确为 {\"ok\":false,\"reason\":\"DUPLICATE_TITLE\"}；GET /api/notes 的 notes 数组长度仍等于基线，重复标题请求未新增任何便签；随后再用一个忽略首尾空白后与所有已有标题都不同的 title、content 与已有便签相同的请求体创建，返回 HTTP 200、ok=true 且含非空字符串 id，GET /api/notes 的 notes 数组长度变为基线加 1，证明 409 仅由重复标题触发、重复内容不受限。",
+            "mandatory": true,
+            "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+            "checkIds": [
+              "check-AC-3"
+            ],
+            "testNamePattern": "^AC-3\\s"
+          },
+          {
+            "id": "AC-4",
+            "given": "此前已通过 POST /api/notes 创建一张便签并记录返回的 id，且通过 GET /api/notes 记录其完整列表项；测试装置随后使用同一 src/data/notes.json 重启服务。",
+            "when": "GET /api/notes。",
+            "then": "返回 HTTP 200、ok=true，notes 数组仍包含具有上述返回 id 的列表项，且其 id、title、content、createdAt 与重启前记录值完全一致（createdAt 仍为以 Z 结尾的 ISO 8601 UTC 字符串）。",
+            "mandatory": true,
+            "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+            "checkIds": [
+              "check-AC-4"
+            ],
+            "testNamePattern": "^AC-4\\s"
+          },
+          {
+            "id": "AC-5",
+            "given": "服务已启动，并已通过 POST /api/notes 创建便签、取得返回的 id；便签详情接口不属于已定义业务路由。",
+            "when": "分别执行 GET /api/notes/<返回的 id>，以及 JSON 请求体为 {\"email\":\"demo@example.com\",\"password\":\"Passw0rd!\"} 的 POST /api/login。",
+            "then": "GET /api/notes/<返回的 id> 返回 HTTP 404，响应精确为 {\"ok\":false,\"reason\":\"NOT_FOUND\"}，不得将其作为便签详情成功响应；POST /api/login 返回 HTTP 200 且 JSON 响应含布尔值 ok=true，既有登录成功行为保持可用。",
+            "mandatory": true,
+            "protectedDigest": "sha256:296580c58d04c0533387c398f8009d43a134a0a62ef20553d32a1df00c42778f",
+            "checkIds": [
+              "check-AC-5"
+            ],
+            "testNamePattern": "^AC-5\\s"
+          }
+        ],
+        "packageHash": "sha256:48c9aa40054c6a7a5ffa39084d0143f2b813937eb9104f5b0cb469b9c192f156"
+      },
+      "review": {
+        "verdictLine": "- 独立评审：verdict=APPROVE，评审 Harness=opencode，开发 Harness=acpRegistry_kimicode，跨 Harness=true",
+        "reviewerHarness": "opencode",
+        "crossHarnessVerified": true
+      },
+      "unpackProtectedSuite": {
+        "exitCode": 0,
+        "passCount": 6,
+        "failCount": 0,
+        "digestMatches": true
+      }
+    },
+    "drill4": {
+      "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+      "checkResults": [
+        {
+          "checkId": "protected-suite",
+          "exitCode": 0,
+          "passCount": 5,
+          "failCount": 0,
+          "executedCount": 5,
+          "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\verify-logs\\protected-suite-1798476809718-pzc7.log.txt"
+        }
+      ],
+      "overallPassFail": [
+        {
+          "checkId": "protected-suite",
+          "passCount": 5,
+          "failCount": 0,
+          "exitCode": 0,
+          "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\verify-logs\\protected-suite-1798476809718-pzc7.log.txt"
+        }
+      ],
+      "traceabilityPercent": 100,
+      "acChainOk": true,
+      "mutantsCaught": 3,
+      "mutantsDetail": [
+        {
+          "name": [
+            {
+              "name": "healthz-status-uppercase-broken",
+              "caught": true,
+              "applyError": ""
+            },
+            {
+              "name": "echo-msg-validation-inverted",
+              "caught": true,
+              "applyError": ""
+            },
+            {
+              "name": "sum-operator-flip",
+              "caught": true,
+              "applyError": ""
+            }
+          ]
+        }
+      ],
+      "baselineRed": {
+        "ok": true,
+        "baselineRan": true,
+        "baselineAllPass": false,
+        "baselineFailedAsExpected": true,
+        "results": [
+          {
+            "checkId": "protected-suite",
+            "exitCode": 1,
+            "passCount": 0,
+            "failCount": 5,
+            "executedCount": 5,
+            "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\verify-logs\\protected-suite-1798476618900-cwji.log.txt"
+          }
+        ],
+        "logTail": "-red-work-r1-t1\\web\\app.js:2:13\n    assertExpect (file:///C:/Users/home/AppData/Local/Temp/opencode/p1c-lab/clean-r1/r4-work/runs/task-fa39bd9b3ccfca66-00879813/baseline-red-work-r1-t1/test/r5-protected-suite.test.mjs:221:48)\n    TestContext.<anonymous> (file:///C:/Users/home/AppData/Local/Temp/opencode/p1c-lab/clean-r1/r4-work/runs/task-fa39bd9b3ccfca66-00879813/baseline-red-work-r1-t1/test/r5-protected-suite.test.mjs:253:9)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1201:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:831:18)\n    Test.postRun (node:internal/test_runner/test:1330:19)\n    Test.run (node:internal/test_runner/test:1258:12)\n    process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 0\n# fail 5\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 708.5344\n\n--- STDERR ---\n"
+      },
+      "freeze": {
+        "ok": true,
+        "code": "CONTRACT_FROZEN",
+        "contractId": "contract-a17ae4f32e13",
+        "contractHash": "sha256:18088f8c461d4e1c1b25c5b5d920c87aed517527c50fc005b2b07997451325a1",
+        "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+        "acceptancePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\spec\\r1\\frozen\\acceptance.json",
+        "contractPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\spec\\r1\\frozen\\contract.json",
+        "acceptance": [
+          {
+            "id": "AC-1",
+            "given": "服务已通过 src/server.js 启动并监听测试分配的端口。",
+            "when": "发送 GET /api/healthz，且不携带请求体。",
+            "then": "HTTP 状态码为 200，Content-Type 包含 application/json，响应 JSON 精确包含 ok=true 与 status=\"UP\"，其中 status 使用大写 UP。",
+            "mandatory": true,
+            "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+            "checkIds": [
+              "check-AC-1"
+            ],
+            "testNamePattern": "^AC-1\\s"
+          },
+          {
+            "id": "AC-2",
+            "given": "服务已启动，/api/echo 可访问。",
+            "when": "先以 JSON 对象 {\"msg\":\"hello\"} 发送 POST /api/echo，再以 JSON 对象 {\"msg\":\"   \"} 发送同一路由。",
+            "then": "第一次响应 HTTP 200，JSON 为 {\"ok\":true,\"echo\":\"hello\"}；第二次响应 HTTP 400，JSON 精确为 {\"ok\":false,\"reason\":\"INVALID_MSG\"}，不得返回 HTTP 200。",
+            "mandatory": true,
+            "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+            "checkIds": [
+              "check-AC-2"
+            ],
+            "testNamePattern": "^AC-2\\s"
+          },
+          {
+            "id": "AC-3",
+            "given": "服务已启动，web/index.html 与 web/app.js 已交付，且 web/not-exist.js 不存在。",
+            "when": "依次发送 GET /web/index.html、GET /web/app.js 和 GET /web/not-exist.js。",
+            "then": "index.html 响应 HTTP 200，Content-Type 包含 text/html，响应体包含 <div id=\"app\"> 与 <script src=\"./app.js\"></script>；app.js 响应 HTTP 200 且 Content-Type 包含 javascript；不存在的静态资源响应 HTTP 404，JSON 精确为 {\"ok\":false,\"reason\":\"NOT_FOUND\"}。",
+            "mandatory": true,
+            "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+            "checkIds": [
+              "check-AC-3"
+            ],
+            "testNamePattern": "^AC-3\\s"
+          },
+          {
+            "id": "AC-4",
+            "given": "服务已启动，既有演示账号 demo@example.com 可用。",
+            "when": "以 JSON 对象 {\"email\":\"demo@example.com\",\"password\":\"Passw0rd!\"} 发送 POST /api/login。",
+            "then": "HTTP 状态码为 200，Content-Type 包含 application/json，响应 JSON 为平铺对象且 ok=true，与 apiContract 中登录成功响应一致。",
+            "mandatory": true,
+            "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+            "checkIds": [
+              "check-AC-4"
+            ],
+            "testNamePattern": "^AC-4\\s"
+          },
+          {
+            "id": "AC-5",
+            "given": "候选项目根目录下已存在 web/app.js，Node.js 可直接执行 CommonJS 文件。",
+            "when": "在候选项目根目录执行唯一命令步骤 node web/app.js，不附加参数、-e、管道或重定向。",
+            "then": "内置自检覆盖 sum(2,3)===5、formatCount(0)===\"0 items\"、formatCount(12)===\"12 items\"；三项均通过时进程退出码为 0 且 stdout 为空，实现必须保证任一自检失败时退出码非 0。",
+            "mandatory": true,
+            "protectedDigest": "sha256:6638c759b51b33cf5f008e0dc292fb727c3a839104259dc97f0dae72613a048b",
+            "checkIds": [
+              "check-AC-5"
+            ],
+            "testNamePattern": "^AC-5\\s"
+          }
+        ],
+        "packageHash": "sha256:2802688856192580a6b5912fc70fe0a32dc48508e4291c0d4d37aa0e58f9d786"
+      },
+      "review": {
+        "verdictLine": "- 独立评审：verdict=APPROVE，评审 Harness=opencode，开发 Harness=acpRegistry_kimicode,opencode，跨 Harness=false",
+        "reviewerHarness": "opencode",
+        "crossHarnessVerified": false
+      },
+      "unpackProtectedSuite": {
+        "exitCode": 0,
+        "passCount": 5,
+        "failCount": 0,
+        "digestMatches": true
+      }
+    }
+  },
+  "deliveryReadback": {
+    "drill2": {
+      "deliveryManifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\export\\task-5f635704ac8d9650.delivery-manifest.json",
+      "bundlePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\export\\task-5f635704ac8d9650-3125af4ca1.bundle",
+      "patchPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-5f635704ac8d9650-26674dd8\\export\\task-5f635704ac8d9650-3125af4ca1.patch",
+      "bundleSha256Recalculated": "sha256:f21af15156f5e3315f53a804f1cb9ed8f02c06ec5062362762c13883cf08fa77",
+      "patchSha256Recalculated": "sha256:fba60719dd2d97bfbd571b56acfecf54806e05d8d2d35d210de536d8756efcb0",
+      "bundleShaMatchesManifest": true,
+      "patchShaMatchesManifest": true,
+      "candidateSha": "3125af4ca1a65bac650e502d7dfc920621c36422",
+      "cleanUnpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\unpack-drill2\\candidate",
+      "unpackHeadSha": "3125af4ca1a65bac650e502d7dfc920621c36422",
+      "headMatchesCandidateSha": true,
+      "protectedSuite": {
+        "exitCode": 0,
+        "passCount": 6,
+        "failCount": 0,
+        "outputFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\unpack-drill2\\protected-run.out.txt"
+      },
+      "baseRegression": {
+        "exitCode": 0,
+        "files": [
+          "test/server.test.js"
+        ]
+      },
+      "webModuleSelfCheckExit": null
+    },
+    "drill4": {
+      "deliveryManifestPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\export\\task-fa39bd9b3ccfca66.delivery-manifest.json",
+      "bundlePath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\export\\task-fa39bd9b3ccfca66-fdfee838b4.bundle",
+      "patchPath": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\r4-work\\runs\\task-fa39bd9b3ccfca66-00879813\\export\\task-fa39bd9b3ccfca66-fdfee838b4.patch",
+      "bundleSha256Recalculated": "sha256:f9c8d920f5de5c518972c7b4db4c620a8e886e8dda84b0cc2592bf2203c04b02",
+      "patchSha256Recalculated": "sha256:ebcbaa0c6cfe7afa9b8be43ef44fdaafa807263a50082cd833d71733bb12322a",
+      "bundleShaMatchesManifest": true,
+      "patchShaMatchesManifest": true,
+      "candidateSha": "fdfee838b4b16021e8608b109c0bfd0db60066b4",
+      "cleanUnpackDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\unpack-drill4\\candidate",
+      "unpackHeadSha": "fdfee838b4b16021e8608b109c0bfd0db60066b4",
+      "headMatchesCandidateSha": true,
+      "protectedSuite": {
+        "exitCode": 0,
+        "passCount": 5,
+        "failCount": 0,
+        "outputFile": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\unpack-drill4\\protected-run.out.txt"
+      },
+      "baseRegression": {
+        "exitCode": 1,
+        "files": [
+          "test/server.test.js"
+        ]
+      },
+      "webModuleSelfCheckExit": 0
+    }
+  },
+  "cleanup": {
+    "asefd": {
+      "controlledStopExit": 0,
+      "controlledStopReadout": {
+        "stopped": true,
+        "code": "ALREADY_STOPPED",
+        "status": {
+          "status": "stopped",
+          "pid": 20008,
+          "startedAt": "2026-12-28T16:43:43.562Z",
+          "updatedAt": "2026-12-28T17:02:27.479Z",
+          "pollsCompleted": 1359,
+          "totals": {
+            "accepted": 1,
+            "duplicate": 0,
+            "quarantined": 0,
+            "outboxCreated": 1,
+            "outboxSent": 1,
+            "outboxFailed": 0,
+            "failedBatches": 0
+          },
+          "durable": {
+            "inboxEvents": 7,
+            "outboxTotal": 7,
+            "outboxPending": 0,
+            "outboxSent": 7,
+            "outboxByStatus": {
+              "SENT": 7
+            },
+            "businessStages": {
+              "QUEUED": 0,
+              "DISPATCHED": 0,
+              "BUSINESS_CONSUMED": 1,
+              "AWAITING_DECISION": 4,
+              "DELIVERED": 0,
+              "ACCEPTED": 2
+            },
+            "activeTasks": 6
+          },
+          "lastError": null,
+          "stopToken": "690d9e23-319a-4f3d-b16d-ae07b4358687",
+          "endedAt": "2026-12-28T17:02:27.479Z",
+          "stoppedBy": "stop_file"
+        }
+      },
+      "statusExitAfterStop": 1,
+      "pidFromInfo": 20716,
+      "pidAliveAfterStop": false,
+      "daemonStatusAfterStop": {
+        "status": "stopped",
+        "pid": 20008,
+        "startedAt": "2026-12-28T16:43:43.562Z",
+        "updatedAt": "2026-12-28T17:02:27.479Z",
+        "pollsCompleted": 1359,
+        "totals": {
+          "accepted": 1,
+          "duplicate": 0,
+          "quarantined": 0,
+          "outboxCreated": 1,
+          "outboxSent": 1,
+          "outboxFailed": 0,
+          "failedBatches": 0
+        },
+        "durable": {
+          "inboxEvents": 7,
+          "outboxTotal": 7,
+          "outboxPending": 0,
+          "outboxSent": 7,
+          "outboxByStatus": {
+            "SENT": 7
+          },
+          "businessStages": {
+            "QUEUED": 0,
+            "DISPATCHED": 0,
+            "BUSINESS_CONSUMED": 1,
+            "AWAITING_DECISION": 4,
+            "DELIVERED": 0,
+            "ACCEPTED": 2
+          },
+          "activeTasks": 6
+        },
+        "lastError": null,
+        "stopToken": "690d9e23-319a-4f3d-b16d-ae07b4358687",
+        "endedAt": "2026-12-28T17:02:27.479Z",
+        "stoppedBy": "stop_file"
+      }
+    },
+    "isolatedT3": {
+      "pid": 28324,
+      "cmdlineBeforeKill": "(process already stopped; command line at start recorded in t3-server-info.json)",
+      "cmdlineMatchesMyT3home": null,
+      "expectedCmdline": "t3.exe serve --base-dir C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\p1c-lab\\clean-r1\\t3lab\\t3home --port 39212 --no-browser",
+      "killed": true,
+      "note": "进程在本轮 finalize 前已按命令行核对（首轮 finalize cmdlineMatchesMyT3home=true）终止，本轮复核确认已死亡"
+    },
+    "residualProcessesWithLabPath": "",
+    "ports": {
+      "portT3Free": true,
+      "portAsefdFree": true,
+      "t3Port": 39212,
+      "asefdPort": 39213
+    },
+    "sharedPortsUntouched": {
+      "statement": "本次演练从未连接、监听或改动 127.0.0.1:3773（共享主 T3）与 127.0.0.1:38943（正式 R4 环境）；启动前端口探测仅覆盖 39200-39399 段。",
+      "mainRepoProcessesTouched": "未杀任何进程：全程仅 taskkill 自己隔离 T3 的 PID（命令行核对包含本沙箱 t3home 路径）。"
+    }
+  }
+}
