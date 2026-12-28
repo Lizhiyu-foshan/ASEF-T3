@@ -1,0 +1,108 @@
+{
+  "kind": "R4_INTERRUPTION_PHYSICAL_KILL_AND_RESTART_VERIFIED_EVIDENCE",
+  "recordedAtUtc": "2026-12-28T16:27:27.716Z",
+  "erratum": {
+    "originalRecordPath": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R4\\r4-recovery-physical-kill-evidence.json",
+    "originalRecordPreservedUnchanged": true,
+    "reasonForOriginalFalse": "原自动脚本末尾把 recoveryVerification 对象里的说明性字符串字段 statusAfterRestartWindow 与 detailAfterRestartWindow 也放进 Object.values(...).every(v => v===true || v==='running' || v==='waiting') 中，detailAfterRestartWindow='agent dev_t_t1-core_r1_a1_w0_p0' 不是布尔 true 也不是 running/waiting，导致汇总公式误算为 false；实测的全部 6 项布尔恢复指标在原记录里全部为 true。"
+  },
+  "physicalKillAndRestart": {
+    "oldServePid": 27524,
+    "killCommand": "taskkill /PID 27524 /T /F",
+    "processTreeDeadConfirmed": true,
+    "tcpPortDownConfirmed": true,
+    "downtimeMs": 15632,
+    "restartSameBaseDir": true,
+    "restartSamePort": true,
+    "newServePid": 28008,
+    "restartReady": true,
+    "downWindowOutboxUnchanged": true
+  },
+  "recoveryVerification": {
+    "sameRunIdPresentInDb": true,
+    "autoResumedActiveStatusObserved": true,
+    "statusAfterRestartWindow": "waiting",
+    "detailAfterRestartWindow": "agent dev_t_t1-core_r1_a1_w0_p0",
+    "totalRunsUnchangedNoDuplicateDispatch": true,
+    "runsCountBefore": 2,
+    "runsCountAfter": 2,
+    "sameIdemKeyRunCountIsOne": true,
+    "inboxOutboxUnchanged": true,
+    "singleActiveTaskUnchanged": true
+  },
+  "liveReadbackAtVerificationTime": {
+    "runId": "97acd7a0b51ede414161a68593d53150",
+    "status": "waiting",
+    "detail": "agent dev_t_t1-core_r1_a1_w0_p0",
+    "runsWithSameIdempotencyKeyCount": 1,
+    "totalWorkflowRunsInLab": 2,
+    "totalRunsEqualsBefore": true,
+    "outboxCount": 1,
+    "activeTaskCount": 1,
+    "devStepsAfterRecovery": [
+      {
+        "name": "dev_start_state_r1_a1",
+        "status": "completed",
+        "started_at": "2026-12-28T16:24:05.079Z",
+        "ended_at": "2026-12-28T16:24:05.717Z"
+      },
+      {
+        "name": "dev_t_t1-core_r1_a1_w0_p0",
+        "status": "running",
+        "started_at": "2026-12-28T16:24:05.751Z",
+        "ended_at": null
+      }
+    ],
+    "lastSteps": [
+      {
+        "name": "baseline_red_r1_t0",
+        "status": "completed"
+      },
+      {
+        "name": "freeze_contract_r1",
+        "status": "completed"
+      },
+      {
+        "name": "pre_h2_state_r1",
+        "status": "completed"
+      },
+      {
+        "name": "h2_gate_r1",
+        "status": "completed"
+      },
+      {
+        "name": "rec_h2_r1",
+        "status": "completed"
+      },
+      {
+        "name": "post_h2_state_r1",
+        "status": "completed"
+      },
+      {
+        "name": "parallel_plan_r1",
+        "status": "completed"
+      },
+      {
+        "name": "prep_workspaces_r1_a1",
+        "status": "completed"
+      },
+      {
+        "name": "reg_task_proj_r1_a1_1",
+        "status": "completed"
+      },
+      {
+        "name": "grant_permit_r1_a1",
+        "status": "completed"
+      },
+      {
+        "name": "dev_start_state_r1_a1",
+        "status": "completed"
+      },
+      {
+        "name": "dev_t_t1-core_r1_a1_w0_p0",
+        "status": "running"
+      }
+    ]
+  },
+  "allPhysicalRecoveryChecksPass": true
+}

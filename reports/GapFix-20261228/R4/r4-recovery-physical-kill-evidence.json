@@ -1,0 +1,69 @@
+{
+  "kind": "R4_INTERRUPTION_PHYSICAL_KILL_AND_RESTART_EVIDENCE",
+  "taskId": "task-23feb653fceeab98",
+  "runId": "97acd7a0b51ede414161a68593d53150",
+  "idempotencyKey": "rec-h1-resume-my7hg6te",
+  "preSnapshot": {
+    "phase": "PRE_KILL",
+    "recordedAtUtc": "2026-12-28T16:25:54.680Z",
+    "recordedAtMs": 1798475154683,
+    "runId": "97acd7a0b51ede414161a68593d53150",
+    "devStep": {
+      "name": "dev_t_t1-core_r1_a1_w0_p0",
+      "status": "running",
+      "started_at": "2026-12-28T16:24:05.751Z"
+    },
+    "oldServePid": 27524,
+    "t3Port": 21662,
+    "t3home": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\t3home",
+    "sameIdemKeyRunsCount": 1,
+    "totalTaskRunsCount": 2,
+    "inboxCounts": {
+      "activeTask": 1,
+      "outbox": 1,
+      "inboxEvent": 1,
+      "permits": 1,
+      "activePermits": 1
+    }
+  },
+  "kill": {
+    "command": "taskkill /PID 27524 /T /F",
+    "exitCode": 0,
+    "stdout": "�ɹ�: ����ֹ PID 27408 (���� PID 24640 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 24640 (���� PID 26848 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 26848 (���� PID 15684 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 27072 (���� PID 19260 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 1828 (���� PID 17504 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 15684 (���� PID 17504 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 19260 (���� PID 27524 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 17504 (���� PID 27524 �ӽ���)�Ľ��̡�\r\n�ɹ�: ����ֹ PID 27524 (���� PID 5452 �ӽ���)�Ľ��̡�\r\n",
+    "stderr": "",
+    "killDoneMs": 1798475155149,
+    "killDoneUtc": "2026-12-28T16:25:55.149Z",
+    "processTreeDeadConfirmed": true,
+    "tcpPortDownConfirmed": true,
+    "downtimeMs": 15632,
+    "downWindowInboxCounts": {
+      "activeTask": 1,
+      "outbox": 1,
+      "inboxEvent": 1,
+      "permits": 1,
+      "activePermits": 1
+    },
+    "downWindowOutboxUnchanged": true
+  },
+  "restart": {
+    "sameBaseDir": "C:\\Users\\home\\AppData\\Local\\Temp\\opencode\\r4-recovery-lab\\t3home",
+    "samePort": 21662,
+    "newServePid": 28008,
+    "ready": true,
+    "restartedAtUtc": "2026-12-28T16:26:10.781Z"
+  },
+  "recoveryVerification": {
+    "sameRunIdPresentInDb": true,
+    "autoResumedActiveStatusObserved": true,
+    "statusAfterRestartWindow": "waiting",
+    "detailAfterRestartWindow": "agent dev_t_t1-core_r1_a1_w0_p0",
+    "totalRunsUnchangedNoDuplicateDispatch": true,
+    "runsCountBefore": 2,
+    "runsCountAfter": 2,
+    "sameIdemKeyRunCountIsOne": true,
+    "inboxOutboxUnchanged": true,
+    "singleActiveTaskUnchanged": true
+  },
+  "recordedAtUtc": "2026-12-28T16:26:18.889Z",
+  "allPhysicalRecoveryChecksPass": false
+}
