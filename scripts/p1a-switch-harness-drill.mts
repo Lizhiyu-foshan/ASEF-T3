@@ -314,7 +314,7 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
     const activeTaskRow = queryOne(inboxDbPath, "SELECT business_key, task_id, current_revision, state FROM active_task LIMIT 1");
     const businessKey = String(activeTaskRow.business_key);
     const taskId = String(activeTaskRow.task_id);
-    const permitBefore = queryOne(inboxDbPath, "SELECT permit_id, revision, active_attempt_id, revoked_at_ms FROM write_permits WHERE business_key = ? AND revoked_at_ms IS NULL ORDER BY granted_at_ms DESC LIMIT 1", businessKey);
+    const permitBefore = queryOne(inboxDbPath, "SELECT permit_id, revision, active_attempt_id, granted_at_ms, revoked_at_ms FROM write_permits WHERE business_key = ? AND revoked_at_ms IS NULL ORDER BY granted_at_ms DESC LIMIT 1", businessKey);
     if (!permitBefore) throw new Error("no active write permit found for r1 dev");
 
     // 4. 开发运行中写入 revision 2 来源文件
@@ -390,7 +390,7 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
     });
     const pureBoundary = checkWriteSetBoundary({ changedFiles: ["src/server.js", "../outside.txt", "test/server.test.js"], writeAllowedPrefixes: ["src"], protectedPaths: ["test"] });
     const integPorcelain = git(["status", "--porcelain"], boundPrep.integrationDir);
-    record("cross-directory-and-protected-write-intercepted", boundVer.ok === false && boundVer.code === "INTEGRATION_OR_SCOPE_REJECTED" && boundVer.boundaryOk === false && pureBoundary.ok === false && integPorcelain === "", { code: boundVer.code, errors: boundVer.errors, taskPatches: boundVer.taskPatches, pureBoundary });
+    record("cross-directory-and-protected-write-intercepted", boundVer.ok === false && boundVer.code === "INTEGRATION_OR_SCOPE_REJECTED" && (boundVer.candidateSha === null) && Array.isArray(boundVer.errors) && boundVer.errors.some((e: string) => e.includes("IMPLEMENTER_SCOPE_VIOLATION")) && pureBoundary.ok === false && integPorcelain === "", { code: boundVer.code, candidateSha: boundVer.candidateSha, errors: boundVer.errors, integPorcelain, pureBoundary });
 
     // 7. 取消旧 Run 并读回旧执行者停写
     const stopReadback = cancelRunAndVerifyStopped(gateOpts, r1MainRunId, "P1-a: revision advanced to 2, old write permit revoked, stop old OpenCode executor");

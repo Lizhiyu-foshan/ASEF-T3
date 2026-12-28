@@ -89,5 +89,10 @@ describe("R4 运行中来源修订前进：原 Run 切换新基线与吸收新�
     expect(wf).toContain("HANDOVER_ACTIVE_PERMITS_NOT_REVOKED");
     expect(wf).toContain("!owner.dispatchedNewWork && !payload.resumeFrom && !handoverVerified?.ok");
     expect(wf).toContain('":handover:"');
+    const hs = wf.indexOf('step("verify_handover_takeover"');
+    const he = wf.indexOf("// 非新任务", hs);
+    const hBody = wf.slice(hs, he);
+    expect(hBody).not.toContain("spawnSync(");
+    expect(hBody).toContain("spawn(");
   });
 });

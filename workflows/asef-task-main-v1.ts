@@ -589,12 +589,22 @@ export default workflow(
     if (payload.continueFromRun && !owner.dispatchedNewWork) {
       handoverVerified = yield* step("verify_handover_takeover", { returns: Schema.Unknown }, Effect.promise(async () => {
         const t3Home = String(cfg.t3BaseDir ?? "");
-        const r = spawnSync(String(cfg.t3Exe ?? ""), ["workflow", "show", String(payload.continueFromRun!.previousRunId), "--json", ...(t3Home ? ["--base-dir", t3Home] : [])], {
-          encoding: "utf8", timeout: 25000, windowsHide: true,
-          env: { ...process.env, ...(t3Home ? { T3CODE_HOME: t3Home, T3CODE_WORKFLOWS: path.join(t3Home, "workflows") } : {}) },
+        const cliRes: { status: number | null; stdout: string; stderr: string } = await new Promise((resCli) => {
+          const c = spawn(String(cfg.t3Exe ?? ""), ["workflow", "show", String(payload.continueFromRun!.previousRunId), "--json", ...(t3Home ? ["--base-dir", t3Home] : [])], {
+            windowsHide: true,
+            env: { ...process.env, ...(t3Home ? { T3CODE_HOME: t3Home, T3CODE_WORKFLOWS: path.join(t3Home, "workflows") } : {}) },
+          });
+          let so = "", se = "", done = false;
+          const fin = (v: { status: number | null; stdout: string; stderr: string }) => { if (!done) { done = true; clearTimeout(tm); resCli(v); } };
+          const tm = setTimeout(() => { try { c.kill(); } catch { /* ignore */ } fin({ status: null, stdout: so, stderr: se + "\n[timeout]" }); }, 20000);
+          c.stdout?.setEncoding("utf8"); c.stderr?.setEncoding("utf8");
+          c.stdout?.on("data", (d: string) => { so += d; });
+          c.stderr?.on("data", (d: string) => { se += d; });
+          c.on("error", (e: any) => fin({ status: null, stdout: so, stderr: se + String(e) }));
+          c.on("close", (code: number | null) => fin({ status: code, stdout: so, stderr: se }));
         });
         let prevStatus = "UNKNOWN";
-        try { prevStatus = String(JSON.parse(r.stdout || "{}").run?.status ?? "UNKNOWN"); } catch { /* keep UNKNOWN */ }
+        try { prevStatus = String(JSON.parse(cliRes.stdout || "{}").run?.status ?? "UNKNOWN"); } catch { /* keep UNKNOWN */ }
         const terminal = ["cancelled", "stopped", "completed", "failed", "succeeded", "error"].includes(prevStatus.toLowerCase());
         if (!terminal) {
           throw new Error(`HANDOVER_REFUSED_PREV_RUN_NOT_TERMINAL: prevRun=${payload.continueFromRun!.previousRunId} status=${prevStatus}`);

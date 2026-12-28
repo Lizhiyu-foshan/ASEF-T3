@@ -1,0 +1,139 @@
+{
+  "startedAtUtc": "2026-12-28T15:01:49.437Z",
+  "status": "FAILED",
+  "assertions": [
+    {
+      "id": "baseline-initialized-clean-git-and-tests-pass",
+      "pass": true,
+      "detail": {
+        "baseCommit": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+        "baseSha": "b324fa50593440577a5cd146bd849ad55a648092",
+        "bundleSha256": "sha256:87ec2e54ebfdc335458f5f59610af1704ad0a7eaa08e9b5bf2b90b3ccc30fbb4",
+        "nodeVersion": "v24.15.0"
+      }
+    },
+    {
+      "id": "harness-switch-is-config-only",
+      "pass": true,
+      "detail": {
+        "r1Implementer": "opencode",
+        "r2Implementer": "acpRegistry_kimicode",
+        "r1ConfigSha256": "sha256:0fb67d9e6a643595a9a0847553613474a3d17b18bb0a84018d38ae861a2218e7",
+        "r2ConfigSha256": "sha256:9243ec6ca29d8c962caf10f8bfefd55ff7c4817e77be3b68dd85b0be9d73f958"
+      }
+    },
+    {
+      "id": "configs-pass-schema-and-policy-validation",
+      "pass": true,
+      "detail": {
+        "validatorsExit": 0
+      }
+    },
+    {
+      "id": "real-asefd-directory-intake-auto-dispatched-r1",
+      "pass": true,
+      "detail": {
+        "r1MainRunId": "0d02389b172b37898c7395b80a8eb30d"
+      }
+    },
+    {
+      "id": "r1-opencode-dev-entered-running",
+      "pass": true,
+      "detail": {
+        "r1MainRunId": "0d02389b172b37898c7395b80a8eb30d",
+        "r1InDevStep": "dev_t_t1-core_r1_a1_w0_p0",
+        "r1DevThreadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5"
+      }
+    },
+    {
+      "id": "source-rev2-advance-revoked-old-permit",
+      "pass": false,
+      "detail": {
+        "rev2WrittenAtUtc": "2026-12-28T15:05:31.771Z",
+        "oldPermitId": "permit-8288c81f7283d072",
+        "revokedAtMs": 1798470336550,
+        "activeTaskCurrentRevision": "2",
+        "rev2OutboxId": "notify:87bc7b6ed2240a27de802d07c8b3ed7de5b978788fc8cc4d7bafe4bb0137b786",
+        "rev2AutoRunId": "e71a3d643cec59a7910e1ac3b7dca4b7"
+      }
+    },
+    {
+      "id": "change-event-single-run-no-duplicate-dispatch",
+      "pass": true,
+      "detail": {
+        "totalT3RunsInInstance": 2,
+        "expectedExactlyTwoRuns": 2,
+        "note": "全实例恰 2 个 Run：rev1 主 Run + asefd 为 rev2 自动起的 1 个变更登记 Run（不另派新开发 Run）"
+      }
+    },
+    {
+      "id": "forced-late-old-revision-result-rejected",
+      "pass": true,
+      "detail": {
+        "accepted": false,
+        "code": "STALE_REVISION_RESULT",
+        "reasons": [
+          "STALE_REVISION_RESULT: candidate revision 1 != current approved 2",
+          "PERMIT_REVOKED: write permit already revoked",
+          "LATE_RESULT_AFTER_REVOCATION: finished at 1798470346944 after permit revoked at 1798470336550"
+        ],
+        "ok": false,
+        "currentApprovedRevision": "2"
+      }
+    },
+    {
+      "id": "cross-directory-and-protected-write-intercepted",
+      "pass": false,
+      "detail": {
+        "code": "INTEGRATION_OR_SCOPE_REJECTED",
+        "errors": [
+          "IMPLEMENTER_SCOPE_VIOLATION(t-scope): {\"ok\":false,\"code\":\"WRITE_SCOPE_OUT_OF_BOUNDS\",\"outOfScopeFiles\":[\"README.md\",\"test/unauthorized-write.test.js\"],\"protectedTouchedFiles\":[]}"
+        ],
+        "pureBoundary": {
+          "ok": false,
+          "code": "WRITE_SCOPE_OUT_OF_BOUNDS",
+          "outOfScopeFiles": [
+            "../outside.txt",
+            "test/server.test.js"
+          ],
+          "protectedTouchedFiles": []
+        }
+      }
+    },
+    {
+      "id": "old-run-cancelled-and-executor-stopped-readback",
+      "pass": true,
+      "detail": {
+        "runStatus": "cancelled",
+        "runDetail": "P1-a: revision advanced to 2, old write permit revoked, stop old OpenCode executor",
+        "oldDevStepStatusAfterCancel": "failed",
+        "threadReadbacks": [
+          {
+            "threadId": "workflow:d5e97c36ec847443783f0246c15c9bc7178ac3e5dc562e11150a89af4f40f268",
+            "activeRunId": null,
+            "status": "completed"
+          },
+          {
+            "threadId": "workflow:e096773dc75a2544fbb10c903933966f87aded4b2f52ec4bc8bb37e32fa0dbb0",
+            "activeRunId": null,
+            "status": "completed"
+          },
+          {
+            "threadId": "workflow:a6c06f239f3257cfb965bbec2f2e6773717b978108e027ed9e486cb44aa58ec5",
+            "activeRunId": null,
+            "status": "interrupted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "handover-run-started-with-continueFromRun",
+      "pass": true,
+      "detail": {
+        "handoverRunId": "7030e2a0cee3361813363a37cd9f4be7",
+        "previousRunId": "0d02389b172b37898c7395b80a8eb30d"
+      }
+    }
+  ],
+  "note": "演练未全部通过，保留已采集断言与现场目录用于排查，绝不删除失败证据。"
+}

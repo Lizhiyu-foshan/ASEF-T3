@@ -1,0 +1,64 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-revision-advance-guard.test.mts (4 tests | 1 failed) 146ms
+   × R4 运行中来源修订前进：原 Run 切换新基线与吸收新正文 > P1-a 跨 Run 换执行者接管护栏：continueFromRun 须核验旧 Run 终态、期望修订一致、0 未撤许可才放行接管 16ms
+     → expected 'step("verify_handover_takeover", { re…' not to contain 'spawnSync('
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-revision-advance-guard.test.mts > R4 运行中来源修订前进：原 Run 切换新基线与吸收新正文 > P1-a 跨 Run 换执行者接管护栏：continueFromRun 须核验旧 Run 终态、期望修订一致、0 未撤许可才放行接管
+AssertionError: expected 'step("verify_handover_takeover", { re…' not to contain 'spawnSync('
+
+- Expected
++ Received
+
+- spawnSync(
++ step("verify_handover_takeover", { returns: Schema.Unknown }, Effect.promise(async () => {
++         const t3Home = String(cfg.t3BaseDir ?? "");
++         const r = spawnSync(String(cfg.t3Exe ?? ""), ["workflow", "show", String(payload.continueFromRun!.previousRunId), "--json", ...(t3Home ? ["--base-dir", t3Home] : [])], {
++           encoding: "utf8", timeout: 25000, windowsHide: true,
++           env: { ...process.env, ...(t3Home ? { T3CODE_HOME: t3Home, T3CODE_WORKFLOWS: path.join(t3Home, "workflows") } : {}) },
++         });
++         let prevStatus = "UNKNOWN";
++         try { prevStatus = String(JSON.parse(r.stdout || "{}").run?.status ?? "UNKNOWN"); } catch { /* keep UNKNOWN */ }
++         const terminal = ["cancelled", "stopped", "completed", "failed", "succeeded", "error"].includes(prevStatus.toLowerCase());
++         if (!terminal) {
++           throw new Error(`HANDOVER_REFUSED_PREV_RUN_NOT_TERMINAL: prevRun=${payload.continueFromRun!.previousRunId} status=${prevStatus}`);
++         }
++         const db: SqlDb = new DatabaseSync(payload.inboxDbPath);
++         try {
++           const t = db.prepare("SELECT current_revision FROM active_task WHERE task_id = ?").get(owner.taskId) as { current_revision: string } | undefined;
++           if (!t || String(t.current_revision) !== String(payload.continueFromRun!.expectedRevision)) {
++             throw new Error(`HANDOVER_REVISION_MISMATCH: expected ${payload.continueFromRun!.expectedRevision} actual ${t?.current_revision ?? "null"}`);
++           }
++           const activeP = db.prepare("SELECT COUNT(*) AS c FROM write_permits WHERE business_key = ? AND revoked_at_ms IS NULL").get(loaded.businessKey) as { c: number };
++           if (Number(activeP?.c ?? 0) !== 0) throw new Error(`HANDOVER_ACTIVE_PERMITS_NOT_REVOKED: count=${activeP?.c}`);
++           const runRow = db.prepare("SELECT run_ids_json FROM active_task WHERE task_id = ?").get(owner.taskId) as { run_ids_json?: string } | undefined;
++           return safeJson({
++             ok: true, prevRunId: payload.continueFromRun!.previousRunId, prevRunStatus: prevStatus,
++             expectedRevision: String(payload.continueFromRun!.expectedRevision), activePermits: 0,
++             priorRunIds: JSON.parse(String(runRow?.run_ids_json ?? "[]")),
++           });
++         } finally { db.close(); }
++       }));
++     }
++
++     
+
+ ❯ scripts/tests/r4-revision-advance-guard.test.mts:95:23
+     93|     const he = wf.indexOf("// 非新任务", hs);
+     94|     const hBody = wf.slice(hs, he);
+     95|     expect(hBody).not.toContain("spawnSync(");
+       |                       ^
+     96|     expect(hBody).toContain("spawn(");
+     97|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  23:07:56
+   Duration  1.20s (transform 188ms, setup 0ms, collect 382ms, tests 146ms, environment 0ms, prepare 180ms)
+

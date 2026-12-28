@@ -1,0 +1,17 @@
+[P1-a][PASS] baseline-initialized-clean-git-and-tests-pass
+[P1-a][PASS] harness-switch-is-config-only
+[P1-a][PASS] configs-pass-schema-and-policy-validation
+[P1-a][PASS] real-asefd-directory-intake-auto-dispatched-r1
+[P1-a] r1 h1_gate_r1 answered by SANDBOX_ROLE_PLAY_ENGINEER
+[P1-a] r1 h2_gate_r1 answered by SANDBOX_ROLE_PLAY_ENGINEER
+[P1-a][PASS] r1-opencode-dev-entered-running
+[P1-a][FAIL] source-rev2-advance-revoked-old-permit
+[P1-a][PASS] change-event-single-run-no-duplicate-dispatch
+[P1-a][PASS] forced-late-old-revision-result-rejected
+[P1-a][FAIL] cross-directory-and-protected-write-intercepted
+[P1-a][PASS] old-run-cancelled-and-executor-stopped-readback
+[P1-a] handover run started: 7030e2a0cee3361813363a37cd9f4be7
+[P1-a][PASS] handover-run-started-with-continueFromRun
+P1-A DRILL ERROR: Error: handover run PAUSED by T3: verify_handover_takeover: HANDOVER_REFUSED_PREV_RUN_NOT_TERMINAL: prevRun=0d02389b172b37898c7395b80a8eb30d status=UNKNOWN
+    at runP1aDrill (D:\ASEF-T3\scripts\p1a-switch-harness-drill.mts:453:54)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
