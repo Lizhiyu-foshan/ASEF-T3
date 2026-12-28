@@ -126,6 +126,8 @@ R4 用到三类配置 JSON（都放在你的实验目录，例如 `D:\work\t3-la
 
 ### 3.1 `task-main.config.json` 完整模板（开发用 Kimi、独立评审用 OpenCode）
 
+> **目录选址硬要求（实测教训）**：`t3home`、`workRoot`、`stateDir`、daemon `data_dir` 与目录来源 `root_ref` 请一律放在**宿主代码 git 仓库之外的独立目录**（例如临时目录下的独立实验台文件夹），**不要放在本仓库子目录（含 `sandboxes/`）内**——否则 T3 对你注册的 `spec/r*` 等项目目录跑 git 状态检查时会向上命中宿主仓库 `.git`，触发对宿主仓库全树（含大量嵌套克隆/依赖目录）的 git 扫描，拖慢甚至卡死 T3 步骤推进。
+
 ```json
 {
   "nodeExe": "C:/Program Files/nodejs/node.exe",

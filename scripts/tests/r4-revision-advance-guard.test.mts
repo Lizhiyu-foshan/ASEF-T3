@@ -75,6 +75,7 @@ describe("R4 运行中来源修订前进：原 Run 切换新基线与吸收新�
     expect(s).toBeGreaterThan(0);
     const body = wf.slice(s, e);
     expect(body).not.toContain("spawnSync(");
+    expect(body).toContain("Effect.promise(");
     expect(body).toContain("spawn(");
     expect(body).toContain("setTimeout(");
   });

@@ -302,6 +302,7 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
       const sh = t3.showRun(r1MainRunId);
       const devStep = (sh.steps ?? []).find((s: any) => s.kind === "agent" && String(s.name).startsWith("dev_t_") && s.status === "running");
       if (devStep) { r1InDevStep = String(devStep.name); r1DevThreadId = devStep.threadId ?? null; break; }
+      if (String(sh.run?.status) === "paused") throw new Error("r1 run PAUSED by T3: " + String(sh.run.detail).slice(0, 600));
       if (["completed", "cancelled", "failed", "stopped"].includes(String(sh.run?.status))) {
         throw new Error("r1 run reached terminal before dev running: " + JSON.stringify(sh.run));
       }
@@ -449,6 +450,7 @@ export async function runP1aDrill(opts: { workBase?: string; outDir?: string } =
         console.log(`[P1-a] run2 ${nm} answered by SANDBOX_ROLE_PLAY_ENGINEER`);
       }
       const sh = t3.showRun(handoverRunId);
+      if (String(sh.run?.status) === "paused") throw new Error("handover run PAUSED by T3: " + String(sh.run.detail).slice(0, 600));
       if (["completed", "failed", "cancelled", "stopped"].includes(String(sh.run?.status))) {
         run2Final = sh;
         break;

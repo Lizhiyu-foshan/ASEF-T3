@@ -1,0 +1,6 @@
+[P1-a][PASS] baseline-initialized-clean-git-and-tests-pass
+[P1-a][PASS] harness-switch-is-config-only
+[P1-a][PASS] configs-pass-schema-and-policy-validation
+[P1-a][PASS] real-asefd-directory-intake-auto-dispatched-r1
+P1-A DRILL ERROR: Error: r1 dev agent did not enter running within timeout
+    at runP1aDrill (D:\ASEF-T3\scripts\p1a-switch-harness-drill.mts:310:29)

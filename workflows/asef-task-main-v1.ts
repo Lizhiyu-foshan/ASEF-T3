@@ -176,7 +176,7 @@ function advanceIntakeReceipt(db: SqlDb, outboxId: string, bKey: string, targetS
 // ── T3 内步骤封装：程序步骤走 Effect.promise + 外部 node 子进程（避开 Effect.sync 与 T3 CLI 同步自锁） ──
 function runProgramStep(name: string, cmd: string, inputObj: unknown, cfg: any) {
   // 必须用异步 spawn：T3 Server 为单事件循环进程，在 Effect.promise 里用 spawnSync 会把整个 Server 卡死（曾导致 publish_spec 步骤写盘后永久 running）
-  return step(name, { returns: Schema.Unknown }, () => new Promise<any>((resolveP) => {
+  return step(name, { returns: Schema.Unknown }, Effect.promise(() => new Promise<any>((resolveP) => {
     let settled = false;
     const dir = path.join(String(cfg.workRoot), "program-io");
     const tag = name.replace(/[^A-Za-z0-9_-]/g, "_");
@@ -227,7 +227,7 @@ function runProgramStep(name: string, cmd: string, inputObj: unknown, cfg: any) 
     } catch (e: any) {
       finish({ ok: false, code: "PROGRAM_STEP_EXCEPTION", cmd, error: String(e?.stack ?? e) });
     }
-  }));
+  })));
 }
 
 function registerProjectStep(name: string, dirPath: string, cfg: any) {
