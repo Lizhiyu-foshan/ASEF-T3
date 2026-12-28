@@ -136,7 +136,10 @@ export async function startIsolatedT3(opts: StartIsolatedT3Options): Promise<Iso
       c.stdout?.on("data", (d: string) => { if (so.length < 16 * 1024 * 1024) so += d; });
       c.stderr?.on("data", (d: string) => { if (se.length < 4 * 1024 * 1024) se += d; });
       const timer = setTimeout(() => {
-        if (c.pid) spawn("taskkill", ["/PID", String(c.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+        if (c.pid) {
+          if (process.platform === "win32") spawn("taskkill", ["/PID", String(c.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+          else { try { c.kill("SIGKILL"); } catch { /* ignore */ } }
+        }
         finish({ status: -1, stdout: so, stderr: se + "\n[CLI_ASYNC_TIMEOUT killed tree]", timedOut: true });
       }, timeoutMs);
       c.on("error", (e) => finish({ status: -1, stdout: so, stderr: se + String(e) }));

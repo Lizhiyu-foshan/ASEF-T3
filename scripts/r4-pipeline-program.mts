@@ -122,6 +122,15 @@ function git(args: string[], cwd?: string): string {
   return (r.stdout || "").trim();
 }
 
+function killTree(pid?: number): void {
+  if (!pid) return;
+  if (process.platform === "win32") {
+    spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+  } else {
+    try { process.kill(-pid, "SIGKILL"); } catch { try { process.kill(pid, "SIGKILL"); } catch { /* ignore */ } }
+  }
+}
+
 export function repoSnapshot(dir: string): { head: string; porcelain: string } {
   return { head: git(["rev-parse", "HEAD"], dir), porcelain: git(["status", "--porcelain", "--untracked-files=all"], dir) };
 }
@@ -418,7 +427,7 @@ async function startSupModule(cwdDir: string, tag: string, candidateServer: NonN
       } catch { /* retry */ }
       await new Promise((r) => setTimeout(r, 200));
     }
-    if (!healthy && proc.pid) spawnSync("taskkill", ["/PID", String(proc.pid), "/T", "/F"], { stdio: "ignore" });
+    if (!healthy && proc.pid) killTree(proc.pid);
   }
   if (!healthy || !proc) {
     const errTail = existsSync(supErrFile) ? readFileSync(supErrFile, "utf8").slice(-800) : "";
@@ -429,7 +438,7 @@ async function startSupModule(cwdDir: string, tag: string, candidateServer: NonN
     try { await fetch(`http://127.0.0.1:${controlPort}/shutdown`, { method: "POST" }); } catch { /* ignore */ }
     const ts = Date.now();
     while (pRef.exitCode === null && Date.now() - ts < 8000) await new Promise((r) => setTimeout(r, 100));
-    if (pRef.exitCode === null && pRef.pid) spawnSync("taskkill", ["/PID", String(pRef.pid), "/T", "/F"], { stdio: "ignore" });
+    if (pRef.exitCode === null && pRef.pid) killTree(pRef.pid);
   };
   return { proc: pRef, controlPort, appPort, stop };
 }
@@ -803,7 +812,7 @@ export async function checkBaselineRed(input: {
     if (childSup) {
       try { await fetch(`http://127.0.0.1:${controlPort}/shutdown`, { method: "POST" }); } catch { /* ignore */ }
       await new Promise((r) => setTimeout(r, 1200));
-      if (childSup.exitCode === null && childSup.pid) spawnSync("taskkill", ["/PID", String(childSup.pid), "/T", "/F"], { stdio: "ignore" });
+      if (childSup.exitCode === null && childSup.pid) killTree(childSup.pid);
     }
     try { rmSync(input.workDir, { recursive: true, force: true, maxRetries: 5 }); } catch { /* ignore */ }
   }

@@ -33,13 +33,34 @@ async function freePort(): Promise<number> {
   });
 }
 
+// 跨平台强杀进程树：Windows 用 taskkill /T /F，POSIX 用进程组 SIGKILL（spawn 须配 detached: process.platform !== "win32"）
+function killTree(pid?: number): void {
+  if (!pid) return;
+  if (process.platform === "win32") {
+    spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+  } else {
+    try { process.kill(-pid, "SIGKILL"); } catch { try { process.kill(pid, "SIGKILL"); } catch { /* ignore */ } }
+  }
+}
+
 // 通用监督器：负责拉起/杀掉目标 app 子进程，并向生成测试暴露 POST /restart 用于真实进程重启测试
 async function startSupervisor(appEntry: string, mutant: string, appPort: number) {
   let child: ChildProcess | null = null;
+  const stopChild = async () => {
+    killTree(child?.pid);
+    // 必须等旧进程真正退出且端口关闭，防止连到残留旧进程造成假重启
+    const t0 = Date.now();
+    while (Date.now() - t0 < 8000) {
+      if (!(await tcpUp(appPort))) break;
+      await sleep(100);
+    }
+    await sleep(150);
+  };
   const startChild = async () => {
-    child = spawn(process.execPath, [appEntry, String(appPort), mutant], { stdio: "ignore", windowsHide: true });
+    child = spawn(process.execPath, [appEntry, String(appPort), mutant], { stdio: "ignore", windowsHide: true, detached: process.platform !== "win32" });
     const t0 = Date.now();
     while (Date.now() - t0 < 15000) {
+      if (child.exitCode !== null) throw new Error("app child exited before listening, code=" + child.exitCode);
       if (await tcpUp(appPort)) return;
       await sleep(80);
     }
@@ -48,8 +69,7 @@ async function startSupervisor(appEntry: string, mutant: string, appPort: number
   await startChild();
   const sup = http.createServer(async (req, res) => {
     if (req.method === "POST" && req.url === "/restart") {
-      if (child?.pid) spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
-      await sleep(250);
+      await stopChild();
       await startChild();
       res.writeHead(200, { "content-type": "application/json" });
       res.end(JSON.stringify({ restarted: true }));
@@ -62,8 +82,7 @@ async function startSupervisor(appEntry: string, mutant: string, appPort: number
   return {
     supUrl: `http://127.0.0.1:${supPort}`,
     async close() {
-      if (child?.pid) spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
-      await sleep(200);
+      await stopChild();
       sup.closeAllConnections?.();
       await new Promise<void>((r) => sup.close(() => r()));
     },
@@ -156,7 +175,7 @@ function runNodeTestFile(testFile: string, baseUrl: string, hooksModulePath?: st
     child.stdout?.on("data", (c) => { out += c.toString("utf8"); });
     child.stderr?.on("data", (c) => { out += c.toString("utf8"); });
     const timer = setTimeout(() => {
-      if (child.pid) spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+      killTree(child.pid);
       rejectP(new Error("node --test timed out: " + out.slice(-1500)));
     }, 60000);
     child.on("exit", (code) => {

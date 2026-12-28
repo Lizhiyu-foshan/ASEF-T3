@@ -1188,7 +1188,7 @@ export default workflow(
             ].filter(Boolean).join("\n\n");
             const providerRule = String(modelCfg.providerInstance ?? "").includes("opencode")
               ? "【本 Harness 执行硬限制】当前为 OpenCode 执行档，shell 命令会触发人工审批卡死——**严禁调用任何 shell/命令执行工具**（不要运行 node --check、npm、dir、git 等任何命令）！只用文件编辑工具编写完整自洽的代码，仔细自查语法与逻辑后按下方提交指引返回结果。真实测试由独立验证器运行。"
-              : "【自测纪律】你可以在 cwd 内运行快速的 shell 自测（注意 shell 审批若出现请改用纯文件检查），但**严禁在前台启动不自动退出的服务器进程**（自测起服务必须后台启动且测试完立即杀掉并清理残留 data/ 文件，只保留 writePaths 内源码改动）；若不想自测也可直接写完代码提交。";
+              : "【提交前自测硬要求（务必执行，严禁跳过直接交代码）】你当前档位允许运行 shell。盲写代码极易出现函数实参/形参传错（例如把对象当 ID 字符串传）、路由拼错、字段名不一致导致 404/400。请严格按这三步自测后再结束：\n1）用你的文件写入工具，把自测脚本写到 " + "src/_smoke.cjs" + "（纯 Node 内置 http/assert/child_process，用 child_process.spawn(process.execPath, ['src/server.js'], { env: {...process.env, PORT: '41987'}, stdio: 'ignore' }) 在后台起服务，等待约 800ms 后用 fetch('http://127.0.0.1:41987/...') 按上方【已批准 AC】逐条调用主要接口断言状态码和关键字段——特别注意覆盖：建档幂等、上下文消息追加与去重、详情按序返回 messages/attachments、附件上传下载 fileSize 等于真实字节数、合并与拆分后查询新/旧档案详情（合并与拆分后也要验证 GET 详情与追加消息返回 200 而非 404！）、错误码 400/404）；脚本 finally 里 child.kill() 并用 process.exit(0/1) 退出。\n2）用 shell 工具运行 `node src/_smoke.cjs`；只要报错非 0，立即读源码找出原因修改业务代码，再重跑该命令，直到 exit 0 全过。\n3）用 shell 工具执行 `node -e \"require('fs').unlinkSync('src/_smoke.cjs')\"` 删除自测脚本，并确认你启动的后台 node 子进程都已退出、自测产生的本地持久化数据文件已清理（只保留 writePaths 内的正式业务源码），再按下方指引结束回复。";
             const primaryBrief = briefWithSubmissionFor(String(modelCfg.providerInstance), baseBrief + "\n\n" + providerRule, "summaryText");
             const primaryEffect = agent.try(`dev_t_${t.taskId}_r${round}_a${attempt}_w${wi}_p${k}`, {
               project: workspaces![t.taskId]!,
