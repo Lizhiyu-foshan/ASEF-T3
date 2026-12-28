@@ -1,0 +1,29 @@
+{
+  "kind": "R4_PHYSICAL_KILL_RESTART_VERIFICATION_V2",
+  "runId": "7ea054dfdfbd3adba6c57c91418056e5",
+  "recordedAtUtc": "2026-12-28T17:07:07.093Z",
+  "devStepAtKill": {
+    "name": "dev_t_t1-core_r1_a1_w0_p0",
+    "status": "running"
+  },
+  "oldServePid": 24164,
+  "newServePid": 27824,
+  "killCommand": "taskkill /PID 24164 /T /F",
+  "killExitCode": 0,
+  "processTreeDeadConfirmed": true,
+  "tcpPortDownConfirmed": true,
+  "downtimeMs": 15739,
+  "sameBaseDir": true,
+  "samePort": 21662,
+  "restartReady": true,
+  "sameRunIdPresent": true,
+  "sameIdempotencyKeySingleRun": true,
+  "totalRunsUnchangedNoDuplicateDispatch": true,
+  "runsBeforeCount": 4,
+  "runsAfterCount": 4,
+  "outboxCountUnchangedDuringOutageAndAfter": true,
+  "postRestartWindowRunStatus": "running",
+  "postRestartWindowRunDetail": null,
+  "postRestartRunActive": true,
+  "allPhysicalRecoveryChecksPass": true
+}
