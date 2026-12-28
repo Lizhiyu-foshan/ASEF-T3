@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-27T18:29:05.381Z",
+  "steps": {
+    "view1ConfigSaved": {
+      "noticeText": "配置已保存并写入持久层",
+      "pass": true
+    },
+    "gateOpenedWithParityOptions": {
+      "decisionId": "GATE-20261227-056ffa340f",
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "pass": true
+    },
+    "chatApprovalBlockedInUi": {
+      "chatNote": "提示：聊天中的批准话术已被拦截——仅正式签署卡 approve 生效（本门状态未变）。",
+      "gateCardSnippet": "H1 H1 设备借用规则确认 PENDING\nID: GATE-20261227-056ffa340f · options: approve / reject\n修改意见（选 reject 时填写；不填则挂起等待修改意见）\napprovereject",
+      "pass": true
+    },
+    "rejectWithoutNotesSuspendedInUi": {
+      "cardText": "H1 H1 设备借用规则确认 SUSPENDED_AWAITING_REVISION_NOTES\nID: GATE-20261227-056ffa340f · options: approve / reject\n修改意见（选 reject 时填写；不填则挂起等待修改意见）\napprovereject",
+      "pass": true
+    },
+    "rejectWithNotesRevisedAndReopenedInUi": {
+      "revisedCardText": "H1 H1 设计修订后重审 PENDING\nID: GATE-20261227-8b3d9b8f35-REV1 · options: approve / reject\n修改意见（选 reject 时填写；不填则挂起等待修改意见）\napprovereject",
+      "pass": true
+    },
+    "approveRevisedGateInUi": {
+      "cardText": "H1 H1 设计修订后重审 DECIDED_SYNCED · approve\nID: GATE-20261227-8b3d9b8f35-REV1 · options: approve / reject\n修改意见（选 reject 时填写；不填则挂起等待修改意见）\napprovereject",
+      "pass": true
+    },
+    "pauseShownUnconfirmedWhileExecutorStillWriting": {
+      "cardText": "run-live-pause-1 · 任务 task-live-1\n执行角色/模型: kimi-code / kimi-for-coding · 写域: [\"src/**\"]\n状态：暂停未确认（执行端尚未确认停写）\n请求暂停刷新停写读回请求取消\n逐 AC 证据链\nAC\tcheck_id\tsuite_digest\tcandidate_sha\tresult_id\nAC-RSV-2\tb-protected\tsha256:aaaaaaaaa…\tbbbbbbbbbbbb\tres-live-1",
+      "pass": true
+    },
+    "pauseShownConfirmedAfterExecutorStoppedWriting": {
+      "cardText": "run-live-pause-1 · 任务 task-live-1\n执行角色/模型: kimi-code / kimi-for-coding · 写域: [\"src/**\"]\n状态：已暂停（已读回确认停写）\n请求暂停刷新停写读回请求取消\n逐 AC 证据链\nAC\tcheck_id\tsuite_digest\tcandidate_sha\tresult_id\nAC-RSV-2\tb-protected\tsha256:aaaaaaaaa…\tbbbbbbbbbbbb\tres-live-1",
+      "pass": true
+    },
+    "consoleOsProcessKilledAndPersistedStateRestored": {
+      "oldPid": 19704,
+      "killedHardWithTaskkillF": true,
+      "oldChildExitCode": 1,
+      "newPid": 19768,
+      "newPort": 51956,
+      "reviewHasRevisedApprove": true,
+      "reviewHasChatHistory": true,
+      "runsHasPausedConfirmedAfterRestart": true,
+      "pass": true
+    }
+  },
+  "screenshots": {
+    "view1Config": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R6\\view1-config.png",
+    "view2RejectSuspended": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R6\\view2-review-reject-suspended.png",
+    "view2AfterReviseApprove": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R6\\view2-after-revise-approve.png",
+    "view3PauseUnconfirmed": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R6\\view3-pause-unconfirmed.png",
+    "view3PauseConfirmed": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R6\\view3-pause-confirmed.png",
+    "view3AfterProcessRestart": "D:\\ASEF-T3\\reports\\GapFix-20261228\\R6\\view3-runs-after-os-restart.png"
+  },
+  "allPass": true
+}

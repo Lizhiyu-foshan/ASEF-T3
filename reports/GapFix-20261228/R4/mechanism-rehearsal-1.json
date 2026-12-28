@@ -1,0 +1,366 @@
+{
+  "generatedAtUtc": "2026-12-28T01:20:43.062Z",
+  "evidenceKind": "MECHANISM_REHEARSAL_SANDBOX_ROLE_PLAY_GATES_NOT_USER_SIGNOFF",
+  "countsTowardUserSignedR4Completion": false,
+  "userSignedStatement": "本报告所有 ask/门答案均由 r4-sandbox-actor 在 scenario=MECHANISM_TEST 下以 signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER 投递（isUserPersonalSignature=false），绝不冒充用户亲签。",
+  "elapsedSec": 1352,
+  "mainRunId": "3955f0c945d2d1535c8d31a3bb9c5042",
+  "runStatus": "waiting",
+  "runResult": null,
+  "runDetail": null,
+  "steps": [
+    {
+      "name": "load_main_config",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "load_persisted_event",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "resolve_business_owner",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "init_run_dirs",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "register_role_workspace",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "initial_business_state",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "snapshot_source_before",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prepare_baseline_ref",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clarify_r0_routes",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clarify_r0_a0",
+      "kind": "agent",
+      "status": "failed",
+      "detail": "the agent could not be started: Could not start the thread: Thread launch workflow:21ad6504941049d268af542d51f90aade7e3c35929c26afbb149a7695bfe543c failed during create-thread.",
+      "threadId": null
+    },
+    {
+      "name": "after_clarify_state",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prep_design_dirs_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "design_routes_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "design_r1_try0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "inspect_spec_r1_k0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "publish_spec_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_design_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "pre_h1_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "h1_gate_r1",
+      "kind": "ask",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_h1_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "check_rev_after_h1_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "post_h1_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prep_test_dirs_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "test_r1_try0_routes",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "test_r1_try0_a0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "build_suite_r1_t0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "baseline_red_r1_t0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "freeze_contract_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "pre_h2_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "h2_gate_r1",
+      "kind": "ask",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_h2_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "post_h2_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "parallel_plan_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prep_workspaces_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reg_task_proj_r1_a1_1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "grant_permit_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "dev_start_state_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "dev_t_t1-core_r1_a1_w0_p0",
+      "kind": "agent",
+      "status": "running",
+      "detail": null,
+      "threadId": null
+    }
+  ],
+  "inboxState": {
+    "outbox": [
+      {
+        "outbox_id": "notify:38a31c3d4d54bd32530b714113494cf284c3baf5bfdf27df3a7d1d024196d033",
+        "status": "SENT",
+        "run_id": "3955f0c945d2d1535c8d31a3bb9c5042",
+        "created_at": "2026-12-28T00:58:29.474Z",
+        "updated_at": "2026-12-28T00:58:32.145Z"
+      }
+    ],
+    "businessReceipts": [
+      {
+        "outbox_id": "notify:38a31c3d4d54bd32530b714113494cf284c3baf5bfdf27df3a7d1d024196d033",
+        "business_key": "[\"mechanism-rehearsal-p1\",\"biz\",\"bk:BK-MECH-01\"]",
+        "stage": "BUSINESS_CONSUMED",
+        "run_id": "3955f0c945d2d1535c8d31a3bb9c5042",
+        "detail_json": "{\"consumptionKind\":\"NEW_TASK_CLAIMED\",\"taskId\":\"task-1c4d2720ebde7a85\",\"code\":\"DEV_RUNNING\",\"runWorkRoot\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech-uHzQfj\\\\r4-work\\\\runs\\\\task-1c4d2720ebde7a85-141a275d\",\"deliveryTarget\":\"EXPORT_ONLY\",\"lastStateUpdateUtc\":\"2026-12-28T01:10:47.949Z\",\"clarifyCount\":0,\"packageHash\":\"sha256:1274e163dc20e30716f9be143e850118e3b2a3b07fff9199044b4bd495050659\",\"summaryMdPath\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech-uHzQfj\\\\r4-work\\\\runs\\\\task-1c4d2720ebde7a85-141a275d\\\\spec\\\\r1\\\\spec-review.md\",\"h1ApprovalRef\":\"t3-ask:h1_gate_r1:sha256:1274e163dc20e3071\",\"contractHash\":\"sha256:823703128751ed7ab730bc843fae733eab209fd99bcdd68a3bbad2523f77b1d1\",\"protectedDigest\":\"sha256:cde14926774fcb2c6202ec0578ff49e4af7e99e2cae428ba566f447f4cb4ba42\",\"round\":1,\"attempt\":1,\"permitId\":\"permit-c106b3e2d203d824\",\"parallelMode\":\"serial\",\"parallelFallbackReason\":\"parallel.mode=serial in config\",\"harness\":\"opencode\",\"model\":\"opencode/glm-5.3-flash\",\"writePaths\":[\"src\"]}",
+        "updated_at": "2026-12-28T01:10:47.949Z"
+      }
+    ],
+    "activeTasks": [
+      {
+        "business_key": "[\"mechanism-rehearsal-p1\",\"biz\",\"bk:BK-MECH-01\"]",
+        "task_id": "task-1c4d2720ebde7a85",
+        "current_revision": "1",
+        "state": "ACTIVE",
+        "updated_at": "2026-12-28T01:10:47.949Z"
+      }
+    ],
+    "taskSourceRefs": [
+      {
+        "task_id": "task-1c4d2720ebde7a85",
+        "source_instance": "dir:approved-docs",
+        "object_id": "dir:stationery-prd.md",
+        "current_revision": "1"
+      }
+    ],
+    "writePermits": [
+      {
+        "permit_id": "permit-c106b3e2d203d824",
+        "business_key": "[\"mechanism-rehearsal-p1\",\"biz\",\"bk:BK-MECH-01\"]",
+        "revision": "1",
+        "active_attempt_id": "attempt-r1-a1-b752890e",
+        "granted_at_ms": 1798420247190,
+        "revoked_at_ms": null,
+        "revoke_reason": null
+      }
+    ],
+    "permitRevocations": []
+  },
+  "consoleSnapshot": {
+    "runsCount": 1,
+    "runs": [
+      {
+        "runId": "task-1c4d2720ebde7a85",
+        "taskId": "task-1c4d2720ebde7a85",
+        "harness": "opencode",
+        "model": "opencode/glm-5.3-flash",
+        "writeScope": [
+          "src"
+        ],
+        "dependencies": [],
+        "budget": {
+          "used": 0,
+          "limit": 0
+        },
+        "stage": "DEV_RUNNING",
+        "pauseState": "NONE",
+        "pauseDetail": "DEV_RUNNING | C:\\Users\\home\\AppData\\Local\\Temp\\r4mech-uHzQfj\\r4-work\\runs\\task-1c4d2720ebde7a85-141a275d\\spec\\r1\\spec-review.md",
+        "acEvidence": [
+          {
+            "acId": "contract-binding",
+            "contractHash": "sha256:823703128751ed7ab730bc843fae733eab209fd99bcdd68a3bbad2523f77b1d1",
+            "protectedDigest": "sha256:cde14926774fcb2c6202ec0578ff49e4af7e99e2cae428ba566f447f4cb4ba42",
+            "candidateSha": null
+          }
+        ],
+        "deliveryReadback": null,
+        "updatedAt": "2026-12-28T01:10:58.367Z"
+      }
+    ],
+    "proposalsCount": 2,
+    "gatesCount": 2
+  },
+  "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech-uHzQfj\\t3home\\sandbox-actor-audit.jsonl",
+  "isolatedBaseDir": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech-uHzQfj",
+  "labBaseDir": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech-uHzQfj"
+}

@@ -1,0 +1,21 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-lab-env.test.mts (1 test | 1 failed) 5189ms
+   × r4-lab-env 隔离 T3 生命周期管理 > 隔离目录启动→就绪→startWorkflow 幂等 key→restart 后同一 baseDir 状态保留且进程更换→stop 只停本实例 5187ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-lab-env.test.mts > r4-lab-env 隔离 T3 生命周期管理 > 隔离目录启动→就绪→startWorkflow 幂等 key→restart 后同一 baseDir 状态保留且进程更换→stop 只停本实例
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:44:04
+   Duration  6.03s (transform 84ms, setup 0ms, collect 148ms, tests 5.19s, environment 0ms, prepare 226ms)
+

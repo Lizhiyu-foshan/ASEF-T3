@@ -1,0 +1,166 @@
+{
+  "goal": "提供一个内部办公文具申领登记的最小 HTTP 接口服务：可创建申领单、按申请人查询、按 ID 查询单个申领单，并对 pending 状态的申领单执行批准/驳回，数据持久化到本地文件，服务重启后数据与状态完整保留。",
+  "objective": "实现入口 src/server.js、监听 process.env.PORT 的 HTTP 服务，围绕 /api/requisitions 暴露 5 个接口，状态机固定为 pending -> approved 或 pending -> rejected，非法参数 400、ID 不存在 404、重复审批 409，全部数据写入服务运行目录下的持久化文件。",
+  "non_goals": [
+    "不实现登录、鉴权、权限或任何用户体系",
+    "不实现任何前端页面或静态资源",
+    "不实现库存扣减、库存查询或任何库存联动",
+    "不实现删除、修改（编辑）、撤销申领单的接口",
+    "不实现审批人记录、审批意见、通知、导出报表等附加功能",
+    "不引入数据库，只使用本地文件持久化"
+  ],
+  "constraints": [
+    "入口文件必须为 src/server.js，必须监听 process.env.PORT",
+    "数据必须写入服务运行目录下的文件（如 data/requisitions.json），服务重启后数据与状态完整保留",
+    "创建申领单的请求体仅接受 item（非空字符串）、qty（大于 0 的整数）、applicant（非空字符串），其余情况返回 400",
+    "approve/reject 的请求体可选且忽略其内容，只校验 ID 与单据状态",
+    "GET /api/requisitions 忽略未定义的查询参数（如 ?status=xxx），仅支持 ?applicant=xxx 过滤",
+    "只有 pending 状态可以审批；对 approved 或 rejected 的单据再次审批返回 409",
+    "参数非法返回 400，ID 不存在返回 404，重复审批返回 409",
+    "错误响应统一为 JSON 对象，形如 {\"error\":\"<说明文字>\"}"
+  ],
+  "apiRoutes": [
+    "POST /api/requisitions",
+    "GET /api/requisitions",
+    "GET /api/requisitions/:id",
+    "POST /api/requisitions/:id/approve",
+    "POST /api/requisitions/:id/reject"
+  ],
+  "apiContract": {
+    "common": {
+      "idRules": "id 为服务端生成的唯一字符串（建议自增整数转字符串或 uuid 均可），同一 id 必须稳定且重启后不变",
+      "statusEnum": ["pending", "approved", "rejected"],
+      "requisitionObject": {
+        "id": "string（服务端生成，唯一）",
+        "item": "string（创建时请求体的 item 原样返回）",
+        "qty": "number（创建时请求体的 qty 原样返回，整数）",
+        "applicant": "string（创建时请求体的 applicant 原样返回）",
+        "status": "string，只允许 pending | approved | rejected"
+      },
+      "errorBody": "{\"error\":\"<说明文字>\"}，所有 400/404/409 均返回该结构",
+      "bodyEncoding": "全部接口请求与响应为 JSON（Content-Type: application/json）"
+    },
+    "POST /api/requisitions": {
+      "method": "POST",
+      "path": "/api/requisitions",
+      "request": {
+        "body": {
+          "item": "非空字符串（必填，空串/缺失/非字符串返回 400）",
+          "qty": "大于 0 的整数（必填，0/负数/小数/缺失/非数字返回 400）",
+          "applicant": "非空字符串（必填，空串/缺失/非字符串返回 400）"
+        }
+      },
+      "successStatus": 201,
+      "successResponse": {
+        "sample": {
+          "requisition": {
+            "id": "1",
+            "item": "A4 打印纸",
+            "qty": 3,
+            "applicant": "张三",
+            "status": "pending"
+          }
+        },
+        "shape": "单层平铺包裹对象 {\"requisition\":{...}}，内层字段固定为 id/item/qty/applicant/status 五个键",
+        "notes": "创建后 status 固定为 pending"
+      },
+      "errorResponses": [
+        "400: {\"error\":\"invalid body: item, qty, applicant are required and must be a non-empty string / positive integer / non-empty string\"}（item 或 applicant 为空串/缺失/非字符串，或 qty 不是大于 0 的整数）"
+      ]
+    },
+    "GET /api/requisitions": {
+      "method": "GET",
+      "path": "/api/requisitions",
+      "request": {
+        "query": {
+          "applicant": "可选，按 applicant 精确匹配过滤",
+          "others": "任何未定义的查询参数（如 ?status=xxx）一律忽略，不影响结果也不报错"
+        }
+      },
+      "successStatus": 200,
+      "successResponse": {
+        "sample": {
+          "requisitions": [
+            {
+              "id": "1",
+              "item": "A4 打印纸",
+              "qty": 3,
+              "applicant": "张三",
+              "status": "pending"
+            }
+          ]
+        },
+        "shape": "{\"requisitions\":[<requisitionObject>, ...]}，数组字段名固定为 requisitions；无匹配时返回 {\"requisitions\":[]}；不带 ?applicant 时返回全部申领单"
+      },
+      "errorResponses": []
+    },
+    "GET /api/requisitions/:id": {
+      "method": "GET",
+      "path": "/api/requisitions/:id",
+      "successStatus": 200,
+      "successResponse": {
+        "sample": {
+          "requisition": {
+            "id": "1",
+            "item": "A4 打印纸",
+            "qty": 3,
+            "applicant": "张三",
+            "status": "pending"
+          }
+        },
+        "shape": "单层平铺包裹对象 {\"requisition\":{...}}，与创建接口响应同构"
+      },
+      "errorResponses": [
+        "404: {\"error\":\"requisition not found\"}（id 不存在）"
+      ]
+    },
+    "POST /api/requisitions/:id/approve": {
+      "method": "POST",
+      "path": "/api/requisitions/:id/approve",
+      "request": {
+        "body": "可选且忽略其内容（带不带 body、带任何字段均不校验、不影响结果），只校验 ID 与单据状态"
+      },
+      "successStatus": 200,
+      "successResponse": {
+        "sample": {
+          "requisition": {
+            "id": "1",
+            "item": "A4 打印纸",
+            "qty": 3,
+            "applicant": "张三",
+            "status": "approved"
+          }
+        },
+        "shape": "返回审批后的最新单据 {\"requisition\":{...}}，status 变为 approved 并持久化"
+      },
+      "errorResponses": [
+        "404: {\"error\":\"requisition not found\"}（id 不存在）",
+        "409: {\"error\":\"requisition already decided\"}（当前 status 为 approved 或 rejected 时再次审批）"
+      ]
+    },
+    "POST /api/requisitions/:id/reject": {
+      "method": "POST",
+      "path": "/api/requisitions/:id/reject",
+      "request": {
+        "body": "可选且忽略其内容（带不带 body、带任何字段均不校验、不影响结果），只校验 ID 与单据状态"
+      },
+      "successStatus": 200,
+      "successResponse": {
+        "sample": {
+          "requisition": {
+            "id": "1",
+            "item": "A4 打印纸",
+            "qty": 3,
+            "applicant": "张三",
+            "status": "rejected"
+          }
+        },
+        "shape": "返回审批后的最新单据 {\"requisition\":{...}}，status 变为 rejected 并持久化"
+      },
+      "errorResponses": [
+        "404: {\"error\":\"requisition not found\"}（id 不存在）",
+        "409: {\"error\":\"requisition already decided\"}（当前 status 为 approved 或 rejected 时再次审批）"
+      ]
+    }
+  }
+}

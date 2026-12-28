@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "taskId": "t1-core",
+      "title": "实现申领登记 HTTP 服务与文件持久化",
+      "writePaths": ["src"],
+      "brief": "在 src/server.js 实现入口并监听 process.env.PORT（0.0.0.0 或默认 host），全部接口与持久化放在 src 下完成（如 src/server.js、src/store.js，均在同一写域内）。\n1) 数据模型：申领单对象固定五字段 { id: string(服务端生成唯一,如自增或 uuid), item: string, qty: number(整数), applicant: string, status: string，只允许 pending|approved|rejected }。\n2) 持久化：写服务运行目录下的文件（如 <运行目录>/data/requisitions.json），启动时若文件存在则加载并保持 id 与 status 不变；每次创建/审批后同步写回文件，保证重启后数据与状态完整保留。\n3) 接口契约（与 spec.apiContract 完全一致，成功响应统一包一层，错误统一 {\"error\":\"<说明文字>\"}）：\n- POST /api/requisitions：请求体 {item,qty,applicant}；item 与 applicant 必须为非空字符串、qty 必须为大于 0 的整数，否则 400 {\"error\":\"invalid body: ...\"}；成功创建后 status=\"pending\"，返回 201 {\"requisition\":{\"id\":\"1\",\"item\":\"A4 打印纸\",\"qty\":3,\"applicant\":\"张三\",\"status\":\"pending\"}}。\n- GET /api/requisitions：返回 200 {\"requisitions\":[{...五字段对象},...]}；仅支持 ?applicant=xxx 精确过滤，未定义的查询参数（如 ?status=）一律忽略；无匹配时返回 {\"requisitions\":[]}。\n- GET /api/requisitions/:id：存在返回 200 {\"requisition\":{...}}；不存在返回 404 {\"error\":\"requisition not found\"}。\n- POST /api/requisitions/:id/approve：请求体可选且忽略其内容；仅当当前 status=\"pending\" 时执行，status 置为 \"approved\"，返回 200 {\"requisition\":{...新对象}}；id 不存在 404 {\"error\":\"requisition not found\"}；status 已是 approved 或 rejected 时返回 409 {\"error\":\"requisition already decided\"}。\n- POST /api/requisitions/:id/reject：同 approve 逻辑，status 置为 \"rejected\"；404/409 规则与 approve 完全相同。\n4) 不实现登录/前端/库存扣减/删除或编辑接口；不需要任何测试代码。所有 JSON 请求响应 Content-Type 为 application/json。",
+      "dependsOn": [],
+      "role": "implementer"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/gateway/tests/gateway.test.ts (17 tests) 18ms
+ ✓ packages/gateway/tests/u01-console-contract.test.ts (10 tests) 503ms
+   ✓ U01-D 暂停/取消不谎报已停止＋HTTP 回环绑定 > HTTP 服务只绑 127.0.0.1，真实 fetch 携带会话可访问、未带 token 401 486ms
+
+ Test Files  2 passed (2)
+      Tests  27 passed (27)
+   Start at  02:19:53
+   Duration  1.51s (transform 221ms, setup 0ms, collect 391ms, tests 521ms, environment 1ms, prepare 435ms)
+

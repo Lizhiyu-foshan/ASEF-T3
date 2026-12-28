@@ -1,0 +1,3 @@
+DEBUG after open gate click -> notice:  gatesCount: 0 activeView: view
+Error: gate not found in review list after openNewGate: notice= gates=[]
+    at main (D:\ASEF-T3\scripts\r6-console-browser-e2e.mts:189:20)

@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "taskId": "t1-core",
+      "title": "实现申领登记 HTTP 接口服务与文件持久化",
+      "writePaths": ["src"],
+      "brief": "在 src/server.js 实现最小 HTTP 服务（可用 Node 原生 http 模块或轻量路由，不引入前端），监听 process.env.PORT（未设置默认 3000）。数据文件写入进程运行目录下（如 data/requisitions.json），启动时加载，若文件不存在则初始化为空并沿用已保存的最大 id 作为自增计数器，保证重启后 id、status 完整保留不回退。接口契约（与 spec.apiContract 完全一致，响应 Content-Type: application/json）：1) POST /api/requisitions：body {item,qty,applicant}，item/applicant 必须为去空白后非空的字符串，qty 必须为 >0 的整数，非法返回 400 {\"error\":\"参数非法\"}，多余字段忽略；成功返回 201，平铺对象 {\"id\":<自增整数从1开始>,\"item\":...,\"qty\":...,\"applicant\":...,\"status\":\"pending\"}。2) GET /api/requisitions：可选 ?applicant=xxx 精确过滤，返回 200 {\"items\":[<申领单平铺对象>...]}，数组字段名固定为 items，无匹配时 items 为空数组。3) GET /api/requisitions/:id：:id 非数字返回 400 {\"error\":\"参数非法\"}，存在返回 200 平铺对象，不存在返回 404 {\"error\":\"申领单不存在\"}。4) POST /api/requisitions/:id/approve 与 POST /api/requisitions/:id/reject：忽略任何请求体（空 body 或含多余字段均直接执行），:id 非数字 400，不存在 404 {\"error\":\"申领单不存在\"}；仅 status==\"pending\" 可审批，成功将 status 变为 \"approved\"（approve）或 \"rejected\"（reject）并返回 200 平铺对象；若 status 已是 \"approved\" 或 \"rejected\" 再次审批返回 409 {\"error\":\"申领单已审批\"}。状态枚举仅 pending/approved/rejected。持久化须在每次写操作后同步落盘，服务重启后数据与状态完整保留。不做登录鉴权、前端页面、库存扣减、删除或编辑接口。",
+      "dependsOn": [],
+      "role": "implementer"
+    }
+  ]
+}

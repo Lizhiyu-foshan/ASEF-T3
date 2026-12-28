@@ -1,0 +1,51 @@
+{
+  "updatedAtUtc": "2026-12-28T04:07:41.942Z",
+  "elapsedSec": 644,
+  "mainRunId": "39d48507ce74c6ca6d8eca9466fedf59",
+  "runStatus": "completed",
+  "runDetail": null,
+  "recentSteps": [
+    {
+      "name": "write_delivery_summary_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "delivered_state_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "rec_export_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "h3_gate_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "rec_h3_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "accepted_state_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "journal_audit_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "write_acceptance_record_r1",
+      "status": "completed",
+      "detail": null
+    }
+  ],
+  "answeredCount": 5,
+  "sandboxRolePlay": true
+}

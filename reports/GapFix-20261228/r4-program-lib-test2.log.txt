@@ -1,0 +1,34 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 149966ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 149964ms
+     → {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-88e45076d6eb0ab245f0efde49c50eab5a8331d3 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-19e6bf19d99bff4dc081528b1c22e8400a8ed15e status=FAIL exitCode=1","RESULT_NOT_PASS: result res-e5cfa4430e68bd3b8c3513cfbcddf8163133701c status=FAIL exitCode=1","RESULT_NOT_PASS: result res-5c682f74cd434cf6bd76ee2acb4edeb7097fdc4c status=FAIL exitCode=1"],"mutants":[{"name":"m1-overlap-removed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m2-cancel-not-freed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m3-restart-volatile","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m4-init-503","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]}]}: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+AssertionError: {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-88e45076d6eb0ab245f0efde49c50eab5a8331d3 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-19e6bf19d99bff4dc081528b1c22e8400a8ed15e status=FAIL exitCode=1","RESULT_NOT_PASS: result res-e5cfa4430e68bd3b8c3513cfbcddf8163133701c status=FAIL exitCode=1","RESULT_NOT_PASS: result res-5c682f74cd434cf6bd76ee2acb4edeb7097fdc4c status=FAIL exitCode=1"],"mutants":[{"name":"m1-overlap-removed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m2-cancel-not-freed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m3-restart-volatile","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m4-init-503","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空","rsvB-overlap 同设备重叠并发预约只成一个","rsvC-cancel 取消后可重订且ID不同","rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]}]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ scripts/tests/r4-program-lib.test.mts:174:113
+    172|     });
+    173| 
+    174|     expect(ver.ok, JSON.stringify({ errors: ver.errors, acErrors: ver.…
+       |                                                                                                                 ^
+    175|     expect(ver.candidateSha).toMatch(/^[0-9a-f]{40}$/);
+    176|     expect(ver.checksAllPass).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:33:52
+   Duration  151.03s (transform 187ms, setup 0ms, collect 376ms, tests 149.97s, environment 0ms, prepare 229ms)
+

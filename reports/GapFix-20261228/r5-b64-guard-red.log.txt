@@ -1,0 +1,11 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/testgen/tests/r5-base64-filesize-guard.test.ts (1 test) 13ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:17:49
+   Duration  1.55s (transform 361ms, setup 0ms, collect 391ms, tests 13ms, environment 0ms, prepare 494ms)
+

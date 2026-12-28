@@ -1,0 +1,165 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/testgen/tests/m805-contract.test.ts (6 tests) 11ms
+ ✓ packages/testgen/tests/s02-semantic-contract.test.ts (12 tests) 19ms
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts (14 tests | 2 failed) 94865ms
+   × R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 92118ms
+     → TAP version 13
+# Subtest: rsv-init 初始空预约列表查询成功
+ok 1 - rsv-init 初始空预约列表查询成功
+  ---
+  duration_ms: 116.5903
+  type: 'test'
+  ...
+# Subtest: rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+ok 2 - rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+  ---
+  duration_ms: 60.4244
+  type: 'test'
+  ...
+# Subtest: rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+ok 3 - rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+  ---
+  duration_ms: 42.2297
+  type: 'test'
+  ...
+
+: expected null to be +0 // Object.is equality
+   × R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 2569ms
+     →  Subtest: loan-no-stock 库存为 0 时再借必须拒绝（409）
+not ok 2 - loan-no-stock 库存为 0 时再借必须拒绝（409）
+  ---
+  duration_ms: 12.2641
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-loan-E8yhuW\\loan.test.mjs:162:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status mismatch: got 409 body={"ok":false,"code":"NO_STOCK"}
+    
+    409 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 409
+  operator: 'strictEqual'
+  stack: |-
+    assertExpect (file:///C:/Users/home/AppData/Local/Temp/r5-loan-E8yhuW/loan.test.mjs:131:46)
+    TestContext.<anonymous> (file:///C:/Users/home/AppData/Local/Temp/r5-loan-E8yhuW/loan.test.mjs:170:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 315.1757
+
+: expected 1 to be +0 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红
+AssertionError: TAP version 13
+# Subtest: rsv-init 初始空预约列表查询成功
+ok 1 - rsv-init 初始空预约列表查询成功
+  ---
+  duration_ms: 116.5903
+  type: 'test'
+  ...
+# Subtest: rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+ok 2 - rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+  ---
+  duration_ms: 60.4244
+  type: 'test'
+  ...
+# Subtest: rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+ok 3 - rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+  ---
+  duration_ms: 42.2297
+  type: 'test'
+  ...
+
+: expected null to be +0 // Object.is equality
+
+- Expected: 
+0
+
++ Received: 
+null
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:330:46
+    328| 
+    329|     const good = await runOne("none");
+    330|     expect(good.exit, good.out.slice(-1500)).toBe(0);
+       |                                              ^
+    331| 
+    332|     const m1 = await runOne("overlap-allowed");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留
+AssertionError:  Subtest: loan-no-stock 库存为 0 时再借必须拒绝（409）
+not ok 2 - loan-no-stock 库存为 0 时再借必须拒绝（409）
+  ---
+  duration_ms: 12.2641
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-loan-E8yhuW\\loan.test.mjs:162:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    status mismatch: got 409 body={"ok":false,"code":"NO_STOCK"}
+    
+    409 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 409
+  operator: 'strictEqual'
+  stack: |-
+    assertExpect (file:///C:/Users/home/AppData/Local/Temp/r5-loan-E8yhuW/loan.test.mjs:131:46)
+    TestContext.<anonymous> (file:///C:/Users/home/AppData/Local/Temp/r5-loan-E8yhuW/loan.test.mjs:170:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 315.1757
+
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:390:46
+    388|     };
+    389|     const good = await runLoan("none");
+    390|     expect(good.exit, good.out.slice(-1000)).toBe(0);
+       |                                              ^
+    391|     const bad = await runLoan("overdraft-stock");
+    392|     expect(bad.exit).not.toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 30 passed (32)
+   Start at  02:09:03
+   Duration  95.84s (transform 412ms, setup 0ms, collect 606ms, tests 94.89s, environment 1ms, prepare 668ms)
+

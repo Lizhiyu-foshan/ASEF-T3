@@ -1,0 +1,75 @@
+{
+  "goal": "提供一个最小、可靠的内部办公文具申领登记 HTTP 服务，支持登记、查询、审批及跨重启的数据保留。",
+  "objective": "实现 src/server.js 并监听 process.env.PORT，以统一 JSON 契约暴露五个申领接口，将每次成功创建或审批后的完整状态原子持久化到服务启动目录。",
+  "non_goals": [
+    "登录、认证、鉴权或用户管理",
+    "前端页面或静态资源服务",
+    "库存管理或库存扣减",
+    "申领单修改、删除、批量审批及 apiRoutes 之外的业务端点"
+  ],
+  "constraints": [
+    "服务入口固定为 src/server.js，监听 process.env.PORT。",
+    "持久化文件固定为 process.cwd()/requisitions.json，使用单个 JSON 文件保存完整申领单数组。",
+    "每次成功创建、批准或驳回后，必须先写同目录临时文件再原子 rename，且持久化完成后才返回成功响应。",
+    "服务启动时加载持久化文件；文件不存在时从空数组开始，重启后保留所有 id、业务字段和状态。",
+    "请求与响应均使用 JSON；仅暴露 apiRoutes 中的五个接口，错误响应统一为仅含 error 字段的平铺对象。"
+  ],
+  "apiRoutes": [
+    "POST /api/requisitions",
+    "GET /api/requisitions",
+    "GET /api/requisitions/:id",
+    "POST /api/requisitions/:id/approve",
+    "POST /api/requisitions/:id/reject"
+  ],
+  "apiContract": {
+    "requisitionFields": {
+      "id": "服务端生成的非空字符串（UUID）",
+      "item": "非空字符串",
+      "qty": "大于 0 的整数",
+      "applicant": "非空字符串",
+      "status": "pending、approved 或 rejected"
+    },
+    "statusEnum": ["pending", "approved", "rejected"],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/api/requisitions",
+        "requestBody": {"item": "非空字符串", "qty": "大于 0 的整数", "applicant": "非空字符串"},
+        "successStatus": 201,
+        "successResponse": {"id": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "item": "黑色签字笔", "qty": 2, "applicant": "张三", "status": "pending"},
+        "errorResponses": {"400": {"error": "invalid requisition"}}
+      },
+      {
+        "method": "GET",
+        "path": "/api/requisitions",
+        "query": {"applicant": "可选；按 applicant 精确匹配，未提供时返回全部"},
+        "successStatus": 200,
+        "successResponse": {"requisitions": [{"id": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "item": "黑色签字笔", "qty": 2, "applicant": "张三", "status": "pending"}]},
+        "errorResponses": {}
+      },
+      {
+        "method": "GET",
+        "path": "/api/requisitions/:id",
+        "successStatus": 200,
+        "successResponse": {"id": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "item": "黑色签字笔", "qty": 2, "applicant": "张三", "status": "pending"},
+        "errorResponses": {"404": {"error": "requisition not found"}}
+      },
+      {
+        "method": "POST",
+        "path": "/api/requisitions/:id/approve",
+        "requestBody": null,
+        "successStatus": 200,
+        "successResponse": {"id": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "item": "黑色签字笔", "qty": 2, "applicant": "张三", "status": "approved"},
+        "errorResponses": {"404": {"error": "requisition not found"}, "409": {"error": "requisition already processed"}}
+      },
+      {
+        "method": "POST",
+        "path": "/api/requisitions/:id/reject",
+        "requestBody": null,
+        "successStatus": 200,
+        "successResponse": {"id": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "item": "黑色签字笔", "qty": 2, "applicant": "张三", "status": "rejected"},
+        "errorResponses": {"404": {"error": "requisition not found"}, "409": {"error": "requisition already processed"}}
+      }
+    ]
+  }
+}

@@ -32,7 +32,9 @@ describe("R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑�
       schema_version: "asef.daemon/v1", instance_id: "wire-test-1", data_dir: dataDir, host: "127.0.0.1", port: 4878,
       project_config_path: "config/project.example.json", automation_config_path: autoPath,
       t3: { server_port: 3773, intake_workflow: "asef-intake", version_lock_path: "config/t3-version.lock", launcher_path: join(base, "missing-t3-launcher.mjs") },
-      poll_defaults: { directory_stability_ms: 50, directory_rescan_ms: 200, github_poll_ms: 60000, bot_poll_ms: 5000 },
+      // DEV-034 用户 H1 裁定：运行入口默认 prd_default_status=DRAFT 不进提案（DRAFT 走 SUPPLEMENT）。
+      // 本用例专测已批准来源（APPROVED）的游标/撤权/补采/受控停止接线，故显式声明 APPROVED；默认 DRAFT 行为由 r6-asefd-draft-and-wecom-spool 专项测试覆盖。
+      poll_defaults: { directory_stability_ms: 50, directory_rescan_ms: 200, github_poll_ms: 60000, bot_poll_ms: 5000, prd_default_status: "APPROVED" },
       delivery_cap: "EXPORT_ONLY", parallel_mode: "serial",
     }, null, 2), "utf8");
     writeFileSync(autoPath, JSON.stringify({

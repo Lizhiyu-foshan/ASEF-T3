@@ -1,0 +1,32 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-task-main-contract.test.mts (6 tests) 2255ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > TypeScript 转译零语法错误，注册名 asef-task-main 且只从持久引用读入 611ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > normalizePatchText 剥围栏/前导说明，配合 git apply --recount 容忍模型 hunk 计数小错仍真实打补丁 1633ms
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 66340ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 66338ms
+     → {"errors":[],"acErrors":[],"logTails":[],"mutants":[{"name":"m1-overlap-removed","caught":true,"failed":["AC-B rsvB-overlap 同设备重叠并发预约只成一个"]},{"name":"m2-cancel-not-freed","caught":true,"failed":["AC-C rsvC-cancel 取消后可重订且ID不同"]},{"name":"m3-restart-volatile","caught":true,"failed":["AC-D rsvD-restart 重启后预约仍在"]},{"name":"m4-init-503","caught":true,"failed":["AC-A rsvA-init 初始查询为空"]}]}: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+AssertionError: {"errors":[],"acErrors":[],"logTails":[],"mutants":[{"name":"m1-overlap-removed","caught":true,"failed":["AC-B rsvB-overlap 同设备重叠并发预约只成一个"]},{"name":"m2-cancel-not-freed","caught":true,"failed":["AC-C rsvC-cancel 取消后可重订且ID不同"]},{"name":"m3-restart-volatile","caught":true,"failed":["AC-D rsvD-restart 重启后预约仍在"]},{"name":"m4-init-503","caught":true,"failed":["AC-A rsvA-init 初始查询为空"]}]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ scripts/tests/r4-program-lib.test.mts:177:239
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:24:17
+   Duration  68.52s (transform 792ms, setup 0ms, collect 2.38s, tests 68.60s, environment 1ms, prepare 662ms)
+

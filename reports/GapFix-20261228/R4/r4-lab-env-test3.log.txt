@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-lab-env.test.mts (1 test) 12041ms
+   ✓ r4-lab-env 隔离 T3 生命周期管理 > 隔离目录启动→就绪→startWorkflow 幂等 key→restart 后同一 baseDir 状态保留且进程更换→stop 只停本实例 12039ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:29:18
+   Duration  12.93s (transform 101ms, setup 0ms, collect 139ms, tests 12.04s, environment 0ms, prepare 269ms)
+

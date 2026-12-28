@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-permit-ledger.test.mts (3 tests) 201ms
+ ✓ scripts/tests/r4-task-main-contract.test.mts (5 tests) 276ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  04:20:26
+   Duration  1.68s (transform 216ms, setup 0ms, collect 1.01s, tests 477ms, environment 1ms, prepare 460ms)
+

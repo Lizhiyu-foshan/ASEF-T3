@@ -26,7 +26,7 @@ function loadSchema(kind) {
 export function validateDaemonConfigObject(kind, config, opts = {}) {
   const errors = [];
   const schema = loadSchema(kind);
-  const validate = ajv.compile(schema);
+  const validate = (schema.$id ? ajv.getSchema(schema.$id) : undefined) ?? ajv.compile(schema);
   const ok = validate(config);
   if (!ok) {
     for (const e of validate.errors ?? []) {

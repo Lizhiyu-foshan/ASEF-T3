@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/intake/tests/r6-wecom-and-identity.test.ts (3 tests) 278ms
+ ✓ scripts/tests/d01-config.test.mts (5 tests) 2381ms
+   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 580ms
+   ✓ D01 配置 Schema 与策略校验 > 未知字段/非法 delivery_cap 拒绝 300ms
+   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 772ms
+   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 502ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  08:34:46
+   Duration  3.23s (transform 352ms, setup 0ms, collect 759ms, tests 2.66s, environment 1ms, prepare 494ms)
+

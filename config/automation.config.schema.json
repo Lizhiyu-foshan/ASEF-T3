@@ -45,7 +45,8 @@
             "enum": [
               "bot",
               "directory",
-              "github"
+              "github",
+              "wecom"
             ]
           },
           "connection_ref": {
@@ -104,6 +105,33 @@
           },
           "filter_by_intake_label": {
             "type": "boolean"
+          },
+          "stability_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bot_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "require_mention": {
+            "type": "boolean"
+          },
+          "wecom_corp_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wecom_token_env": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wecom_aes_key_env": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -121,20 +149,73 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "provider",
-          "model"
-        ],
         "properties": {
           "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "providerInstance": {
             "type": "string",
             "minLength": 1
           },
           "model": {
             "type": "string",
             "minLength": 1
+          },
+          "runtimeMode": {
+            "type": "string",
+            "enum": [
+              "approval-required",
+              "auto-accept-edits",
+              "auto",
+              "full-access"
+            ]
+          },
+          "interactionMode": {
+            "type": "string",
+            "enum": [
+              "default",
+              "plan"
+            ]
+          },
+          "timeout": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fallbackChain": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "writeScope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "budgetLimit": {
+            "type": "number",
+            "exclusiveMinimum": 0
           }
-        }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "provider"
+            ]
+          },
+          {
+            "required": [
+              "providerInstance"
+            ]
+          }
+        ],
+        "required": [
+          "model"
+        ]
       }
     },
     "parallel": {

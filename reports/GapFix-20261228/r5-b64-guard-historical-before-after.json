@@ -1,0 +1,20 @@
+{
+  "recordedAtUtc": "2026-12-28T13:19:37.117Z",
+  "historicalPreGuardPlanPath": "D:/ASEF-T3/sandboxes/formal-r4-normal-im2/r4-work/runs/task-74509ccf35e58761-169cf037/protected-suite/r1/plan-validation.json",
+  "historicalPreGuardCaseStatus": "COMPILED",
+  "historicalPreGuardStatusOfSameInput": {
+    "status": 201,
+    "jsonSubset": {
+      "attachment": {
+        "contentType": "text/markdown",
+        "fileSize": 6
+      }
+    }
+  },
+  "nowWithGuardOverallStatus": "HAS_NOT_RUN",
+  "nowWithGuardCaseStatus": "NOT_RUN",
+  "nowWithGuardIssues": [
+    "BASE64_FILESIZE_MISMATCH:http step 2 contentBase64 decodes to 3 bytes, but jsonSubset asserts fileSize=6"
+  ],
+  "note": "注意首次并行批次中的 r5-b64-guard-red.log.txt 因测试/修复并发执行未构成先红后绿，此处用真实历史 plan-validation.json（修复前已判 COMPILED）作为真实前基线，并与修复后输出严格对照。"
+}

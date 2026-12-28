@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "taskId": "t1-core",
+      "title": "实现申领登记 HTTP 接口服务（路由、校验、状态机、文件持久化）",
+      "writePaths": ["src"],
+      "brief": "在 src/server.js 实现最小 HTTP 服务（可用 Node 内置 http 模块或极简框架，监听 process.env.PORT，默认 3000），并把业务逻辑放在 src 下便于测试的模块中。实现以下接口，严格遵循 spec.apiContract：\n1) POST /api/requisitions：请求体 {item, qty, applicant}。严格校验：item/applicant 必须为非空字符串（仅空格非法），qty 必须为 JSON 数字类型且大于 0 的整数（字符串 \"3\"、0、1.5、浮点均 400），缺失任一字段返回 400，多余未知字段忽略。成功创建状态为 pending 的申领单，返回 201 与平铺对象 {\"id\":<正整数自增>,\"item\":...,\"qty\":...,\"applicant\":...,\"status\":\"pending\"}；id 从 1 开始自增。\n2) GET /api/requisitions：返回 200 与 {\"requisitions\":[...]}，数组元素为平铺申领单对象；支持可选 ?applicant=xxx 精确匹配且区分大小写（完全相等才返回），无匹配返回 {\"requisitions\":[]}。\n3) GET /api/requisitions/:id：存在返回 200 与平铺对象；不存在返回 404 与 {\"error\":\"requisition not found\"}。\n4) POST /api/requisitions/:id/approve 与 POST /api/requisitions/:id/reject：仅 status 为 pending 时可调用，成功返回 200 且 status 分别为 approved / rejected；id 不存在返回 404 {\"error\":\"requisition not found\"}；当前状态为 approved 或 rejected 时返回 409 {\"error\":\"requisition not pending\"}。\n5) 持久化：数据写入服务运行目录下的 JSON 文件（如 <runDir>/data/requisitions.json，含申领单数组与 id 自增计数器），每次创建/审批成功后同步写盘；启动时若文件存在则加载，保证服务重启后数据与状态完整保留、id 不回退。\n6) 所有错误响应统一为 {\"error\":\"<说明>\"}；JSON 解析失败也返回 400。不实现登录鉴权、前端页面、库存扣减、删除/修改接口。",
+      "dependsOn": [],
+      "role": "implementer"
+    }
+  ]
+}

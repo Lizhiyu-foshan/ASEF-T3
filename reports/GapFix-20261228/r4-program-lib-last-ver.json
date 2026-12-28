@@ -1,0 +1,171 @@
+{
+  "ok": true,
+  "code": "CANDIDATE_VERIFIED",
+  "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+  "integHeadClean": true,
+  "boundaryOk": true,
+  "taskPatches": [
+    {
+      "taskId": "task-core",
+      "files": [
+        "src/server.js"
+      ],
+      "scopeOk": true
+    }
+  ],
+  "checksAllPass": true,
+  "checkResults": [
+    {
+      "checkId": "full-suite",
+      "exitCode": 0,
+      "passCount": 4,
+      "failCount": 0,
+      "executedCount": 4,
+      "logFile": "C:\\Users\\home\\AppData\\Local\\Temp\\r4-proglib-CSSTHP\\verify-logs\\full-suite-1798467050420-i9ob.log.txt"
+    }
+  ],
+  "acChain": {
+    "ok": true,
+    "traceabilityPercent": 100,
+    "rows": [
+      {
+        "acId": "AC-A",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-A",
+          "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
+          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "resultIds": [
+            "res-c9c629c232279db1582c7f486454c1692234ba66"
+          ]
+        }
+      },
+      {
+        "acId": "AC-B",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-B",
+          "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
+          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "resultIds": [
+            "res-e8596a32b35ffa88aaef2378f91525726c358127"
+          ]
+        }
+      },
+      {
+        "acId": "AC-C",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-C",
+          "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
+          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "resultIds": [
+            "res-7f129b1fc3fc3c09c71370bd27462e1031044ca7"
+          ]
+        }
+      },
+      {
+        "acId": "AC-D",
+        "full": true,
+        "errors": [],
+        "chain": {
+          "checkId": "check-AC-D",
+          "suiteDigest": "sha256:42c5f85f1bb97e2199a2000d40043b5deeb75737652eff5c1bd850ec22037b4b",
+          "candidateSha": "655060023e13a12f4eab89b456db5290201ed948",
+          "resultIds": [
+            "res-b20ce40802eb7509834472f290e43f478470383d"
+          ]
+        }
+      }
+    ],
+    "errors": []
+  },
+  "mutants": [
+    {
+      "name": "m1-overlap-removed",
+      "modOk": true,
+      "applyError": "",
+      "exitNonZero": true,
+      "caught": true,
+      "modelExpectedAcIds": [
+        "AC-B"
+      ],
+      "expectedAcIdsHit": [
+        "AC-B"
+      ],
+      "actualFailedAcIds": [
+        "AC-B"
+      ],
+      "modelExpectedMatched": true,
+      "failedTestTitles": [
+        "AC-B rsvB-overlap 同设备重叠并发预约只成一个"
+      ]
+    },
+    {
+      "name": "m2-cancel-not-freed",
+      "modOk": true,
+      "applyError": "",
+      "exitNonZero": true,
+      "caught": true,
+      "modelExpectedAcIds": [
+        "AC-C"
+      ],
+      "expectedAcIdsHit": [
+        "AC-C"
+      ],
+      "actualFailedAcIds": [
+        "AC-C"
+      ],
+      "modelExpectedMatched": true,
+      "failedTestTitles": [
+        "AC-C rsvC-cancel 取消后可重订且ID不同"
+      ]
+    },
+    {
+      "name": "m3-restart-volatile",
+      "modOk": true,
+      "applyError": "",
+      "exitNonZero": true,
+      "caught": true,
+      "modelExpectedAcIds": [
+        "AC-D"
+      ],
+      "expectedAcIdsHit": [
+        "AC-D"
+      ],
+      "actualFailedAcIds": [
+        "AC-D"
+      ],
+      "modelExpectedMatched": true,
+      "failedTestTitles": [
+        "AC-D rsvD-restart 重启后预约仍在"
+      ]
+    },
+    {
+      "name": "m4-init-503",
+      "modOk": true,
+      "applyError": "",
+      "exitNonZero": true,
+      "caught": true,
+      "modelExpectedAcIds": [
+        "AC-A"
+      ],
+      "expectedAcIdsHit": [
+        "AC-A"
+      ],
+      "actualFailedAcIds": [
+        "AC-A"
+      ],
+      "modelExpectedMatched": true,
+      "failedTestTitles": [
+        "AC-A rsvA-init 初始查询为空"
+      ]
+    }
+  ],
+  "mutantsAllCaught": true,
+  "errors": [],
+  "logTails": []
+}

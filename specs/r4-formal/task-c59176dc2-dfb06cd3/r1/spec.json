@@ -1,0 +1,289 @@
+{
+  "goal": "提供一个小型 IM 需求线索原始档案服务：把群里@机器人提出的每条需求沉淀为一条可追溯的原始档案（记录@消息原文、发言人、发送时间），支持把同一话题的相关 IM 上下文对话按追加顺序归档进同一档案、登记用户上传的聊天记录附件（Excel/Pdf/Word/Md 等，本体存入服务并可下载），并能按档案ID查出完整原始档案（含上下文消息与附件清单）；支持档案合并/拆分并保留变更追溯记录。",
+  "objective": "以 HTTP 服务形式交付档案的建档（幂等）、上下文追加（去重标记）、附件上传与下载、按档案ID查询详情、合并/拆分与追溯查询能力，数据持久化到运行目录文件，重启不丢失。",
+  "non_goals": [
+    "不做群消息自动实时接入/机器人监听推送：服务只接收调用方投递的@消息与上下文消息批次",
+    "不做基于大模型的语义相关性筛选：上下文采集边界以确定性规则为准（@消息以上最多30条且不超过48小时、下至最新），LLM 筛选可作为后续增强",
+    "不做档案列表检索或按发言人/时间/群的聚合查询（仅提供按档案ID查询）",
+    "不做附件内容解析、正文抽取或格式转换（仅保存原始文件与元数据：文件名/类型/大小）",
+    "不做多租户、用户体系、权限控制与登录审计"
+  ],
+  "constraints": [
+    "持久化：档案元数据写入运行目录 ./data/archives.json（原子写：临时文件+替换），附件本体写入 ./data/attachments/<archiveId>/<attachmentId><原始扩展名>；服务重启后所有档案、上下文、附件均可完整恢复",
+    "幂等：POST /api/archives 以 sourceMessageId 为幂等键；同一条外部 MsgId 且请求内容完全相同时返回 200 + 既有档案，不产生重复档案；同 MsgId 但内容不同返回 409",
+    "上下文采集规则：上下文消息按追加顺序保存并按 msgId 去重（已采消息做标记，不再重复入库），支持后续继续接驳追加且不产生重复；采集窗口为 @消息以上最多30条且不超过48小时、下至最新（该窗口由采集方执行，服务侧保证 msgId 去重与追加顺序）",
+    "附件类型白名单：xlsx、xls、pdf、doc、docx、md（大小写不敏感，fileType 统一为小写扩展名）；其余扩展名返回 400",
+    "错误响应体统一为 {\"error\":\"<code>\",\"message\":\"<说明>\"}，code 取值固定为：invalid_request / not_found / source_message_conflict / unsupported_file_type / invalid_state",
+    "ID 规则：archiveId（arc-前缀）、attachmentId（att-前缀）、traceId（trc-前缀）由服务自动生成且全局唯一，不接受外部指定",
+    "顺序保证：GET 档案详情时 contextMessages 与 attachments 严格按追加顺序返回；merge/split 迁移条目时保持原相对顺序",
+    "追溯：merge/split 均在相关档案的 history 数组追加 {traceId, action, detail, at} 记录，action 合法取值为 \"merge\"、\"split\"；被合并档案 status 置为 \"merged\"，档案 status 合法取值仅 \"open\"、\"merged\""
+  ],
+  "apiRoutes": [
+    "POST /api/archives",
+    "GET /api/archives/:archiveId",
+    "POST /api/archives/:archiveId/context",
+    "POST /api/archives/:archiveId/attachments",
+    "GET /api/archives/:archiveId/attachments/:attachmentId",
+    "POST /api/archives/:archiveId/merge",
+    "POST /api/archives/:archiveId/split"
+  ],
+  "apiContract": {
+    "POST /api/archives": {
+      "method": "POST",
+      "path": "/api/archives",
+      "request": {
+        "contentType": "application/json",
+        "body": {
+          "sourceMessageId": "ext-msg-001",
+          "groupId": "g-1001",
+          "messageText": "@bot 需要支持导出报表",
+          "speaker": "张三",
+          "sentAt": "2026-12-28T08:00:00.000Z"
+        },
+        "rules": "sourceMessageId、messageText、speaker、sentAt 必填且不得为空/空白；sentAt 为合法 ISO-8601 UTC 时间；groupId 建议填写但可缺省"
+      },
+      "successStatus": 201,
+      "successResponse": {
+        "note": "响应为包一层 archive 的对象；若同 sourceMessageId 幂等重复投递且请求体完全一致，则返回 200 + 与既有档案完全相同的该结构，不新建档案",
+        "archive": {
+          "archiveId": "arc-a1b2c3d4",
+          "status": "open",
+          "sourceMessageId": "ext-msg-001",
+          "groupId": "g-1001",
+          "messageText": "@bot 需要支持导出报表",
+          "speaker": "张三",
+          "sentAt": "2026-12-28T08:00:00.000Z",
+          "contextMessages": [],
+          "attachments": [],
+          "history": [],
+          "createdAt": "2026-12-28T08:05:00.000Z",
+          "updatedAt": "2026-12-28T08:05:00.000Z"
+        }
+      },
+      "errorResponses": [
+        "400: {\"error\":\"invalid_request\",\"message\":\"messageText/speaker/sentAt/sourceMessageId 必填且不得为空（sentAt 须为合法 ISO-8601 时间）\"}",
+        "409: {\"error\":\"source_message_conflict\",\"message\":\"sourceMessageId 已存在但请求内容不一致\"}"
+      ]
+    },
+    "GET /api/archives/:archiveId": {
+      "method": "GET",
+      "path": "/api/archives/:archiveId",
+      "successStatus": 200,
+      "successResponse": {
+        "note": "包一层 archive 的对象；contextMessages 与 attachments 均为按追加顺序排列的数组",
+        "archive": {
+          "archiveId": "arc-a1b2c3d4",
+          "status": "open",
+          "sourceMessageId": "ext-msg-001",
+          "groupId": "g-1001",
+          "messageText": "@bot 需要支持导出报表",
+          "speaker": "张三",
+          "sentAt": "2026-12-28T08:00:00.000Z",
+          "contextMessages": [
+            {
+              "msgId": "ctx-001",
+              "speaker": "李四",
+              "messageText": "这个需求上周提过",
+              "sentAt": "2026-12-28T07:50:00.000Z",
+              "collectedAt": "2026-12-28T08:05:00.000Z"
+            }
+          ],
+          "attachments": [
+            {
+              "attachmentId": "att-001",
+              "fileName": "chat-logs.xlsx",
+              "fileType": "xlsx",
+              "fileSize": 2048,
+              "createdAt": "2026-12-28T08:10:00.000Z"
+            }
+          ],
+          "history": [
+            {
+              "traceId": "trc-001",
+              "action": "merge",
+              "detail": "merged arc-b2c3d4e5 into arc-a1b2c3d4",
+              "at": "2026-12-28T09:00:00.000Z"
+            }
+          ],
+          "createdAt": "2026-12-28T08:05:00.000Z",
+          "updatedAt": "2026-12-28T09:00:00.000Z"
+        }
+      },
+      "errorResponses": [
+        "404: {\"error\":\"not_found\",\"message\":\"archive not found\"}"
+      ]
+    },
+    "POST /api/archives/:archiveId/context": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/context",
+      "request": {
+        "contentType": "application/json",
+        "body": {
+          "messages": [
+            {
+              "msgId": "ctx-001",
+              "speaker": "李四",
+              "messageText": "这个需求上周提过",
+              "sentAt": "2026-12-28T07:50:00.000Z"
+            }
+          ]
+        },
+        "rules": "messages 必填且为非空数组；数组内每条必须含非空的 msgId、messageText、speaker、sentAt；msgId 为去重键，已存在于档案中的 msgId 被跳过并计入 duplicated，不做标记重复入库"
+      },
+      "successStatus": 200,
+      "successResponse": {
+        "note": "added=本次新追加条数，duplicated=本次因 msgId 已存在被跳过条数；contextMessages 为追加后档案内全量上下文消息数组（按追加顺序）",
+        "added": 1,
+        "duplicated": 0,
+        "contextMessages": [
+          {
+            "msgId": "ctx-001",
+            "speaker": "李四",
+            "messageText": "这个需求上周提过",
+            "sentAt": "2026-12-28T07:50:00.000Z",
+            "collectedAt": "2026-12-28T08:05:00.000Z"
+          }
+        ]
+      },
+      "errorResponses": [
+        "400: {\"error\":\"invalid_request\",\"message\":\"messages 须为非空数组且每条含非空 msgId/messageText/speaker/sentAt\"}",
+        "404: {\"error\":\"not_found\",\"message\":\"archive not found\"}"
+      ]
+    },
+    "POST /api/archives/:archiveId/attachments": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/attachments",
+      "request": {
+        "contentType": "multipart/form-data",
+        "body": "必填表单字段 file：附件本体（如 chat-logs.xlsx）；文件名/类型/大小由服务自动提取，不接受外部指定元数据"
+      },
+      "successStatus": 201,
+      "successResponse": {
+        "attachment": {
+          "attachmentId": "att-001",
+          "archiveId": "arc-a1b2c3d4",
+          "fileName": "chat-logs.xlsx",
+          "fileType": "xlsx",
+          "fileSize": 2048,
+          "createdAt": "2026-12-28T08:10:00.000Z"
+        }
+      },
+      "errorResponses": [
+        "400: {\"error\":\"invalid_request\",\"message\":\"缺少 file 字段\"}",
+        "400: {\"error\":\"unsupported_file_type\",\"message\":\"扩展名不在白名单（xlsx/xls/pdf/doc/docx/md）\"}",
+        "404: {\"error\":\"not_found\",\"message\":\"archive not found\"}"
+      ]
+    },
+    "GET /api/archives/:archiveId/attachments/:attachmentId": {
+      "method": "GET",
+      "path": "/api/archives/:archiveId/attachments/:attachmentId",
+      "successStatus": 200,
+      "successResponse": {
+        "note": "响应体为附件原始字节流（字节数与上传时 fileSize 完全一致）；响应头 Content-Disposition: attachment; filename=\"<fileName>\"；Content-Type 按 fileType 映射标准 MIME（xlsx→application/vnd.openxmlformats-officedocument.spreadsheetml.sheet、xls→application/vnd.ms-excel、pdf→application/pdf、docx→application/vnd.openxmlformats-officedocument.wordprocessingml.document、doc→application/msword、md→text/markdown），无法映射时用 application/octet-stream"
+      },
+      "errorResponses": [
+        "404: {\"error\":\"not_found\",\"message\":\"archive or attachment not found\"}"
+      ]
+    },
+    "POST /api/archives/:archiveId/merge": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/merge",
+      "request": {
+        "contentType": "application/json",
+        "body": { "sourceArchiveId": "arc-b2c3d4e5" },
+        "rules": "sourceArchiveId 必填；效果：source 档案的 contextMessages 与 attachments 按原相对顺序整体追加到 target（路径中的 :archiveId）尾部并从 source 移除；source.status 置为 \"merged\"；target 与 source 的 history 各追加一条 {traceId, action:\"merge\", detail, at} 记录"
+      },
+      "successStatus": 200,
+      "successResponse": {
+        "note": "archive 为合并后的 target 完整档案（结构同 GET /api/archives/:archiveId 的 archive）；sourceArchive 仅回显合并后 source 的关键字段",
+        "archive": {
+          "archiveId": "arc-a1b2c3d4",
+          "status": "open",
+          "sourceMessageId": "ext-msg-001",
+          "groupId": "g-1001",
+          "messageText": "@bot 需要支持导出报表",
+          "speaker": "张三",
+          "sentAt": "2026-12-28T08:00:00.000Z",
+          "contextMessages": [],
+          "attachments": [],
+          "history": [
+            {
+              "traceId": "trc-001",
+              "action": "merge",
+              "detail": "merged arc-b2c3d4e5 into arc-a1b2c3d4",
+              "at": "2026-12-28T09:00:00.000Z"
+            }
+          ],
+          "createdAt": "2026-12-28T08:05:00.000Z",
+          "updatedAt": "2026-12-28T09:00:00.000Z"
+        },
+        "sourceArchive": {
+          "archiveId": "arc-b2c3d4e5",
+          "status": "merged"
+        }
+      },
+      "errorResponses": [
+        "400: {\"error\":\"invalid_request\",\"message\":\"sourceArchiveId 必填\"}",
+        "404: {\"error\":\"not_found\",\"message\":\"archive not found\"}",
+        "409: {\"error\":\"invalid_state\",\"message\":\"sourceArchiveId 与目标相同、source 已 merged 或 target 已 merged，不允许合并\"}"
+      ]
+    },
+    "POST /api/archives/:archiveId/split": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/split",
+      "request": {
+        "contentType": "application/json",
+        "body": {
+          "contextMsgIds": ["ctx-002"],
+          "attachmentIds": ["att-001"]
+        },
+        "rules": "contextMsgIds 与 attachmentIds 至少提供一项且非空；所选条目必须属于路径中的 source 档案；效果：所选上下文消息与附件按原相对顺序从 source 移出、迁入自动生成的新档案，新档案 status 为 \"open\"，无@消息锚点（sourceMessageId/messageText/speaker/sentAt 为 null）；source 与新档案的 history 各追加一条 {traceId, action:\"split\", detail, at} 记录"
+      },
+      "successStatus": 201,
+      "successResponse": {
+        "note": "archive 为新建的拆分档案（结构同 GET /api/archives/:archiveId 的 archive）",
+        "archive": {
+          "archiveId": "arc-f6g7h8i9",
+          "status": "open",
+          "sourceMessageId": null,
+          "groupId": "g-1001",
+          "messageText": null,
+          "speaker": null,
+          "sentAt": null,
+          "contextMessages": [
+            {
+              "msgId": "ctx-002",
+              "speaker": "王五",
+              "messageText": "补充：导出还要支持 csv",
+              "sentAt": "2026-12-28T08:01:00.000Z",
+              "collectedAt": "2026-12-28T08:06:00.000Z"
+            }
+          ],
+          "attachments": [
+            {
+              "attachmentId": "att-001",
+              "fileName": "chat-logs.xlsx",
+              "fileType": "xlsx",
+              "fileSize": 2048,
+              "createdAt": "2026-12-28T08:10:00.000Z"
+            }
+          ],
+          "history": [
+            {
+              "traceId": "trc-002",
+              "action": "split",
+              "detail": "split from arc-a1b2c3d4",
+              "at": "2026-12-28T09:10:00.000Z"
+            }
+          ],
+          "createdAt": "2026-12-28T09:10:00.000Z",
+          "updatedAt": "2026-12-28T09:10:00.000Z"
+        }
+      },
+      "errorResponses": [
+        "400: {\"error\":\"invalid_request\",\"message\":\"contextMsgIds 与 attachmentIds 均为空或缺失\"}",
+        "404: {\"error\":\"not_found\",\"message\":\"archive not found 或引用的 msgId/attachmentId 不属于该档案\"}"
+      ]
+    }
+  }
+}

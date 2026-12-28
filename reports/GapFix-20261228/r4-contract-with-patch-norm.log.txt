@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-task-main-contract.test.mts (6 tests) 1532ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > TypeScript 转译零语法错误，注册名 asef-task-main 且只从持久引用读入 340ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > normalizePatchText 剥围栏/前导说明，配合 git apply --recount 容忍模型 hunk 计数小错仍真实打补丁 1183ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  09:26:50
+   Duration  3.27s (transform 205ms, setup 0ms, collect 944ms, tests 1.53s, environment 0ms, prepare 293ms)
+

@@ -1,0 +1,106 @@
+{
+  "generatedAtUtc": "2026-12-28T03:54:08.825Z",
+  "evidenceKind": "MECHANISM_REHEARSAL_SANDBOX_ROLE_PLAY_GATES_NOT_USER_SIGNOFF",
+  "countsTowardUserSignedR4Completion": false,
+  "userSignedStatement": "本报告所有 ask/门答案均由 r4-sandbox-actor 在 scenario=MECHANISM_TEST 下以 signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER 投递（isUserPersonalSignature=false），绝不冒充用户亲签。",
+  "elapsedSec": 1417,
+  "mainRunId": "2d3c34adfc2b4830e0913fab474c9c20",
+  "runStatus": "waiting",
+  "runResult": null,
+  "runDetail": "agent mutator_r1_a2_m1_a0",
+  "steps": [],
+  "inboxState": {
+    "outbox": [
+      {
+        "outbox_id": "notify:ca3b464af76fe348932694bdde86ec2c79db725020c785410b243202815d6a5f",
+        "status": "SENT",
+        "run_id": "2d3c34adfc2b4830e0913fab474c9c20",
+        "created_at": "2026-12-28T03:30:53.016Z",
+        "updated_at": "2026-12-28T03:30:57.633Z"
+      }
+    ],
+    "businessReceipts": [
+      {
+        "outbox_id": "notify:ca3b464af76fe348932694bdde86ec2c79db725020c785410b243202815d6a5f",
+        "business_key": "[\"mechanism-rehearsal-p4\",\"biz\",\"bk:BK-MECH-04\"]",
+        "stage": "BUSINESS_CONSUMED",
+        "run_id": "2d3c34adfc2b4830e0913fab474c9c20",
+        "detail_json": "{\"consumptionKind\":\"NEW_TASK_CLAIMED\",\"taskId\":\"task-9cea973dcf1e6ad6\",\"code\":\"VERIFYING_CANDIDATE\",\"runWorkRoot\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech4-824AF3\\\\r4-work\\\\runs\\\\task-9cea973dcf1e6ad6-774a2851\",\"deliveryTarget\":\"EXPORT_ONLY\",\"lastStateUpdateUtc\":\"2026-12-28T03:48:42.822Z\",\"askName\":\"clarify_1_r0\",\"question\":\"GET /api/requisitions 对未定义的查询参数（例如 ?status=xxx 或其他未知参数）应如何处理？\",\"clarifyCount\":2,\"packageHash\":\"sha256:04fc11289435f9adce0b25e3e962699717fdc4d36a27e0cc0a2236cc88f626ea\",\"summaryMdPath\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech4-824AF3\\\\r4-work\\\\runs\\\\task-9cea973dcf1e6ad6-774a2851\\\\spec\\\\r1\\\\spec-review.md\",\"h1ApprovalRef\":\"t3-ask:h1_gate_r1:sha256:04fc11289435f9adc\",\"contractHash\":\"sha256:ec17357c4c31287151c1b06328feb92ea0acd6fe7bd0a5b3841de22a4c0d4589\",\"protectedDigest\":\"sha256:49076cf4676b6497ff1278c19b434b1c1366ef3017e719e8d06155221fade204\",\"round\":1,\"attempt\":2,\"permitId\":\"permit-7d24bcd180fff7f0\",\"parallelMode\":\"serial\",\"parallelFallbackReason\":\"parallel.mode=serial in config\",\"harness\":\"opencode\",\"model\":\"opencode/glm-5.3-flash\",\"writePaths\":[\"src\"]}",
+        "updated_at": "2026-12-28T03:48:42.822Z"
+      }
+    ],
+    "activeTasks": [
+      {
+        "business_key": "[\"mechanism-rehearsal-p4\",\"biz\",\"bk:BK-MECH-04\"]",
+        "task_id": "task-9cea973dcf1e6ad6",
+        "current_revision": "1",
+        "state": "ACTIVE",
+        "updated_at": "2026-12-28T03:48:42.822Z"
+      }
+    ],
+    "taskSourceRefs": [
+      {
+        "task_id": "task-9cea973dcf1e6ad6",
+        "source_instance": "dir:approved-docs",
+        "object_id": "dir:stationery-prd.md",
+        "current_revision": "1"
+      }
+    ],
+    "writePermits": [
+      {
+        "permit_id": "permit-89713c5dfb533664",
+        "business_key": "[\"mechanism-rehearsal-p4\",\"biz\",\"bk:BK-MECH-04\"]",
+        "revision": "1",
+        "active_attempt_id": "attempt-r1-a1-bbdb6b94",
+        "granted_at_ms": 1798428955814,
+        "revoked_at_ms": 1798429587604,
+        "revoke_reason": "SUPERSEDED_BY_NEW_PERMIT"
+      },
+      {
+        "permit_id": "permit-7d24bcd180fff7f0",
+        "business_key": "[\"mechanism-rehearsal-p4\",\"biz\",\"bk:BK-MECH-04\"]",
+        "revision": "1",
+        "active_attempt_id": "attempt-r1-a2-d23fcb8f",
+        "granted_at_ms": 1798429587604,
+        "revoked_at_ms": null,
+        "revoke_reason": null
+      }
+    ],
+    "permitRevocations": []
+  },
+  "consoleSnapshot": {
+    "runsCount": 1,
+    "runs": [
+      {
+        "runId": "task-9cea973dcf1e6ad6",
+        "taskId": "task-9cea973dcf1e6ad6",
+        "harness": "opencode",
+        "model": "opencode/glm-5.3-flash",
+        "writeScope": [
+          "src"
+        ],
+        "dependencies": [],
+        "budget": {
+          "used": 0,
+          "limit": 0
+        },
+        "stage": "VERIFYING",
+        "pauseState": "NONE",
+        "pauseDetail": "VERIFYING_CANDIDATE | C:\\Users\\home\\AppData\\Local\\Temp\\r4mech4-824AF3\\r4-work\\runs\\task-9cea973dcf1e6ad6-774a2851\\spec\\r1\\spec-review.md",
+        "acEvidence": [
+          {
+            "acId": "contract-binding",
+            "contractHash": "sha256:ec17357c4c31287151c1b06328feb92ea0acd6fe7bd0a5b3841de22a4c0d4589",
+            "protectedDigest": "sha256:49076cf4676b6497ff1278c19b434b1c1366ef3017e719e8d06155221fade204",
+            "candidateSha": null
+          }
+        ],
+        "deliveryReadback": null,
+        "updatedAt": "2026-12-28T03:49:13.198Z"
+      }
+    ],
+    "proposalsCount": 1
+  },
+  "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech4-824AF3\\t3home\\sandbox-actor-audit.jsonl",
+  "isolatedBaseDir": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech4-824AF3"
+}

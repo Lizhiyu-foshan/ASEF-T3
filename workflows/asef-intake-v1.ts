@@ -68,6 +68,14 @@ function ensureSchema(db: SqlDb): void {
       created_at TEXT NOT NULL,
       PRIMARY KEY (task_id, outbox_id)
     );
+    CREATE TABLE IF NOT EXISTS task_source_ref (
+      task_id TEXT NOT NULL,
+      source_instance TEXT NOT NULL,
+      object_id TEXT NOT NULL,
+      current_revision TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (task_id, source_instance, object_id)
+    );
     CREATE TABLE IF NOT EXISTS permit_revocations (
       business_key TEXT NOT NULL,
       from_revision TEXT NOT NULL,
@@ -173,10 +181,15 @@ export default workflow(
             let dispatchedNewWork = false;
             let consumptionKind = "";
 
+            const srcRef = db.prepare("SELECT current_revision FROM task_source_ref WHERE task_id = ? AND source_instance = ? AND object_id = ?")
+              .get(taskId, loaded.sourceInstance, loaded.objectId) as { current_revision: string } | undefined;
+
             if (loaded.intentKind === "SUPPLEMENT") {
               if (!active) {
                 db.prepare("INSERT OR IGNORE INTO active_task (business_key, task_id, project_id, current_revision, run_ids_json, state, updated_at) VALUES (?, ?, ?, ?, ?, 'ACTIVE', ?)")
                   .run(bKey, defaultTaskId, loaded.projectId, loaded.revision, JSON.stringify(loaded.outboxRunId ? [loaded.outboxRunId] : []), now);
+                db.prepare("INSERT OR IGNORE INTO task_source_ref (task_id, source_instance, object_id, current_revision, updated_at) VALUES (?, ?, ?, ?, ?)")
+                  .run(taskId, loaded.sourceInstance, loaded.objectId, loaded.revision, now);
               }
               const ins = db.prepare("INSERT OR IGNORE INTO task_evidence (task_id, outbox_id, delivery_id, inbox_event_id, created_at) VALUES (?, ?, ?, ?, ?)")
                 .run(taskId, loaded.outboxId, loaded.deliveryId, loaded.inboxEventId, now);
@@ -185,37 +198,50 @@ export default workflow(
               action = consumptionKind;
               advanceReceipt(db, loaded.outboxId, bKey, "BUSINESS_CONSUMED", loaded.outboxRunId, { consumptionKind, taskId, evidenceAdded: added });
             } else if (loaded.intentKind === "WITHDRAW" || loaded.operation === "DELETE") {
+              // 撤回该来源：标记该来源撤回；若仍有其他未撤回来源支持该任务，任务仍保留来源记录，仅撤回对应源贡献
               if (active) {
-                db.prepare("UPDATE active_task SET state = 'SOURCE_WITHDRAWN', updated_at = ? WHERE business_key = ?").run(now, bKey);
+                db.prepare("UPDATE task_source_ref SET current_revision = ?, updated_at = ? WHERE task_id = ? AND source_instance = ? AND object_id = ?")
+                  .run(loaded.revision, now, taskId, loaded.sourceInstance, loaded.objectId);
+                // 若任务主状态非明确全撤回，记录来源撤回事实到 task_evidence 供主流程核对
+                db.prepare("INSERT OR IGNORE INTO task_evidence (task_id, outbox_id, delivery_id, inbox_event_id, created_at) VALUES (?, ?, ?, ?, ?)")
+                  .run(taskId, loaded.outboxId, loaded.deliveryId, loaded.inboxEventId, now);
               }
-              consumptionKind = "WITHDRAWAL_RECORDED";
+              consumptionKind = "SOURCE_WITHDRAWAL_RECORDED";
               action = consumptionKind;
-              advanceReceipt(db, loaded.outboxId, bKey, "BUSINESS_CONSUMED", loaded.outboxRunId, { consumptionKind, taskId: active ? taskId : null });
-            } else if (active && String(active.current_revision) !== loaded.revision && String(active.state) !== "SOURCE_WITHDRAWN") {
-              const curRev = String(active.current_revision);
-              if (compareRev(loaded.revision, curRev) > 0) {
-                db.prepare("INSERT OR IGNORE INTO permit_revocations (business_key, from_revision, to_revision, revoked_at, reason) VALUES (?, ?, ?, ?, ?)")
-                  .run(bKey, curRev, loaded.revision, now, "SPEC_REVISION_CHANGED_REVOKE_OLD_WRITE_PERMITS");
-                db.prepare("UPDATE active_task SET current_revision = ?, state = 'AWAITING_DECISION', updated_at = ? WHERE business_key = ?")
-                  .run(loaded.revision, now, bKey);
-                consumptionKind = "CHANGE_RECORDED_AWAITING_DECISION";
-                action = consumptionKind;
-                stage = "AWAITING_DECISION";
-                advanceReceipt(db, loaded.outboxId, bKey, "AWAITING_DECISION", loaded.outboxRunId, { consumptionKind, taskId, fromRevision: curRev, toRevision: loaded.revision });
-              } else {
-                consumptionKind = "ALREADY_TRACKED_ON_TASK";
-                action = consumptionKind;
-                advanceReceipt(db, loaded.outboxId, bKey, "BUSINESS_CONSUMED", loaded.outboxRunId, { consumptionKind, taskId });
-              }
+              advanceReceipt(db, loaded.outboxId, bKey, "BUSINESS_CONSUMED", loaded.outboxRunId, { consumptionKind, taskId: active ? taskId : null, sourceInstance: loaded.sourceInstance });
+            } else if (active && srcRef && compareRev(loaded.revision, String(srcRef.current_revision)) > 0 && String(active.state) !== "SOURCE_WITHDRAWN") {
+              // 同一来源对象版本前进 = 真实需求变更：撤销旧写许可并转待人决策
+              const curRev = String(srcRef.current_revision);
+              db.prepare("INSERT OR IGNORE INTO permit_revocations (business_key, from_revision, to_revision, revoked_at, reason) VALUES (?, ?, ?, ?, ?)")
+                .run(bKey, curRev, loaded.revision, now, "SPEC_REVISION_CHANGED_REVOKE_OLD_WRITE_PERMITS");
+              db.prepare("UPDATE task_source_ref SET current_revision = ?, updated_at = ? WHERE task_id = ? AND source_instance = ? AND object_id = ?")
+                .run(loaded.revision, now, taskId, loaded.sourceInstance, loaded.objectId);
+              db.prepare("UPDATE active_task SET current_revision = ?, state = 'AWAITING_DECISION', updated_at = ? WHERE business_key = ?")
+                .run(loaded.revision, now, bKey);
+              consumptionKind = "CHANGE_RECORDED_AWAITING_DECISION";
+              action = consumptionKind;
+              stage = "AWAITING_DECISION";
+              advanceReceipt(db, loaded.outboxId, bKey, "AWAITING_DECISION", loaded.outboxRunId, { consumptionKind, taskId, fromRevision: curRev, toRevision: loaded.revision });
+            } else if (active && !srcRef) {
+              // 新来源渠道加入已有业务键任务（群聊、目录、Issue 同一需求）：链接到同一任务并追加来源证据，不重复派工！
+              db.prepare("INSERT INTO task_source_ref (task_id, source_instance, object_id, current_revision, updated_at) VALUES (?, ?, ?, ?, ?)")
+                .run(taskId, loaded.sourceInstance, loaded.objectId, loaded.revision, now);
+              db.prepare("INSERT OR IGNORE INTO task_evidence (task_id, outbox_id, delivery_id, inbox_event_id, created_at) VALUES (?, ?, ?, ?, ?)")
+                .run(taskId, loaded.outboxId, loaded.deliveryId, loaded.inboxEventId, now);
+              consumptionKind = "ADDITIONAL_SOURCE_LINKED_TO_TASK";
+              action = consumptionKind;
+              advanceReceipt(db, loaded.outboxId, bKey, "BUSINESS_CONSUMED", loaded.outboxRunId, { consumptionKind, taskId, sourceInstance: loaded.sourceInstance });
             } else if (active) {
               consumptionKind = "ALREADY_TRACKED_ON_TASK";
               action = consumptionKind;
               advanceReceipt(db, loaded.outboxId, bKey, "BUSINESS_CONSUMED", loaded.outboxRunId, { consumptionKind, taskId });
             } else {
-              // 新业务键：原子 INSERT（无锁外预读竞态，事务内已持写锁）
+              // 新业务键：原子 INSERT 认领一次，并登记首个来源对象修订
               const runIds = loaded.outboxRunId ? [loaded.outboxRunId] : [];
               db.prepare("INSERT INTO active_task (business_key, task_id, project_id, current_revision, run_ids_json, state, updated_at) VALUES (?, ?, ?, ?, ?, 'ACTIVE', ?)")
                 .run(bKey, defaultTaskId, loaded.projectId, loaded.revision, JSON.stringify(runIds), now);
+              db.prepare("INSERT INTO task_source_ref (task_id, source_instance, object_id, current_revision, updated_at) VALUES (?, ?, ?, ?, ?)")
+                .run(taskId, loaded.sourceInstance, loaded.objectId, loaded.revision, now);
               consumptionKind = "NEW_TASK_CLAIMED";
               action = consumptionKind;
               dispatchedNewWork = true;
@@ -251,7 +277,7 @@ export default workflow(
           if (!sources.some((s) => (s as { businessKey?: string }).businessKey === refEntry.businessKey)) sources.push(refEntry);
           const projection = {
             taskId: resolved.taskId, businessKey: loaded.businessKey, projectId: loaded.projectId,
-            state: resolved.action === "CHANGE_RECORDED_AWAITING_DECISION" ? "AWAITING_DECISION" : resolved.action === "WITHDRAWAL_RECORDED" ? "SOURCE_WITHDRAWN" : "ACTIVE",
+            state: resolved.action === "CHANGE_RECORDED_AWAITING_DECISION" ? "AWAITING_DECISION" : "ACTIVE",
             currentRevision: loaded.revision, action: resolved.action, sources, updatedAt: new Date().toISOString(),
           };
           const tmp = `${fp}.${process.pid}.tmp`;

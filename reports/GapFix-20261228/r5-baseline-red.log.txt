@@ -1,0 +1,207 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts (14 tests | 13 failed) 48ms
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > 全 8 条 AC 合计 0 个密码/令牌 RESET_* 误分，0 个 GENERIC_SCENARIO / satisfied:true 13ms
+     → expected 'GENERIC_SCENARIO' not to be 'GENERIC_SCENARIO' // Object.is equality
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-01 初始查询：列表查询动作与 200/空列表具体预期（非通用布尔） 4ms
+     → expected false to be true // Object.is equality
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-02 空标题：创建校验拒绝动作＋400＋数量不变（不是并发认领） 1ms
+     → expected false to be true // Object.is equality
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-03 两次有效登记：两次创建生成不同 ID 动作（不是密码 TTL） 1ms
+     → expected false to be true // Object.is equality
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-04 并发认领：生成并发认领且显式包含失败方 409 与双方回读同一处理人预期 2ms
+     → expected '[{"successCount":1}]' to contain '409'
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-05 无权/合法/重复完成：状态流与权限动作含 403/200/409（非单纯认领竞争） 1ms
+     → expected false to be true // Object.is equality
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-06 重启持久化：含重启回读且不附带认领竞争动作 3ms
+     → expected [ 'TICKET_CLAIM_RACE', …(1) ] to not include 'TICKET_CLAIM_RACE'
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-07 浏览器流程：浏览器/UI 端到端动作（不是只给并发认领） 1ms
+     → expected false to be true // Object.is equality
+   × R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-08 安装/启动/停止/测试：生命周期命令动作且 0 密码重置 2ms
+     → expected false to be true // Object.is equality
+   × R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 驱动能力守卫：通用布尔 oracle、未声明幻觉路由、越权 shell 命令一律 NOT_RUN 并转人工量表 8ms
+     → Failed to load url ../src/structured-compiler (resolved id: ../src/structured-compiler) in D:/ASEF-T3/packages/testgen/tests/r5-testgen-alignment.test.ts. Does the file exist?
+   × R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 2ms
+     → Failed to load url ../src/structured-compiler (resolved id: ../src/structured-compiler) in D:/ASEF-T3/packages/testgen/tests/r5-testgen-alignment.test.ts. Does the file exist?
+   × R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 2ms
+     → Failed to load url ../src/structured-compiler (resolved id: ../src/structured-compiler) in D:/ASEF-T3/packages/testgen/tests/r5-testgen-alignment.test.ts. Does the file exist?
+   × R5-D 测试套件与产品实现分开授权 > 保护套件冻结后实现者改测试文件或越出写域均被拒；测试套件变更需独立 TEST_SUITE 授权与新摘要 3ms
+     → Failed to load url ../src/test-authorization (resolved id: ../src/test-authorization) in D:/ASEF-T3/packages/testgen/tests/r5-testgen-alignment.test.ts. Does the file exist?
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > 全 8 条 AC 合计 0 个密码/令牌 RESET_* 误分，0 个 GENERIC_SCENARIO / satisfied:true
+AssertionError: expected 'GENERIC_SCENARIO' not to be 'GENERIC_SCENARIO' // Object.is equality
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:167:28
+    165|     for (const c of suite.cases) {
+    166|       expect(c.action.startsWith("RESET_")).toBe(false);
+    167|       expect(c.action).not.toBe("GENERIC_SCENARIO");
+       |                            ^
+    168|       expect((c.expect as Record<string, unknown>).satisfied).not.toBe…
+    169|       expect((c.params as Record<string, unknown>).ttlMs).toBeUndefine…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-01 初始查询：列表查询动作与 200/空列表具体预期（非通用布尔）
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:175:75
+    173|   it("AC-01 初始查询：列表查询动作与 200/空列表具体预期（非通用布尔）"…
+    174|     const a = actions("AC-01");
+    175|     expect(a.some((x) => /LIST|QUERY/.test(x) && !/CLAIM|RESET/.test(x…
+       |                                                                           ^
+    176|     expect(JSON.stringify(byAc("AC-01"))).toContain("200");
+    177|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-02 空标题：创建校验拒绝动作＋400＋数量不变（不是并发认领）
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:181:91
+    179|   it("AC-02 空标题：创建校验拒绝动作＋400＋数量不变（不是并发认领）", …
+    180|     const a = actions("AC-02");
+    181|     expect(a.some((x) => /CREATE|REGISTER/.test(x) && /REJECT|INVALID|…
+       |                                                                                           ^
+    182|     expect(a).not.toContain("TICKET_CLAIM_RACE");
+    183|     expect(JSON.stringify(byAc("AC-02"))).toContain("400");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-03 两次有效登记：两次创建生成不同 ID 动作（不是密码 TTL）
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:188:54
+    186|   it("AC-03 两次有效登记：两次创建生成不同 ID 动作（不是密码 TTL）", (…
+    187|     const a = actions("AC-03");
+    188|     expect(a.some((x) => /CREATE|REGISTER/.test(x))).toBe(true);
+       |                                                      ^
+    189|     expect(JSON.stringify(byAc("AC-03"))).toContain("distinct");
+    190|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-04 并发认领：生成并发认领且显式包含失败方 409 与双方回读同一处理人预期
+AssertionError: expected '[{"successCount":1}]' to contain '409'
+
+Expected: "409"
+Received: "[{"successCount":1}]"
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:195:18
+    193|     expect(actions("AC-04")).toContain("TICKET_CLAIM_RACE");
+    194|     const blob = JSON.stringify(byAc("AC-04").map((c) => c.expect));
+    195|     expect(blob).toContain("409");
+       |                  ^
+    196|     expect(/sameAssignee|readbackConsistent|bothSeeSame/i.test(blob)).…
+    197|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-05 无权/合法/重复完成：状态流与权限动作含 403/200/409（非单纯认领竞争）
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:201:47
+    199|   it("AC-05 无权/合法/重复完成：状态流与权限动作含 403/200/409（非单纯…
+    200|     const a = actions("AC-05");
+    201|     expect(a.some((x) => /COMPLETE/.test(x))).toBe(true);
+       |                                               ^
+    202|     expect(blobOf(byAc("AC-05"))).toContain("403");
+    203|     expect(blobOf(byAc("AC-05"))).toContain("409");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-06 重启持久化：含重启回读且不附带认领竞争动作
+AssertionError: expected [ 'TICKET_CLAIM_RACE', …(1) ] to not include 'TICKET_CLAIM_RACE'
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:210:19
+    208|     const a = actions("AC-06");
+    209|     expect(a.some((x) => /RESTART/.test(x))).toBe(true);
+    210|     expect(a).not.toContain("TICKET_CLAIM_RACE");
+       |                   ^
+    211|   });
+    212| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-07 浏览器流程：浏览器/UI 端到端动作（不是只给并发认领）
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:214:64
+    212| 
+    213|   it("AC-07 浏览器流程：浏览器/UI 端到端动作（不是只给并发认领）", () …
+    214|     expect(actions("AC-07").some((x) => /BROWSER|UI/.test(x))).toBe(tr…
+       |                                                                ^
+    215|   });
+    216| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-A buildSemanticSuite 对真实已签 B 的 8 条 AC 逐条对准、0 密码误分、0 通用假阳性 > AC-08 安装/启动/停止/测试：生命周期命令动作且 0 密码重置
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:218:79
+    216| 
+    217|   it("AC-08 安装/启动/停止/测试：生命周期命令动作且 0 密码重置", () =>…
+    218|     expect(actions("AC-08").some((x) => /INSTALL|LIFECYCLE|COMMAND/.te…
+       |                                                                               ^
+    219|     expect(actions("AC-08").every((x) => !x.startsWith("RESET_"))).toB…
+    220|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 驱动能力守卫：通用布尔 oracle、未声明幻觉路由、越权 shell 命令一律 NOT_RUN 并转人工量表
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留
+Error: Failed to load url ../src/structured-compiler (resolved id: ../src/structured-compiler) in D:/ASEF-T3/packages/testgen/tests/r5-testgen-alignment.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-D 测试套件与产品实现分开授权 > 保护套件冻结后实现者改测试文件或越出写域均被拒；测试套件变更需独立 TEST_SUITE 授权与新摘要
+Error: Failed to load url ../src/test-authorization (resolved id: ../src/test-authorization) in D:/ASEF-T3/packages/testgen/tests/r5-testgen-alignment.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 1 passed (14)
+   Start at  02:07:29
+   Duration  918ms (transform 129ms, setup 0ms, collect 185ms, tests 48ms, environment 0ms, prepare 235ms)
+

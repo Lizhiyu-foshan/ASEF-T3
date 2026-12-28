@@ -1,0 +1,266 @@
+{
+  "goal": "提供 IM 原始档案 HTTP 服务：登记@机器人那条消息形成可追溯原始档案（原文、发言人、发送时间、按外部消息ID去重幂等），归档同一话题的相关 IM 上下文消息（已采消息标记去重、可继续接驳追加不重复），以 JSON 方式存取附件文件本体（保存真实字节并自动记录大小/类型），并支持按档案ID查询完整原始档案（含上下文与附件清单）及档案合并/拆分并保留变更追溯记录。元数据与附件本体持久化到运行目录，服务重启后不丢失。",
+  "objective": "实现一个纯 HTTP JSON 服务（入口 src/server.js，监听 process.env.PORT），对外暴露档案登记、档案详情查询、上下文消息追加、附件上传/下载、档案合并、档案拆分共 7 个接口，所有请求/响应均为 JSON，异常按 400/404/409 语义返回。",
+  "non_goals": [
+    "不实现 IM 渠道对接、机器人消息推送或实时订阅（消息由调用方提交到本服务）",
+    "不实现自动上下文采集与筛选逻辑（含『@信息以上30条且不超过48小时、下至最新』的窗口采集与通过大模型筛选转化——该规则由外部采集方执行，本服务只提供已采消息标记去重与接驳追加存储能力，规则原文已在业务来源中照录留存）",
+    "不解析/转换附件内容（Excel/Pdf/Word/Md 内容提取），仅保存并返回原始字节",
+    "不实现用户认证、鉴权与多租户",
+    "不提供档案物理删除功能（合并/拆分后原档案始终保留可查）"
+  ],
+  "constraints": [
+    "入口为 src/server.js，监听 process.env.PORT",
+    "所有接口均为 JSON 契约：附件上传请求体含 fileName 与 contentBase64，下载响应对称返回含 fileSize 与 contentBase64 的 JSON；禁止 multipart/form-data",
+    "档案元数据、上下文消息、操作日志持久化到运行目录 data/ 下；附件本体以真实字节保存到运行目录（如 data/attachments/），服务重启后全部可恢复",
+    "档案登记按 externalMessageId 去重幂等：重复提交返回 200 且仅含原档案ID，不含档案正文",
+    "同一档案内已采集的上下文消息按 externalMessageId 标记去重，重复追加不产生重复存储，支持持续接驳追加",
+    "参数不合法（如 originalText/speaker 为空、sentAt 缺失、contentBase64 非法、附件扩展名不在 Excel/Pdf/Word/Md 范围）返回 400；查询不存在的档案ID或附件返回 404；对非 active 档案执行合并返回 409",
+    "档案ID由服务自动生成，全局唯一",
+    "档案详情中上下文消息与附件清单按追加顺序返回",
+    "附件扩展名白名单：xls/xlsx/pdf/doc/docx/md，服务按扩展名推导 contentType",
+    "档案状态枚举仅两种精确拼写：active、merged"
+  ],
+  "apiRoutes": [
+    "POST /api/archives",
+    "GET /api/archives/:archiveId",
+    "POST /api/archives/:archiveId/messages",
+    "POST /api/archives/:archiveId/attachments",
+    "GET /api/archives/:archiveId/attachments/:attachmentId",
+    "POST /api/archives/:archiveId/merge",
+    "POST /api/archives/:archiveId/split"
+  ],
+  "apiContract": {
+    "createArchive": {
+      "method": "POST",
+      "path": "/api/archives",
+      "description": "登记@机器人那条消息形成档案。重复 externalMessageId 幂等返回原档案ID。",
+      "request": {
+        "externalMessageId": "im-msg-1001",
+        "speaker": "张三",
+        "sentAt": "2026-12-28T10:00:00.000Z",
+        "originalText": "@助理 请把这条需求整理成档案"
+      },
+      "requiredRequestFields": ["externalMessageId", "speaker", "sentAt", "originalText"],
+      "successStatus": 201,
+      "successResponse": {
+        "archive": {
+          "archiveId": "<服务生成的全局唯一档案ID>",
+          "externalMessageId": "im-msg-1001",
+          "speaker": "张三",
+          "sentAt": "2026-12-28T10:00:00.000Z",
+          "originalText": "@助理 请把这条需求整理成档案",
+          "status": "active",
+          "mergedInto": null
+        }
+      },
+      "errorResponses": [
+        "400: {\"error\":\"...\"}（originalText 为空、speaker 为空、sentAt 缺失或非 ISO 时间、externalMessageId 缺失或为空）",
+        "200: {\"archiveId\":\"<首次登记返回的原档案ID>\"}（同一 externalMessageId 重复提交时幂等返回，仅含档案ID，不含档案正文，后续按档案ID调用详情接口）"
+      ]
+    },
+    "getArchive": {
+      "method": "GET",
+      "path": "/api/archives/:archiveId",
+      "description": "按档案ID查询完整原始档案，messages 与 attachments 均按追加顺序返回。",
+      "request": "无请求体",
+      "successStatus": 200,
+      "successResponse": {
+        "archive": {
+          "archiveId": "<档案ID>",
+          "externalMessageId": "im-msg-1001",
+          "speaker": "张三",
+          "sentAt": "2026-12-28T10:00:00.000Z",
+          "originalText": "@助理 请把这条需求整理成档案",
+          "status": "active",
+          "mergedInto": null,
+          "operations": [
+            {
+              "operationType": "merge",
+              "at": "2026-12-28T11:00:00.000Z",
+              "sourceArchiveId": "<源档案ID>",
+              "targetArchiveId": "<目标档案ID>"
+            }
+          ],
+          "messages": [
+            {
+              "messageId": "<服务生成的消息ID>",
+              "externalMessageId": "im-msg-1002",
+              "speaker": "李四",
+              "content": "同话题上下文消息",
+              "sentAt": "2026-12-28T09:59:00.000Z"
+            }
+          ],
+          "attachments": [
+            {
+              "attachmentId": "<服务生成的附件ID>",
+              "archiveId": "<档案ID>",
+              "fileName": "数据.xlsx",
+              "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "fileSize": 2048
+            }
+          ]
+        }
+      },
+      "fieldNotes": {
+        "status": "枚举仅 'active' | 'merged' 两种精确拼写",
+        "mergedInto": "status='merged' 时为合并目标档案ID，否则为 null",
+        "operationType": "枚举仅 'merge' | 'split' 两种精确拼写",
+        "messages": "数组字段名固定为 messages，按追加/迁移顺序",
+        "attachments": "数组字段名固定为 attachments，按追加/迁移顺序",
+        "operations": "数组字段名固定为 operations，按发生顺序记录操作日志（时间 at、源/目标档案ID）"
+      },
+      "errorResponses": [
+        "404: {\"error\":\"archive not found\"}（档案ID不存在）"
+      ]
+    },
+    "appendMessages": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/messages",
+      "description": "归档同一话题的相关 IM 上下文消息（可一次多条），按 externalMessageId 在该档案内标记去重：已采消息不重采、不重复存储，支持持续接驳追加。",
+      "request": {
+        "messages": [
+          {
+            "externalMessageId": "im-msg-1002",
+            "speaker": "李四",
+            "content": "上下文消息正文",
+            "sentAt": "2026-12-28T09:59:00.000Z"
+          }
+        ]
+      },
+      "requiredRequestFields": ["messages"],
+      "eachMessageRequiredFields": ["externalMessageId", "speaker", "content", "sentAt"],
+      "successStatus": 200,
+      "successResponse": {
+        "addedCount": 1,
+        "duplicateCount": 0,
+        "totalMessages": 1
+      },
+      "fieldNotes": {
+        "addedCount": "本次实际新入库的消息条数",
+        "duplicateCount": "本批次中 externalMessageId 已在该档案标记为已采而被跳过的条数",
+        "totalMessages": "追加后该档案 messages 数组总长度"
+      },
+      "errorResponses": [
+        "400: {\"error\":\"...\"}（messages 缺失或非数组、单条消息 externalMessageId/speaker/content 为空、sentAt 缺失或非 ISO 时间）",
+        "404: {\"error\":\"archive not found\"}"
+      ]
+    },
+    "uploadAttachment": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/attachments",
+      "description": "以 JSON 上传附件本体，服务将 Base64 解码后的真实字节保存到本地文件，自动提取扩展名类型与实际字节大小。",
+      "request": {
+        "fileName": "数据.xlsx",
+        "contentBase64": "<文件真实字节的 Base64 编码>"
+      },
+      "requiredRequestFields": ["fileName", "contentBase64"],
+      "successStatus": 201,
+      "successResponse": {
+        "attachment": {
+          "attachmentId": "<服务生成的全局唯一附件ID>",
+          "archiveId": "<档案ID>",
+          "fileName": "数据.xlsx",
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "fileSize": 2048
+        }
+      },
+      "fieldNotes": {
+        "fileSize": "Base64 解码后的真实字节数（整数）",
+        "contentType": "按扩展名推导的固定映射：.xls→application/vnd.ms-excel；.xlsx→application/vnd.openxmlformats-officedocument.spreadsheetml.sheet；.pdf→application/pdf；.doc→application/msword；.docx→application/vnd.openxmlformats-officedocument.wordprocessingml.document；.md→text/markdown",
+        "保存路径": "运行目录 data/attachments/ 下按 attachmentId 命名，重启后可再次下载"
+      },
+      "errorResponses": [
+        "400: {\"error\":\"...\"}（fileName 为空或无扩展名、扩展名不在 xls/xlsx/pdf/doc/docx/md 白名单、contentBase64 缺失或非法 Base64）",
+        "404: {\"error\":\"archive not found\"}"
+      ]
+    },
+    "downloadAttachment": {
+      "method": "GET",
+      "path": "/api/archives/:archiveId/attachments/:attachmentId",
+      "description": "按档案ID下载附件原始文件，与上传对称的 JSON 契约（推荐结构，固定写死于此）。",
+      "request": "无请求体",
+      "successStatus": 200,
+      "successResponse": {
+        "attachmentId": "<附件ID>",
+        "archiveId": "<档案ID>",
+        "fileName": "数据.xlsx",
+        "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "fileSize": 2048,
+        "contentBase64": "<与上传字节完全一致的 Base64>"
+      },
+      "fieldNotes": {
+        "响应形态": "平铺对象（不包 wrapper），字段名固定为 attachmentId/archiveId/fileName/contentType/fileSize/contentBase64",
+        "fileSize": "与上传时计算的解码字节数一致",
+        "contentBase64": "解码后字节与上传时保存的真实字节逐字节一致"
+      },
+      "errorResponses": [
+        "404: {\"error\":\"archive not found\"}（档案ID不存在）",
+        "404: {\"error\":\"attachment not found\"}（该档案下不存在此附件ID）"
+      ]
+    },
+    "mergeArchive": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/merge",
+      "description": "把路径参数中的源档案合并进请求体指定的目标档案：源档案的 messages/attachments 按原顺序追加到目标档案已有内容之后；记录一条操作日志；源档案保留可查。",
+      "request": {
+        "targetArchiveId": "<目标档案ID>"
+      },
+      "requiredRequestFields": ["targetArchiveId"],
+      "successStatus": 200,
+      "successResponse": {
+        "operation": {
+          "operationType": "merge",
+          "at": "2026-12-28T11:00:00.000Z",
+          "sourceArchiveId": "<路径参数档案ID>",
+          "targetArchiveId": "<请求体 targetArchiveId>"
+        }
+      },
+      "sideEffects": [
+        "源档案仍可 GET 查询，status 变为 'merged'，mergedInto = 目标档案ID，messages/attachments 清空",
+        "目标档案 messages/attachments 追加源档案原有内容（保持相对顺序），status 保持 'active'",
+        "目标档案 operations 追加一条 {operationType:'merge', at, sourceArchiveId, targetArchiveId} 日志"
+      ],
+      "errorResponses": [
+        "400: {\"error\":\"...\"}（targetArchiveId 缺失或与源档案ID相同）",
+        "404: {\"error\":\"archive not found\"}（源档案或目标档案ID不存在）",
+        "409: {\"error\":\"archive not active\"}（目标档案 status 非 'active'，即已合并态不允许再作为合并目标）"
+      ]
+    },
+    "splitArchive": {
+      "method": "POST",
+      "path": "/api/archives/:archiveId/split",
+      "description": "把路径参数档案中指定的若干条上下文消息拆分到一个自动新建的档案中；记录操作日志；原档案保留可查。",
+      "request": {
+        "messageIds": ["<档案内已存在的 messageId>"]
+      },
+      "requiredRequestFields": ["messageIds"],
+      "successStatus": 201,
+      "successResponse": {
+        "archive": {
+          "archiveId": "<服务自动新建的档案ID>",
+          "externalMessageId": null,
+          "speaker": null,
+          "sentAt": null,
+          "originalText": null,
+          "status": "active",
+          "mergedInto": null
+        },
+        "operation": {
+          "operationType": "split",
+          "at": "2026-12-28T11:30:00.000Z",
+          "sourceArchiveId": "<路径参数档案ID>",
+          "targetArchiveId": "<新建档案ID>"
+        }
+      },
+      "sideEffects": [
+        "messageIds 对应的消息从源档案迁移到新档案（保持相对顺序），仅迁移消息，不迁移附件",
+        "源档案保留剩余内容，status 保持 'active'，仍可 GET 查询",
+        "源档案与新建档案的 operations 各追加一条 {operationType:'split', at, sourceArchiveId, targetArchiveId} 日志"
+      ],
+      "errorResponses": [
+        "400: {\"error\":\"...\"}（messageIds 缺失/为空/非数组，或含有不属于该档案的 messageId）",
+        "404: {\"error\":\"archive not found\"}"
+      ]
+    }
+  }
+}

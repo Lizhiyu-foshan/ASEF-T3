@@ -1,0 +1,34 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 44965ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 44963ms
+     → {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-f54686132cea384c67ebdc3140e17dc029309532 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-6a255db5272e737585b5817e1d6b2ff5befa005d status=FAIL exitCode=1","RESULT_NOT_PASS: result res-21d09cd00d1b512db212f7b3bbe83f98152d3a2b status=FAIL exitCode=1"],"mutants":[{"name":"m1-overlap-removed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvB-overlap 同设备重叠并发预约只成一个"],"expectedAcIdsHit":[]},{"name":"m2-cancel-not-freed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvC-cancel 取消后可重订且ID不同"],"expectedAcIdsHit":[]},{"name":"m3-restart-volatile","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m4-init-503","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空"],"expectedAcIdsHit":[]}]}: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+AssertionError: {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-f54686132cea384c67ebdc3140e17dc029309532 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-6a255db5272e737585b5817e1d6b2ff5befa005d status=FAIL exitCode=1","RESULT_NOT_PASS: result res-21d09cd00d1b512db212f7b3bbe83f98152d3a2b status=FAIL exitCode=1"],"mutants":[{"name":"m1-overlap-removed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvB-overlap 同设备重叠并发预约只成一个"],"expectedAcIdsHit":[]},{"name":"m2-cancel-not-freed","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvC-cancel 取消后可重订且ID不同"],"expectedAcIdsHit":[]},{"name":"m3-restart-volatile","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":[]},{"name":"m4-init-503","modOk":true,"exitNonZero":true,"caught":false,"failedTestTitles":["rsvA-init 初始查询为空"],"expectedAcIdsHit":[]}]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ scripts/tests/r4-program-lib.test.mts:176:113
+    174|     });
+    175| 
+    176|     expect(ver.ok, JSON.stringify({ errors: ver.errors, acErrors: ver.…
+       |                                                                                                                 ^
+    177|     expect(ver.candidateSha).toMatch(/^[0-9a-f]{40}$/);
+    178|     expect(ver.checksAllPass).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:37:09
+   Duration  45.97s (transform 163ms, setup 0ms, collect 355ms, tests 44.96s, environment 0ms, prepare 217ms)
+

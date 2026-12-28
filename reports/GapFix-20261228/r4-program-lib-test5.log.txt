@@ -1,0 +1,31 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 51967ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 51965ms
+     → git bundle create C:\Users\home\AppData\Local\Temp\r4-proglib-THg1Ko\export\task-r4-test-39f8a934f7.bundle 39f8a934f76b4823bd4f3019d867651b4a844fa5 failed (128): fatal: Refusing to create empty bundle.
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+Error: git bundle create C:\Users\home\AppData\Local\Temp\r4-proglib-THg1Ko\export\task-r4-test-39f8a934f7.bundle 39f8a934f76b4823bd4f3019d867651b4a844fa5 failed (128): fatal: Refusing to create empty bundle.
+
+ ❯ git scripts/r4-pipeline-program.mts:39:29
+     37| function git(args: string[], cwd?: string): string {
+     38|   const r = spawnSync("git", ["-c", "core.autocrlf=false", ...args], {…
+     39|   if (r.status !== 0) throw new Error(`git ${args.join(" ")} failed ($…
+       |                             ^
+     40|   return (r.stdout || "").trim();
+     41| }
+ ❯ Module.exportLocalArtifact scripts/r4-pipeline-program.mts:521:3
+ ❯ scripts/tests/r4-program-lib.test.mts:187:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:44:54
+   Duration  53.01s (transform 189ms, setup 0ms, collect 366ms, tests 51.97s, environment 0ms, prepare 214ms)
+

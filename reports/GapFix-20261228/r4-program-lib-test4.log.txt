@@ -1,0 +1,29 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 44381ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 44379ms
+     → {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-ee773cc972560643eafb8d3d0bdf9f376253d4e5 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-efbcb3ad5897c89063984a2077298e4b28091c72 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-3f946de5e708aa77e1919bb41b02aa325a9f497c status=FAIL exitCode=1"],"logTails":[],"mutants":[{"name":"m1-overlap-removed","caught":true,"failed":["AC-B rsvB-overlap 同设备重叠并发预约只成一个"]},{"name":"m2-cancel-not-freed","caught":true,"failed":["AC-C rsvC-cancel 取消后可重订且ID不同"]},{"name":"m3-restart-volatile","caught":true,"failed":["AC-D rsvD-restart 重启后预约仍在"]},{"name":"m4-init-503","caught":true,"failed":["AC-A rsvA-init 初始查询为空"]}]}: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+AssertionError: {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-ee773cc972560643eafb8d3d0bdf9f376253d4e5 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-efbcb3ad5897c89063984a2077298e4b28091c72 status=FAIL exitCode=1","RESULT_NOT_PASS: result res-3f946de5e708aa77e1919bb41b02aa325a9f497c status=FAIL exitCode=1"],"logTails":[],"mutants":[{"name":"m1-overlap-removed","caught":true,"failed":["AC-B rsvB-overlap 同设备重叠并发预约只成一个"]},{"name":"m2-cancel-not-freed","caught":true,"failed":["AC-C rsvC-cancel 取消后可重订且ID不同"]},{"name":"m3-restart-volatile","caught":true,"failed":["AC-D rsvD-restart 重启后预约仍在"]},{"name":"m4-init-503","caught":true,"failed":["AC-A rsvA-init 初始查询为空"]}]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ scripts/tests/r4-program-lib.test.mts:177:239
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:43:38
+   Duration  45.40s (transform 181ms, setup 0ms, collect 366ms, tests 44.38s, environment 0ms, prepare 196ms)
+

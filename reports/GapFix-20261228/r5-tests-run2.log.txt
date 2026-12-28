@@ -1,0 +1,229 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/testgen/tests/m805-contract.test.ts (6 tests) 15ms
+ ✓ packages/testgen/tests/s02-semantic-contract.test.ts (12 tests) 25ms
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts (14 tests | 2 failed) 4484ms
+   × R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 2033ms
+     → TAP version 13
+# Subtest: rsv-init 初始空预约列表查询成功
+not ok 1 - rsv-init 初始空预约列表查询成功
+  ---
+  duration_ms: 87.8005
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+not ok 2 - rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+  ---
+  duration_ms: 43.353
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+not ok 3 - rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+  ---
+  duration_ms: 20.264
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: rsv-restart 重启服务后既有预约记录保留
+not ok 4 - rsv-restart 重启服务后既有预约记录保留
+  ---
+  duration_ms: 17.9004
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 359.4106
+: expected 1 to be +0 // Object.is equality
+   × R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 2310ms
+     → TAP version 13
+# Subtest: loan-ok 有库存时借出成功且库存扣减、生成借阅记录
+not ok 1 - loan-ok 有库存时借出成功且库存扣减、生成借阅记录
+  ---
+  duration_ms: 103.5035
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-loan-DxDseS\\loan.test.mjs:162:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: loan-no-stock 库存为 0 时再借必须拒绝（409）
+not ok 2 - loan-no-stock 库存为 0 时再借必须拒绝（409）
+  ---
+  duration_ms: 22.5796
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-loan-DxDseS\\loan.test.mjs:162:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 331.5106
+: expected 1 to be +0 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红
+AssertionError: TAP version 13
+# Subtest: rsv-init 初始空预约列表查询成功
+not ok 1 - rsv-init 初始空预约列表查询成功
+  ---
+  duration_ms: 87.8005
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+not ok 2 - rsv-overlap 同设备重叠时段并发预约只能成功一次且列表仅 1 条有效预约
+  ---
+  duration_ms: 43.353
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+not ok 3 - rsv-cancel-rebook 取消预约后可重新预订同一时段且新预约 ID 不同
+  ---
+  duration_ms: 20.264
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: rsv-restart 重启服务后既有预约记录保留
+not ok 4 - rsv-restart 重启服务后既有预约记录保留
+  ---
+  duration_ms: 17.9004
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-rsv-MX1Oku\\compiled-reservation.test.mjs:254:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 359.4106
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:341:46
+    339| 
+    340|     const good = await runOne("none");
+    341|     expect(good.exit, good.out.slice(-1500)).toBe(0);
+       |                                              ^
+    342| 
+    343|     const m1 = await runOne("overlap-allowed");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/testgen/tests/r5-testgen-alignment.test.ts > R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留
+AssertionError: TAP version 13
+# Subtest: loan-ok 有库存时借出成功且库存扣减、生成借阅记录
+not ok 1 - loan-ok 有库存时借出成功且库存扣减、生成借阅记录
+  ---
+  duration_ms: 103.5035
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-loan-DxDseS\\loan.test.mjs:162:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+# Subtest: loan-no-stock 库存为 0 时再借必须拒绝（409）
+not ok 2 - loan-no-stock 库存为 0 时再借必须拒绝（409）
+  ---
+  duration_ms: 22.5796
+  type: 'test'
+  location: 'C:\\Users\\home\\AppData\\Local\\Temp\\r5-loan-DxDseS\\loan.test.mjs:162:3'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 331.5106
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:401:46
+    399|     };
+    400|     const good = await runLoan("none");
+    401|     expect(good.exit, good.out.slice(-1000)).toBe(0);
+       |                                              ^
+    402|     const bad = await runLoan("overdraft-stock");
+    403|     expect(bad.exit).not.toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 30 passed (32)
+   Start at  02:11:31
+   Duration  5.47s (transform 358ms, setup 0ms, collect 624ms, tests 4.52s, environment 1ms, prepare 674ms)
+

@@ -1,0 +1,51 @@
+{
+  "updatedAtUtc": "2026-12-28T02:11:35.638Z",
+  "elapsedSec": 695,
+  "mainRunId": "7ba933c870dd6f4eddfdec420734f21e",
+  "runStatus": "waiting",
+  "runDetail": "agent test_r1_try0_a0",
+  "recentSteps": [
+    {
+      "name": "h1_gate_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "rec_h1_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "check_rev_after_h1_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "post_h1_state_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "prep_test_dirs_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "reg_test_dir_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "test_r1_try0_routes",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "test_r1_try0_a0",
+      "status": "running",
+      "detail": null
+    }
+  ],
+  "answeredCount": 3,
+  "sandboxRolePlay": true
+}

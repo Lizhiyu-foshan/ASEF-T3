@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/intake/tests/i01-listeners-contract.test.ts (13 tests) 142ms
+ ✓ packages/runtime/tests/r1-inbox-business-version.test.ts (7 tests) 490ms
+ ✓ packages/intake/tests/r6-wecom-and-identity.test.ts (3 tests) 393ms
+   ✓ R6-B 同一需求跨群聊(企业微信)、目录、Issue 只归一个提案与一个活动任务（接入工作流实测） > 三渠道同一业务键生成 1 个提案组、1 个 active_task、三次接入只首次 dispatchedNewWork=true；源修订变更才撤销许可转 H1 354ms
+ ✓ scripts/tests/r6-persistent-console.test.mts (1 test) 1879ms
+   ✓ R6 三视图持久控制台：安全门、持久化、真签署引擎与暂停读回诚实性 > 完整端到端 API 流程与服务重启恢复 1877ms
+
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+   Start at  02:24:09
+   Duration  3.24s (transform 697ms, setup 0ms, collect 2.10s, tests 2.90s, environment 2ms, prepare 903ms)
+

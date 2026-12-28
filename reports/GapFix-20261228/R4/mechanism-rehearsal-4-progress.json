@@ -1,0 +1,51 @@
+{
+  "updatedAtUtc": "2026-12-28T03:54:00.712Z",
+  "elapsedSec": 1409,
+  "mainRunId": "2d3c34adfc2b4830e0913fab474c9c20",
+  "runStatus": "waiting",
+  "runDetail": "agent mutator_r1_a2_m1_a0",
+  "recentSteps": [
+    {
+      "name": "integrate_verify_r1_a2",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "clone_for_mutator_r1_a2",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "reg_mutator_proj_r1_a2",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "mutator_r1_a2_m0_routes",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "mutator_r1_a2_m0_a0",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "verify_mutants_r1_a2_m0",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "mutator_r1_a2_m1_routes",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "mutator_r1_a2_m1_a0",
+      "status": "running",
+      "detail": null
+    }
+  ],
+  "answeredCount": 4,
+  "sandboxRolePlay": true
+}

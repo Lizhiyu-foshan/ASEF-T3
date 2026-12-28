@@ -1,0 +1,17 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/d01-config.test.mts (5 tests) 2395ms
+   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 573ms
+   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 769ms
+   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 504ms
+ ✓ scripts/tests/r6-asefd-draft-and-wecom-spool.test.mts (2 tests) 9728ms
+   ✓ asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复 > 默认 DRAFT 配置下目录 PRD 只产 SUPPLEMENT 意图；改 prd_default_status=APPROVED 后才产 NEW_VERSION 3320ms
+   ✓ asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复 > WeCom 验签加密 XML 离线投递源 + 目录 PRD 同业务键归一 + 坏签名隔离 + 进程重启不重复派发 6406ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  08:35:58
+   Duration  10.73s (transform 149ms, setup 0ms, collect 386ms, tests 12.12s, environment 1ms, prepare 398ms)
+

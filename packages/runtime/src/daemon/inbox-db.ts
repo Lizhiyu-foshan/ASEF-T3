@@ -310,6 +310,16 @@ export function openInboxDb(dbPath: string): InboxDb {
       created_at TEXT NOT NULL,
       PRIMARY KEY (business_key, revision)
     );
+    CREATE TABLE IF NOT EXISTS object_revision_seen (
+      object_version_key TEXT NOT NULL,
+      revision TEXT NOT NULL,
+      payload_digest TEXT NOT NULL,
+      operation TEXT NOT NULL,
+      state TEXT NOT NULL,
+      first_delivery_id TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (object_version_key, revision)
+    );
     CREATE TABLE IF NOT EXISTS listener_kv (
       k TEXT PRIMARY KEY,
       value_json TEXT NOT NULL,
@@ -381,8 +391,9 @@ export function openInboxDb(dbPath: string): InboxDb {
   const countAllOutbox = db.prepare("SELECT COUNT(*) AS count FROM outbox");
   const countOutboxByStatus = db.prepare("SELECT COUNT(*) AS count FROM outbox WHERE status = ?");
 
-  const selectBizRev = db.prepare("SELECT revision, payload_digest, operation, state FROM business_revision WHERE business_key = ? AND revision = ?");
-  const insertBizRev = db.prepare("INSERT INTO business_revision (business_key, revision, payload_digest, operation, state, first_delivery_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
+  // 按来源对象版本键（project, sourceInstance, objectId）记录版本轨迹，避免跨渠道不同措辞的同号本地版本互判冲突
+  const selectBizRev = db.prepare("SELECT revision, payload_digest, operation, state FROM object_revision_seen WHERE object_version_key = ? AND revision = ?");
+  const insertBizRev = db.prepare("INSERT INTO object_revision_seen (object_version_key, revision, payload_digest, operation, state, first_delivery_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
   const upsertKv = db.prepare("INSERT INTO listener_kv (k, value_json, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at");
   const selectKvAll = db.prepare("SELECT k, value_json FROM listener_kv");
   const selectKvOne = db.prepare("SELECT value_json FROM listener_kv WHERE k = ?");
@@ -469,7 +480,8 @@ export function openInboxDb(dbPath: string): InboxDb {
             continue;
           }
 
-          const bizRev = selectBizRev.get(bKey, item.revision) as { payload_digest: string } | undefined;
+          const objectVersionKey = JSON.stringify([item.projectId, batch.sourceInstance, item.objectId]);
+          const bizRev = selectBizRev.get(objectVersionKey, item.revision) as { payload_digest: string } | undefined;
           const existingObject = selectObject.get(item.projectId, batch.sourceInstance, item.objectId) as ObjectRow | undefined;
 
           // 1) 同一业务版本已见过（换投递 ID）：只留审计，不建 outbox
@@ -490,7 +502,7 @@ export function openInboxDb(dbPath: string): InboxDb {
           // 2) 迟到旧版本（含迟到撤回旧版）：只入历史可审计，不回退 current，不派新变更任务
           if (cmpCurrent < 0) {
             insertEvent.run(batch.sourceInstance, item.deliveryId, item.projectId, item.objectId, payloadJson, payloadDigest, now, "LATE_REVISION", item.revision, item.operation, bKey);
-            insertBizRev.run(bKey, item.revision, payloadDigest, item.operation, "LATE_REVISION", item.deliveryId, now);
+            insertBizRev.run(objectVersionKey, item.revision, payloadDigest, item.operation, "LATE_REVISION", item.deliveryId, now);
             duplicate += 1;
             continue;
           }
@@ -499,9 +511,9 @@ export function openInboxDb(dbPath: string): InboxDb {
           const isWithdraw = item.operation === "DELETE";
           const state = isWithdraw ? "WITHDRAWN" : "ACCEPTED";
           const intentKind = isWithdraw ? "WITHDRAW" : "NEW_VERSION";
-          const intentKey = "notify:" + createHash("sha256").update(canonicalJson(["biz", bKey, item.revision, intentKind]), "utf8").digest("hex");
+          const intentKey = "notify:" + createHash("sha256").update(canonicalJson(["biz", bKey, batch.sourceInstance, item.objectId, item.revision, intentKind]), "utf8").digest("hex");
           const insEv = insertEvent.run(batch.sourceInstance, item.deliveryId, item.projectId, item.objectId, payloadJson, payloadDigest, now, state, item.revision, item.operation, bKey);
-          insertBizRev.run(bKey, item.revision, payloadDigest, item.operation, state, item.deliveryId, now);
+          insertBizRev.run(objectVersionKey, item.revision, payloadDigest, item.operation, state, item.deliveryId, now);
 
           if (!existingObject) {
             insertObject.run(item.projectId, batch.sourceInstance, item.objectId, item.revision, item.operation, payloadJson, now);

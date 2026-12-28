@@ -1,0 +1,10 @@
+{
+  "redOldCompilerNoExpectSubst": {
+    "status": 1,
+    "snippet": "ℹ pass 0 | ℹ fail 1"
+  },
+  "greenFixedCompilerWithExpectSubst": {
+    "status": 0,
+    "snippet": "ℹ pass 1 | ℹ fail 0"
+  }
+}

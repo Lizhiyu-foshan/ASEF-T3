@@ -1,0 +1,97 @@
+{
+  "generatedAtUtc": "2026-12-28T01:53:58.130Z",
+  "evidenceKind": "MECHANISM_REHEARSAL_SANDBOX_ROLE_PLAY_GATES_NOT_USER_SIGNOFF",
+  "countsTowardUserSignedR4Completion": false,
+  "userSignedStatement": "本报告所有 ask/门答案均由 r4-sandbox-actor 在 scenario=MECHANISM_TEST 下以 signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER 投递（isUserPersonalSignature=false），绝不冒充用户亲签。",
+  "elapsedSec": 1597,
+  "mainRunId": "d15b5d93c56675bdcb25c0980c8d038e",
+  "runStatus": "waiting",
+  "runResult": null,
+  "runDetail": "agent dev_sfb_t1-core_r1_a1_w0_t0_a0",
+  "steps": [],
+  "inboxState": {
+    "outbox": [
+      {
+        "outbox_id": "notify:f242a6a070c922da68c373ab6a130e053622046f12c26f3e8273b0330844dfe0",
+        "status": "SENT",
+        "run_id": "d15b5d93c56675bdcb25c0980c8d038e",
+        "created_at": "2026-12-28T01:27:41.291Z",
+        "updated_at": "2026-12-28T01:27:44.591Z"
+      }
+    ],
+    "businessReceipts": [
+      {
+        "outbox_id": "notify:f242a6a070c922da68c373ab6a130e053622046f12c26f3e8273b0330844dfe0",
+        "business_key": "[\"mechanism-rehearsal-p2\",\"biz\",\"bk:BK-MECH-02\"]",
+        "stage": "BUSINESS_CONSUMED",
+        "run_id": "d15b5d93c56675bdcb25c0980c8d038e",
+        "detail_json": "{\"consumptionKind\":\"NEW_TASK_CLAIMED\",\"taskId\":\"task-fbce5565362295ea\",\"code\":\"DEV_RUNNING\",\"runWorkRoot\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech2-NFLfkc\\\\r4-work\\\\runs\\\\task-fbce5565362295ea-8906491b\",\"deliveryTarget\":\"EXPORT_ONLY\",\"lastStateUpdateUtc\":\"2026-12-28T01:40:37.267Z\",\"askName\":\"clarify_1_r0\",\"question\":\"第 4 条“服务运行目录下的文件”如何落地？具体指文件位置与写入时机，直接影响重启持久化验收（含异常退出场景）。\",\"clarifyCount\":2,\"packageHash\":\"sha256:9394d86d0d206203d58821b59209a12b179c48923391c7d22f145caf667184cf\",\"summaryMdPath\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech2-NFLfkc\\\\r4-work\\\\runs\\\\task-fbce5565362295ea-8906491b\\\\spec\\\\r1\\\\spec-review.md\",\"h1ApprovalRef\":\"t3-ask:h1_gate_r1:sha256:9394d86d0d206203d\",\"contractHash\":\"sha256:928b0923f6094107f5f0ff4929679cd9e8b07c5c050ff2d34f5163ab155f3ef3\",\"protectedDigest\":\"sha256:29d266ac4d9c5b277179e6daa52dfa6b72b7a2b4ee2d43b31eae91889a335dc0\",\"round\":1,\"attempt\":1,\"permitId\":\"permit-4f40ef369a773a57\",\"parallelMode\":\"serial\",\"parallelFallbackReason\":\"parallel.mode=serial in config\",\"harness\":\"opencode\",\"model\":\"opencode/glm-5.3-flash\",\"writePaths\":[\"src\"]}",
+        "updated_at": "2026-12-28T01:40:37.267Z"
+      }
+    ],
+    "activeTasks": [
+      {
+        "business_key": "[\"mechanism-rehearsal-p2\",\"biz\",\"bk:BK-MECH-02\"]",
+        "task_id": "task-fbce5565362295ea",
+        "current_revision": "1",
+        "state": "ACTIVE",
+        "updated_at": "2026-12-28T01:40:37.267Z"
+      }
+    ],
+    "taskSourceRefs": [
+      {
+        "task_id": "task-fbce5565362295ea",
+        "source_instance": "dir:approved-docs",
+        "object_id": "dir:stationery-prd.md",
+        "current_revision": "1"
+      }
+    ],
+    "writePermits": [
+      {
+        "permit_id": "permit-4f40ef369a773a57",
+        "business_key": "[\"mechanism-rehearsal-p2\",\"biz\",\"bk:BK-MECH-02\"]",
+        "revision": "1",
+        "active_attempt_id": "attempt-r1-a1-12108c82",
+        "granted_at_ms": 1798422036590,
+        "revoked_at_ms": null,
+        "revoke_reason": null
+      }
+    ],
+    "permitRevocations": []
+  },
+  "consoleSnapshot": {
+    "runsCount": 1,
+    "runs": [
+      {
+        "runId": "task-fbce5565362295ea",
+        "taskId": "task-fbce5565362295ea",
+        "harness": "opencode",
+        "model": "opencode/glm-5.3-flash",
+        "writeScope": [
+          "src"
+        ],
+        "dependencies": [],
+        "budget": {
+          "used": 0,
+          "limit": 0
+        },
+        "stage": "DEV_RUNNING",
+        "pauseState": "NONE",
+        "pauseDetail": "DEV_RUNNING | C:\\Users\\home\\AppData\\Local\\Temp\\r4mech2-NFLfkc\\r4-work\\runs\\task-fbce5565362295ea-8906491b\\spec\\r1\\spec-review.md",
+        "acEvidence": [
+          {
+            "acId": "contract-binding",
+            "contractHash": "sha256:928b0923f6094107f5f0ff4929679cd9e8b07c5c050ff2d34f5163ab155f3ef3",
+            "protectedDigest": "sha256:29d266ac4d9c5b277179e6daa52dfa6b72b7a2b4ee2d43b31eae91889a335dc0",
+            "candidateSha": null
+          }
+        ],
+        "deliveryReadback": null,
+        "updatedAt": "2026-12-28T01:40:39.831Z"
+      }
+    ],
+    "proposalsCount": 3
+  },
+  "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech2-NFLfkc\\t3home\\sandbox-actor-audit.jsonl",
+  "isolatedBaseDir": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech2-NFLfkc"
+}

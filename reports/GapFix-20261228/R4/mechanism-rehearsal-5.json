@@ -1,0 +1,741 @@
+{
+  "generatedAtUtc": "2026-12-28T04:07:49.457Z",
+  "evidenceKind": "MECHANISM_REHEARSAL_SANDBOX_ROLE_PLAY_GATES_NOT_USER_SIGNOFF",
+  "countsTowardUserSignedR4Completion": false,
+  "userSignedStatement": "本报告所有 ask/门答案均由 r4-sandbox-actor 在 scenario=MECHANISM_TEST 下以 signerIdentity=SANDBOX_ROLE_PLAY_ENGINEER 投递（isUserPersonalSignature=false），绝不冒充用户亲签。",
+  "elapsedSec": 651,
+  "mainRunId": "39d48507ce74c6ca6d8eca9466fedf59",
+  "runStatus": "completed",
+  "runResult": {
+    "ok": true,
+    "outcome": "ACCEPTED",
+    "stage": "ACCEPTED",
+    "dispatchedNewWork": true,
+    "businessConsumed": true,
+    "taskId": "task-63bbb3d4d26bb82f",
+    "businessKey": "[\"mechanism-rehearsal-p5\",\"biz\",\"bk:BK-MECH-05\"]",
+    "round": 1,
+    "outboxId": "notify:2c41c383e0849e99c3915479c2b66552f92a777bc86f721d43b68972f2d1233e",
+    "deliveryId": "del-c58c207ead1cd06c37713c39",
+    "candidateSha": "c5c46b8cc71d21e5f28b89e3f9f4dd8e56bfffe0",
+    "packageHash": "sha256:83d17e3925e829af2fe2e23c5026c30e4c1454655ec56a5541b5d8d7b1a421bf",
+    "contractHash": "sha256:324b2d33ca8786c6b2b0fd13b00631b9812cffb145ddb08e10651b7f715d40ff",
+    "protectedDigest": "sha256:16ea6be3af35f814d1761d341e80cdeaf33d44cc0b193514e06b09252b3a7679",
+    "crossHarnessVerified": true,
+    "implementerHarnesses": [
+      "opencode"
+    ],
+    "reviewerHarness": "acpRegistry_kimicode",
+    "traceabilityPercent": 100,
+    "mutantsCaught": 2,
+    "exportManifest": {
+      "contractId": "contract-cd57c0b57224",
+      "taskId": "task-63bbb3d4d26bb82f",
+      "candidateSha": "c5c46b8cc71d21e5f28b89e3f9f4dd8e56bfffe0",
+      "baseSha": "f70e195c940c69ed89bc14df0b2ddd1a0d2da146",
+      "target": "EXPORT_ONLY",
+      "bundlePath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9\\r4-work\\runs\\task-63bbb3d4d26bb82f-6872dbfb\\export\\task-63bbb3d4d26bb82f-c5c46b8cc7.bundle",
+      "patchPath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9\\r4-work\\runs\\task-63bbb3d4d26bb82f-6872dbfb\\export\\task-63bbb3d4d26bb82f-c5c46b8cc7.patch",
+      "bundleSha256": "sha256:2524305de62d51c14b0d113c982b24d314b139d01f3d866a04cb3b169b8f72d1",
+      "patchSha256": "sha256:d768d6a1243b332192f41f90a95ef8092c9ec8f2c3864863eb0f9e6019ddb6f7",
+      "exportedAtUtc": "2026-12-28T04:07:12.882Z",
+      "remoteWrites": 0,
+      "reused": false
+    },
+    "summaryMdPath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9\\r4-work\\runs\\task-63bbb3d4d26bb82f-6872dbfb\\delivery-summary-r1.md",
+    "acceptanceRecordPath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9\\r4-work\\runs\\task-63bbb3d4d26bb82f-6872dbfb\\acceptance-record.json",
+    "journalAudit": {
+      "pass": true,
+      "unresolvedCount": 0,
+      "humanDecisionsCount": 3
+    },
+    "routeAuditLog": [
+      {
+        "phase": "clarify",
+        "used": {
+          "role": "clarifier",
+          "providerInstance": "opencode",
+          "model": "opencode/glm-5.3-flash",
+          "runtimeMode": "auto-accept-edits",
+          "interactionMode": "plan",
+          "submissionMode": "returns_tool",
+          "threadId": "workflow:15af18f761849329fb29ab1347150a39cfa4b41af83b8a5cd81bc3ef8db34d29"
+        }
+      },
+      {
+        "phase": "design",
+        "round": 1,
+        "used": {
+          "role": "designer",
+          "providerInstance": "opencode",
+          "model": "opencode/glm-5.3-flash",
+          "runtimeMode": "auto-accept-edits",
+          "threadId": "workflow:67ea5048a1d65126468cf6bbe9869888ce5a685c247eda7929638e6bef4c657a"
+        }
+      },
+      {
+        "phase": "test",
+        "round": 1,
+        "tryAttempt": 0,
+        "used": {
+          "role": "test_author",
+          "providerInstance": "opencode",
+          "model": "opencode/glm-5.3-flash",
+          "runtimeMode": "auto-accept-edits",
+          "interactionMode": "default",
+          "submissionMode": "returns_tool",
+          "threadId": "workflow:451eb8cad9f30d8e640d65d508d0ce15123db23a6e83c665cce83226b7ca4f8b"
+        }
+      },
+      {
+        "phase": "mutator",
+        "round": 1,
+        "attempt": 1,
+        "tryIndex": 0,
+        "used": {
+          "role": "mutator",
+          "providerInstance": "opencode",
+          "model": "opencode/glm-5.3-flash",
+          "runtimeMode": "auto-accept-edits",
+          "interactionMode": "plan",
+          "submissionMode": "returns_tool",
+          "threadId": "workflow:b6d421ea6d9f17d6a407c138bbc34cc9ccb00155831c5c457fe43e7f06310fec"
+        }
+      },
+      {
+        "phase": "reviewer",
+        "round": 1,
+        "attempt": 1,
+        "used": {
+          "role": "reviewer",
+          "providerInstance": "acpRegistry_kimicode",
+          "model": "kimi-code/k3.1-pro,thinking",
+          "runtimeMode": "auto",
+          "interactionMode": "plan",
+          "submissionMode": "text_reply",
+          "threadId": "workflow:6d0b591f9383daceca9ac5b921aed965089544d5c86d196a57ee748f49996dd0"
+        }
+      }
+    ],
+    "deliveryTarget": "EXPORT_ONLY",
+    "productionVerified": false
+  },
+  "runDetail": null,
+  "steps": [
+    {
+      "name": "load_main_config",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "load_persisted_event",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "resolve_business_owner",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "init_run_dirs",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "register_role_workspace",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "initial_business_state",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "snapshot_source_before",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prepare_baseline_ref",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clarify_r0_routes",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clarify_r0_a0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": "workflow:15af18f761849329fb29ab1347150a39cfa4b41af83b8a5cd81bc3ef8db34d29"
+    },
+    {
+      "name": "pre_clarify_0_r0_state",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clarify_0_r0",
+      "kind": "ask",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_clarify_0_r0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "pre_clarify_1_r0_state",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clarify_1_r0",
+      "kind": "ask",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_clarify_1_r0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "after_clarify_state",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prep_design_dirs_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reg_design_dir_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "read_prev_spec_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "design_routes_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "collect_evidence_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "design_r1_try0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": "workflow:67ea5048a1d65126468cf6bbe9869888ce5a685c247eda7929638e6bef4c657a"
+    },
+    {
+      "name": "inspect_spec_r1_k0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "publish_spec_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_design_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "pre_h1_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "h1_gate_r1",
+      "kind": "ask",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_h1_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "check_rev_after_h1_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "post_h1_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prep_test_dirs_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reg_test_dir_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "test_r1_try0_routes",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "test_r1_try0_a0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": "workflow:451eb8cad9f30d8e640d65d508d0ce15123db23a6e83c665cce83226b7ca4f8b"
+    },
+    {
+      "name": "build_suite_r1_t0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "baseline_red_r1_t0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "freeze_contract_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "pre_h2_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "h2_gate_r1",
+      "kind": "ask",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_h2_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "post_h2_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "parallel_plan_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "prep_workspaces_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reg_task_proj_r1_a1_1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "grant_permit_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "dev_start_state_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "dev_t_t1-core_r1_a1_w0_p0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": "workflow:042726917966b3d9d20a33387cbe17ce653d344d4811ed88efde48729c6dab80"
+    },
+    {
+      "name": "permit_chk_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "snap_after_dev_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "containment_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "verifying_state_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "integrate_verify_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clone_for_mutator_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reg_mutator_proj_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "mutator_r1_a1_m0_routes",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "mutator_r1_a1_m0_a0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": "workflow:b6d421ea6d9f17d6a407c138bbc34cc9ccb00155831c5c457fe43e7f06310fec"
+    },
+    {
+      "name": "verify_mutants_r1_a1_m0",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "clone_for_review_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reg_review_proj_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "read_suite_for_review_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reviewer_r1_a1_routes",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "reviewer_r1_a1_a0",
+      "kind": "agent",
+      "status": "completed",
+      "detail": null,
+      "threadId": "workflow:6d0b591f9383daceca9ac5b921aed965089544d5c86d196a57ee748f49996dd0"
+    },
+    {
+      "name": "pre_export_permit_chk_r1_a1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "export_artifact_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "snapshot_source_final_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "containment_final_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "write_delivery_summary_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "delivered_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_export_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "h3_gate_r1",
+      "kind": "ask",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "rec_h3_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "accepted_state_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "journal_audit_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    },
+    {
+      "name": "write_acceptance_record_r1",
+      "kind": "step",
+      "status": "completed",
+      "detail": null,
+      "threadId": null
+    }
+  ],
+  "inboxState": {
+    "outbox": [
+      {
+        "outbox_id": "notify:2c41c383e0849e99c3915479c2b66552f92a777bc86f721d43b68972f2d1233e",
+        "status": "SENT",
+        "run_id": "39d48507ce74c6ca6d8eca9466fedf59",
+        "created_at": "2026-12-28T03:57:17.250Z",
+        "updated_at": "2026-12-28T03:57:19.715Z"
+      }
+    ],
+    "businessReceipts": [
+      {
+        "outbox_id": "notify:2c41c383e0849e99c3915479c2b66552f92a777bc86f721d43b68972f2d1233e",
+        "business_key": "[\"mechanism-rehearsal-p5\",\"biz\",\"bk:BK-MECH-05\"]",
+        "stage": "ACCEPTED",
+        "run_id": "39d48507ce74c6ca6d8eca9466fedf59",
+        "detail_json": "{\"consumptionKind\":\"NEW_TASK_CLAIMED\",\"taskId\":\"task-63bbb3d4d26bb82f\",\"code\":\"H3_APPROVED_ACCEPTED_LOCAL_ONLY\",\"runWorkRoot\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech5-i6o3v9\\\\r4-work\\\\runs\\\\task-63bbb3d4d26bb82f-6872dbfb\",\"deliveryTarget\":\"EXPORT_ONLY\",\"lastStateUpdateUtc\":\"2026-12-28T04:07:30.631Z\",\"askName\":\"clarify_1_r0\",\"question\":\"GET /api/requisitions?applicant=xxx 的过滤匹配规则是什么？\",\"clarifyCount\":2,\"packageHash\":\"sha256:83d17e3925e829af2fe2e23c5026c30e4c1454655ec56a5541b5d8d7b1a421bf\",\"summaryMdPath\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech5-i6o3v9\\\\r4-work\\\\runs\\\\task-63bbb3d4d26bb82f-6872dbfb\\\\delivery-summary-r1.md\",\"h1ApprovalRef\":\"t3-ask:h1_gate_r1:sha256:83d17e3925e829af2\",\"contractHash\":\"sha256:324b2d33ca8786c6b2b0fd13b00631b9812cffb145ddb08e10651b7f715d40ff\",\"protectedDigest\":\"sha256:16ea6be3af35f814d1761d341e80cdeaf33d44cc0b193514e06b09252b3a7679\",\"round\":1,\"attempt\":1,\"permitId\":\"permit-ee5b1c7f05a5fc8e\",\"parallelMode\":\"serial\",\"parallelFallbackReason\":\"parallel.mode=serial in config\",\"harness\":\"opencode\",\"model\":\"opencode/glm-5.3-flash\",\"writePaths\":[\"src\"],\"candidateSha\":\"c5c46b8cc71d21e5f28b89e3f9f4dd8e56bfffe0\",\"manifestPath\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech5-i6o3v9\\\\r4-work\\\\runs\\\\task-63bbb3d4d26bb82f-6872dbfb\\\\export\\\\task-63bbb3d4d26bb82f.delivery-manifest.json\",\"bundlePath\":\"C:\\\\Users\\\\home\\\\AppData\\\\Local\\\\Temp\\\\r4mech5-i6o3v9\\\\r4-work\\\\runs\\\\task-63bbb3d4d26bb82f-6872dbfb\\\\export\\\\task-63bbb3d4d26bb82f-c5c46b8cc7.bundle\",\"exportedAtUtc\":\"2026-12-28T04:07:12.882Z\",\"productionVerified\":false,\"mvpDualGoalDoneSigned\":false}",
+        "updated_at": "2026-12-28T04:07:30.631Z"
+      }
+    ],
+    "activeTasks": [
+      {
+        "business_key": "[\"mechanism-rehearsal-p5\",\"biz\",\"bk:BK-MECH-05\"]",
+        "task_id": "task-63bbb3d4d26bb82f",
+        "current_revision": "1",
+        "state": "ACCEPTED",
+        "updated_at": "2026-12-28T04:07:30.631Z"
+      }
+    ],
+    "taskSourceRefs": [
+      {
+        "task_id": "task-63bbb3d4d26bb82f",
+        "source_instance": "dir:approved-docs",
+        "object_id": "dir:stationery-prd.md",
+        "current_revision": "1"
+      }
+    ],
+    "writePermits": [
+      {
+        "permit_id": "permit-ee5b1c7f05a5fc8e",
+        "business_key": "[\"mechanism-rehearsal-p5\",\"biz\",\"bk:BK-MECH-05\"]",
+        "revision": "1",
+        "active_attempt_id": "attempt-r1-a1-4e6ffe75",
+        "granted_at_ms": 1798430497400,
+        "revoked_at_ms": null,
+        "revoke_reason": null
+      }
+    ],
+    "permitRevocations": []
+  },
+  "consoleSnapshot": {
+    "runsCount": 1,
+    "runs": [
+      {
+        "runId": "task-63bbb3d4d26bb82f",
+        "taskId": "task-63bbb3d4d26bb82f",
+        "harness": "opencode",
+        "model": "opencode/glm-5.3-flash",
+        "writeScope": [
+          "src"
+        ],
+        "dependencies": [],
+        "budget": {
+          "used": 0,
+          "limit": 0
+        },
+        "stage": "ACCEPTED",
+        "pauseState": "NONE",
+        "pauseDetail": "H3_APPROVED_ACCEPTED_LOCAL_ONLY | C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9\\r4-work\\runs\\task-63bbb3d4d26bb82f-6872dbfb\\delivery-summary-r1.md",
+        "acEvidence": [
+          {
+            "acId": "contract-binding",
+            "contractHash": "sha256:324b2d33ca8786c6b2b0fd13b00631b9812cffb145ddb08e10651b7f715d40ff",
+            "protectedDigest": "sha256:16ea6be3af35f814d1761d341e80cdeaf33d44cc0b193514e06b09252b3a7679",
+            "candidateSha": "c5c46b8cc71d21e5f28b89e3f9f4dd8e56bfffe0"
+          }
+        ],
+        "deliveryReadback": {
+          "bundlePath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9\\r4-work\\runs\\task-63bbb3d4d26bb82f-6872dbfb\\export\\task-63bbb3d4d26bb82f-c5c46b8cc7.bundle",
+          "exportedAtUtc": "2026-12-28T04:07:12.882Z",
+          "target": "EXPORT_ONLY",
+          "candidateSha": "c5c46b8cc71d21e5f28b89e3f9f4dd8e56bfffe0"
+        },
+        "updatedAt": "2026-12-28T04:07:32.951Z"
+      }
+    ],
+    "proposalsCount": 1
+  },
+  "sandboxAuditPath": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9\\t3home\\sandbox-actor-audit.jsonl",
+  "isolatedBaseDir": "C:\\Users\\home\\AppData\\Local\\Temp\\r4mech5-i6o3v9"
+}

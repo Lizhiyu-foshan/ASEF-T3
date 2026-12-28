@@ -1,0 +1,51 @@
+{
+  "updatedAtUtc": "2026-12-28T01:53:50.176Z",
+  "elapsedSec": 1589,
+  "mainRunId": "d15b5d93c56675bdcb25c0980c8d038e",
+  "runStatus": "waiting",
+  "runDetail": "agent dev_sfb_t1-core_r1_a1_w0_t0_a0",
+  "recentSteps": [
+    {
+      "name": "parallel_plan_r1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "prep_workspaces_r1_a1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "reg_task_proj_r1_a1_1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "grant_permit_r1_a1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "dev_start_state_r1_a1",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "dev_t_t1-core_r1_a1_w0_p0",
+      "status": "failed",
+      "detail": "the agent's turn was stopped: it was not done after 7m"
+    },
+    {
+      "name": "dev_sfb_t1-core_r1_a1_w0_t0_routes",
+      "status": "completed",
+      "detail": null
+    },
+    {
+      "name": "dev_sfb_t1-core_r1_a1_w0_t0_a0",
+      "status": "running",
+      "detail": null
+    }
+  ],
+  "answeredCount": 4,
+  "sandboxRolePlay": true
+}

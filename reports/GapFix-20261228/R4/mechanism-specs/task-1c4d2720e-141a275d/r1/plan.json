@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "taskId": "t1-core",
+      "title": "实现申领登记 HTTP 服务与文件持久化",
+      "writePaths": ["src"],
+      "brief": "在 src/server.js 使用 Node.js 内置 http、fs、path 模块实现且仅实现五个端点。POST /api/requisitions 接收 {item,qty,applicant}：item/applicant 为 trim 后非空字符串并保存 trim 结果，qty 为 JSON 正安全整数；非法 JSON 或字段返回 400 {error:'invalid requisition'}；成功分配自增数值 id、置 status='pending'，返回 201 {requisition:{id,item,qty,applicant,status}}。GET /api/requisitions 返回 200 {requisitions:[实体...]}，按 id 升序，支持可选 applicant 精确过滤（先 trim），空白过滤值返回 400 {error:'invalid applicant filter'}。GET /api/requisitions/:id 成功返回 200 {requisition:实体}。POST /api/requisitions/:id/approve 与 /reject 无请求体，pending 分别迁移为 approved、rejected 并返回 200 {requisition:实体}；已非 pending 返回 409 {error:'requisition is not pending'} 且不变更。所有 id 路径参数要求十进制正安全整数，非法返回 400 {error:'invalid id'}，合法但不存在返回 404 {error:'requisition not found'}。实体严格只有 id、item、qty、applicant、status 五字段，所有响应为 application/json; charset=utf-8。持久化到 process.cwd()/data/requisitions.json，文件结构 {nextId,requisitions:[实体...]}，首次无文件时 nextId=1 且列表为空；启动加载全部记录和 nextId，每次成功创建/审批后落盘，临时文件写完后原子重命名，并串行化进程内写操作。服务监听 process.env.PORT，不添加认证、前端、库存或其他业务接口。",
+      "dependsOn": [],
+      "role": "implementer"
+    }
+  ]
+}

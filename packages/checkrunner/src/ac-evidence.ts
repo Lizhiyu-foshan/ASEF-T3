@@ -211,6 +211,25 @@ export function verifyAcEvidenceChain(input: VerifyAcEvidenceInput): VerifyAcEvi
   };
 }
 
+/** 签署前固化守卫：由程序按真实保护测试文件字节计算 sha256 并绑定到每条 AC（覆盖模型给出的占位/错误摘要）。 */
+export function bindProtectedDigestsFromFiles(
+  acceptance: Array<Record<string, unknown>>,
+  mapping: { byAcId?: Record<string, string>; defaultFilePath?: string },
+): Array<Record<string, unknown>> {
+  const cache = new Map<string, string>();
+  const shaFor = (p: string) => {
+    if (!p || typeof p !== "string") throw new Error("PROTECTED_FILE_PATH_REQUIRED_FOR_FREEZE");
+    if (!cache.has(p)) cache.set(p, sha256FileDigest(p));
+    return cache.get(p)!;
+  };
+  return acceptance.map((ac) => {
+    const id = String(ac.id ?? ac.ac_id ?? "");
+    const fp = (id && mapping.byAcId?.[id]) || mapping.defaultFilePath;
+    if (!fp) throw new Error(`PROTECTED_FILE_MAPPING_MISSING: AC ${id} has no protected file mapping at freeze`);
+    return { ...ac, protectedDigest: shaFor(fp) };
+  });
+}
+
 export function assertProtectedDigestsMatchFiles(acceptance: AcEvidenceAcSpec[], suiteFiles: string[] | Record<string, string>): void {
   const paths = Array.isArray(suiteFiles) ? suiteFiles : Object.values(suiteFiles ?? {});
   const diskDigests = new Set<string>();

@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-task-main-contract.test.mts (6 tests) 1276ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > normalizePatchText 剥围栏/前导说明，配合 git apply --recount 容忍模型 hunk 计数小错仍真实打补丁 1026ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  19:06:45
+   Duration  2.75s (transform 176ms, setup 0ms, collect 778ms, tests 1.28s, environment 0ms, prepare 254ms)
+

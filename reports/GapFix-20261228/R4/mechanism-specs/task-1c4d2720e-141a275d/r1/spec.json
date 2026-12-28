@@ -1,0 +1,80 @@
+{
+  "goal": "实现 BK-MECH-01 内部办公文具申领登记最小 HTTP 服务，支持申领创建、查询、按申请人过滤、批准、驳回及重启后的数据与状态持久化。",
+  "non_goals": [
+    "不实现登录、用户认证或权限控制。",
+    "不实现前端页面或静态页面服务。",
+    "不实现库存管理、库存扣减或库存校验。",
+    "不实现申领单编辑、删除、取消、分页及其他未列出的业务端点。"
+  ],
+  "constraints": [
+    "服务入口固定为 src/server.js，并监听 process.env.PORT 指定的端口。",
+    "所有成功与业务错误响应均为 JSON，Content-Type 为 application/json; charset=utf-8。",
+    "申领单实体仅含 id、item、qty、applicant、status 五个字段；id 为从 1 开始递增且不复用的正整数，qty 为正整数，status 仅可为 pending、approved、rejected。",
+    "item 与 applicant 必须为非空字符串；以 trim() 后的结果判断非空并保存 trim() 后的值；qty 只接受 JSON 数字中的正安全整数，不接受数字字符串、布尔值或自动类型转换。",
+    "路径参数 id 必须匹配十进制正安全整数；格式非法返回 400，格式合法但记录不存在返回 404。",
+    "创建接口请求体必须为合法 JSON 对象；缺字段、字段类型或取值非法、JSON 语法错误均返回 400；未声明的多余请求字段忽略且不得持久化。",
+    "列表始终按 id 升序返回；未提供 applicant 查询参数时返回全部，提供时按 trim() 后的申请人名称精确匹配，空白过滤值返回 400。",
+    "审批接口无需请求体；只有 pending 可迁移到目标状态，approved 或 rejected 上再次批准或驳回均返回 409 且不改变任何数据。",
+    "持久化文件固定为服务进程当前工作目录下的 data/requisitions.json，结构为 {\"nextId\":4,\"requisitions\":[...]}；启动时文件不存在则初始化为空且 nextId=1，存在则完整加载。",
+    "每次成功创建或审批后同步持久化实体与 nextId，采用同目录临时文件写入后原子重命名；单进程内串行处理数据变更，避免并发覆盖。",
+    "仅使用 Node.js 内置模块实现，不引入数据库或外部服务。"
+  ],
+  "assumptions": [
+    "未澄清的 id 采用数值型自增主键，而非 UUID。",
+    "申请单不记录创建时间、审批时间、审批人、备注等需求外字段。",
+    "同一运行目录同一时间只运行一个服务进程，不要求跨进程文件锁。",
+    "未知路由或已知路径上的未支持方法不属于成功契约，不新增业务端点。"
+  ],
+  "apiRoutes": [
+    "POST /api/requisitions",
+    "GET /api/requisitions",
+    "GET /api/requisitions/:id",
+    "POST /api/requisitions/:id/approve",
+    "POST /api/requisitions/:id/reject"
+  ],
+  "apiContract": {
+    "requisitionEntity": {
+      "exactFields": ["id", "item", "qty", "applicant", "status"],
+      "fieldTypes": {"id": "positive integer", "item": "non-empty trimmed string", "qty": "positive safe integer", "applicant": "non-empty trimmed string", "status": "pending | approved | rejected"}
+    },
+    "POST /api/requisitions": {
+      "method": "POST",
+      "path": "/api/requisitions",
+      "requestBody": {"item": "钢笔", "qty": 2, "applicant": "张三"},
+      "successStatus": 201,
+      "successResponse": {"requisition": {"id": 1, "item": "钢笔", "qty": 2, "applicant": "张三", "status": "pending"}},
+      "errorResponses": ["400: {\"error\":\"invalid requisition\"}"]
+    },
+    "GET /api/requisitions": {
+      "method": "GET",
+      "path": "/api/requisitions",
+      "query": "可选 applicant=xxx；响应数组字段固定为 requisitions。",
+      "successStatus": 200,
+      "successResponse": {"requisitions": [{"id": 1, "item": "钢笔", "qty": 2, "applicant": "张三", "status": "pending"}, {"id": 2, "item": "笔记本", "qty": 1, "applicant": "李四", "status": "approved"}]},
+      "errorResponses": ["400: {\"error\":\"invalid applicant filter\"}"]
+    },
+    "GET /api/requisitions/:id": {
+      "method": "GET",
+      "path": "/api/requisitions/:id",
+      "successStatus": 200,
+      "successResponse": {"requisition": {"id": 1, "item": "钢笔", "qty": 2, "applicant": "张三", "status": "pending"}},
+      "errorResponses": ["400: {\"error\":\"invalid id\"}", "404: {\"error\":\"requisition not found\"}"]
+    },
+    "POST /api/requisitions/:id/approve": {
+      "method": "POST",
+      "path": "/api/requisitions/:id/approve",
+      "requestBody": "无",
+      "successStatus": 200,
+      "successResponse": {"requisition": {"id": 1, "item": "钢笔", "qty": 2, "applicant": "张三", "status": "approved"}},
+      "errorResponses": ["400: {\"error\":\"invalid id\"}", "404: {\"error\":\"requisition not found\"}", "409: {\"error\":\"requisition is not pending\"}"]
+    },
+    "POST /api/requisitions/:id/reject": {
+      "method": "POST",
+      "path": "/api/requisitions/:id/reject",
+      "requestBody": "无",
+      "successStatus": 200,
+      "successResponse": {"requisition": {"id": 2, "item": "笔记本", "qty": 1, "applicant": "李四", "status": "rejected"}},
+      "errorResponses": ["400: {\"error\":\"invalid id\"}", "404: {\"error\":\"requisition not found\"}", "409: {\"error\":\"requisition is not pending\"}"]
+    }
+  }
+}

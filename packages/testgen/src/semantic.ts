@@ -150,7 +150,9 @@ function casesFor(ac: SemanticContractAc): SemanticCase[] {
     return cases;
   }
 
-  if (/有效|分钟|兑换|令牌|重置/.test(text)) {
+  // DEV-033 / R5：密码/令牌域只在显式密码、口令、令牌、兑换或重置密码/链接上下文命中；
+  // 去掉泛词「有效」「分钟」「重置」单独触发——避免「有效登记」「重置统计/数据」被误分为密码有效期测试。
+  if (/重置(?:密码|口令|链接|令牌)|密码重置|密码|口令|令牌|兑换|reset[_\s-]*(?:token|password)|password[_\s-]*reset|redeem/i.test(text)) {
     const ttlMs = ttlMsFor(text);
     add("BOUNDARY", "RESET_TTL_CHECK", { advanceMs: ttlMs - 1, ttlMs }, { valid: true });
     add("BOUNDARY", "RESET_TTL_CHECK", { advanceMs: ttlMs, ttlMs }, { valid: false });
@@ -160,17 +162,78 @@ function casesFor(ac: SemanticContractAc): SemanticCase[] {
     return cases;
   }
 
-  if (/工单|认领|处理人/.test(text)) {
-    add("REVERSE", "TICKET_CLAIM_RACE", { concurrentClaimants: 2 }, { successCount: 1 });
-    if (text.includes("重启")) {
-      add("NORMAL", "TICKET_RESTART_READBACK", { restartCount: 1 }, { preserved: true });
-    }
+  const routeMatch = /(GET|POST|PUT|PATCH|DELETE)\s+(\/api\/[^\s，。、）)"']+)/i.exec(text);
+  const routeMethod = routeMatch?.[1]?.toUpperCase() ?? "";
+  const routePath = routeMatch?.[2] ?? "/api/tickets";
+
+  // 以下按「具体业务动作/可观察预期」细分，顺序体现特异性（浏览器/生命周期/重启/权限状态流优先于泛化认领）
+  if (/浏览器|单页工作台|页面可辨识/i.test(text)) {
+    add("NORMAL", "TICKET_BROWSER_E2E", {
+      driverKind: "browser", flow: ["register_ui", "claim_ui", "conflict_claim_ui", "complete_ui"], path: "/",
+    }, { pageShowsMemberAndControls: true, listShowsRequiredColumns: true, failureShowsConcreteReason: true });
     return cases;
   }
 
+  if (/npm ci|npm start|安装成功|正常停止|启停说明/i.test(text)) {
+    add("NORMAL", "APP_INSTALL_START_STOP", {
+      driverKind: "command", commands: ["npm ci", "npm start", "http_reachability_then_stop", "npm test", "npm run test:e2e"],
+    }, { installExitCode: 0, startReachable: true, stoppedCleanly: true, testCommandsExitZero: true });
+    return cases;
+  }
+
+  if (/重启|停止服务后.*重启/i.test(text)) {
+    add("NORMAL", "TICKET_RESTART_READBACK", {
+      restartCount: 1, method: "GET", path: routePath, preservedFields: ["id", "title", "creator", "status", "assignee"],
+    }, { preserved: true, fieldsPreserved: ["id", "title", "creator", "status", "assignee"] });
+    return cases;
+  }
+
+  if (/完成/.test(text) && /complete|403|依次返回/i.test(text)) {
+    add("REVERSE", "TICKET_COMPLETE_AUTH_FLOW", {
+      method: "POST", pathTemplate: routePath, sequenceStatuses: [403, 200, 409],
+    }, { statuses: [403, 200, 409], finalStatus: "已完成", assigneeUnchanged: true });
+    return cases;
+  }
+
+  if (/空字符串|纯空白|空标题|标题.*为空/.test(text)) {
+    add("REVERSE", "TICKET_CREATE_INVALID_REJECT", {
+      method: routeMethod || "POST", path: routePath, invalidTitles: ["", "   "],
+    }, { status: 400, countUnchanged: true });
+    return cases;
+  }
+
+  if (/认领|claim/i.test(text) && /并发|同时|仅一方|409/i.test(text)) {
+    add("REVERSE", "TICKET_CLAIM_RACE", {
+      concurrentClaimants: 2, method: "POST", pathTemplate: routePath,
+    }, { successCount: 1, loserStatus: 409, loserCode: "CLAIM_CONFLICT", bothSeeSameAssignee: true, statusAfter: "处理中" });
+    return cases;
+  }
+
+  if (/两次|工单号不同|不同的工单号/i.test(text) || (/登记|创建/.test(text) && (routeMethod === "POST" || /POST/i.test(text)))) {
+    add("NORMAL", "TICKET_CREATE_DISTINCT", {
+      method: "POST", path: routeMethod === "POST" ? routePath : "/api/tickets", count: 2,
+    }, { statuses: [200, 200], distinctIds: true, initialStatus: "待处理", assigneeIsNull: true });
+    return cases;
+  }
+
+  if (routeMethod === "GET" || /GET\s+\/api\//i.test(text)) {
+    add("NORMAL", "TICKET_LIST_QUERY", {
+      method: "GET", path: routeMatch?.[2] ?? routePath,
+    }, { status: 200, ok: true, tickets: [] });
+    return cases;
+  }
+
+  if (/\/api\//.test(text)) {
+    const explicitStatus = /(?:返回|状态码)\s*(\d{3})/.exec(text)?.[1];
+    if (explicitStatus) {
+      add("NORMAL", "HTTP_ENDPOINT_CHECK", { method: routeMethod || "POST", path: routePath }, { status: Number(explicitStatus) });
+      return cases;
+    }
+  }
+
+  // 找不到可判定的结构化执行器：诚实标 NOT_RUN 与转人工量表，绝不发 GENERIC_SCENARIO / satisfied=true 假阳性
   const scenarioHash = sha256hex(text).slice(0, 16);
-  add("NORMAL", "GENERIC_SCENARIO", { scenarioHash, variant: 1 }, { satisfied: true });
-  add("NORMAL", "GENERIC_SCENARIO", { scenarioHash, variant: 2 }, { satisfied: true });
+  add("NORMAL", "UNSUPPORTED_OPERATION_NOT_RUN", { requirementDigest: scenarioHash, needsHumanRubric: true }, { status: "NOT_RUN", needsHumanRubric: true });
   return cases;
 }
 
@@ -287,6 +350,16 @@ export function judgeSuite(input: JudgeInput): JudgeResult {
 
   if (!Array.isArray(casesObserved) || casesObserved.length === 0 || suiteCases.length === 0) {
     addReason("CASES_EMPTY: both generated and observed cases must be non-empty");
+  }
+
+  // DEV-033 / R5：通用布尔 oracle（satisfied=true）与 NOT_RUN 待补证占位不得被自动判为候选通过
+  const hasForbiddenPlaceholder = suiteCases.some((c) => {
+    const exp = (c.expect ?? {}) as Record<string, unknown>;
+    const onlySatisfied = Object.keys(exp).length > 0 && Object.keys(exp).every((k) => k === "satisfied");
+    return c.action === "GENERIC_SCENARIO" || c.action === "UNSUPPORTED_OPERATION_NOT_RUN" || onlySatisfied || exp.status === "NOT_RUN";
+  });
+  if (hasForbiddenPlaceholder) {
+    addReason("PLACEHOLDER_FORBIDDEN: GENERIC_SCENARIO/satisfied-only/NOT_RUN placeholder cannot pass automatically; mark NOT_RUN and route to human rubric");
   }
 
   if (

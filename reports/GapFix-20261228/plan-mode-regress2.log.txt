@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/runtime/tests/r4-config-router-and-guards.test.ts (7 tests) 27ms
+ ✓ scripts/tests/r4-task-main-contract.test.mts (5 tests) 508ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > TypeScript 转译零语法错误，注册名 asef-task-main 且只从持久引用读入 495ms
+ ✓ scripts/tests/r4-console-t3-bridge.test.mts (1 test) 1572ms
+   ✓ T3ConsoleGatePort 与 persistent-server HTTP API 的 DEV-032 parity > approve、reject 无意见（不带 reason 且只发一次）、reject 有意见（带 reason 且只发一次）与历史持久化 1568ms
+ ✓ scripts/tests/d01-config.test.mts (5 tests) 3098ms
+   ✓ D01 配置 Schema 与策略校验 > 示例 automation.config 与 daemon.config 均通过 820ms
+   ✓ D01 配置 Schema 与策略校验 > 未知字段/非法 delivery_cap 拒绝 417ms
+   ✓ D01 配置 Schema 与策略校验 > isolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 1063ms
+   ✓ D01 配置 Schema 与策略校验 > 未声明角色路由与重复 source id 拒绝 546ms
+
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+   Start at  09:26:05
+   Duration  4.41s (transform 486ms, setup 0ms, collect 2.43s, tests 5.20s, environment 2ms, prepare 1.10s)
+

@@ -1,0 +1,43 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+
+<--- Last few GCs --->
+
+[20124:0000018A2D25F000]    97003 ms: Scavenge (interleaved) 2035.4 (2044.1) -> 2030.0 (2045.1) MB, pooled: 0 MB, 30.61 / 0.00 ms  (average mu = 0.253, current mu = 0.190) allocation failure; 
+[20124:0000018A2D25F000]    99733 ms: Mark-Compact (reduce) 2030.2 (2045.1) -> 2030.0 (2031.8) MB, pooled: 0 MB, 1848.30 / 0.00 ms  (+ 15.3 ms in 4 steps since start of marking, biggest step 5.2 ms, walltime since start of marking 1878 ms) (average mu = 0
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF6F090403F node::OnFatalError+1343
+ 2: 00007FF6F154FAA7 v8::Function::NewInstance+423
+ 3: 00007FF6F13504D7 v8::base::AddressSpaceReservation::AddressSpaceReservation+322071
+ 4: 00007FF6F13541E4 v8::base::AddressSpaceReservation::AddressSpaceReservation+337700
+ 5: 00007FF6F136313C v8::internal::StrongRootAllocatorBase::deallocate_impl+16604
+ 6: 00007FF6F136297B v8::internal::StrongRootAllocatorBase::deallocate_impl+14619
+ 7: 00007FF6F27EA2AD v8::base::UnsignedDivisionByConstant<unsigned __int64>+2794653
+ 8: 00007FF6F134DFA0 v8::base::AddressSpaceReservation::AddressSpaceReservation+312544
+ 9: 00007FF6F13D1CD9 v8::Unlocker::~Unlocker+9273
+10: 00007FF6F0F464C2 v8::String::Utf8Value::~Utf8Value+142914
+11: 0000018A659375FA 
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: Worker exited unexpectedly
+ ❯ ChildProcess.onUnexpectedExit node_modules/tinypool/dist/index.js:118:30
+ ❯ ChildProcess.emit node:events:521:24
+ ❯ ChildProcess._handle.onexit node:internal/child_process:295:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ Test Files   (1)
+      Tests   (6)
+     Errors  1 error
+   Start at  17:29:46
+   Duration  100.84s (transform 655ms, setup 0ms, collect 2.99s, tests 0ms, environment 0ms, prepare 352ms)
+

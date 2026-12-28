@@ -1,0 +1,37 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/testgen/tests/r5-testgen-alignment.test.ts (14 tests) 35317ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 24259ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 11004ms
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 54675ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 54662ms
+     → {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-d9709d9492d2b1f3d4ff084eb76d3be6518318ae status=FAIL exitCode=1","RESULT_NOT_PASS: result res-f2e1c34c79a7e8b65d56f9dd2a4bc10653930c6b status=FAIL exitCode=1","RESULT_NOT_PASS: result res-dc82a0cdee55c421569cc1efe55ca0ce1aef28d1 status=FAIL exitCode=1"],"mutants":[{"name":"m1-overlap-removed","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-B rsvB-overlap 同设备重叠并发预约只成一个"],"expectedAcIdsHit":["AC-B"]},{"name":"m2-cancel-not-freed","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-C rsvC-cancel 取消后可重订且ID不同"],"expectedAcIdsHit":["AC-C"]},{"name":"m3-restart-volatile","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-D rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":["AC-D"]},{"name":"m4-init-503","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-A rsvA-init 初始查询为空"],"expectedAcIdsHit":["AC-A"]}]}: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+AssertionError: {"errors":[],"acErrors":["RESULT_NOT_PASS: result res-d9709d9492d2b1f3d4ff084eb76d3be6518318ae status=FAIL exitCode=1","RESULT_NOT_PASS: result res-f2e1c34c79a7e8b65d56f9dd2a4bc10653930c6b status=FAIL exitCode=1","RESULT_NOT_PASS: result res-dc82a0cdee55c421569cc1efe55ca0ce1aef28d1 status=FAIL exitCode=1"],"mutants":[{"name":"m1-overlap-removed","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-B rsvB-overlap 同设备重叠并发预约只成一个"],"expectedAcIdsHit":["AC-B"]},{"name":"m2-cancel-not-freed","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-C rsvC-cancel 取消后可重订且ID不同"],"expectedAcIdsHit":["AC-C"]},{"name":"m3-restart-volatile","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-D rsvD-restart 重启后预约仍在"],"expectedAcIdsHit":["AC-D"]},{"name":"m4-init-503","modOk":true,"exitNonZero":true,"caught":true,"failedTestTitles":["AC-A rsvA-init 初始查询为空"],"expectedAcIdsHit":["AC-A"]}]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ scripts/tests/r4-program-lib.test.mts:176:113
+    174|     });
+    175| 
+    176|     expect(ver.ok, JSON.stringify({ errors: ver.errors, acErrors: ver.…
+       |                                                                                                                 ^
+    177|     expect(ver.candidateSha).toMatch(/^[0-9a-f]{40}$/);
+    178|     expect(ver.checksAllPass).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 14 passed (15)
+   Start at  03:40:07
+   Duration  55.75s (transform 315ms, setup 0ms, collect 628ms, tests 89.99s, environment 2ms, prepare 420ms)
+

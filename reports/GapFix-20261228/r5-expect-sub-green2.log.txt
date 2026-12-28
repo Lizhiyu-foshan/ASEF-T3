@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/testgen/tests/s02-semantic-contract.test.ts (12 tests) 53ms
+ ✓ packages/testgen/tests/r5-expect-substitution.test.ts (1 test) 5281ms
+   ✓ R5 expect 模板替换 > expect 引用 {{step0.id}} 正确时判 PASS，换成不匹配期望时仍判 FAIL（不削弱判错能力） 5278ms
+ ✓ packages/testgen/tests/r5-testgen-alignment.test.ts (14 tests) 48919ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 32788ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 15896ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  17:28:02
+   Duration  50.99s (transform 973ms, setup 0ms, collect 1.71s, tests 54.25s, environment 1ms, prepare 1.31s)
+

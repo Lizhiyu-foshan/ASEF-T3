@@ -1,0 +1,38 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-program-lib.test.mts (0 test)
+ ✓ packages/testgen/tests/r5-testgen-alignment.test.ts (14 tests) 27897ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 19693ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 8049ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts [ scripts/tests/r4-program-lib.test.mts ]
+Error: Transform failed with 1 error:
+D:/ASEF-T3/scripts/r4-pipeline-program.mts:212:7: ERROR: Syntax error "\"
+  Plugin: vite:esbuild
+  File: D:/ASEF-T3/scripts/r4-pipeline-program.mts:212:7
+  
+  Syntax error "\"
+  210|      const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, (ch) => "\\" + ch);
+  211|      return { ...(a as Record<string, any>), checkIds: [`check-${id}`], testNamePattern: "^" + escRe(id) + "\\s" };
+  212|  ") + "\\s",
+     |         ^
+  213|    });
+  214|    assertProtectedDigestsMatchFiles(acsFinal as unknown as Parameters<typeof assertProtectedDigestsMatchFiles>[0], [input.suiteFilePath]);
+  
+ ❯ failureErrorWithLog node_modules/vite/node_modules/esbuild/lib/main.js:1472:15
+ ❯ node_modules/vite/node_modules/esbuild/lib/main.js:755:50
+ ❯ responseCallbacks.<computed> node_modules/vite/node_modules/esbuild/lib/main.js:622:9
+ ❯ handleIncomingPacket node_modules/vite/node_modules/esbuild/lib/main.js:677:12
+ ❯ Socket.readFromStdout node_modules/vite/node_modules/esbuild/lib/main.js:600:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  14 passed (14)
+   Start at  03:39:16
+   Duration  28.91s (transform 293ms, setup 0ms, collect 254ms, tests 27.90s, environment 1ms, prepare 510ms)
+

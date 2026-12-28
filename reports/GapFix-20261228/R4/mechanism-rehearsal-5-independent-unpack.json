@@ -1,0 +1,17 @@
+{
+  "verifiedAtUtc": "2026-12-28T04:11:07.067Z",
+  "verifier": "independent unpack + independent restart hook supervisor (outside T3, no ASEF runtime imports)",
+  "bundleHashOk": true,
+  "patchHashOk": true,
+  "headMatchesCandidate": true,
+  "suiteHashMatchesProtectedDigest": true,
+  "originRemoved": true,
+  "tests": {
+    "exitCode": 0,
+    "pass": 5,
+    "fail": 0,
+    "restartCountObservedByIndependentSupervisor": 1,
+    "tail": "ation_ms: 57.1055\n  type: 'test'\n  ...\n# Subtest: AC-3 applicant_filter_case_sensitive_ac3 applicant 精确大小写敏感过滤与无匹配返回空数组\nok 3 - AC-3 applicant_filter_case_sensitive_ac3 applicant 精确大小写敏感过滤与无匹配返回空数组\n  ---\n  duration_ms: 37.9496\n  type: 'test'\n  ...\n# Subtest: AC-4 approve_once_then_conflict_ac4 approve 首次成功转 approved，重复审批与 reject 均返回 409\nok 4 - AC-4 approve_once_then_conflict_ac4 approve 首次成功转 approved，重复审批与 reject 均返回 409\n  ---\n  duration_ms: 30.5859\n  type: 'test'\n  ...\n# Subtest: AC-5 not_found_and_restart_persistence_ac5 不存在 id 返回 404；reject 后重启服务数据完整保留\nok 5 - AC-5 not_found_and_restart_persistence_ac5 不存在 id 返回 404；reject 后重启服务数据完整保留\n  ---\n  duration_ms: 1576.643\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1972.0788\n\n"
+  },
+  "allIndependentChecksPass": true
+}

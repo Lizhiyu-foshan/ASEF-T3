@@ -1,0 +1,27 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 52953ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 52952ms
+     → ENOENT: no such file or directory, open 'C:\Users\home\AppData\Local\Temp\r4-proglib-Z9EfPb\work\tasks\task-core\test\hacked.test.js'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+Error: ENOENT: no such file or directory, open 'C:\Users\home\AppData\Local\Temp\r4-proglib-Z9EfPb\work\tasks\task-core\test\hacked.test.js'
+ ❯ scripts/tests/r4-program-lib.test.mts:198:5
+    196| 
+    197|     // 越界写入保护：实现者若改了 test/ 或写域外文件，integrateAndVeri…
+    198|     writeFileSync(join(prep.workspaces["task-core"]!, "test", "hacked.…
+       |     ^
+    199|     const badVer = await integrateAndVerify({
+    200|       baseSource: srcDir, baseSha, integrationDir: prep.integrationDir…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:48:32
+   Duration  54.06s (transform 221ms, setup 0ms, collect 404ms, tests 52.95s, environment 0ms, prepare 225ms)
+

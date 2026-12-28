@@ -1,0 +1,15 @@
+DEBUG after open gate click -> notice: 决定卡已发起（approve / reject） gatesCount: 1 activeView: view active
+{
+  "allPass": true,
+  "steps": {
+    "view1ConfigSaved": true,
+    "gateOpenedWithParityOptions": true,
+    "chatApprovalBlockedInUi": true,
+    "rejectWithoutNotesSuspendedInUi": true,
+    "rejectWithNotesRevisedAndReopenedInUi": true,
+    "approveRevisedGateInUi": true,
+    "pauseShownUnconfirmedWhileExecutorStillWriting": true,
+    "pauseShownConfirmedAfterExecutorStoppedWriting": true,
+    "consoleOsProcessKilledAndPersistedStateRestored": true
+  }
+}

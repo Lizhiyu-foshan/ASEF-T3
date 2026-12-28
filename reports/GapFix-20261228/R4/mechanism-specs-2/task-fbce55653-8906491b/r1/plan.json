@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "taskId": "t1-core",
+      "title": "实现申领 HTTP 服务与原子持久化",
+      "writePaths": ["src"],
+      "brief": "在 src/server.js 实现仅五个接口并监听 process.env.PORT。申领单对象严格只有 id（服务端生成的 UUID 字符串）、item、qty、applicant、status 五字段，status 仅可为 pending、approved、rejected。POST /api/requisitions 接收平铺 JSON {item,qty,applicant}；item/applicant 必须为去除首尾空白后非空的字符串，qty 必须满足 Number.isInteger(qty)&&qty>0，非法 JSON 或字段非法均返回 400 {\"error\":\"invalid requisition\"}；成功创建 status=pending，原子持久化后返回 201 和完整平铺对象。GET /api/requisitions 返回 200 {\"requisitions\":[完整对象,...]}，按创建顺序排列；提供 applicant 查询参数时按存储值精确过滤，否则返回全部。GET /api/requisitions/:id 成功返回 200 完整平铺对象，不存在返回 404 {\"error\":\"requisition not found\"}。POST /api/requisitions/:id/approve 和 POST /api/requisitions/:id/reject 不要求请求体；先检查 id，不存在返回同样 404，再要求当前 status=pending，否则（包括同动作重试及 approved/rejected 间转换）返回 409 {\"error\":\"requisition already processed\"}；成功时分别改为 approved/rejected，原子持久化后返回 200 和更新后的完整平铺对象。所有数据保存为 process.cwd()/requisitions.json 中的申领单数组；启动时读取并恢复，文件不存在则用空数组。每次成功创建或审批必须在响应前将完整数组写入同目录临时文件并 rename 原子替换目标文件，使异常退出最多丢失最后一次未完成操作；不得添加其他端点、登录、前端或库存逻辑。",
+      "dependsOn": [],
+      "role": "implementer"
+    }
+  ]
+}

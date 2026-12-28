@@ -1,0 +1,41 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-tap-failure-summary.test.mts (2 tests | 2 failed) 22ms
+   × extractTapFailureSummary > 提取所有 not ok 的标题与 error/expected/actual，不受末尾填充噪声影响 17ms
+     → extractTapFailureSummary is not a function
+   × extractTapFailureSummary > 全部通过或无 TAP 失败块时回退到尾部非空行，并正确报告 totalNotOk=0 1ms
+     → extractTapFailureSummary is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-tap-failure-summary.test.mts > extractTapFailureSummary > 提取所有 not ok 的标题与 error/expected/actual，不受末尾填充噪声影响
+TypeError: extractTapFailureSummary is not a function
+ ❯ scripts/tests/r4-tap-failure-summary.test.mts:45:15
+     43| describe("extractTapFailureSummary", () => {
+     44|   it("提取所有 not ok 的标题与 error/expected/actual，不受末尾填充噪声…
+     45|     const r = extractTapFailureSummary(sampleTap, 1800);
+       |               ^
+     46|     expect(r.totalNotOk).toBe(2);
+     47|     expect(r.failures.length).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  scripts/tests/r4-tap-failure-summary.test.mts > extractTapFailureSummary > 全部通过或无 TAP 失败块时回退到尾部非空行，并正确报告 totalNotOk=0
+TypeError: extractTapFailureSummary is not a function
+ ❯ scripts/tests/r4-tap-failure-summary.test.mts:62:15
+     60|   it("全部通过或无 TAP 失败块时回退到尾部非空行，并正确报告 totalNotOk…
+     61|     const passLog = "TAP version 13\nok 1 - all good\n1..1\n# pass 1\n…
+     62|     const r = extractTapFailureSummary(passLog, 500);
+       |               ^
+     63|     expect(r.totalNotOk).toBe(0);
+     64|     expect(r.failures).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  21:55:12
+   Duration  3.18s (transform 828ms, setup 0ms, collect 1.38s, tests 22ms, environment 1ms, prepare 514ms)
+

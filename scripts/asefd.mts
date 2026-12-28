@@ -1,14 +1,16 @@
 // asefd — ASEF 本机轻量 Daemon 入口（D01 doctor 实测＋D02 常驻收件/发件循环）。
 // 边界：asefd 不决定下一业务步骤、不直接派 Harness、不回答审批；流程推进归 T3。
 // run/status/stop 在 D02 接通：SQLite 持久收件箱＋outbox 按键幂等投递＋实例锁＋控制文件停止读回。
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createFileStore, createStagedCursorStore, type StagedCursorStore } from "../packages/intake/src/listeners/store.ts";
 import { createDirectoryListener } from "../packages/intake/src/listeners/directory.ts";
+import { createWeComListener } from "../packages/intake/src/wecom-channel.ts";
 import { resolveRuntimePrdDefaultStatus } from "../packages/intake/src/adapters.ts";
+import { extractExplicitBusinessKey } from "../packages/intake/src/business-identity.ts";
 import { createT3ChatListener } from "../packages/intake/src/listeners/t3chat.ts";
 import { createGitHubPoller } from "../packages/intake/src/listeners/github-poll.ts";
 import { createAsyncT3Runner } from "../packages/adapters/t3/src/t3adapter.ts";
@@ -253,6 +255,57 @@ async function main() {
           isRevoked,
         });
         pollers.push({ id, sourceInstance: `github:${id}`, staged, gated: createIntervalGatedPoller({ id, intervalMs, poll: () => l.poll() }) });
+      } else if (s.kind === "wecom") {
+        // kind === "wecom"：企业微信加密回调 XML 离线投递目录（完整走官方 SHA1 验签 + AES-256-CBC 解密 + corpId 校验 + MsgId 幂等 + 撤回协议；
+        // 只是传输载体为本地回调 XML 文件而非公网 HTTPS URL；真实公网回调 URL 未授权前线上部分标 NOT_RUN/BLOCKED）。
+          let rootDir = String(s.root_ref ?? "");
+          if (!isAbsolute(rootDir)) rootDir = resolve(ROOT, rootDir);
+          const tokenEnv = String(s.wecom_token_env ?? "");
+          const keyEnv = String(s.wecom_aes_key_env ?? "");
+          const token = tokenEnv ? String(process.env[tokenEnv] ?? "") : "";
+          const encodingAESKey = keyEnv ? String(process.env[keyEnv] ?? "") : "";
+          const corpId = String(s.wecom_corp_id ?? "");
+          if (!token || !encodingAESKey || !corpId || !s.root_ref) {
+            skippedSources.push({ id, reason: "WECOM_CRYPTO_ENV_OR_ROOT_MISSING" });
+            continue;
+          }
+          mkdirSync(rootDir, { recursive: true });
+          const w = createWeComListener({
+            projectId: auto.project_id,
+            crypto: { token, encodingAESKey, corpId },
+            botName: String(s.bot_name ?? "ASEF助手"),
+            groupId: String(s.group_id ?? s.id),
+            sourceInstanceId: `wecom:${id}`,
+            ...(s.require_mention !== undefined ? { requireMention: Boolean(s.require_mention) } : {}),
+            store: staged,
+            isRevoked,
+          });
+          const pollWeComSpool = () => {
+            const emitted: Array<Record<string, unknown>> = [];
+            let rejectedFiles = 0;
+            let processedFiles = 0;
+            const files = readdirSync(rootDir).filter((f) => f.toLowerCase().endsWith(".xml")).sort();
+            for (const f of files) {
+              const fileKey = `wecom:spool:${id}:${f}`;
+              const full = join(rootDir, f);
+              const content = readFileSync(full, "utf8");
+              const fileSha = createHash("sha256").update(content, "utf8").digest("hex");
+              const prev = staged.get(fileKey) as { fileSha?: string } | undefined;
+              if (prev && prev.fileSha === fileSha) continue; // 已处理且游标已提交，重推幂等
+              try {
+                const r = w.handleCallback({ body: content });
+                for (const env of r.envelopes) emitted.push(env as unknown as Record<string, unknown>);
+                processedFiles++;
+                staged.set(fileKey, { fileSha, processedAt: new Date().toISOString() });
+              } catch (err) {
+                // 验签失败/密文损坏文件：不产信封、隔离标记，避免每轮反复重放毒文件
+                rejectedFiles++;
+                staged.set(fileKey, { fileSha, rejected: true, reason: String((err as Error)?.message ?? err).slice(0, 120) });
+              }
+            }
+            return { emitted, stats: { processedFiles, rejectedFiles, emittedCount: emitted.length } };
+          };
+        pollers.push({ id, sourceInstance: `wecom:${id}`, staged, gated: createIntervalGatedPoller({ id, intervalMs, poll: pollWeComSpool }) });
       }
     }
 
@@ -261,15 +314,23 @@ async function main() {
       for (const p of pollers) {
         try {
           const r = p.gated.poll();
-          const items = r.emitted.map((e) => ({
-            deliveryId: String(e.delivery_id),
-            projectId: String(e.project_id),
-            objectId: String(e.source_object_id),
-            revision: String(e.source_revision),
-            operation: (e.operation === "DELETE" ? "DELETE" : "UPSERT") as "DELETE" | "UPSERT",
-            occurredAt: String(e.occurred_at),
-            payload: e,
-          }));
+          const items = r.emitted.map((e) => {
+            const explicitBk = extractExplicitBusinessKey(e);
+            const doc = e.document && typeof e.document === "object" ? (e.document as Record<string, unknown>) : null;
+            const isDraftDoc = doc ? String(doc.status ?? "").toUpperCase() === "DRAFT" : false;
+            return {
+              deliveryId: String(e.delivery_id),
+              projectId: String(e.project_id),
+              objectId: String(e.source_object_id),
+              revision: String(e.source_revision),
+              operation: (e.operation === "DELETE" ? "DELETE" : "UPSERT") as "DELETE" | "UPSERT",
+              occurredAt: String(e.occurred_at),
+              payload: e,
+              ...(explicitBk ? { businessKey: explicitBk } : {}),
+              // 运行期 DRAFT 策略（DEV-034 用户 H1 裁定）：DRAFT 草稿只作补充证据留痕，绝不派 NEW_VERSION 新任务
+              ...(isDraftDoc ? { supplement: true } : {}),
+            };
+          });
           // 只有真实产出了事件或暂存层有游标状态（如稳定性窗口首见时间戳）才生成批次；
           // 周期未到的 skipByInterval 空轮直接跳过，避免无意义写事务。
           if (items.length === 0 && !p.staged.hasPending()) continue;
@@ -291,14 +352,27 @@ async function main() {
     };
 
     const t3 = dc.t3;
+    const isolatedT3Base = process.env.ASEF_T3_BASE_DIR;
     const asyncRunner = createAsyncT3Runner({
       launcherPath: t3.launcher_path ?? "C:/Users/home/AppData/Roaming/npm/node_modules/t3/bin/t3.mjs",
       timeoutMs: 20000,
-      ...(process.env.ASEF_T3_BASE_DIR ? { baseDir: process.env.ASEF_T3_BASE_DIR } : {}),
+      ...(isolatedT3Base
+        ? {
+          baseDir: isolatedT3Base,
+          env: { T3CODE_HOME: isolatedT3Base, T3CODE_WORKFLOWS: join(isolatedT3Base, "workflows") },
+        }
+        : {}),
     });
     const startWorkflow = async (name: string, key: string, input: unknown): Promise<{ runId: string }> => {
-      const effectiveInput = name === "asef-intake" && input !== null && typeof input === "object"
-        ? { ...(input as Record<string, unknown>), stateDir: join(dataDir, "task-state") }
+      const isMainIntake = name === "asef-intake" || name === "asef-task-main";
+      const effectiveInput = isMainIntake && input !== null && typeof input === "object"
+        ? {
+          ...(input as Record<string, unknown>),
+          stateDir: join(dataDir, "task-state"),
+          ...(name === "asef-task-main" && (process.env.ASEF_TASK_CONFIG_PATH || (t3 as Record<string, unknown>).task_config_path)
+            ? { configPath: String(process.env.ASEF_TASK_CONFIG_PATH ?? (t3 as Record<string, unknown>).task_config_path) }
+            : {}),
+        }
         : input;
       const r = await asyncRunner(["start", name, "--key", key, "--input", JSON.stringify(effectiveInput ?? {}), "--json"]);
       if (r.exitCode !== 0) throw new Error(`t3 workflow start failed exit=${r.exitCode}: ${r.stderr.slice(0, 160)}`);

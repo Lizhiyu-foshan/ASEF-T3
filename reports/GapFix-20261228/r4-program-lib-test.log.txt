@@ -1,0 +1,34 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-program-lib.test.mts (1 test | 1 failed) 4985ms
+   × R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 4983ms
+     → {"errors":["IMPLEMENTER_SCOPE_VIOLATION(task-core): {\"ok\":false,\"code\":\"WRITE_SCOPE_OUT_OF_BOUNDS\",\"outOfScopeFiles\":[\"rc/server.js\"],\"protectedTouchedFiles\":[]}"],"mutants":[]}: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-program-lib.test.mts > R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动
+AssertionError: {"errors":["IMPLEMENTER_SCOPE_VIOLATION(task-core): {\"ok\":false,\"code\":\"WRITE_SCOPE_OUT_OF_BOUNDS\",\"outOfScopeFiles\":[\"rc/server.js\"],\"protectedTouchedFiles\":[]}"],"mutants":[]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ scripts/tests/r4-program-lib.test.mts:174:113
+    172|     });
+    173| 
+    174|     expect(ver.ok, JSON.stringify({ errors: ver.errors, acErrors: ver.…
+       |                                                                                                                 ^
+    175|     expect(ver.candidateSha).toMatch(/^[0-9a-f]{40}$/);
+    176|     expect(ver.checksAllPass).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:32:57
+   Duration  6.02s (transform 188ms, setup 0ms, collect 392ms, tests 4.98s, environment 0ms, prepare 221ms)
+

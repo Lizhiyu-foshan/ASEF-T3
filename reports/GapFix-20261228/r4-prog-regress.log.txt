@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-permit-ledger.test.mts (3 tests) 202ms
+ ✓ scripts/tests/r4-program-lib.test.mts (1 test) 54835ms
+   ✓ R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 54833ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  04:12:00
+   Duration  55.95s (transform 311ms, setup 0ms, collect 626ms, tests 55.04s, environment 1ms, prepare 455ms)
+

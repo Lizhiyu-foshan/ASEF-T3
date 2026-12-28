@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r1-asefd-wiring.test.mts (1 test) 5514ms
+   ✓ R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止 > 端到端真实子进程验证 R1 接线 5511ms
+ ✓ scripts/tests/m5-recovery-strict-contract.test.mts (7 tests) 13682ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 1. 正向对照：有效 H4 恢复预案经 executeRecovery 真实落盘、槽位读回一致、释放互斥锁 1697ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 2. 服务端硬拦截：绕过执行器直接 rawHttpDeploy（无许可/伪造许可）→ 403，磁盘零新增文件、环境字节不变 2160ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 3. AC-53 失效预案：撤销/过期/摘要不符全部在授权层拒绝，环境字节不变、零新文件 2213ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 4. 令牌单次消费防重放：已核销 permit 再次 rawHttpDeploy 返回 403 1479ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 5. AC-54 人工带外更新：humanUnguardedDeploy 改了环境后，带旧 expectedCurrentSha256 的执行计划拒绝覆盖且保留人工版本与旧版本 1934ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 6. TOCTOU 竞态防线：已签发 permit 后人工带外改环境，再拿 permit 直打 HTTP → 服务端原子 CAS 拒绝（ENV_CHANGED_EXTERNALLY） 1879ms
+   ✓ AC-53/54 严格恢复：服务端许可＋原子 CAS＋真实磁盘读回 > 7. 并发两个不同恢复任务争同一环境：恰好 1 个成功，另一个 ENV_MUTEX_HELD；随后单独执行必成功 2317ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  09:01:50
+   Duration  15.24s (transform 627ms, setup 0ms, collect 1.03s, tests 19.20s, environment 1ms, prepare 553ms)
+

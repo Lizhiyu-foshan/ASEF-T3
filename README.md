@@ -159,6 +159,8 @@ npm run typecheck    # contracts schema 包类型检查
 | [10 架构评审](docs/10-Architecture-Review-M7-M9.md) | M7–M9 评审路线图与拓扑 |
 | [11 Swarm 提案原件](docs/11-Agentic-Swarm-Proposal-2026-12-25.md) | 2026-12-25 用户交付的近期实施与架构演进提案（逐字归档，波次 0–4 验收题 A1/A2/B 与 G01–G09） |
 | [12 Swarm 开工评估](docs/12-Agentic-Swarm-Assessment.md) | 提案事实复核、18 任务开工评估表、H1/H2 待裁定项、Wave 0 登记与 Codex 配额处置规则 |
+| [13 实施差距复核（12-28）](docs/13-Implementation-Gap-Review-2026-12-28.md) | 2026-12-28 差距复核报告逐字存档（DEV-033 修复依据） |
+| [14 本地试用运维与独立交接手册](docs/14-Local-Trial-Operations-Manual.md) | 新机/新目录安装、隔离 T3、Daemon、三视图控制台、H1/H2/H3 亲签规则、配置换人、中断恢复与排错（P1-c 依据） |
 
 ---
 

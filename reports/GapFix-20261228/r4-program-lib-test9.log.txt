@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-program-lib.test.mts (1 test) 53842ms
+   ✓ R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包 > 正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 53840ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:49:36
+   Duration  54.88s (transform 195ms, setup 0ms, collect 388ms, tests 53.84s, environment 0ms, prepare 220ms)
+

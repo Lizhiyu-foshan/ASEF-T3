@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/runtime/tests/r4-suite-checks.test.ts (1 test) 992ms
+   ✓ R4 suite-checks：按配置命令真跑并生成证据结果与变异核验 > 真实 node --test TAP 解析 pass/fail，区分基线绿与变异红且拒绝 0 用例假绿 990ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:22:20
+   Duration  1.80s (transform 80ms, setup 0ms, collect 119ms, tests 992ms, environment 0ms, prepare 266ms)
+
