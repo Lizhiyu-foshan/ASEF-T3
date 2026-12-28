@@ -380,7 +380,7 @@ export function openInboxDb(dbPath: string): InboxDb {
   const selectCursor = db.prepare("SELECT cursor_value FROM cursor WHERE source_instance = ?");
   const countQuarantine = db.prepare("SELECT COUNT(*) AS count FROM inbox_quarantine");
   const listOutbox = db.prepare(
-    "SELECT outbox_id, intent_key, payload_json FROM outbox WHERE status = 'PENDING' ORDER BY created_at ASC, outbox_id ASC",
+    "SELECT outbox_id, intent_key, payload_json FROM outbox WHERE status = 'PENDING' ORDER BY rowid ASC",
   );
   const deliverOutbox = db.prepare(
     "UPDATE outbox SET status = 'SENT', run_id = ?, updated_at = ? WHERE outbox_id = ?",
@@ -669,8 +669,8 @@ export function openInboxDb(dbPath: string): InboxDb {
 
     listOutboxRows(filter = {}) {
       const rows = (filter.status
-        ? db.prepare("SELECT * FROM outbox WHERE status = ? ORDER BY created_at ASC, outbox_id ASC").all(filter.status)
-        : db.prepare("SELECT * FROM outbox ORDER BY created_at ASC, outbox_id ASC").all()) as Array<Record<string, unknown>>;
+        ? db.prepare("SELECT * FROM outbox WHERE status = ? ORDER BY rowid ASC").all(filter.status)
+        : db.prepare("SELECT * FROM outbox ORDER BY rowid ASC").all()) as Array<Record<string, unknown>>;
       return rows.map((r) => ({
         outboxId: String(r.outbox_id),
         intentKey: String(r.intent_key),

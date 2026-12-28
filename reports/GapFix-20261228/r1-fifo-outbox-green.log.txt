@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/runtime/tests/r1-inbox-business-version.test.ts (8 tests) 723ms
+ ✓ scripts/tests/r1-asefd-wiring.test.mts (1 test) 6126ms
+   ✓ R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止 > 端到端真实子进程验证 R1 接线 6123ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  22:24:15
+   Duration  8.35s (transform 716ms, setup 0ms, collect 1.18s, tests 6.85s, environment 2ms, prepare 1.09s)
+

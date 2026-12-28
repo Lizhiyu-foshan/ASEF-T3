@@ -1,0 +1,21 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ packages/runtime/tests/r1-inbox-business-version.test.ts (8 tests | 1 failed) 479ms
+   × R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 同毫秒连续创建与撤回严格按插入先后 FIFO 出库（不得被随机 outbox_id 打乱顺序） 18ms
+     → Failed to load url sqlite (resolved id: sqlite). Does the file exist?
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/runtime/tests/r1-inbox-business-version.test.ts > R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 同毫秒连续创建与撤回严格按插入先后 FIFO 出库（不得被随机 outbox_id 打乱顺序）
+Error: Failed to load url sqlite (resolved id: sqlite). Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  22:23:18
+   Duration  1.61s (transform 208ms, setup 0ms, collect 308ms, tests 479ms, environment 1ms, prepare 245ms)
+

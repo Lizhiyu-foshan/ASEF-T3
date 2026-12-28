@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ packages/runtime/tests/r1-inbox-business-version.test.ts (8 tests) 2236ms
+   ✓ R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证 > 同毫秒连续创建与撤回严格按插入先后 FIFO 出库（不得被随机 outbox_id 打乱顺序） 1799ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  22:22:42
+   Duration  3.43s (transform 257ms, setup 0ms, collect 339ms, tests 2.24s, environment 0ms, prepare 402ms)
+

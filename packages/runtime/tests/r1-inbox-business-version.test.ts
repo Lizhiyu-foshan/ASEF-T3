@@ -3,6 +3,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createRequire } from "node:module";
 import { openInboxDb, type InboxDb, type ReceiveBatchInput } from "../src/daemon/inbox-db";
 
 const dirs: string[] = [];
@@ -86,6 +87,27 @@ describe("R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / �
     // 同撤回版本换 deliveryId 重投不重复建 outbox
     db.receiveBatch(batch(src, "c3", [it1("w2-dup", "2", { text: "撤回" }, "DELETE")]));
     expect(db.countOutbox()).toBe(2);
+  });
+
+  it("同毫秒连续创建与撤回严格按插入先后 FIFO 出库（不得被随机 outbox_id 打乱顺序）", () => {
+    const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as { DatabaseSync: new (p: string) => { exec(s: string): void; prepare(s: string): { run(...a: unknown[]): unknown }; close(): void } };
+    const p = join(tempDir(), "fifo.db");
+    const seed = new DatabaseSync(p);
+    seed.exec(`CREATE TABLE IF NOT EXISTS outbox (
+      outbox_id TEXT PRIMARY KEY, intent_key TEXT NOT NULL UNIQUE, payload_json TEXT NOT NULL,
+      status TEXT NOT NULL, run_id TEXT, attempts INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`);
+    // 第一行后插字典序小的 id 会排前（旧 SQL created_at + outbox_id 排序的确定性反例）：先插入的 id 故意字典序更大
+    seed.prepare("INSERT INTO outbox (outbox_id, intent_key, payload_json, status, attempts, created_at, updated_at) VALUES (?, ?, ?, 'PENDING', 0, ?, ?)")
+      .run("ob-zzz-created-first", "ik-1", JSON.stringify({ intentKind: "NEW_VERSION" }), "2026-12-28T00:00:00.000Z", "2026-12-28T00:00:00.000Z");
+    seed.prepare("INSERT INTO outbox (outbox_id, intent_key, payload_json, status, attempts, created_at, updated_at) VALUES (?, ?, ?, 'PENDING', 0, ?, ?)")
+      .run("ob-aaa-withdraw-second", "ik-2", JSON.stringify({ intentKind: "WITHDRAW" }), "2026-12-28T00:00:00.000Z", "2026-12-28T00:00:00.000Z");
+    seed.close();
+
+    const db = openInboxDb(p);
+    dbs.push(db);
+    const kinds = db.listPendingOutbox().map((o) => (o.payload as Record<string, unknown>).intentKind);
+    expect(kinds).toEqual(["NEW_VERSION", "WITHDRAW"]);
   });
 
   it("补证（supplement）：追加证据但不回退/冒充新需求修订，outbox 标记 intentKind=SUPPLEMENT 供追加到活动任务", () => {

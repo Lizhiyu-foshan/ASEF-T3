@@ -1,0 +1,231 @@
+vitest (ubuntu-latest)	Run test suite	﻿2026-12-28T14:13:54.5796186Z ##[group]Run npx vitest run
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:54.5796546Z ^[[36;1mnpx vitest run^[[0m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:54.5834445Z shell: /usr/bin/bash -e {0}
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:54.5834753Z ##[endgroup]
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.1329470Z ^[[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.1650578Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.1672662Z ^[[1m^[[7m^[[36m RUN ^[[39m^[[27m^[[22m ^[[36mv2.1.9 ^[[39m^[[90m/home/runner/work/ASEF-T3/ASEF-T3^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.1673394Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.6976271Z (node:2924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.6977952Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.7700663Z  ^[[32m✓^[[39m packages/observe/tests/observe.test.ts ^[[2m(^[[22m^[[2m20 tests^[[22m^[[2m)^[[22m^[[90m 21^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:55.9894859Z  ^[[32m✓^[[39m scripts/tests/r2-export-reconcile-journal-a1.test.mts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 290^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:56.2822488Z (node:3015) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:56.2849202Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:56.3460625Z  ^[[32m✓^[[39m packages/release/tests/release.test.ts ^[[2m(^[[22m^[[2m20 tests^[[22m^[[2m)^[[22m^[[90m 17^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:56.4091688Z  ^[[32m✓^[[39m packages/intake/tests/r6-wecom-and-identity.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 126^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:56.6570547Z  ^[[32m✓^[[39m packages/meter/tests/meter.test.ts ^[[2m(^[[22m^[[2m20 tests^[[22m^[[2m)^[[22m^[[90m 19^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:56.8725937Z (node:3113) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:56.8728065Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:57.0573374Z (node:3174) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:57.0589216Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:57.3492447Z  ^[[32m✓^[[39m scripts/tests/r6-persistent-console.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 218^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:57.6633960Z  ^[[32m✓^[[39m packages/intake/tests/i01-listeners-contract.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 34^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:57.9543605Z (node:3356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:57.9569401Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:58.8467679Z  ^[[32m✓^[[39m packages/runtime/tests/r1-cursor-crash-recovery.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 853^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:59.1944562Z  ^[[32m✓^[[39m packages/intake/tests/r1-listener-lifecycle.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[90m 51^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:59.5480147Z  ^[[32m✓^[[39m scripts/tests/m8-gap-intake-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 26^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:13:59.8095338Z  ^[[32m✓^[[39m packages/handover/tests/handover.test.ts ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[90m 14^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:00.0895288Z (node:3675) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:00.0898894Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:00.9484650Z  ^[[31m❯^[[39m packages/testgen/tests/r5-testgen-alignment.test.ts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m | ^[[22m^[[31m1 failed^[[39m^[[2m)^[[22m^[[33m 5198^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:00.9487457Z ^[[31m   ^[[31m×^[[31m R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出^[[2m > ^[[22m设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红^[[33m 3320^[[2mms^[[22m^[[31m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:00.9489461Z ^[[31m     → expected +0 not to be +0 // Object.is equality^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:00.9491079Z    ^[[33m^[[2m✓^[[22m^[[39m R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出^[[2m > ^[[22m第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 ^[[33m1832^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:01.1840895Z  ^[[32m✓^[[39m packages/policy/tests/orchestration.test.ts ^[[2m(^[[22m^[[2m26 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:01.4883404Z  ^[[32m✓^[[39m packages/policy/tests/signing-engine-contract.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[90m 30^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:02.0719254Z  ^[[32m✓^[[39m scripts/tests/m8-gap-freeze-v2-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 17^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:02.2973346Z  ^[[32m✓^[[39m packages/drafting/tests/m803-contract.test.ts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:02.6220384Z  ^[[32m✓^[[39m scripts/tests/asefd-process-contract.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[2m)^[[22m^[[33m 2533^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:02.6224727Z    ^[[33m^[[2m✓^[[22m^[[39m D02 进程级端到端：离线收件、互斥、停止读回^[[2m > ^[[22mT3 不可达时 asefd 子进程仍收件入库（outbox 保持 PENDING），单实例互斥，stop 真实读回 ^[[33m2529^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:02.8086180Z  ^[[32m✓^[[39m scripts/tests/m5-recovery-strict-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 171^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:02.9249521Z (node:4126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:02.9250329Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:03.1390893Z  ^[[32m✓^[[39m packages/effects/tests/m801-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 177^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:03.1500052Z  ^[[32m✓^[[39m packages/policy/tests/signing-option-parity-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 17^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:03.4579442Z (node:4210) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:03.4580899Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.2154163Z  ^[[32m✓^[[39m scripts/tests/e02-parallel-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 1780^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.2156277Z    ^[[33m^[[2m✓^[[22m^[[39m E02 受控并行执行器（默认串行＋严格 isolated 门）^[[2m > ^[[22m1. 默认不传 mode → 串行执行（maxConcurrentActive=1、overlapMs=0），唯一集成者串行合入两任务产物 ^[[33m327^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.2158412Z    ^[[33m^[[2m✓^[[22m^[[39m E02 受控并行执行器（默认串行＋严格 isolated 门）^[[2m > ^[[22m3. isolated 写域重叠（src vs src/sub、共享 package-lock.json）→ WRITE_SCOPE_OVERLAP 回退串行 ^[[33m648^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.2160341Z    ^[[33m^[[2m✓^[[22m^[[39m E02 受控并行执行器（默认串行＋严格 isolated 门）^[[2m > ^[[22m4. isolated 隔离端口/临时目录冲突或任务数超 2 → 回退 serial（ISOLATION_CONFLICT / PARALLEL_LIMIT_EXCEEDED） ^[[33m307^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.4205915Z (node:4352) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.4206681Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.5256792Z  ^[[32m✓^[[39m packages/runtime/tests/r1-inbox-business-version.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 103^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:05.8079673Z  ^[[32m✓^[[39m packages/planning/tests/m804-contract.test.ts ^[[2m(^[[22m^[[2m15 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:06.1710270Z  ^[[32m✓^[[39m packages/contracts/tests/i02-compile-contract.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 16^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:06.5033275Z  ^[[32m✓^[[39m packages/drafting/tests/s01-spec-package-contract.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 36^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:06.7644308Z  ^[[32m✓^[[39m packages/policy/tests/policy.test.ts ^[[2m(^[[22m^[[2m26 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:07.0835782Z  ^[[32m✓^[[39m packages/intake/tests/merge.isolation.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 96^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:07.3560196Z  ^[[32m✓^[[39m packages/testgen/tests/s02-semantic-contract.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 16^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:07.5759365Z  ^[[32m✓^[[39m packages/promote/tests/promote.test.ts ^[[2m(^[[22m^[[2m18 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:09.5120626Z  ^[[32m✓^[[39m packages/runtime/tests/runtime.test.ts ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[33m 1643^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:09.5124475Z    ^[[33m^[[2m✓^[[22m^[[39m tool gate (AC-21 内容按数据处理)^[[2m > ^[[22mrunLocal times out -> TOOL_TIMEOUT ^[[33m1503^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:09.7473120Z  ^[[32m✓^[[39m packages/observation/tests/m902-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:10.0420705Z  ^[[32m✓^[[39m packages/checkrunner/tests/r2-ac-evidence.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 21^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:10.2765726Z  ^[[32m✓^[[39m packages/intake/tests/merge.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 22^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:10.3652404Z  ^[[32m✓^[[39m scripts/tests/r4-program-lib.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 13452^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:10.3657100Z    ^[[33m^[[2m✓^[[22m^[[39m R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包^[[2m > ^[[22m正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 ^[[33m13451^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:10.5454799Z  ^[[32m✓^[[39m packages/prpolicy/tests/prpolicy.test.ts ^[[2m(^[[22m^[[2m18 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:12.0560873Z  ^[[32m✓^[[39m scripts/tests/r6-asefd-draft-and-wecom-spool.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 8591^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:12.0591091Z    ^[[33m^[[2m✓^[[22m^[[39m asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复^[[2m > ^[[22m默认 DRAFT 配置下目录 PRD 只产 SUPPLEMENT 意图；改 prd_default_status=APPROVED 后才产 NEW_VERSION ^[[33m2850^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:12.0594241Z    ^[[33m^[[2m✓^[[22m^[[39m asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复^[[2m > ^[[22mWeCom 验签加密 XML 离线投递源 + 目录 PRD 同业务键归一 + 坏签名隔离 + 进程重启不重复派发 ^[[33m5740^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:12.7384868Z  ^[[32m✓^[[39m scripts/tests/m403-drill.test.mts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 287^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:13.2189607Z (node:5178) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:13.2228965Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:13.3060103Z  ^[[32m✓^[[39m packages/intake/tests/m802-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 65^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:13.7499353Z  ^[[32m✓^[[39m scripts/tests/ledger.test.mts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[90m 21^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:14.2299651Z (node:5238) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:14.2358988Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:14.4339787Z  ^[[32m✓^[[39m packages/effects/tests/effects-unit.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 198^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:14.9778172Z (node:5268) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:14.9847416Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:15.4119858Z  ^[[32m✓^[[39m packages/runtime/tests/d02-daemon-contract.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 400^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:15.9492960Z  ^[[32m✓^[[39m scripts/tests/spec-wiki-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 26^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:16.8121111Z  ^[[32m✓^[[39m packages/gateway/tests/u01-console-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 170^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:17.2722106Z (node:5358) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:17.2749215Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:17.3740344Z  ^[[32m✓^[[39m packages/ledger/tests/m705-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 90^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:18.0104906Z  ^[[32m✓^[[39m packages/adapters/t3/tests/t3adapter.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 25^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:18.5700155Z  ^[[32m✓^[[39m packages/mergectl/tests/mergectl.test.ts ^[[2m(^[[22m^[[2m16 tests^[[22m^[[2m)^[[22m^[[90m 39^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:19.2270087Z  ^[[32m✓^[[39m packages/gateway/tests/gateway.test.ts ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[90m 29^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:19.6955112Z  ^[[32m✓^[[39m scripts/tests/m704-contract.test.mts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[33m 9045^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:19.6956832Z    ^[[33m^[[2m✓^[[22m^[[39m M7-04 CI 与脚本类型检查全量覆盖^[[2m > ^[[22m扩展后的脚本类型检查 0 错误（评审 11 条诊断清零） ^[[33m8785^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:19.8925812Z  ^[[32m✓^[[39m packages/runtime/tests/r4-config-router-and-guards.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 18^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:20.1724291Z (node:5509) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:20.1759169Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:20.2446764Z  ^[[32m✓^[[39m packages/ledger/tests/ledger.test.ts ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[90m 69^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:20.3194975Z (node:5539) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:20.3196503Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:20.4376511Z  ^[[32m✓^[[39m packages/handover/tests/f04-writer-contract.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 102^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.0020302Z  ^[[32m✓^[[39m packages/intake/tests/m802r-contract.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[2m)^[[22m^[[90m 35^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.0530033Z  ^[[32m✓^[[39m scripts/tests/r3-engineering-gates.test.mts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 9637^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.0532140Z    ^[[33m^[[2m✓^[[22m^[[39m R3 tsconfig.scripts.json 自动覆盖与诊断清零^[[2m > ^[[22m全量脚本在 tsconfig.scripts.json 选项下 tsc 语义诊断为 0（含 32 条旧诊断清零） ^[[33m9565^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.2505891Z  ^[[32m✓^[[39m packages/intake/tests/merge.permutations.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 561^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.2520891Z    ^[[33m^[[2m✓^[[22m^[[39m 归并顺序无关——穷举验收（AC-33 / AC-67）^[[2m > ^[[22m多实例：两个纪要＋两个日志窗口，5040 种输入顺序原始输出只有一种 ^[[33m415^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.4236312Z  ^[[32m✓^[[39m packages/delivery/tests/m901-contract.test.ts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[90m 24^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.5720263Z  ^[[32m✓^[[39m packages/checkrunner/tests/candidate.test.ts ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[90m 22^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.7589672Z (node:5677) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.7599224Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.9090606Z  ^[[32m✓^[[39m packages/planning/tests/i03-impact-contract.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 23^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.9216602Z (node:5743) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:21.9223859Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:22.3070990Z  ^[[32m✓^[[39m scripts/tests/m8-gap-propagation-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:22.3501892Z  ^[[32m✓^[[39m scripts/tests/r4-console-t3-bridge.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 401^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:22.3504847Z    ^[[33m^[[2m✓^[[22m^[[39m T3ConsoleGatePort 与 persistent-server HTTP API 的 DEV-032 parity^[[2m > ^[[22mapprove、reject 无意见（不带 reason 且只发一次）、reject 有意见（带 reason 且只发一次）与历史持久化 ^[[33m400^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:22.6332467Z  ^[[32m✓^[[39m scripts/tests/context-collector-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:22.6839046Z  ^[[32m✓^[[39m packages/drafting/tests/s01-extract-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:22.9648342Z  ^[[32m✓^[[39m scripts/tests/design-router-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:23.0180178Z  ^[[32m✓^[[39m packages/policy/tests/dual-sign-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 19^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:23.3140226Z  ^[[32m✓^[[39m packages/staging/tests/staging.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:23.6066140Z  ^[[32m✓^[[39m packages/policy/tests/signing-adapters-contract.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:23.9696536Z  ^[[32m✓^[[39m packages/checkrunner/tests/f02-quality-contract.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:23.9972306Z (node:5991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:23.9974490Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.2813961Z (node:6132) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.2838982Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.3529936Z  ^[[32m✓^[[39m scripts/tests/r4-permit-ledger.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 65^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.5516427Z  ^[[32m✓^[[39m scripts/tests/r4-task-main-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 546^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.5519016Z    ^[[33m^[[2m✓^[[22m^[[39m R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门^[[2m > ^[[22mTypeScript 转译零语法错误，注册名 asef-task-main 且只从持久引用读入 ^[[33m469^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.7058845Z (node:6176) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.7060860Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.8629745Z (node:6220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.8639539Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:24.9585319Z  ^[[32m✓^[[39m packages/effects/tests/pipeline-unit.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 89^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:25.2239920Z  ^[[32m✓^[[39m packages/meter/tests/m707-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:25.4902465Z  ^[[32m✓^[[39m packages/intake/tests/intake.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 14^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:25.8620184Z  ^[[32m✓^[[39m packages/checkrunner/tests/checkrunner.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 86^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:26.1529363Z  ^[[32m✓^[[39m packages/contracts/tests/signal-v2.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:26.3060897Z  ^[[32m✓^[[39m scripts/tests/r1-asefd-wiring.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 4548^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:26.3079388Z    ^[[33m^[[2m✓^[[22m^[[39m R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止^[[2m > ^[[22m端到端真实子进程验证 R1 接线 ^[[33m4546^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:26.4340031Z  ^[[32m✓^[[39m packages/testgen/tests/m805-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 14^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:26.5990577Z  ^[[32m✓^[[39m packages/policy/tests/f03-policy-contract.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:26.7905436Z (node:6604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:26.7907030Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:27.0179841Z  ^[[32m✓^[[39m scripts/tests/m703-contract.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 91^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:27.0849490Z  ^[[32m✓^[[39m packages/runtime/tests/d02-runner-contract.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 288^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:27.3665182Z  ^[[32m✓^[[39m packages/checkrunner/tests/i04-pipeline-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:27.6383596Z  ^[[32m✓^[[39m scripts/tests/verdict.test.mts ^[[2m(^[[22m^[[2m15 tests^[[22m^[[2m)^[[22m^[[90m 9^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:27.8714822Z  ^[[32m✓^[[39m packages/release/tests/recovery-h4-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.0516433Z  ^[[32m✓^[[39m packages/adapters/t3/tests/d01-adapter-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 853^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.0518635Z    ^[[33m^[[2m✓^[[22m^[[39m D01-B 超时保护与非阻塞异步 runner（Daemon 需要）^[[2m > ^[[22m内置同步分支超时抛 T3_TIMEOUT（不无限阻塞） ^[[33m305^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.3468743Z  ^[[32m✓^[[39m packages/docparse/tests/docparse.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 15^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.5638790Z (node:7043) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.5640645Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.5924618Z  ^[[32m✓^[[39m packages/ledger/tests/decisions.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 18^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.8003404Z  ^[[32m✓^[[39m packages/intake/tests/revision.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.9950518Z  ^[[32m✓^[[39m scripts/tests/r4-lab-env.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2727^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:29.9954875Z    ^[[33m^[[2m✓^[[22m^[[39m r4-lab-env 隔离 T3 生命周期管理^[[2m > ^[[22m隔离目录启动→就绪→startWorkflow 幂等 key→restart 后同一 baseDir 状态保留且进程更换→stop 只停本实例 ^[[33m2725^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:30.0344770Z  ^[[32m✓^[[39m packages/adapters/t3/tests/m706-contract.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:30.2974757Z  ^[[32m✓^[[39m packages/adapters/tests/bugadapter.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:30.3106824Z  ^[[32m✓^[[39m packages/staging/tests/m702-contract.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:30.6527727Z  ^[[32m✓^[[39m packages/intake/tests/prototype.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:30.9649923Z  ^[[32m✓^[[39m packages/export/tests/exporter.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:31.0699360Z  ^[[32m✓^[[39m packages/testgen/tests/r5-expect-substitution.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 424^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:31.0701304Z    ^[[33m^[[2m✓^[[22m^[[39m R5 expect 模板替换^[[2m > ^[[22mexpect 引用 {{step0.id}} 正确时判 PASS，换成不匹配期望时仍判 FAIL（不削弱判错能力） ^[[33m420^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:31.2788203Z  ^[[32m✓^[[39m packages/promote/tests/m703-contract.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:31.4021278Z  ^[[32m✓^[[39m packages/prpolicy/tests/m702-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:31.5996467Z  ^[[32m✓^[[39m packages/intake/tests/reference.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:31.9522330Z  ^[[32m✓^[[39m packages/contracts/tests/contract.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:32.2452750Z  ^[[32m✓^[[39m packages/intake/tests/intake.redelivery.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 29^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:32.2950177Z  ^[[32m✓^[[39m scripts/tests/r4-mutant-verification.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 7581^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:32.2951695Z    ^[[33m^[[2m✓^[[22m^[[39m verifyMutantsOnly：actualFailedAcIds 权威归属与 minMutants 达标规则^[[2m > ^[[22m幻觉 expectedAcIds 不误杀真实抓红；2 真抓红 + 1 废补丁在 minMutants=2 达标、minMutants=3 如实不达标 ^[[33m7579^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:32.6621633Z  ^[[32m✓^[[39m scripts/tests/r4-sandbox-actor.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 52^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:32.9788207Z  ^[[32m✓^[[39m scripts/tests/test-integrity.test.mts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 458^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:32.9990922Z  ^[[32m✓^[[39m packages/adapters/tests/logadapter.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 16^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.3299603Z (node:7795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.3360875Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.3449688Z  ^[[32m✓^[[39m scripts/tests/r4-tap-failure-summary.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.5212549Z  ^[[32m✓^[[39m scripts/tests/d01-config.test.mts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1578^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.5215039Z    ^[[33m^[[2m✓^[[22m^[[39m D01 配置 Schema 与策略校验^[[2m > ^[[22misolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 ^[[33m558^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.5228969Z    ^[[33m^[[2m✓^[[22m^[[39m D01 配置 Schema 与策略校验^[[2m > ^[[22m未声明角色路由与重复 source id 拒绝 ^[[33m388^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.5259408Z  ^[[32m✓^[[39m packages/contracts/tests/digest.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.6668763Z  ^[[32m✓^[[39m packages/policy/tests/signing-poll-converged-skip.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.8394457Z  ^[[32m✓^[[39m scripts/tests/r3-blame-cache.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 9^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:33.9024725Z  ^[[32m✓^[[39m packages/release/tests/m703-contract.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.1930543Z  ^[[32m✓^[[39m packages/planning/tests/m904-contract.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.2500132Z  ^[[32m✓^[[39m scripts/tests/scan-c.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.5456988Z  ^[[32m✓^[[39m scripts/tests/inbox-resolve.test.mts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.5610428Z  ^[[32m✓^[[39m packages/runtime/tests/r4-suite-checks.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 541^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.5613371Z    ^[[33m^[[2m✓^[[22m^[[39m R4 suite-checks：按配置命令真跑并生成证据结果与变异核验^[[2m > ^[[22m真实 node --test TAP 解析 pass/fail，区分基线绿与变异红且拒绝 0 用例假绿 ^[[33m539^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.8809690Z (node:8150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.8828720Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.8958680Z  ^[[32m✓^[[39m packages/ledger/tests/assets.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.9306456Z  ^[[32m✓^[[39m scripts/tests/signing-config.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 364^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:34.9311130Z    ^[[33m^[[2m✓^[[22m^[[39m automation.config signing 块 Schema^[[2m > ^[[22m带 signing 通道声明的配置通过校验，未知角色拒绝 ^[[33m362^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.1227008Z  ^[[32m✓^[[39m packages/contracts/tests/secretscan.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.2180227Z  ^[[32m✓^[[39m packages/handover/tests/m705-contract.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.2650577Z  ^[[32m✓^[[39m packages/testgen/tests/r5-base64-filesize-guard.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.5249862Z  ^[[32m✓^[[39m scripts/tests/closure.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.5579806Z  ^[[32m✓^[[39m scripts/tests/cross-audit-t3.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 5^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.6030211Z  ^[[2m^[[90m↓^[[39m^[[22m packages/adapters/t3/tests/t3adapter.live.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m | ^[[22m^[[33m3 skipped^[[39m^[[2m)^[[22m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.8899737Z  ^[[32m✓^[[39m scripts/tests/check-ledger-encoding.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 5^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.9181369Z  ^[[32m✓^[[39m scripts/tests/cross-audit-prompt.test.mts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 41^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.9600386Z  ^[[32m✓^[[39m packages/drafting/tests/s01-prompt-semantics.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 4^[[2mms^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.9908959Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:35.9969509Z ^[[31m⎯⎯⎯⎯⎯⎯⎯^[[1m^[[7m Failed Tests 1 ^[[27m^[[22m⎯⎯⎯⎯⎯⎯⎯^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.0018431Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.0081402Z ^[[31m^[[1m^[[7m FAIL ^[[27m^[[22m^[[39m packages/testgen/tests/r5-testgen-alignment.test.ts^[[2m > ^[[22mR5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出^[[2m > ^[[22m设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.0088875Z ^[[31m^[[1mAssertionError^[[22m: expected +0 not to be +0 // Object.is equality^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.0162695Z ^[[36m ^[[2m❯^[[22m packages/testgen/tests/r5-testgen-alignment.test.ts:^[[2m356:25^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1026896Z     ^[[90m354| ^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1079687Z     ^[[90m355| ^[[39m    ^[[35mconst^[[39m m3 ^[[33m=^[[39m ^[[35mawait^[[39m ^[[34mrunOne^[[39m(^[[32m"volatile-memory-store"^[[39m)^[[33m;^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1081637Z ^[[2m Test Files ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m120 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[90m (122)^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1083742Z ^[[2m      Tests ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m972 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m5 skipped^[[39m^[[90m (978)^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1084988Z ^[[2m   Start at ^[[22m 14:13:55
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1088521Z     ^[[90m356| ^[[39m    ^[[34mexpect^[[39m(m3^[[33m.^[[39mexit)^[[33m.^[[39mnot^[[33m.^[[39m^[[34mtoBe^[[39m(^[[34m0^[[39m)^[[33m;^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1089575Z     ^[[90m   | ^[[39m                        ^[[31m^^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1091107Z     ^[[90m357| ^[[39m    ^[[34mexpect^[[39m(^[[34mnotOkHas^[[39m(m3^[[33m,^[[39m ^[[32m"rsv-restart"^[[39m))^[[33m.^[[39m^[[34mtoBe^[[39m(^[[35mtrue^[[39m)^[[33m;^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1092269Z     ^[[90m358| ^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1092716Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1093436Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯^[[22m^[[39m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1094042Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1112037Z ^[[2m   Duration ^[[22m 40.83s^[[2m (transform 3.37s, setup 0ms, collect 8.55s, tests 77.77s, environment 35ms, prepare 11.58s)^[[22m
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1114576Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1119974Z 
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1152722Z ##[error]AssertionError: expected +0 not to be +0 // Object.is equality
+vitest (ubuntu-latest)	Run test suite	 ❯ packages/testgen/tests/r5-testgen-alignment.test.ts:356:25
+vitest (ubuntu-latest)	Run test suite	
+vitest (ubuntu-latest)	Run test suite	
+vitest (ubuntu-latest)	Run test suite	2026-12-28T14:14:36.1609096Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,18 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ✓ scripts/tests/r4-task-main-contract.test.mts (6 tests) 1981ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > TypeScript 转译零语法错误，注册名 asef-task-main 且只从持久引用读入 609ms
+   ✓ R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门 > normalizePatchText 剥围栏/前导说明，配合 git apply --recount 容忍模型 hunk 计数小错仍真实打补丁 1361ms
+ ✓ packages/testgen/tests/r5-testgen-alignment.test.ts (14 tests) 30716ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 21560ms
+   ✓ R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出 > 第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 8989ms
+ ✓ scripts/tests/r4-lab-env.test.mts (1 test) 15458ms
+   ✓ r4-lab-env 隔离 T3 生命周期管理 > 隔离目录启动→就绪→startWorkflow 幂等 key→restart 后同一 baseDir 状态保留且进程更换→stop 只停本实例 15455ms
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  22:18:13
+   Duration  47.87s (transform 610ms, setup 0ms, collect 1.75s, tests 48.15s, environment 1ms, prepare 561ms)
+

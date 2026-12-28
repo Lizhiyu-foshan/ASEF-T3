@@ -1,0 +1,241 @@
+vitest (macos-latest)	Run test suite	﻿2026-12-28T14:19:34.3641850Z ##[group]Run npx vitest run
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:34.3642630Z ^[[36;1mnpx vitest run^[[0m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:34.3704760Z shell: /bin/bash -e {0}
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:34.3705230Z ##[endgroup]
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.0100920Z ^[[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.0301950Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.0303820Z ^[[1m^[[7m^[[36m RUN ^[[39m^[[27m^[[22m ^[[36mv2.1.9 ^[[39m^[[90m/Users/runner/work/ASEF-T3/ASEF-T3^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.0304710Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.3479320Z (node:1335) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.3488710Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.5953340Z  ^[[32m✓^[[39m scripts/tests/r2-export-reconcile-journal-a1.test.mts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 246^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:35.9081810Z  ^[[32m✓^[[39m packages/observe/tests/observe.test.ts ^[[2m(^[[22m^[[2m20 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:36.2978230Z (node:1344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:36.2980460Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:36.3944600Z  ^[[32m✓^[[39m packages/intake/tests/r6-wecom-and-identity.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 95^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:36.6736140Z  ^[[32m✓^[[39m packages/release/tests/release.test.ts ^[[2m(^[[22m^[[2m20 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:36.9801370Z  ^[[32m✓^[[39m packages/meter/tests/meter.test.ts ^[[2m(^[[22m^[[2m20 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:37.3329770Z (node:1355) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:37.3330960Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:42.4005060Z  ^[[32m✓^[[39m packages/testgen/tests/r5-testgen-alignment.test.ts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[33m 7001^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:42.4010520Z    ^[[33m^[[2m✓^[[22m^[[39m R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出^[[2m > ^[[22m设备借用预约域（两个陌生业务域之一）：编译 B 规格意图→真实 node:test 对正确实现全过，3 个针对性退化全部被对应 AC 抓红 ^[[33m5067^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:42.4011940Z    ^[[33m^[[2m✓^[[22m^[[39m R5-C 结构化意图校验＋编译真实测试＋两个陌生业务域真跑与退化检出^[[2m > ^[[22m第二个陌生领域（图书借阅）与典型误分类词回归：误分密码 0、针对性库存退化被抓、重启后数据保留 ^[[33m1893^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:43.3278390Z (node:2185) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:43.3279950Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:43.6138820Z  ^[[32m✓^[[39m scripts/tests/r6-persistent-console.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 192^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:43.9346750Z  ^[[32m✓^[[39m packages/intake/tests/i01-listeners-contract.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 33^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:44.2872930Z (node:2293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:44.2978640Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:45.5841520Z  ^[[32m✓^[[39m packages/runtime/tests/r1-cursor-crash-recovery.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1262^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:45.5843270Z    ^[[33m^[[2m✓^[[22m^[[39m R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台）^[[2m > ^[[22m中断点 1（扫描后、提交前硬退出）：事件不丢，恢复后恰好 1 次有效入库与 1 次派单 ^[[33m418^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:45.5844890Z    ^[[33m^[[2m✓^[[22m^[[39m R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台）^[[2m > ^[[22m中断点 2（Inbox 已提交、文件游标未写前硬退出）：从 SQLite listener_kv 恢复游标不重发，积压 outbox 补投恰好 1 次 ^[[33m351^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:45.5849340Z    ^[[33m^[[2m✓^[[22m^[[39m R1-C 三个真实进程硬退出中断点恢复（子进程 exit(42) 后恢复，跨平台）^[[2m > ^[[22m中断点 3（已通知 T3 拿到 runId、标记 SENT 前硬退出）：同 intentKey 补投不新建第 2 个 Run ^[[33m443^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:45.9058970Z  ^[[32m✓^[[39m packages/intake/tests/r1-listener-lifecycle.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[90m 39^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:46.2523080Z  ^[[32m✓^[[39m scripts/tests/m8-gap-intake-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 27^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:46.5828470Z  ^[[32m✓^[[39m packages/handover/tests/handover.test.ts ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[90m 15^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:46.8638150Z (node:2460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:46.8639310Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:49.6702250Z  ^[[32m✓^[[39m scripts/tests/asefd-process-contract.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[2m)^[[22m^[[33m 2801^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:49.6756760Z    ^[[33m^[[2m✓^[[22m^[[39m D02 进程级端到端：离线收件、互斥、停止读回^[[2m > ^[[22mT3 不可达时 asefd 子进程仍收件入库（outbox 保持 PENDING），单实例互斥，stop 真实读回 ^[[33m2795^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:49.9814190Z  ^[[32m✓^[[39m packages/policy/tests/orchestration.test.ts ^[[2m(^[[22m^[[2m26 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:50.2514220Z  ^[[32m✓^[[39m packages/policy/tests/signing-engine-contract.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[90m 15^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:50.7837950Z  ^[[32m✓^[[39m scripts/tests/m8-gap-freeze-v2-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:51.0676090Z  ^[[32m✓^[[39m packages/drafting/tests/m803-contract.test.ts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[90m 19^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:51.5958620Z  ^[[32m✓^[[39m scripts/tests/m5-recovery-strict-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 181^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:51.9115430Z (node:2707) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:51.9124660Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:52.1541990Z  ^[[32m✓^[[39m packages/effects/tests/m801-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 231^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:52.4459060Z  ^[[32m✓^[[39m packages/policy/tests/signing-option-parity-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:53.4820070Z  ^[[32m✓^[[39m scripts/tests/r4-program-lib.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 16123^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:53.4824110Z    ^[[33m^[[2m✓^[[22m^[[39m R4 确定性程序库全链：规格→R5 套件→摘要绑定冻结→隔离集成验证→导出解包^[[2m > ^[[22m正确实现全过且 4 个针对性变异全抓；越界写保护测试被拒；导出包独立解包可启动 ^[[33m16118^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:53.8309710Z (node:2969) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:53.8311710Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:54.7254620Z  ^[[32m✓^[[39m scripts/tests/e02-parallel-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 1965^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:54.7256480Z    ^[[33m^[[2m✓^[[22m^[[39m E02 受控并行执行器（默认串行＋严格 isolated 门）^[[2m > ^[[22m1. 默认不传 mode → 串行执行（maxConcurrentActive=1、overlapMs=0），唯一集成者串行合入两任务产物 ^[[33m372^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:54.7259130Z    ^[[33m^[[2m✓^[[22m^[[39m E02 受控并行执行器（默认串行＋严格 isolated 门）^[[2m > ^[[22m3. isolated 写域重叠（src vs src/sub、共享 package-lock.json）→ WRITE_SCOPE_OVERLAP 回退串行 ^[[33m708^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:54.7260720Z    ^[[33m^[[2m✓^[[22m^[[39m E02 受控并行执行器（默认串行＋严格 isolated 门）^[[2m > ^[[22m4. isolated 隔离端口/临时目录冲突或任务数超 2 → 回退 serial（ISOLATION_CONFLICT / PARALLEL_LIMIT_EXCEEDED） ^[[33m337^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:54.9958800Z (node:2975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:54.9959740Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:55.0987790Z  ^[[31m❯^[[39m packages/runtime/tests/r1-inbox-business-version.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m | ^[[22m^[[31m1 failed^[[39m^[[2m)^[[22m^[[90m 96^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:55.0997410Z ^[[31m   ^[[31m×^[[31m R1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证^[[2m > ^[[22m撤回（DELETE）：更新当前撤回状态并发一次 WITHDRAW 意图（同撤回版本换投递不重复发）^[[90m 15^[[2mms^[[22m^[[31m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:55.1004310Z ^[[31m     → expected 'NEW_VERSION' to be 'WITHDRAW' // Object.is equality^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:55.3866850Z  ^[[32m✓^[[39m packages/planning/tests/m804-contract.test.ts ^[[2m(^[[22m^[[2m15 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:55.8083730Z  ^[[32m✓^[[39m packages/contracts/tests/i02-compile-contract.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 21^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:56.1668060Z  ^[[32m✓^[[39m packages/drafting/tests/s01-spec-package-contract.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 33^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:56.4071940Z  ^[[32m✓^[[39m packages/policy/tests/policy.test.ts ^[[2m(^[[22m^[[2m26 tests^[[22m^[[2m)^[[22m^[[90m 14^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:56.8292510Z  ^[[32m✓^[[39m packages/intake/tests/merge.isolation.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 126^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:57.3286370Z  ^[[32m✓^[[39m packages/testgen/tests/s02-semantic-contract.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 14^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:19:57.7231480Z  ^[[32m✓^[[39m packages/promote/tests/promote.test.ts ^[[2m(^[[22m^[[2m18 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:00.0076690Z  ^[[32m✓^[[39m packages/runtime/tests/runtime.test.ts ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[33m 1927^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:00.0182270Z    ^[[33m^[[2m✓^[[22m^[[39m tool gate (AC-21 内容按数据处理)^[[2m > ^[[22mrunLocal times out -> TOOL_TIMEOUT ^[[33m1505^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:00.3966740Z  ^[[32m✓^[[39m packages/observation/tests/m902-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:00.7492150Z  ^[[32m✓^[[39m packages/checkrunner/tests/r2-ac-evidence.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 44^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:01.1560130Z  ^[[32m✓^[[39m packages/intake/tests/merge.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 23^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:01.4397860Z  ^[[32m✓^[[39m packages/prpolicy/tests/prpolicy.test.ts ^[[2m(^[[22m^[[2m18 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:03.1239540Z  ^[[32m✓^[[39m scripts/tests/r6-asefd-draft-and-wecom-spool.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 9273^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:03.1248420Z    ^[[33m^[[2m✓^[[22m^[[39m asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复^[[2m > ^[[22m默认 DRAFT 配置下目录 PRD 只产 SUPPLEMENT 意图；改 prd_default_status=APPROVED 后才产 NEW_VERSION ^[[33m2965^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:03.1250830Z    ^[[33m^[[2m✓^[[22m^[[39m asefd 运行入口：DRAFT 不派新任务 + WeCom 离线加密回调源 + 跨源同业务键 + 重启游标不重复^[[2m > ^[[22mWeCom 验签加密 XML 离线投递源 + 目录 PRD 同业务键归一 + 坏签名隔离 + 进程重启不重复派发 ^[[33m6306^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:10.8946010Z  ^[[32m✓^[[39m scripts/tests/m704-contract.test.mts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[33m 9200^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:10.9045460Z    ^[[33m^[[2m✓^[[22m^[[39m M7-04 CI 与脚本类型检查全量覆盖^[[2m > ^[[22m扩展后的脚本类型检查 0 错误（评审 11 条诊断清零） ^[[33m8933^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:11.5991190Z  ^[[32m✓^[[39m scripts/tests/m403-drill.test.mts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 193^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:12.0496910Z (node:3419) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:12.0603700Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:12.1008130Z  ^[[32m✓^[[39m packages/intake/tests/m802-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 40^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:12.7014240Z  ^[[32m✓^[[39m scripts/tests/ledger.test.mts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[90m 24^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:13.1597700Z (node:3425) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:13.1701960Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:13.4963260Z  ^[[32m✓^[[39m packages/effects/tests/effects-unit.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 331^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:13.7625980Z  ^[[32m✓^[[39m scripts/tests/r3-engineering-gates.test.mts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 9479^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:13.7726910Z    ^[[33m^[[2m✓^[[22m^[[39m R3 tsconfig.scripts.json 自动覆盖与诊断清零^[[2m > ^[[22m全量脚本在 tsconfig.scripts.json 选项下 tsc 语义诊断为 0（含 32 条旧诊断清零） ^[[33m9382^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:13.8871150Z (node:3429) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:13.9039090Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:14.0744050Z  ^[[32m✓^[[39m packages/runtime/tests/d02-daemon-contract.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[90m 156^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:14.1962480Z  ^[[32m✓^[[39m scripts/tests/spec-wiki-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 43^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:14.5474920Z (node:3434) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:14.5611220Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:14.5612570Z  ^[[32m✓^[[39m packages/gateway/tests/u01-console-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 65^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:14.6568970Z  ^[[32m✓^[[39m packages/ledger/tests/m705-contract.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 100^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:14.9107810Z  ^[[32m✓^[[39m packages/adapters/t3/tests/t3adapter.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.0247680Z  ^[[32m✓^[[39m packages/mergectl/tests/mergectl.test.ts ^[[2m(^[[22m^[[2m16 tests^[[22m^[[2m)^[[22m^[[90m 15^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.2722590Z  ^[[32m✓^[[39m packages/gateway/tests/gateway.test.ts ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.3780820Z  ^[[32m✓^[[39m packages/runtime/tests/r4-config-router-and-guards.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.5709730Z (node:3446) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.5816700Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.6032860Z  ^[[32m✓^[[39m packages/ledger/tests/ledger.test.ts ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[90m 28^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.7012450Z (node:3448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.7013560Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:15.7458040Z  ^[[32m✓^[[39m packages/handover/tests/f04-writer-contract.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 42^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:16.0977380Z  ^[[32m✓^[[39m packages/intake/tests/m802r-contract.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[2m)^[[22m^[[90m 24^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:16.1336460Z  ^[[32m✓^[[39m packages/intake/tests/merge.permutations.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 285^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:16.4860430Z  ^[[32m✓^[[39m packages/checkrunner/tests/candidate.test.ts ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[90m 17^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:16.4961320Z  ^[[32m✓^[[39m packages/delivery/tests/m901-contract.test.ts ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[90m 9^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:16.7902210Z (node:3460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:16.7998580Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:16.7999680Z  ^[[32m✓^[[39m packages/planning/tests/i03-impact-contract.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:17.1480380Z (node:3465) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:17.1482450Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:17.4648910Z  ^[[32m✓^[[39m scripts/tests/r4-console-t3-bridge.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 306^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:17.4651670Z    ^[[33m^[[2m✓^[[22m^[[39m T3ConsoleGatePort 与 persistent-server HTTP API 的 DEV-032 parity^[[2m > ^[[22mapprove、reject 无意见（不带 reason 且只发一次）、reject 有意见（带 reason 且只发一次）与历史持久化 ^[[33m305^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:17.7406730Z  ^[[32m✓^[[39m scripts/tests/m8-gap-propagation-contract.test.mts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:18.0188100Z  ^[[32m✓^[[39m scripts/tests/context-collector-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:18.2903710Z  ^[[32m✓^[[39m packages/drafting/tests/s01-extract-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:18.5247290Z  ^[[32m✓^[[39m scripts/tests/design-router-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:18.7834280Z  ^[[32m✓^[[39m packages/policy/tests/dual-sign-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 24^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:18.9905670Z  ^[[32m✓^[[39m packages/staging/tests/staging.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 5^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:19.7280350Z (node:3493) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:19.7281130Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:20.2611970Z  ^[[32m✓^[[39m scripts/tests/r4-task-main-contract.test.mts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 516^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:20.2613910Z    ^[[33m^[[2m✓^[[22m^[[39m R4 asef-task-main 工作流契约：T3 主干、人类亲签门、配置路由、EXPORT_ONLY、无代签后门^[[2m > ^[[22mTypeScript 转译零语法错误，注册名 asef-task-main 且只从持久引用读入 ^[[33m323^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:20.5775770Z  ^[[32m✓^[[39m packages/policy/tests/signing-adapters-contract.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:20.8946300Z  ^[[32m✓^[[39m packages/checkrunner/tests/f02-quality-contract.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.0941740Z (node:3660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.0944630Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.1566360Z  ^[[32m✓^[[39m scripts/tests/r4-permit-ledger.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 63^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.2068270Z  ^[[32m✓^[[39m scripts/tests/r1-asefd-wiring.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 4425^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.2070110Z    ^[[33m^[[2m✓^[[22m^[[39m R1 asefd 子进程：游标落盘、运行时撤权停采且不偷跑游标、恢复补采、动作日志、受控停止^[[2m > ^[[22m端到端真实子进程验证 R1 接线 ^[[33m4424^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.4571220Z (node:3663) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.4716650Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.5021130Z (node:3664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.5134100Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.6522970Z  ^[[32m✓^[[39m packages/effects/tests/pipeline-unit.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 133^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:21.9130050Z  ^[[32m✓^[[39m packages/meter/tests/m707-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 4^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:22.2285650Z  ^[[32m✓^[[39m packages/intake/tests/intake.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:22.6465770Z  ^[[32m✓^[[39m packages/checkrunner/tests/checkrunner.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[90m 174^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:23.0862550Z  ^[[32m✓^[[39m packages/contracts/tests/signal-v2.test.ts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 25^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:23.4176020Z  ^[[32m✓^[[39m packages/testgen/tests/m805-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:23.6911680Z  ^[[32m✓^[[39m packages/policy/tests/f03-policy-contract.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[90m 4^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:24.0197840Z (node:3894) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:24.0200790Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:24.3309790Z  ^[[32m✓^[[39m packages/runtime/tests/d02-runner-contract.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 304^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:24.7756920Z  ^[[32m✓^[[39m scripts/tests/m703-contract.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 102^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:27.8253410Z  ^[[32m✓^[[39m scripts/tests/r4-lab-env.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 2742^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:27.8261650Z    ^[[33m^[[2m✓^[[22m^[[39m r4-lab-env 隔离 T3 生命周期管理^[[2m > ^[[22m隔离目录启动→就绪→startWorkflow 幂等 key→restart 后同一 baseDir 状态保留且进程更换→stop 只停本实例 ^[[33m2741^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:28.1409260Z  ^[[32m✓^[[39m packages/checkrunner/tests/i04-pipeline-contract.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:28.5377040Z  ^[[32m✓^[[39m scripts/tests/verdict.test.mts ^[[2m(^[[22m^[[2m15 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:28.8704620Z  ^[[32m✓^[[39m packages/release/tests/recovery-h4-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 13^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:29.6751300Z  ^[[32m✓^[[39m scripts/tests/r4-mutant-verification.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 8209^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:29.6754890Z    ^[[33m^[[2m✓^[[22m^[[39m verifyMutantsOnly：actualFailedAcIds 权威归属与 minMutants 达标规则^[[2m > ^[[22m幻觉 expectedAcIds 不误杀真实抓红；2 真抓红 + 1 废补丁在 minMutants=2 达标、minMutants=3 如实不达标 ^[[33m8206^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.0023850Z  ^[[32m✓^[[39m packages/docparse/tests/docparse.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 9^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.0349900Z  ^[[32m✓^[[39m packages/adapters/t3/tests/d01-adapter-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[33m 895^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.0352970Z    ^[[33m^[[2m✓^[[22m^[[39m D01-B 超时保护与非阻塞异步 runner（Daemon 需要）^[[2m > ^[[22m内置同步分支超时抛 T3_TIMEOUT（不无限阻塞） ^[[33m307^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.0358550Z    ^[[33m^[[2m✓^[[22m^[[39m D01-B 超时保护与非阻塞异步 runner（Daemon 需要）^[[2m > ^[[22mcreateAsyncT3Runner 不阻塞事件循环且能拿到正常输出 ^[[33m323^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.3092240Z (node:4267) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.3093240Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.3200100Z  ^[[32m✓^[[39m packages/intake/tests/revision.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.3535510Z  ^[[32m✓^[[39m packages/ledger/tests/decisions.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 16^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.5893900Z  ^[[32m✓^[[39m packages/adapters/t3/tests/m706-contract.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 11^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.6336780Z  ^[[32m✓^[[39m packages/adapters/tests/bugadapter.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[90m 12^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.8806120Z  ^[[32m✓^[[39m packages/staging/tests/m702-contract.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 10^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:30.9391570Z  ^[[32m✓^[[39m packages/intake/tests/prototype.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[90m 5^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:31.2659670Z  ^[[32m✓^[[39m packages/export/tests/exporter.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 18^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:31.5072630Z  ^[[32m✓^[[39m packages/promote/tests/m703-contract.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 4^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:31.6633200Z  ^[[32m✓^[[39m packages/testgen/tests/r5-expect-substitution.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 461^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:31.6638220Z    ^[[33m^[[2m✓^[[22m^[[39m R5 expect 模板替换^[[2m > ^[[22mexpect 引用 {{step0.id}} 正确时判 PASS，换成不匹配期望时仍判 FAIL（不削弱判错能力） ^[[33m460^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:31.7427400Z  ^[[32m✓^[[39m packages/prpolicy/tests/m702-contract.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 3^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:31.9294450Z  ^[[32m✓^[[39m packages/intake/tests/reference.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:32.1907460Z  ^[[32m✓^[[39m packages/contracts/tests/contract.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:32.4692540Z  ^[[32m✓^[[39m packages/intake/tests/intake.redelivery.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 23^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.2024250Z  ^[[32m✓^[[39m scripts/tests/test-integrity.test.mts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 479^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.3313280Z  ^[[32m✓^[[39m scripts/tests/d01-config.test.mts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[33m 1158^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.3317530Z    ^[[33m^[[2m✓^[[22m^[[39m D01 配置 Schema 与策略校验^[[2m > ^[[22misolated 并行无 H1 批准引用拒绝；有引用且 max>=2 才通过 ^[[33m394^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.4798710Z  ^[[32m✓^[[39m scripts/tests/r4-sandbox-actor.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 52^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.5408000Z  ^[[32m✓^[[39m packages/adapters/tests/logadapter.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[90m 5^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.8168670Z (node:4396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.8169700Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.8324740Z  ^[[32m✓^[[39m scripts/tests/r4-tap-failure-summary.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 3^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:33.9068990Z  ^[[32m✓^[[39m packages/contracts/tests/digest.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[90m 7^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:34.1078890Z  ^[[32m✓^[[39m packages/policy/tests/signing-poll-converged-skip.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:34.1750240Z  ^[[32m✓^[[39m scripts/tests/r3-blame-cache.test.mts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 8^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:34.3521510Z  ^[[32m✓^[[39m packages/release/tests/m703-contract.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 3^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:34.5875430Z  ^[[32m✓^[[39m packages/planning/tests/m904-contract.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 3^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:34.8151690Z  ^[[32m✓^[[39m scripts/tests/scan-c.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 16^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:34.8162020Z  ^[[32m✓^[[39m packages/runtime/tests/r4-suite-checks.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[33m 400^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:34.8164070Z    ^[[33m^[[2m✓^[[22m^[[39m R4 suite-checks：按配置命令真跑并生成证据结果与变异核验^[[2m > ^[[22m真实 node --test TAP 解析 pass/fail，区分基线绿与变异红且拒绝 0 用例假绿 ^[[33m400^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.0391420Z  ^[[32m✓^[[39m scripts/tests/inbox-resolve.test.mts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[90m 3^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.2949630Z  ^[[32m✓^[[39m scripts/tests/signing-config.test.mts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 239^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.3686940Z  ^[[32m✓^[[39m packages/contracts/tests/secretscan.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.5328270Z (node:4427) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.5382000Z (Use `node --trace-warnings ...` to show where the warning was created)
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.5418100Z  ^[[32m✓^[[39m packages/ledger/tests/assets.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 6^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.5863720Z  ^[[32m✓^[[39m packages/handover/tests/m705-contract.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[90m 5^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.7410810Z  ^[[32m✓^[[39m packages/testgen/tests/r5-base64-filesize-guard.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 3^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:35.8237070Z  ^[[32m✓^[[39m scripts/tests/closure.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 5^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.0180370Z  ^[[32m✓^[[39m scripts/tests/cross-audit-t3.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 2^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.0767940Z  ^[[2m^[[90m↓^[[39m^[[22m packages/adapters/t3/tests/t3adapter.live.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m | ^[[22m^[[33m3 skipped^[[39m^[[2m)^[[22m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.2961310Z  ^[[32m✓^[[39m scripts/tests/cross-audit-prompt.test.mts ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[90m 27^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.3442160Z  ^[[32m✓^[[39m scripts/tests/check-ledger-encoding.test.mts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[90m 3^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5408130Z  ^[[32m✓^[[39m packages/drafting/tests/s01-prompt-semantics.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[90m 1^[[2mms^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5523680Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5551130Z ^[[31m⎯⎯⎯⎯⎯⎯⎯^[[1m^[[7m Failed Tests 1 ^[[27m^[[22m⎯⎯⎯⎯⎯⎯⎯^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5552120Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5556630Z ^[[31m^[[1m^[[7m FAIL ^[[27m^[[22m^[[39m packages/runtime/tests/r1-inbox-business-version.test.ts^[[2m > ^[[22mR1-A 业务版本唯一去重：同版换投递 ID / 旧版迟到 / 冲突 / 撤回 / 补证^[[2m > ^[[22m撤回（DELETE）：更新当前撤回状态并发一次 WITHDRAW 意图（同撤回版本换投递不重复发）
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5588210Z ^[[31m^[[1mAssertionError^[[22m: expected 'NEW_VERSION' to be 'WITHDRAW' // Object.is equality^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5589830Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5590940Z Expected: ^[[32m"WITHDRAW"^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5592050Z Received: ^[[31m"NEW_VERSION"^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5592640Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5594430Z ^[[36m ^[[2m❯^[[22m packages/runtime/tests/r1-inbox-business-version.test.ts:^[[2m83:29^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5868810Z     ^[[90m 81| ^[[39m    ^[[35mconst^[[39m pending ^[[33m=^[[39m db^[[33m.^[[39m^[[34mlistPendingOutbox^[[39m()^[[33m;^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5870400Z     ^[[90m 82| ^[[39m    ^[[35mconst^[[39m last ^[[33m=^[[39m pending[pending^[[33m.^[[39mlength ^[[33m-^[[39m ^[[34m1^[[39m]^[[33m!^[[39m^[[33m.^[[39mpayload ^[[35mas^[[39m ^[[33mRecord^[[39m^[[33m<^[[39mstring…
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5871620Z     ^[[90m 83| ^[[39m    ^[[34mexpect^[[39m(last^[[33m.^[[39mintentKind)^[[33m.^[[39m^[[34mtoBe^[[39m(^[[32m"WITHDRAW"^[[39m)^[[33m;^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5941400Z ^[[2m Test Files ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m120 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[90m (122)^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5963590Z     ^[[90m   | ^[[39m                            ^[[31m^^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5964710Z ^[[2m      Tests ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m972 passed^[[39m^[[22m^[[2m | ^[[22m^[[33m5 skipped^[[39m^[[90m (978)^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5965840Z     ^[[90m 84| ^[[39m    ^[[34mexpect^[[39m(^[[35mtypeof^[[39m last^[[33m.^[[39mbusinessKey)^[[33m.^[[39m^[[34mtoBe^[[39m(^[[32m"string"^[[39m)^[[33m;^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5966600Z ^[[2m   Start at ^[[22m 14:19:35
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5967100Z     ^[[90m 85| ^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5967930Z ^[[2m   Duration ^[[22m 61.52s^[[2m (transform 2.53s, setup 0ms, collect 7.45s, tests 83.08s, environment 25ms, prepare 8.00s)^[[22m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5968860Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5968970Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5969690Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯^[[22m^[[39m
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.5970380Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.6058230Z ##[error]AssertionError: expected 'NEW_VERSION' to be 'WITHDRAW' // Object.is equality
+vitest (macos-latest)	Run test suite	
+vitest (macos-latest)	Run test suite	Expected: "WITHDRAW"
+vitest (macos-latest)	Run test suite	Received: "NEW_VERSION"
+vitest (macos-latest)	Run test suite	
+vitest (macos-latest)	Run test suite	 ❯ packages/runtime/tests/r1-inbox-business-version.test.ts:83:29
+vitest (macos-latest)	Run test suite	
+vitest (macos-latest)	Run test suite	
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.6099800Z 
+vitest (macos-latest)	Run test suite	2026-12-28T14:20:36.6708750Z ##[error]Process completed with exit code 1.
