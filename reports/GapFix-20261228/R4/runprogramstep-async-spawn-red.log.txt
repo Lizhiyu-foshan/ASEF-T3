@@ -1,0 +1,63 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 D:/ASEF-T3
+
+ ❯ scripts/tests/r4-revision-advance-guard.test.mts (4 tests | 1 failed) 194ms
+   × R4 运行中来源修订前进：原 Run 切换新基线与吸收新正文 > runProgramStep 必须使用异步 spawn（禁止在 T3 Server 事件循环里 spawnSync 阻塞整个 Server） 26ms
+     → expected 'function runProgramStep(name: string,…' not to contain 'spawnSync('
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/tests/r4-revision-advance-guard.test.mts > R4 运行中来源修订前进：原 Run 切换新基线与吸收新正文 > runProgramStep 必须使用异步 spawn（禁止在 T3 Server 事件循环里 spawnSync 阻塞整个 Server）
+AssertionError: expected 'function runProgramStep(name: string,…' not to contain 'spawnSync('
+
+- Expected
++ Received
+
+- spawnSync(
++ function runProgramStep(name: string, cmd: string, inputObj: unknown, cfg: any) {
++   return step(name, { returns: Schema.Unknown }, Effect.promise(async () => {
++     try {
++       const dir = path.join(String(cfg.workRoot), "program-io");
++       fs.mkdirSync(dir, { recursive: true });
++       const tag = name.replace(/[^A-Za-z0-9_-]/g, "_");
++       const inFile = path.join(dir, `${tag}.in.json`);
++       const outFile = path.join(dir, `${tag}.out.json`);
++       fs.writeFileSync(inFile, JSON.stringify(inputObj ?? {}), "utf8");
++       if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
++       const scriptPath = path.join(String(cfg.programRoot), "scripts/r4-pipeline-program.mts");
++       const r = spawnSync(String(cfg.nodeExe), ["--import", "tsx", scriptPath, "--cmd", cmd, "--input", inFile, "--output", outFile], {
++         cwd: String(cfg.programRoot), encoding: "utf8", timeout: 1200000, maxBuffer: 64 * 1024 * 1024, windowsHide: true,
++         env: { ...process.env, NODE_PATH: path.join(String(cfg.programRoot), "node_modules") },
++       });
++       let parsed: any = null;
++       if (fs.existsSync(outFile)) {
++         try { parsed = JSON.parse(fs.readFileSync(outFile, "utf8")); } catch { parsed = null; }
++       }
++       if (!parsed) {
++         return { ok: false, code: "PROGRAM_STEP_NO_JSON_OUTPUT", cmd, exitCode: r.status, error: r.error ? String(r.error) : "", stderrTail: String(r.stderr || "").slice(-1500), stdoutTail: String(r.stdout || "").slice(-500) };
++       }
++       return safeJson(parsed);
++     } catch (e: any) {
++       return { ok: false, code: "PROGRAM_STEP_EXCEPTION", cmd, error: String(e?.stack ?? e) };
++     }
++   }));
++ }
++
++
+
+ ❯ scripts/tests/r4-revision-advance-guard.test.mts:77:22
+     75|     expect(s).toBeGreaterThan(0);
+     76|     const body = wf.slice(s, e);
+     77|     expect(body).not.toContain("spawnSync(");
+       |                      ^
+     78|     expect(body).toContain("spawn(");
+     79|     expect(body).toContain("setTimeout(");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  22:50:08
+   Duration  1.64s (transform 303ms, setup 0ms, collect 567ms, tests 194ms, environment 1ms, prepare 282ms)
+

@@ -1,0 +1,41 @@
+{
+  "startedAtUtc": "2026-12-28T14:39:50.883Z",
+  "status": "FAILED",
+  "assertions": [
+    {
+      "id": "baseline-initialized-clean-git-and-tests-pass",
+      "pass": true,
+      "detail": {
+        "baseCommit": "10bb2cf31c92b3002dbe85895f84346419ddae06",
+        "baseSha": "0f83d8fecc48137257eac0dd1231b29a24218b02",
+        "bundleSha256": "sha256:87ec2e54ebfdc335458f5f59610af1704ad0a7eaa08e9b5bf2b90b3ccc30fbb4",
+        "nodeVersion": "v24.15.0"
+      }
+    },
+    {
+      "id": "harness-switch-is-config-only",
+      "pass": true,
+      "detail": {
+        "r1Implementer": "opencode",
+        "r2Implementer": "acpRegistry_kimicode",
+        "r1ConfigSha256": "sha256:26b7c9f37dfe6488de9434c6d281d7685234b8c6a431ba76e307655edf09d0d0",
+        "r2ConfigSha256": "sha256:2e8803f1351b2dbf33f81e3f0454defeb73e27a7f427b2912886b0d6fe855386"
+      }
+    },
+    {
+      "id": "configs-pass-schema-and-policy-validation",
+      "pass": true,
+      "detail": {
+        "validatorsExit": 0
+      }
+    },
+    {
+      "id": "real-asefd-directory-intake-auto-dispatched-r1",
+      "pass": true,
+      "detail": {
+        "r1MainRunId": "0d02389b172b37898c7395b80a8eb30d"
+      }
+    }
+  ],
+  "note": "演练未全部通过，保留已采集断言与现场目录用于排查，绝不删除失败证据。"
+}

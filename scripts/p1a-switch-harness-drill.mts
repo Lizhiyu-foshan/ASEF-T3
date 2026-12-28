@@ -155,7 +155,12 @@ const REQ_V2 = [
 export async function runP1aDrill(opts: { workBase?: string; outDir?: string } = {}) {
   const startedAtUtc = new Date().toISOString();
   const runTag = "p1a-" + Date.now().toString(36);
-  const workBase = opts.workBase ?? path.join(ROOT, "sandboxes", "p1a-runs", runTag);
+  // 实验台工作目录与 t3home 必须在主 git 仓库之外：否则 T3 对 spec/r1 等目录跑 git status 会向上命中 D:\ASEF-T3 主仓库全树扫描，拖死流程
+  const workBase = path.resolve(opts.workBase ?? path.join(process.env.TEMP || "C:/Users/home/AppData/Local/Temp", "opencode", "p1a-runs", runTag));
+  const relToRepo = path.relative(ROOT, workBase);
+  if (!relToRepo.startsWith("..") && !path.isAbsolute(relToRepo)) {
+    throw new Error("P1-a workBase must be outside main git repo ROOT to prevent parent-repo git scans: " + workBase);
+  }
   const outDir = opts.outDir ?? path.join(ROOT, "reports/GapFix-20261228/P1-a");
   fs.mkdirSync(workBase, { recursive: true });
   fs.mkdirSync(outDir, { recursive: true });

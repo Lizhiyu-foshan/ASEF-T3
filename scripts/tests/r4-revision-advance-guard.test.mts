@@ -68,6 +68,17 @@ describe("R4 运行中来源修订前进：原 Run 切换新基线与吸收新�
     expect(items.some((x) => x.revision === "2" && x.text.includes("逾期 24 小时自动升级优先级"))).toBe(true);
   });
 
+  it("runProgramStep 必须使用异步 spawn（禁止在 T3 Server 事件循环里 spawnSync 阻塞整个 Server）", () => {
+    const wf = readFileSync(join(ROOT, "workflows/asef-task-main-v1.ts"), "utf8");
+    const s = wf.indexOf("function runProgramStep(");
+    const e = wf.indexOf("function registerProjectStep(", s);
+    expect(s).toBeGreaterThan(0);
+    const body = wf.slice(s, e);
+    expect(body).not.toContain("spawnSync(");
+    expect(body).toContain("spawn(");
+    expect(body).toContain("setTimeout(");
+  });
+
   it("P1-a 跨 Run 换执行者接管护栏：continueFromRun 须核验旧 Run 终态、期望修订一致、0 未撤许可才放行接管", () => {
     const wf = readFileSync(join(ROOT, "workflows/asef-task-main-v1.ts"), "utf8");
     expect(wf).toContain("continueFromRun");

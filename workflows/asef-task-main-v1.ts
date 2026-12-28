@@ -175,30 +175,57 @@ function advanceIntakeReceipt(db: SqlDb, outboxId: string, bKey: string, targetS
 
 // ── T3 内步骤封装：程序步骤走 Effect.promise + 外部 node 子进程（避开 Effect.sync 与 T3 CLI 同步自锁） ──
 function runProgramStep(name: string, cmd: string, inputObj: unknown, cfg: any) {
-  return step(name, { returns: Schema.Unknown }, Effect.promise(async () => {
+  // 必须用异步 spawn：T3 Server 为单事件循环进程，在 Effect.promise 里用 spawnSync 会把整个 Server 卡死（曾导致 publish_spec 步骤写盘后永久 running）
+  return step(name, { returns: Schema.Unknown }, () => new Promise<any>((resolveP) => {
+    let settled = false;
+    const dir = path.join(String(cfg.workRoot), "program-io");
+    const tag = name.replace(/[^A-Za-z0-9_-]/g, "_");
+    const inFile = path.join(dir, `${tag}.in.json`);
+    const outFile = path.join(dir, `${tag}.out.json`);
+    const heavyCmds = new Set(["integrateAndVerify", "verifyMutantsOnly", "checkBaselineRed"]);
+    const timeoutMs = heavyCmds.has(cmd) ? 1500000 : 240000;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let child: any = null;
+    let so = "", se = "";
+    const finish = (v: any) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      try { resolveP(safeJson(v)); } catch { resolveP({ ok: false, code: "PROGRAM_STEP_SERIALIZE_ERROR" }); }
+    };
     try {
-      const dir = path.join(String(cfg.workRoot), "program-io");
       fs.mkdirSync(dir, { recursive: true });
-      const tag = name.replace(/[^A-Za-z0-9_-]/g, "_");
-      const inFile = path.join(dir, `${tag}.in.json`);
-      const outFile = path.join(dir, `${tag}.out.json`);
       fs.writeFileSync(inFile, JSON.stringify(inputObj ?? {}), "utf8");
       if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
       const scriptPath = path.join(String(cfg.programRoot), "scripts/r4-pipeline-program.mts");
-      const r = spawnSync(String(cfg.nodeExe), ["--import", "tsx", scriptPath, "--cmd", cmd, "--input", inFile, "--output", outFile], {
-        cwd: String(cfg.programRoot), encoding: "utf8", timeout: 1200000, maxBuffer: 64 * 1024 * 1024, windowsHide: true,
+      child = spawn(String(cfg.nodeExe), ["--import", "tsx", scriptPath, "--cmd", cmd, "--input", inFile, "--output", outFile], {
+        cwd: String(cfg.programRoot), windowsHide: true,
         env: { ...process.env, NODE_PATH: path.join(String(cfg.programRoot), "node_modules") },
       });
-      let parsed: any = null;
-      if (fs.existsSync(outFile)) {
-        try { parsed = JSON.parse(fs.readFileSync(outFile, "utf8")); } catch { parsed = null; }
-      }
-      if (!parsed) {
-        return { ok: false, code: "PROGRAM_STEP_NO_JSON_OUTPUT", cmd, exitCode: r.status, error: r.error ? String(r.error) : "", stderrTail: String(r.stderr || "").slice(-1500), stdoutTail: String(r.stdout || "").slice(-500) };
-      }
-      return safeJson(parsed);
+      child.stdout?.setEncoding("utf8");
+      child.stderr?.setEncoding("utf8");
+      child.stdout?.on("data", (d: string) => { if (so.length < 32 * 1024 * 1024) so += d; });
+      child.stderr?.on("data", (d: string) => { if (se.length < 16 * 1024 * 1024) se += d; });
+      timer = setTimeout(() => {
+        if (child && child.pid) {
+          if (process.platform === "win32") { try { spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true }); } catch { /* ignore */ } }
+          else { try { child.kill("SIGKILL"); } catch { /* ignore */ } }
+        }
+        finish({ ok: false, code: "PROGRAM_STEP_TIMEOUT", cmd, timeoutMs, stderrTail: se.slice(-1200), stdoutTail: so.slice(-500) });
+      }, timeoutMs);
+      child.on("error", (e: any) => {
+        finish({ ok: false, code: "PROGRAM_STEP_SPAWN_ERROR", cmd, error: String(e), stderrTail: se.slice(-1200) });
+      });
+      child.on("close", (code: number | null) => {
+        let parsed: any = null;
+        if (fs.existsSync(outFile)) {
+          try { parsed = JSON.parse(fs.readFileSync(outFile, "utf8")); } catch { parsed = null; }
+        }
+        if (parsed) { finish(parsed); return; }
+        finish({ ok: false, code: "PROGRAM_STEP_NO_JSON_OUTPUT", cmd, exitCode: code, stderrTail: se.slice(-1500), stdoutTail: so.slice(-500) });
+      });
     } catch (e: any) {
-      return { ok: false, code: "PROGRAM_STEP_EXCEPTION", cmd, error: String(e?.stack ?? e) };
+      finish({ ok: false, code: "PROGRAM_STEP_EXCEPTION", cmd, error: String(e?.stack ?? e) });
     }
   }));
 }
